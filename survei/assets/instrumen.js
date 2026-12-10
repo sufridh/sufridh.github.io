@@ -1,4 +1,4 @@
-/* Instrumen observasi lapangan: halte, terminal, dan armada.
+/* Instrumen observasi lapangan: halte, terminal, armada, dan usulan data peta.
    Setiap butir: id, t (judul), h (petunjuk), j (jenis isian), o (pilihan), foto (0 tidak, 1 opsional, 2 wajib), ref (kode indikator). */
 window.INSTRUMEN = (function () {
   const ADA3 = ['Ada, kondisi baik', 'Ada, kurang baik/rusak', 'Tidak ada'];
@@ -121,6 +121,10 @@ window.INSTRUMEN = (function () {
       ket: 'Pengamatan di dalam armada selama satu perjalanan, dari naik sampai turun.',
       identitas: { lokasi: 'Halte naik', lokasiDaftar: 'halte', armada: true },
       bagian: [
+        { judul: 'Lintasan', ket: 'Opsional untuk trayek yang sudah ada di peta, sangat dianjurkan untuk trayek yang belum ada. Perekaman berjalan selama Anda mengisi bagian lain, asalkan halaman ini tetap terbuka.', butir: [
+          { id: 'lintasan', t: 'Rekam lintasan perjalanan', j: 'lintasan', ref: 'Peta trayek',
+            h: 'Tekan Mulai rekam saat armada berangkat dari halte naik dan Selesai saat Anda turun. Tandai setiap titik armada berhenti menaikkan atau menurunkan penumpang.' }
+        ] },
         { judul: 'Kondisi armada', butir: [
           { id: 'eksterior', t: 'Tampilan luar armada', j: 'pilih', o: ['Baik dan terawat', 'Kusam', 'Rusak/penyok'], ref: 'T1 · TG4', foto: 2 },
           { id: 'asap', t: 'Asap knalpot', j: 'pilih', o: ['Tidak terlihat', 'Tipis', 'Pekat'], ref: 'TG4' },
@@ -168,6 +172,24 @@ window.INSTRUMEN = (function () {
           { id: 'alat_keselamatan', t: 'Perlengkapan keselamatan yang terlihat', j: 'cek', o: ['Palu pemecah kaca', 'APAR', 'Pintu darurat bertanda', 'Tombol berhenti/darurat', 'CCTV', 'Tidak ada'], ref: 'AS4', foto: 1 }
         ] },
         PENUMPANG
+      ]
+    },
+    peta: {
+      nama: 'Tambah ke peta', ikon: 'peta',
+      ket: 'Usulkan trayek, halte, atau terminal yang belum ada di peta. Trayek baru direkam dengan GPS selama Anda ikut perjalanannya.',
+      identitas: { usulan: true },
+      bagian: [
+        { judul: 'Lintasan', khusus: 'trayek', ket: 'Ikuti satu perjalanan penuh bila memungkinkan, dari ujung ke ujung trayek. Bila hanya sebagian, jelaskan di catatan umum.', butir: [
+          { id: 'lintasan', t: 'Rekam lintasan perjalanan', j: 'lintasan', ref: 'Peta trayek',
+            h: 'Tekan Mulai rekam saat armada berangkat dari halte naik dan Selesai saat Anda turun. Tandai setiap titik armada berhenti menaikkan atau menurunkan penumpang.' },
+          { id: 'tarif', t: 'Tarif yang dibayar', j: 'angka', unit: 'rupiah' },
+          { id: 'cara_bayar', t: 'Cara pembayaran', j: 'cek', o: ['Tunai', 'Kartu uang elektronik', 'QRIS/dompet digital', 'Gratis'] },
+          { id: 'selang_info', t: 'Perkiraan selang kedatangan antararmada', j: 'pilih', o: ['Kurang dari 10 menit', '10–20 menit', '20–40 menit', 'Lebih dari 40 menit', 'Tidak tahu'] }
+        ] },
+        { judul: 'Keterangan', ket: 'Membantu koordinator memeriksa usulan sebelum dimasukkan ke peta resmi.', butir: [
+          { id: 'status_operasi', t: 'Status layanan', j: 'pilih', o: ['Beroperasi rutin', 'Beroperasi tidak tentu', 'Tidak yakin'] },
+          { id: 'sumber_info', t: 'Dasar usulan', j: 'cek', o: ['Pengamatan langsung', 'Papan atau rambu di lokasi', 'Keterangan pengemudi/petugas', 'Keterangan penumpang/warga', 'Aplikasi atau media sosial'] }
+        ] }
       ]
     }
   };

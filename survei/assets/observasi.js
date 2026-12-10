@@ -19,6 +19,7 @@ const IC = {
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7z"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  peta: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 2-.7"/><path d="M9 4l6 2 6-2v9"/><path d="M9 4v14M15 6v7"/><path d="M19 16v6M16 19h6"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>'
 };
 
@@ -85,9 +86,11 @@ function header() {
   $('#top').innerHTML = `<div class="wrap">
     <a class="brand" href="index.html" aria-label="Kembali ke beranda"><i>${IC.halte.replace('stroke-width', 'stroke="#fff" stroke-width')}</i><span>Observasi ${esc(K.nama)}<br><span class="mut small long">Survey Riset Transportasi dan Wellbeing</span></span></a>
     <span class="sp"></span>
+    <button class="pill rek hide" id="rekPill" type="button"><i class="dot"></i><span>Merekam</span></button>
     <span class="pill" id="net"><i class="dot"></i><span>Daring</span></span>
   </div>`;
   statusJaringan();
+  $('#rekPill').onclick = () => { if (rec && rek.recId === rec.id) { const i = daftarBagian().findIndex(b => b.butir && b.butir.some(x => x.j === 'lintasan')); if (i > 0) pindah(i); } };
 }
 
 function viewMasuk() {
@@ -140,10 +143,10 @@ async function viewBeranda() {
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="petaSaya">${IC.pin}Lokasi saya</button><button class="btn" id="petaMuat">Perbarui</button></div>
     </div>
     <div class="card" style="overflow:hidden">
-      <div class="peta-bar"><div class="opts" id="petaFilter">${[['', 'Semua'], ['halte', 'Halte'], ['terminal', 'Terminal'], ['armada', 'Armada']].map(([v, l], i) => `<label class="opt"><input type="radio" name="pf" value="${v}" ${i ? '' : 'checked'}><span>${l}</span></label>`).join('')}</div><span class="small mut" id="petaInfo">Memuat peta…</span></div>
+      <div class="peta-bar"><div class="opts" id="petaFilter">${[['', 'Semua'], ['halte', 'Halte'], ['terminal', 'Terminal'], ['armada', 'Armada'], ['peta', 'Usulan']].map(([v, l], i) => `<label class="opt"><input type="radio" name="pf" value="${v}" ${i ? '' : 'checked'}><span>${l}</span></label>`).join('')}</div><span class="small mut" id="petaInfo">Memuat peta…</span></div>
       <div class="peta-bar peta-jalur"><label class="sw"><input type="checkbox" id="jalurTampil" checked><span>Trayek</span></label><div class="cari"><input class="in" id="jalurCari" list="dl-jalur" placeholder="Sorot trayek, mis. ${esc((DATA.trayek.find(t => /bus/i.test(t.m)) || DATA.trayek[0] || { k: '1' }).k)}" autocomplete="off"><button class="btn ghost hide" id="jalurHapus" type="button" aria-label="Hapus sorotan">✕</button></div><datalist id="dl-jalur"></datalist></div>
       <div id="peta" style="height:min(62vh,480px)"></div>
-      <div class="peta-leg small"><span><i style="background:#2f7d4f"></i>Halte</span><span><i style="background:#3a3a8c"></i>Terminal</span><span><i style="background:#d4841a"></i>Armada</span><span><i style="background:#fff;border:2px solid #1d1b33"></i>Observasi Anda</span>${DATA.halte.length ? '<span><i style="background:#fff;border:1.5px solid #8d88a8;width:8px;height:8px"></i>Halte belum diamati</span>' : ''}<span><b class="ln"></b>Trayek</span><span><b class="ln on"></b>Trayek disorot</span></div>
+      <div class="peta-leg small"><span><i style="background:#2f7d4f"></i>Halte</span><span><i style="background:#3a3a8c"></i>Terminal</span><span><i style="background:#d4841a"></i>Armada</span><span><i style="background:#fff;border:2px solid #1d1b33"></i>Observasi Anda</span>${DATA.halte.length ? '<span><i style="background:#fff;border:1.5px solid #8d88a8;width:8px;height:8px"></i>Halte belum diamati</span>' : ''}<span><b class="ln"></b>Trayek</span><span><b class="ln on"></b>Trayek disorot</span><span><b class="ln usul"></b>Usulan trayek</span><span><i class="dia"></i>Usulan halte/terminal</span></div>
     </div>
     <h2 style="margin:34px 0 10px">Riwayat di perangkat ini</h2>
     <div class="card pad"><div class="list" id="riwayat">${recs.length ? recs.map(baris).join('') : '<p class="mut" style="margin:0">Belum ada observasi. Pilih objek di atas untuk memulai.</p>'}</div></div>
@@ -171,7 +174,7 @@ async function viewBeranda() {
 }
 function baris(r) {
   const tag = { draf: '<span class="tag neu">Draf</span>', antre: '<span class="tag wait">Menunggu dikirim</span>', mengirim: '<span class="tag wait">Mengirim…</span>', gagal: '<span class="tag bad">Gagal terkirim</span>', terkirim: '<span class="tag ok">Terkirim</span>' }[r.status] || '';
-  const judul = `${INS[r.jenis].nama} · ${r.meta.lokasi || r.meta.trayek || 'tanpa nama'}`;
+  const judul = `${INS[r.jenis].nama}${r.jenis === 'peta' && r.meta.tipe_usulan ? ' · ' + r.meta.tipe_usulan.replace(/ baru$/, '').toLowerCase() : ''} · ${r.meta.lokasi || r.meta.trayek || 'tanpa nama'}`;
   const aksi = r.status === 'draf' ? `<button class="btn" data-aksi="lanjut" data-id="${esc(r.id)}">Lanjutkan</button><button class="btn ghost bad" data-aksi="hapus" data-id="${esc(r.id)}">Hapus</button>`
     : (r.status === 'gagal' || r.status === 'antre') ? `<button class="btn" data-aksi="kirim" data-id="${esc(r.id)}">Kirim ulang</button>` : '';
   return `<div class="row"><span class="ic" style="width:36px;height:36px;border-radius:10px;background:var(--pri-soft);display:grid;place-items:center;flex:none">${IC[r.jenis].replace('<svg', '<svg style="width:20px;height:20px;stroke:var(--pri)"')}</span>
@@ -179,7 +182,8 @@ function baris(r) {
 }
 
 /* ---------------------------------------------------------------- peta progres tim */
-let peta = null, lapTitik = null, lapHalte = null, lapSaya = null, lapJalur = null, filterPeta = '', petaT = null;
+let peta = null, lapTitik = null, lapHalte = null, lapSaya = null, lapJalur = null, lapUsul = null, rendUsul = null, filterPeta = '', petaT = null;
+const WARNA_USUL = '#d6336c';
 let JALUR = [], jalurP = null, tampilJalur = true, sorotan = '', rendJalur = null;
 const WARNA_JALUR = '#8d88a8', WARNA_SOROT = '#1d1b33';
 function dekode(s) {
@@ -196,7 +200,7 @@ function dekode(s) {
   return o;
 }
 function muatJalur() {
-  if (!jalurP) jalurP = fetch(`data/${kota}-jalur.json?v=20261210c`).then(r => r.json()).then(j => {
+  if (!jalurP) jalurP = fetch(`data/${kota}-jalur.json?v=20261210d`).then(r => r.json()).then(j => {
     JALUR = (j.t || []).map(t => ({ ...t, ll: t.g.map(dekode) }));
   }).catch(() => { JALUR = []; });
   return jalurP;
@@ -252,8 +256,11 @@ function bangunPeta() {
   peta.createPane('jalur').style.zIndex = 350;
   rendJalur = L.canvas({ pane: 'jalur', tolerance: 6 });
   lapJalur = L.layerGroup().addTo(peta);
+  peta.createPane('usulan').style.zIndex = 380;
+  rendUsul = L.canvas({ pane: 'usulan', tolerance: 6 });
+  lapUsul = L.layerGroup().addTo(peta);
   lapHalte = L.layerGroup().addTo(peta); lapTitik = L.layerGroup().addTo(peta); lapSaya = L.layerGroup().addTo(peta);
-  muatJalur().then(() => { gambarJalur(); if (sorotan) sorot(sorotan); });
+  muatJalur().then(() => { gambarJalur(); gambarPeta(); if (sorotan) sorot(sorotan); });
   let zLama = peta.getZoom();
   peta.on('zoomend', () => { const z = peta.getZoom(); if ((z < 15) !== (zLama < 15)) gambarPeta(); zLama = z; });
   const H = DATA.halte.filter(h => h.la != null);
@@ -270,12 +277,13 @@ function bangunPeta() {
 const kunciNama = s => String(s || '').trim().toLowerCase();
 function sudahDiamati() {
   const m = new Map();
-  TITIK.forEach(t => { if (t.jenis !== 'armada' && t.lokasi) { const k = t.jenis + '|' + kunciNama(t.lokasi); if (!m.has(k)) m.set(k, []); m.get(k).push(t); } });
+  TITIK.forEach(t => { if (t.jenis !== 'armada' && t.jenis !== 'peta' && t.lokasi) { const k = t.jenis + '|' + kunciNama(t.lokasi); if (!m.has(k)) m.set(k, []); m.get(k).push(t); } });
   return m;
 }
 function gambarPeta() {
   if (!peta) return;
-  lapTitik.clearLayers(); lapHalte.clearLayers();
+  lapTitik.clearLayers(); lapHalte.clearLayers(); if (lapUsul) lapUsul.clearLayers();
+  const kodeAda = new Set(JALUR.map(x => String(x.k).toLowerCase()));
   const S = sudahDiamati();
   const rapat = DATA.halte.length > 300 && peta.getZoom() < 15;
   if (!filterPeta || filterPeta === 'halte') {
@@ -287,7 +295,21 @@ function gambarPeta() {
         .bindTooltip(esc(h.n) + ' · belum diamati' + (h.r && h.r.length ? '<br><span style="opacity:.7">' + esc(h.r.slice(0, 6).join(', ')) + (h.r.length > 6 ? '…' : '') + '</span>' : '')).addTo(lapHalte);
     });
   }
-  const L2 = TITIK.filter(t => !filterPeta || t.jenis === filterPeta);
+  const usulJalur = t => t.jalur && (t.jenis === 'peta' || (t.jenis === 'armada' && JALUR.length && !kodeAda.has(String(t.trayek || '').toLowerCase())));
+  if (!filterPeta || filterPeta === 'peta') TITIK.forEach(t => {
+    const saya = profil && t.kode === profil.kode;
+    const info = `<b>Usulan ${t.jenis === 'peta' ? esc((t.tipe || '').replace(/ baru$/, '').toLowerCase()) : 'trayek'}: ${esc(t.trayek || '')}${t.trayek && t.lokasi ? ' · ' : ''}${esc(t.jenis === 'peta' ? t.lokasi || '' : '')}</b><br>${esc(t.kode)} · ${esc(t.surveyor)}${saya ? ' (Anda)' : ''}<br>${tglJam(t.diterima)} · belum diverifikasi`;
+    if (usulJalur(t)) {
+      let ll; try { ll = dekode(t.jalur); } catch (e) { ll = []; }
+      if (ll.length > 1) {
+        L.polyline(ll, { renderer: rendUsul, color: '#fff', weight: 8, opacity: .95, interactive: false }).addTo(lapUsul);
+        L.polyline(ll, { renderer: rendUsul, color: WARNA_USUL, weight: 4, dashArray: '9 6', lineCap: 'round' }).bindTooltip(info, { sticky: true }).addTo(lapUsul);
+      }
+    }
+    if (t.jenis === 'peta' && !/trayek/i.test(t.tipe || '') && t.lat !== '' && t.lat != null)
+      L.marker([+t.lat, +t.lon], { icon: L.divIcon({ className: 'usul-ic' + (saya ? ' saya' : ''), html: '<i></i>', iconSize: [18, 18] }), keyboard: false }).bindPopup(info).addTo(lapUsul);
+  });
+  const L2 = TITIK.filter(t => t.jenis !== 'peta' && (!filterPeta || t.jenis === filterPeta));
   L2.forEach(t => {
     let ll = t.lat !== '' && t.lat != null ? [+t.lat, +t.lon] : null;
     if (!ll && t.jenis === 'halte') { const h = DATA.halte.find(x => kunciNama(x.n) === kunciNama(t.lokasi)); if (h && h.la != null) ll = [h.la, h.lo]; }
@@ -297,10 +319,11 @@ function gambarPeta() {
       .bindPopup(`<b>${esc(INS[t.jenis].nama)} · ${esc(t.lokasi || t.trayek || '')}</b><br>${t.jenis === 'armada' && t.trayek ? 'Trayek ' + esc(t.trayek) + '<br>' : ''}${esc(t.kode)} · ${esc(t.surveyor)}${saya ? ' (Anda)' : ''}<br>${tglJam(t.diterima)}`).addTo(lapTitik);
   });
   const nH = [...S.keys()].filter(k => k.startsWith('halte|')).length, nT = [...S.keys()].filter(k => k.startsWith('terminal|')).length;
+  const nU = TITIK.filter(t => t.jenis === 'peta').length;
   const nA = TITIK.filter(t => t.jenis === 'armada').length, nSaya = TITIK.filter(t => profil && t.kode === profil.kode).length;
   const tw = localStorage.getItem('srtw-peta-t-' + kota);
   const el = $('#petaInfo');
-  if (el) el.textContent = `${nH} halte${DATA.halte.length ? ' dari ' + DATA.halte.length.toLocaleString('id-ID') : ''} · ${nT} terminal · ${nA} perjalanan armada · ${nSaya} milik Anda${tw ? ' · diperbarui ' + tglJam(tw).split(' ')[1] : ''}${rapat ? ' · perbesar peta untuk melihat halte yang belum diamati' : ''}`;
+  if (el) el.textContent = `${nH} halte${DATA.halte.length ? ' dari ' + DATA.halte.length.toLocaleString('id-ID') : ''} · ${nT} terminal · ${nA} perjalanan armada${nU ? ` · ${nU} usulan` : ''} · ${nSaya} milik Anda${tw ? ' · diperbarui ' + tglJam(tw).split(' ')[1] : ''}${rapat ? ' · perbesar peta untuk melihat halte yang belum diamati' : ''}`;
 }
 function lokasiSaya() {
   if (!peta || !navigator.geolocation) return;
@@ -313,6 +336,7 @@ function lokasiSaya() {
   }, () => toast('Lokasi belum didapat. Izinkan akses lokasi di browser.'), { enableHighAccuracy: true, timeout: 15000 });
 }
 function peringatanGanda() {
+  if (rec && rec.jenis === 'peta') { hintUsulan(); return; }
   const el = $('#lokHint'); if (!el || !rec || rec.jenis === 'armada') return;
   const L2 = sudahDiamati().get(rec.jenis + '|' + kunciNama(rec.meta.lokasi)) || [];
   const lain = L2;
@@ -333,26 +357,31 @@ async function mulai(jenis) {
 }
 function simpanNanti() { clearTimeout(simpanT); simpanT = setTimeout(() => rec && simpan(rec), 400); }
 
-function daftarBagian() { return [{ judul: 'Identitas', id: '_id' }, ...INS[rec.jenis].bagian.map((b, i) => ({ ...b, id: 'b' + i })), { judul: 'Periksa dan kirim', id: '_akhir' }]; }
+const TIPE_USULAN = [['trayek', 'Trayek baru'], ['halte', 'Halte atau titik henti baru'], ['terminal', 'Terminal atau sub-terminal baru']];
+const tipeSlug = r => (TIPE_USULAN.find(t => t[1] === ((r && r.meta.tipe_usulan) || '')) || [''])[0];
+function bagianRec() { return INS[rec.jenis].bagian.map((b, i) => ({ ...b, id: 'b' + i })).filter(b => !b.khusus || b.khusus === tipeSlug(rec)); }
+function daftarBagian() { return [{ judul: 'Identitas', id: '_id' }, ...bagianRec(), { judul: 'Periksa dan kirim', id: '_akhir' }]; }
 
-function bukaForm(r) {
+function bukaForm(r, ke = 0) {
+  if (rek.watch != null && rek.recId !== r.id) hentikanRekam('jeda');
   rec = r; bagianAktif = 0;
   const B = daftarBagian();
   main().innerHTML = `<div class="wrap" style="padding-top:14px">
       <div style="display:flex;align-items:center;gap:10px"><button class="btn ghost" id="keluar" style="padding-left:0">${IC.back}Simpan dan keluar</button><span class="sp" style="flex:1"></span><span class="small mut" id="simpanInfo">Tersimpan otomatis</span></div>
-      <h1 style="font-size:26px;margin:4px 0 10px">Observasi ${INS[rec.jenis].nama.toLowerCase()}</h1>
+      <h1 style="font-size:26px;margin:4px 0 10px">${rec.jenis === 'peta' ? 'Tambah ke peta' : 'Observasi ' + INS[rec.jenis].nama.toLowerCase()}</h1>
       <div class="prog"><i id="progBar"></i></div>
       <nav class="steps" id="steps">${B.map((b, i) => `<button data-i="${i}">${i + 1}. ${esc(b.judul)}</button>`).join('')}</nav>
     </div>
     <div class="wrap" style="padding-bottom:28px">${B.map((b, i) => `<section class="card pad sec" data-i="${i}" ${i ? 'hidden' : ''}>${renderBagian(b)}</section>`).join('')}</div>
     <div class="bar-bottom"><div class="wrap"><button class="btn" id="prev">Sebelumnya</button><span class="small mut" id="posInfo"></span><button class="btn pri" id="next">Berikutnya</button></div></div>`;
-  $('#keluar').onclick = async () => { await simpan(rec); rec = null; toast('Draf disimpan.'); viewBeranda(); };
+  $('#keluar').onclick = async () => { const jeda = rek.watch != null; if (jeda) hentikanRekam('jeda'); await simpan(rec); rec = null; toast(jeda ? 'Draf disimpan. Rekaman lintasan dijeda.' : 'Draf disimpan.'); viewBeranda(); };
   $('#steps').onclick = e => { const b = e.target.closest('button'); if (b) pindah(+b.dataset.i); };
   $('#prev').onclick = () => pindah(bagianAktif - 1);
   $('#next').onclick = () => bagianAktif === B.length - 1 ? kirim() : pindah(bagianAktif + 1);
-  pindah(0, true);
-  refreshFoto(); tandai(); renderKedatangan(); peringatanGanda();
-  if (navigator.onLine) muatPeta(false).then(peringatanGanda);
+  pindah(Math.min(ke, B.length - 1), true);
+  refreshFoto(); tandai(); renderKedatangan(); renderLintasan(); peringatanGanda();
+  muatJalur().then(() => { cekTrayekBaru(); gambarRekam(); });
+  if (navigator.onLine) muatPeta(false).then(() => { peringatanGanda(); cekTrayekBaru(); });
 }
 
 function pindah(i, awal) {
@@ -364,6 +393,7 @@ function pindah(i, awal) {
   $('#next').innerHTML = i === B.length - 1 ? `${IC.send}Kirim observasi` : 'Berikutnya';
   $('#posInfo').textContent = `${i + 1} dari ${B.length}`;
   if (B[i].id === '_akhir') renderAkhir();
+  const lp = $(`.sec[data-i="${i}"] #ltsPeta`); if (lp) petaRekam();
   if (!awal) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -380,9 +410,10 @@ function renderIdentitas() {
   const I = INS[rec.jenis].identitas, m = rec.meta, arm = !!I.armada;
   const sistem = DATA.sistem.length ? DATA.sistem : [];
   const f = [];
+  if (I.usulan) return renderIdentitasUsulan();
   if (arm) {
     f.push(`<div class="fld"><label class="f req">Sistem layanan</label>${optHTML('m:sistem', sistem, m.sistem)}</div>`);
-    f.push(`<div class="fld"><label class="f req" for="mTrayek">Kode trayek/koridor</label><input class="in" id="mTrayek" data-meta="trayek" list="dl-trayek" value="${esc(m.trayek || '')}" placeholder="Contoh: 1, 9A, JAK.01, K2"></div>`);
+    f.push(`<div class="fld"><label class="f req" for="mTrayek">Kode trayek/koridor</label><input class="in" id="mTrayek" data-meta="trayek" list="dl-trayek" value="${esc(m.trayek || '')}" placeholder="Contoh: 1, 9A, JAK.01, K2"><div class="hint" id="trHint"></div></div>`);
     f.push(`<div class="grid g2" style="gap:0 14px"><div class="fld"><label class="f" for="mArah">Arah/tujuan akhir</label><input class="in" id="mArah" data-meta="arah" value="${esc(m.arah || '')}"></div>
       <div class="fld"><label class="f" for="mNo">Nomor lambung atau pelat</label><input class="in" id="mNo" data-meta="nomor_armada" value="${esc(m.nomor_armada || '')}" autocapitalize="characters"></div></div>`);
     f.push(`<div class="fld"><label class="f">Jenis kendaraan</label>${optHTML('m:jenis_kendaraan', ['Bus besar (12 m atau lebih)', 'Bus sedang', 'Mikrobus', 'Angkot/minibus', 'Kereta/LRT/MRT'], m.jenis_kendaraan)}</div>`);
@@ -396,9 +427,34 @@ function renderIdentitas() {
   }
   f.push(`<div class="grid g2" style="gap:0 14px"><div class="fld"><label class="f">Periode</label>${optHTML('m:periode', ['Pagi sibuk (06.00–09.00)', 'Siang (09.00–15.00)', 'Sore sibuk (15.00–19.00)', 'Malam (setelah 19.00)'], m.periode)}</div>
     <div class="fld"><label class="f">Cuaca</label>${optHTML('m:cuaca', ['Cerah', 'Berawan', 'Hujan ringan', 'Hujan lebat'], m.cuaca)}</div></div>`);
-  f.push(`<div class="fld"><label class="f">Lokasi GPS</label><div class="card" style="padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:none"><span style="color:var(--pri)">${IC.pin.replace('<svg', '<svg style="width:22px;height:22px"')}</span><span class="grow small" id="gpsInfo" style="flex:1">${gpsTeks()}</span><button class="btn" type="button" data-aksi="gps">Perbarui lokasi</button></div><div class="hint">Lokasi dipakai koordinator untuk memeriksa titik pengamatan. Izinkan akses lokasi bila browser meminta.</div></div>`);
-  f.push(`<div class="fld"><label class="f ${arm ? '' : 'req'}">Foto ${arm ? 'armada dari luar' : 'tampak umum'}</label><div class="hint" style="margin:0 0 8px">${arm ? 'Usahakan nomor lambung atau pelat terbaca.' : 'Ambil dari jarak yang memperlihatkan seluruh halte/terminal dan papan namanya.'}</div>${fotoTools('foto_umum', !arm, 'Ambil foto')}<div class="photos" data-ph="foto_umum"></div></div>`);
+  f.push(gpsBlok(false, 'Lokasi dipakai koordinator untuk memeriksa titik pengamatan. Izinkan akses lokasi bila browser meminta.'));
+  f.push(fotoBlok(arm ? 'Foto armada dari luar' : 'Foto tampak umum', !arm, arm ? 'Usahakan nomor lambung atau pelat terbaca.' : 'Ambil dari jarak yang memperlihatkan seluruh halte/terminal dan papan namanya.'));
   return `<h2 style="margin-bottom:14px">Identitas pengamatan</h2>${f.join('')}`;
+}
+const gpsBlok = (wajib, hint) => `<div class="fld"><label class="f ${wajib ? 'req' : ''}">Lokasi GPS</label><div class="card" style="padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:none"><span style="color:var(--pri)">${IC.pin.replace('<svg', '<svg style="width:22px;height:22px"')}</span><span class="grow small" id="gpsInfo" style="flex:1">${gpsTeks()}</span><button class="btn" type="button" data-aksi="gps">Perbarui lokasi</button></div><div class="hint">${hint}</div></div>`;
+const fotoBlok = (judul, wajib, hint) => `<div class="fld"><label class="f ${wajib ? 'req' : ''}">${judul}</label><div class="hint" style="margin:0 0 8px">${hint}</div>${fotoTools('foto_umum', wajib, 'Ambil foto')}<div class="photos" data-ph="foto_umum"></div></div>`;
+
+function renderIdentitasUsulan() {
+  const m = rec.meta, tp = tipeSlug(rec), f = [];
+  f.push(`<div class="fld"><label class="f req">Yang ingin ditambahkan</label>${optHTML('m:tipe_usulan', TIPE_USULAN.map(t => t[1]), m.tipe_usulan)}</div>`);
+  if (!tp) return `<h2 style="margin-bottom:6px">Tambah ke peta</h2><p class="mut small" style="margin-bottom:14px">Usulan langsung tampil di peta tim sebagai data yang belum diverifikasi. Koordinator memeriksanya sebelum dimasukkan ke peta resmi.</p>${f.join('')}`;
+  if (tp === 'trayek') {
+    f.push(`<div class="grid g2" style="gap:0 14px"><div class="fld"><label class="f" for="mTrayek">Kode trayek</label><input class="in" id="mTrayek" data-meta="trayek" list="dl-trayek" value="${esc(m.trayek || '')}" placeholder="Seperti tertulis di armada, mis. K7 atau 05A"><div class="hint" id="trHint">Kosongkan bila trayek tidak berkode.</div></div>
+      <div class="fld"><label class="f req" for="mLok">Nama trayek atau rute</label><input class="in" id="mLok" data-meta="lokasi" value="${esc(m.lokasi || '')}" placeholder="Asal – tujuan, mis. Terminal Kertapati – Pasar 16 Ilir"></div></div>`);
+    f.push(`<div class="fld"><label class="f">Sistem layanan</label>${optHTML('m:sistem', [...DATA.sistem, 'Angkutan tidak resmi/lainnya'], m.sistem)}</div>`);
+    f.push(`<div class="fld"><label class="f">Jenis kendaraan</label>${optHTML('m:jenis_kendaraan', ['Bus besar (12 m atau lebih)', 'Bus sedang', 'Mikrobus', 'Angkot/minibus'], m.jenis_kendaraan)}</div>`);
+    f.push(`<div class="fld"><label class="f" for="mOp">Operator</label><input class="in" id="mOp" data-meta="operator" value="${esc(m.operator || '')}" placeholder="Bila tertulis di armada atau diketahui dari petugas"></div>`);
+    f.push(gpsBlok(false, 'Posisi awal saat mulai merekam. Lintasan direkam di bagian berikutnya.'));
+    f.push(fotoBlok('Foto armada', false, 'Usahakan kode trayek, papan rute, atau nomor lambung terbaca.'));
+  } else {
+    const jl = tp === 'halte' ? ['Halte BRT (platform tinggi/tertutup)', 'Halte bus (shelter terbuka)', 'Titik henti dengan rambu saja', 'Titik henti tidak resmi (tanpa rambu)', 'Lainnya'] : INS.terminal.identitas.jenisLokasi;
+    f.push(`<div class="fld"><label class="f req" for="mLok">Nama ${tp === 'halte' ? 'halte atau titik henti' : 'terminal'}</label><input class="in" id="mLok" data-meta="lokasi" list="dl-${tp}" value="${esc(m.lokasi || '')}" placeholder="${tp === 'halte' ? 'Seperti di papan nama, atau nama tempat terdekat' : 'Seperti di papan nama'}"><div class="hint" id="lokHint"></div></div>`);
+    f.push(`<div class="fld"><label class="f">Jenis ${tp === 'halte' ? 'titik henti' : 'terminal'}</label>${optHTML('m:jenis_lokasi', jl, m.jenis_lokasi)}</div>`);
+    f.push(`<div class="fld"><label class="f" for="mTrayek">Trayek yang singgah</label><input class="in" id="mTrayek" data-meta="trayek" value="${esc(m.trayek || '')}" placeholder="Pisahkan dengan koma, mis. K2, K5"></div>`);
+    f.push(gpsBlok(true, `Berdiri tepat di ${tp === 'halte' ? 'titik henti' : 'gerbang atau area naik terminal'}, lalu tekan Perbarui lokasi sampai akurasinya di bawah 20 m.`));
+    f.push(fotoBlok('Foto lokasi', true, 'Perlihatkan papan nama, rambu, atau ciri tempat agar mudah ditemukan.'));
+  }
+  return `<h2 style="margin-bottom:14px">Identitas usulan</h2>${f.join('')}`;
 }
 function gpsTeks() {
   const m = rec.meta;
@@ -425,6 +481,7 @@ function renderButir(b) {
   else if (b.j === 'angka') input = `<div class="num"><input class="in" type="number" inputmode="decimal" min="0" data-id="${b.id}" value="${esc(v ?? '')}"><span class="unit">${esc(b.unit || '')}</span></div>`;
   else if (b.j === 'waktu') input = `<div class="time"><input class="in" type="time" step="1" data-id="${b.id}" value="${esc(v || '')}"><button class="btn" type="button" data-sekarang="${b.id}">${IC.clock}Sekarang</button></div>`;
   else if (b.j === 'skala') input = `<div class="scale">${Array.from({ length: b.max - b.min + 1 }, (_, i) => b.min + i).map(n => `<label class="opt"><input type="radio" name="${b.id}" value="${n}" ${String(v) === String(n) ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div><div class="scale-l"><span>${esc(b.label[0])}</span><span>${esc(b.label[1])}</span></div>`;
+  else if (b.j === 'lintasan') return `<div class="item" data-item="${b.id}"><div class="item-h"><b>${esc(b.t)}</b>${b.ref ? `<span class="ref">${esc(b.ref)}</span>` : ''}</div><p class="small mut">${esc(b.h)}</p><div id="lts"></div></div>`;
   else if (b.j === 'kedatangan') return `<div class="item" data-item="${b.id}"><div class="item-h"><b>${esc(b.t)}</b>${b.ref ? `<span class="ref">${esc(b.ref)}</span>` : ''}</div><p class="small mut">${esc(b.h)}</p><div id="kdt"></div><div class="tools"><button class="btn pri" type="button" data-aksi="tiba">${IC.plus}Armada tiba sekarang</button></div><div class="small mut" id="kdtRingkas" style="margin-top:10px"></div></div>`;
   const wajibCat = b.catatanWajib && v === b.catatanWajib;
   return `<div class="item" data-item="${b.id}">
@@ -448,14 +505,17 @@ function onInput(e) {
       if (h) { rec.meta.ref_lat = h.la; rec.meta.ref_lon = h.lo; if (!rec.meta.trayek) { rec.meta.trayek = h.r.join(', '); $('#mTrayek').value = rec.meta.trayek; } }
     }
     if (t.dataset.meta === 'lokasi') peringatanGanda();
+    if (t.dataset.meta === 'trayek') cekTrayekBaru();
     simpanNanti(); tandai(); return;
   }
   if (t.name && t.name.startsWith('m:')) {
     const k = t.name.slice(2);
     if (t.type === 'checkbox') rec.meta[k] = $$(`input[name="${CSS.escape(t.name)}"]:checked`).map(x => x.value).join('; ');
     else rec.meta[k] = t.value;
+    if (k === 'tipe_usulan') { simpan(rec).then(() => bukaForm(rec)); return; }
     simpanNanti(); return;
   }
+  if (t.dataset.henti != null) { const h = (rec.jawaban.lintasan || {}).henti?.[+t.dataset.henti]; if (h) { h.nama = t.value; simpanNanti(); if (e.type === 'change') gambarRekam(); } return; }
   if (t.dataset.kdt != null) {
     const row = rec.jawaban.kedatangan[+t.dataset.kdt]; if (!row) return;
     row[t.dataset.f] = t.type === 'number' ? (t.value === '' ? '' : +t.value) : t.value;
@@ -486,6 +546,16 @@ function onClick(e) {
   if (s) { const inp = $(`input[data-id="${s.dataset.sekarang}"]`); inp.value = jamSekarang(); rec.jawaban[s.dataset.sekarang] = inp.value; simpanNanti(); tandai(); return; }
   const a = e.target.closest('[data-aksi]');
   if (a && a.dataset.aksi === 'gps') { ambilLokasi(); return; }
+  if (a && a.dataset.aksi === 'rekMulai') { mulaiRekam(); return; }
+  if (a && a.dataset.aksi === 'rekJeda') { hentikanRekam('jeda'); return; }
+  if (a && a.dataset.aksi === 'rekSelesai') { hentikanRekam('selesai'); toast('Rekaman selesai. Periksa titik henti lalu lanjutkan.'); return; }
+  if (a && a.dataset.aksi === 'rekHenti') { tandaiHenti(); return; }
+  if (a && a.dataset.aksi === 'hapusHenti') { LTS().henti.splice(+a.dataset.k, 1); simpanNanti(); renderLintasan(); return; }
+  if (a && a.dataset.aksi === 'rekUlang') {
+    if (a.dataset.yakin) { if (rek.watch != null) hentikanRekam('jeda'); rec.jawaban.lintasan = { titik: [], henti: [], mulai: '', selesai: '', status: 'belum' }; simpanNanti(); renderLintasan(); tandai(); }
+    else { a.dataset.yakin = '1'; a.textContent = 'Yakin hapus rekaman?'; setTimeout(() => { if (a.isConnected) { delete a.dataset.yakin; a.textContent = 'Hapus rekaman'; } }, 3500); }
+    return;
+  }
   if (a && a.dataset.aksi === 'tiba') { (rec.jawaban.kedatangan ||= []).push({ trayek: '', tiba: jamSekarang(), berangkat: '', naik: '', turun: '', tepat: '', tertib: '' }); simpanNanti(); renderKedatangan(); return; }
   if (a && a.dataset.aksi === 'berangkat') { const r = rec.jawaban.kedatangan[+a.dataset.k]; r.berangkat = jamSekarang(); simpanNanti(); renderKedatangan(); return; }
   if (a && a.dataset.aksi === 'hapusKdt') { rec.jawaban.kedatangan.splice(+a.dataset.k, 1); simpanNanti(); renderKedatangan(); return; }
@@ -520,6 +590,185 @@ function hitungKedatangan(L) {
   const dw = L.map(r => (detik(r.berangkat) ?? NaN) - (detik(r.tiba) ?? NaN)).filter(x => x >= 0);
   const avg = a => a.length ? a.reduce((p, c) => p + c, 0) / a.length : null;
   return { headway: hw.length ? +(avg(hw) / 60).toFixed(1) : null, dwell: dw.length ? Math.round(avg(dw)) : null };
+}
+
+/* ---------------------------------------------------------------- rekam lintasan */
+const rek = { watch: null, recId: null, lock: null, tick: null, pos: null, peta: null, garis: null, casing: null, henti: null, posM: null, ikut: true };
+const LTS = () => (rec.jawaban.lintasan ||= { titik: [], henti: [], mulai: '', selesai: '', status: 'belum' });
+function jarakM(a, b) {
+  const R = 6371000, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
+  const x = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+const panjangKm = T => T.slice(1).reduce((p, c, i) => p + jarakM(T[i], c), 0) / 1000;
+const durasiTeks = d => { d = Math.max(0, Math.round(d)); return `${pad(Math.floor(d / 3600))}:${pad(Math.floor(d / 60) % 60)}:${pad(d % 60)}`; };
+const rekamAktif = () => rek.watch != null && rec && rek.recId === rec.id;
+
+async function kunciLayar() { try { if ('wakeLock' in navigator && !rek.lock) { rek.lock = await navigator.wakeLock.request('screen'); rek.lock.addEventListener('release', () => { rek.lock = null; }); } } catch (e) { rek.lock = null; } }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && rek.watch != null) kunciLayar(); });
+addEventListener('beforeunload', e => { if (rek.watch != null) { e.preventDefault(); e.returnValue = ''; } });
+
+function mulaiRekam() {
+  if (!navigator.geolocation) { toast('Perangkat tidak mendukung GPS.'); return; }
+  const lt = LTS();
+  if (!lt.mulai) lt.mulai = new Date().toISOString();
+  lt.status = 'merekam'; lt.selesai = '';
+  rek.recId = rec.id; rek.ikut = true;
+  rek.watch = navigator.geolocation.watchPosition(posBaru, err => {
+    if (err.code === 1) { toast('Akses lokasi ditolak. Aktifkan izin lokasi di browser.', 5000); hentikanRekam('jeda'); }
+    else perbaruiRekamUI('Sinyal GPS lemah. Rekaman berlanjut saat sinyal kembali.');
+  }, { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
+  kunciLayar();
+  clearInterval(rek.tick); rek.tick = setInterval(() => perbaruiRekamUI(), 1000);
+  simpan(rec); renderLintasan();
+}
+function posBaru(p) {
+  if (!rec || rec.id !== rek.recId) return;
+  const c = p.coords, lt = LTS();
+  rek.pos = { la: c.latitude, lo: c.longitude, acc: c.accuracy, t: Date.now() };
+  if (lt.status === 'merekam' && c.accuracy <= 50) {
+    const ts = Math.round((Date.now() - Date.parse(lt.mulai)) / 1000);
+    const pt = [+c.latitude.toFixed(6), +c.longitude.toFixed(6), ts, Math.round(c.accuracy)];
+    const akhir = lt.titik[lt.titik.length - 1];
+    const d = akhir ? jarakM(akhir, pt) : Infinity;
+    if (!akhir || (d >= 12 && d >= c.accuracy / 2) || (ts - akhir[2] >= 60 && d >= 5)) { lt.titik.push(pt); simpanNanti(); }
+  }
+  gambarRekam(); perbaruiRekamUI();
+}
+function hentikanRekam(mode) {
+  if (rek.watch != null) navigator.geolocation.clearWatch(rek.watch);
+  rek.watch = null; clearInterval(rek.tick); rek.tick = null;
+  if (rek.lock) { rek.lock.release().catch(() => {}); rek.lock = null; }
+  if (rec && rec.id === rek.recId) {
+    const lt = LTS(); lt.status = mode === 'selesai' ? 'selesai' : (lt.titik.length ? 'jeda' : 'belum');
+    if (mode === 'selesai') lt.selesai = new Date().toISOString();
+    simpan(rec); renderLintasan(); tandai();
+  }
+  pillRekam();
+}
+function tandaiHenti() {
+  const lt = LTS(), p = rek.pos;
+  if (!p || Date.now() - p.t > 30000) { toast('Menunggu sinyal GPS… coba lagi sebentar.'); return; }
+  lt.henti.push({ la: +p.la.toFixed(6), lo: +p.lo.toFixed(6), t: Math.round((Date.now() - Date.parse(lt.mulai)) / 1000), jam: jamSekarang().slice(0, 5), nama: '' });
+  simpanNanti(); renderLintasan();
+  toast(`Titik henti ${lt.henti.length} ditandai. Beri nama bila ada papan halte.`);
+}
+function pillRekam() {
+  const p = $('#rekPill'); if (!p) return;
+  const on = rek.watch != null;
+  p.classList.toggle('hide', !on);
+  if (on && rec && rec.id === rek.recId) { const lt = LTS(); p.querySelector('span').textContent = `Merekam ${durasiTeks((Date.now() - Date.parse(lt.mulai)) / 1000)} · ${panjangKm(lt.titik).toFixed(1).replace('.', ',')} km`; }
+}
+function perbaruiRekamUI(pesan) {
+  pillRekam();
+  if (!rec || !$('#lts')) return;
+  const lt = LTS(), on = rekamAktif();
+  const akhir = lt.titik[lt.titik.length - 1];
+  const dur = on ? (Date.now() - Date.parse(lt.mulai)) / 1000 : akhir ? akhir[2] : 0;
+  const set = (id, v) => { const el = $(id); if (el) el.innerHTML = v; };
+  set('#rkDur', durasiTeks(dur));
+  set('#rkKm', panjangKm(lt.titik).toFixed(2).replace('.', ','));
+  set('#rkN', lt.titik.length.toLocaleString('id-ID'));
+  set('#rkAcc', rek.pos && on ? `±${Math.round(rek.pos.acc)} m` : '–');
+  const st = $('#rkSt');
+  if (st) st.innerHTML = pesan ? esc(pesan) : on ? (rek.pos && rek.pos.acc > 50 ? '<b style="color:var(--warn)">Akurasi GPS rendah.</b> Titik baru disimpan setelah akurasi di bawah 50 m. Dekatkan ponsel ke jendela.' : 'Merekam. Biarkan layar tetap menyala dan halaman ini terbuka. Anda boleh mengisi bagian lain sambil merekam.') : lt.status === 'selesai' ? 'Rekaman selesai. Anda masih bisa melanjutkannya bila perjalanan belum berakhir.' : lt.titik.length ? 'Rekaman dijeda.' : 'Tekan Mulai rekam saat armada berangkat.';
+}
+function renderLintasan() {
+  const el = $('#lts'); if (!el || !rec) return;
+  const lt = LTS(), on = rekamAktif(), ada = lt.titik.length > 0;
+  el.innerHTML = `<div class="rekam ${on ? 'on' : ''}">
+    <div class="rk-stat"><div><b id="rkDur">00:00:00</b><span>Durasi</span></div><div><b id="rkKm">0</b><span>Kilometer</span></div><div><b id="rkN">0</b><span>Titik</span></div><div><b id="rkAcc">–</b><span>Akurasi</span></div></div>
+    <div class="rk-btn">${on
+      ? `<button class="btn pri" type="button" data-aksi="rekHenti">${IC.pin}Tandai titik henti</button><button class="btn" type="button" data-aksi="rekJeda">Jeda</button><button class="btn" type="button" data-aksi="rekSelesai">Selesai</button>`
+      : `<button class="btn pri" type="button" data-aksi="rekMulai"><i class="rk-dot"></i>${ada ? 'Lanjutkan rekaman' : 'Mulai rekam'}</button>${ada && lt.status !== 'selesai' ? '<button class="btn" type="button" data-aksi="rekSelesai">Selesai</button>' : ''}${ada ? '<button class="btn ghost bad" type="button" data-aksi="rekUlang">Hapus rekaman</button>' : ''}`}</div>
+    <p class="small mut" id="rkSt" style="margin:10px 0"></p>
+    <div id="ltsPeta" class="rk-peta"></div>
+    ${lt.henti.length ? `<h3 style="margin:16px 0 6px;font-size:15px">Titik henti (${lt.henti.length})</h3><div class="rk-henti">${lt.henti.map((h, i) => `<div class="rk-h"><span class="no">${i + 1}</span><span class="small mut">${esc(h.jam || '')}</span><input class="in" data-henti="${i}" list="dl-halte" value="${esc(h.nama || '')}" placeholder="Nama halte atau tempat (opsional)"><button class="btn ghost bad" type="button" data-aksi="hapusHenti" data-k="${i}" aria-label="Hapus titik henti">✕</button></div>`).join('')}</div>` : ''}
+  </div>`;
+  perbaruiRekamUI();
+  petaRekam();
+}
+function petaRekam() {
+  const el = $('#ltsPeta');
+  if (rek.peta) { rek.peta.remove(); rek.peta = null; }
+  if (!el || !window.L || el.offsetParent === null) return;
+  rek.peta = L.map(el, { zoomControl: true, preferCanvas: true });
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '© OpenStreetMap © CARTO' }).addTo(rek.peta);
+  const rd = L.canvas();
+  JALUR.forEach(t => L.polyline(t.ll, { renderer: rd, color: WARNA_JALUR, weight: 2, opacity: .4, interactive: false }).addTo(rek.peta));
+  rek.casing = L.polyline([], { renderer: rd, color: '#fff', weight: 9, opacity: .95, interactive: false }).addTo(rek.peta);
+  rek.garis = L.polyline([], { renderer: rd, color: WARNA_USUL, weight: 5, opacity: 1, lineCap: 'round', interactive: false }).addTo(rek.peta);
+  rek.henti = L.layerGroup().addTo(rek.peta);
+  rek.posM = null;
+  rek.peta.on('dragstart', () => { rek.ikut = false; });
+  gambarRekam(true);
+}
+function gambarRekam(awal) {
+  if (!rek.peta || !rec) return;
+  const lt = LTS(), ll = lt.titik.map(p => [p[0], p[1]]);
+  rek.casing.setLatLngs(ll); rek.garis.setLatLngs(ll);
+  rek.henti.clearLayers();
+  lt.henti.forEach((h, i) => L.circleMarker([h.la, h.lo], { radius: 7, color: '#fff', weight: 2, fillColor: '#1d1b33', fillOpacity: 1 }).bindTooltip(`${i + 1}. ${esc(h.nama || 'Titik henti')}`).addTo(rek.henti));
+  const p = rek.pos && rekamAktif() ? [rek.pos.la, rek.pos.lo] : null;
+  if (p) { if (!rek.posM) rek.posM = L.circleMarker(p, { radius: 8, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).addTo(rek.peta); else rek.posM.setLatLng(p); }
+  if (awal) {
+    if (ll.length > 1) rek.peta.fitBounds(ll, { padding: [20, 20], maxZoom: 16 });
+    else if (p || rec.meta.lat != null) rek.peta.setView(p || [rec.meta.lat, rec.meta.lon], 15);
+    else rek.peta.setView({ jakarta: [-6.2, 106.83], palembang: [-2.98, 104.75], surakarta: [-7.566, 110.82], makassar: [-5.14, 119.43] }[kota], 12);
+  } else if (p && rek.ikut) rek.peta.panTo(p, { animate: true });
+}
+function rdp(P, tolM) {
+  if (P.length < 3) return P;
+  const ky = 111320, kx = 111320 * Math.cos(P[0][0] * Math.PI / 180);
+  const xy = P.map(p => [p[1] * kx, p[0] * ky]), keep = new Uint8Array(P.length); keep[0] = keep[P.length - 1] = 1;
+  const st = [[0, P.length - 1]];
+  while (st.length) {
+    const [a, b] = st.pop(); let dm = 0, im = -1;
+    const [x1, y1] = xy[a], [x2, y2] = xy[b], L2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+    for (let i = a + 1; i < b; i++) {
+      const [x, y] = xy[i]; let t = L2 ? ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / L2 : 0; t = Math.max(0, Math.min(1, t));
+      const d = Math.hypot(x - (x1 + t * (x2 - x1)), y - (y1 + t * (y2 - y1))); if (d > dm) { dm = d; im = i; }
+    }
+    if (dm > tolM) { keep[im] = 1; st.push([a, im], [im, b]); }
+  }
+  return P.filter((_, i) => keep[i]);
+}
+function polyEnc(P) {
+  let la0 = 0, lo0 = 0, o = '';
+  const e = v => { v = v < 0 ? ~(v << 1) : v << 1; let s = ''; while (v >= 0x20) { s += String.fromCharCode((0x20 | (v & 0x1f)) + 63); v >>= 5; } return s + String.fromCharCode(v + 63); };
+  P.forEach(p => { const a = Math.round(p[0] * 1e5), b = Math.round(p[1] * 1e5); o += e(a - la0) + e(b - lo0); la0 = a; lo0 = b; });
+  return o;
+}
+function ringkasLintasan(v) {
+  const o = {}, T = (v && v.titik) || [];
+  if (T.length < 2) return o;
+  let pts = T.map(p => [p[0], p[1]]), tol = 0, enc = polyEnc(pts);
+  while (enc.length > 45000 && tol < 400) { tol = tol ? tol * 2 : 5; enc = polyEnc(rdp(pts, tol)); }
+  Object.assign(o, { lintasan_polyline: enc, lintasan_titik: T.length, lintasan_km: +panjangKm(T).toFixed(2), lintasan_mulai: v.mulai || '', lintasan_selesai: v.selesai || '',
+    lintasan_durasi_menit: Math.round(T[T.length - 1][2] / 60), lintasan_akurasi_median_m: [...T].sort((a, b) => a[3] - b[3])[T.length >> 1][3] });
+  if ((v.henti || []).length) o.lintasan_henti = JSON.stringify(v.henti.map((h, i) => ({ urut: i + 1, nama: h.nama || '', lat: h.la, lon: h.lo, jam: h.jam || '', detik_sejak_mulai: h.t })));
+  return o;
+}
+function cekTrayekBaru() {
+  const el = $('#trHint'); if (!el || !rec) return;
+  const k = String(rec.meta.trayek || '').trim().toLowerCase();
+  if (!k) { el.textContent = rec.jenis === 'peta' ? 'Kosongkan bila trayek tidak berkode.' : ''; return; }
+  const ada = JALUR.find(x => String(x.k).toLowerCase() === k);
+  const sudah = TITIK.filter(t => t.jalur && String(t.trayek || '').toLowerCase() === k && t.id !== rec.id);
+  const s = sudah[sudah.length - 1];
+  if (rec.jenis === 'armada') el.innerHTML = ada ? `Ada di peta: ${esc(ada.n)}.` : JALUR.length ? `<span class="tag wait">Belum ada di peta</span> Rekam lintasannya di bagian Lintasan agar trayek ini bisa ditambahkan.${s ? ` Sudah direkam ${sudah.length} kali oleh tim.` : ''}` : '';
+  else el.innerHTML = ada ? `<span class="tag wait">Sudah ada di peta</span> ${esc(ada.k)} · ${esc(ada.n)}. Lanjutkan hanya bila rutenya berbeda.`
+    : s ? `<span class="tag wait">Sudah direkam</span> oleh ${esc(s.kode)} pada ${tglJam(s.diterima)}. Rekaman arah sebaliknya tetap berguna.`
+    : '<span class="tag ok">Belum ada di peta</span>';
+}
+function hintUsulan() {
+  const el = $('#lokHint'); if (!el || !rec) return;
+  const tp = tipeSlug(rec), n = kunciNama(rec.meta.lokasi);
+  if (!n) { el.textContent = ''; return; }
+  const ada = tp === 'halte' ? DATA.halte.find(h => kunciNama(h.n) === n) : DATA.terminal.find(x => kunciNama(x) === n);
+  const sudah = TITIK.filter(t => t.jenis === 'peta' && kunciNama(t.lokasi) === n && t.id !== rec.id);
+  el.innerHTML = ada ? `<span class="tag wait">Sudah ada di peta</span> Untuk mengamatinya, gunakan pilihan ${tp === 'halte' ? 'Halte' : 'Terminal'} di beranda. Lanjutkan hanya bila tempatnya berbeda.`
+    : sudah.length ? `<span class="tag wait">Sudah diusulkan</span> oleh ${esc(sudah[sudah.length - 1].kode)} pada ${tglJam(sudah[sudah.length - 1].diterima)}.` : '';
 }
 
 /* ---------------------------------------------------------------- foto */
@@ -562,16 +811,22 @@ function refreshFoto() {
 /* ---------------------------------------------------------------- kelengkapan */
 function cekLengkap() {
   const B = daftarBagian(), hasil = [], wajib = [];
-  const m = rec.meta, arm = rec.jenis === 'armada';
+  const m = rec.meta, arm = rec.jenis === 'armada', usul = rec.jenis === 'peta', tp = tipeSlug(rec);
   let isiId = 0, totId = arm ? 4 : 3;
-  if (arm) { if (m.sistem) isiId++; else wajib.push('Sistem layanan belum dipilih.'); if (m.trayek) isiId++; else wajib.push('Kode trayek belum diisi.'); if (m.lokasi) isiId++; else wajib.push('Halte naik belum diisi.'); if (m.lat != null) isiId++; }
+  if (usul) {
+    totId = 3;
+    if (tp) isiId++; else wajib.push('Pilih yang ingin ditambahkan ke peta.');
+    if (m.lokasi) isiId++; else if (tp) wajib.push(tp === 'trayek' ? 'Nama trayek atau rute belum diisi.' : 'Nama lokasi belum diisi.');
+    if (tp === 'trayek') { if (rec.foto.some(f => f.item === 'foto_umum') || m.jenis_kendaraan) isiId++; const lt = rec.jawaban.lintasan; if (!lt || panjangKm(lt.titik || []) < .2) wajib.push('Lintasan trayek belum direkam (minimal sekitar 200 m).'); }
+    else if (tp) { totId = 4; if (rec.foto.some(f => f.item === 'foto_umum')) isiId++; else wajib.push('Foto lokasi belum diambil.'); if (m.lat != null) isiId++; else wajib.push('Lokasi GPS belum didapat.'); }
+  } else if (arm) { if (m.sistem) isiId++; else wajib.push('Sistem layanan belum dipilih.'); if (m.trayek) isiId++; else wajib.push('Kode trayek belum diisi.'); if (m.lokasi) isiId++; else wajib.push('Halte naik belum diisi.'); if (m.lat != null) isiId++; }
   else { if (m.lokasi) isiId++; else wajib.push('Nama lokasi belum diisi.'); if (rec.foto.some(f => f.item === 'foto_umum')) isiId++; else wajib.push('Foto tampak umum belum diambil.'); if (m.lat != null) isiId++; }
   hasil.push({ judul: B[0].judul, isi: isiId, total: totId });
-  INS[rec.jenis].bagian.forEach(b => {
+  bagianRec().forEach(b => {
     let isi = 0;
     b.butir.forEach(x => {
       const v = rec.jawaban[x.id];
-      const ok = x.j === 'kedatangan' ? (v || []).length > 0 : Array.isArray(v) ? v.length > 0 : v !== undefined && v !== '';
+      const ok = x.j === 'kedatangan' ? (v || []).length > 0 : x.j === 'lintasan' ? ((v || {}).titik || []).length > 1 : Array.isArray(v) ? v.length > 0 : v !== undefined && v !== '';
       if (ok) isi++;
       if (x.foto === 2 && !rec.foto.some(f => f.item === x.id)) wajib.push(`Foto wajib untuk "${x.t}" belum diambil.`);
       if (x.catatanWajib && v === x.catatanWajib && !String(rec.jawaban[x.id + '__catatan'] || '').trim()) wajib.push(`Catatan untuk "${x.t}" wajib diisi.`);
@@ -582,10 +837,10 @@ function cekLengkap() {
 }
 function tandai() {
   if (!rec) return;
-  INS[rec.jenis].bagian.forEach(b => b.butir.forEach(x => {
+  bagianRec().forEach(b => b.butir.forEach(x => {
     const el = $(`[data-item="${x.id}"]`); if (!el) return;
     const v = rec.jawaban[x.id];
-    el.classList.toggle('done', x.j === 'kedatangan' ? (v || []).length > 0 : Array.isArray(v) ? v.length > 0 : v !== undefined && v !== '');
+    el.classList.toggle('done', x.j === 'kedatangan' ? (v || []).length > 0 : x.j === 'lintasan' ? ((v || {}).titik || []).length > 1 : Array.isArray(v) ? v.length > 0 : v !== undefined && v !== '');
   }));
   const { hasil } = cekLengkap();
   const isi = hasil.reduce((p, c) => p + c.isi, 0), tot = hasil.reduce((p, c) => p + c.total, 0);
@@ -613,6 +868,7 @@ function renderAkhir() {
 
 /* ---------------------------------------------------------------- pengiriman */
 async function kirim() {
+  if (rek.watch != null && rek.recId === rec.id) hentikanRekam('selesai');
   const { wajib } = cekLengkap();
   if (wajib.length) { toast('Lengkapi butir wajib terlebih dahulu.'); return; }
   rec.status = 'antre'; rec.selesai = new Date().toISOString();
@@ -644,13 +900,14 @@ async function kirimAntrean(tampil, fokusId) {
       }
       const jaw = {};
       const m = r.meta;
-      ['jenis_lokasi', 'arah', 'nomor_armada', 'jenis_kendaraan', 'halte_turun', 'periode', 'cuaca', 'ref_lat', 'ref_lon', 'gpsWaktu'].forEach(k => { if (m[k] != null && m[k] !== '') jaw['id_' + k] = m[k]; });
+      ['tipe_usulan', 'operator', 'jenis_lokasi', 'arah', 'nomor_armada', 'jenis_kendaraan', 'halte_turun', 'periode', 'cuaca', 'ref_lat', 'ref_lon', 'gpsWaktu'].forEach(k => { if (m[k] != null && m[k] !== '') jaw['id_' + k] = m[k]; });
       Object.entries(r.jawaban).forEach(([k, v]) => {
         if (k === 'kedatangan') {
           const s = hitungKedatangan(v || []);
           jaw.kedatangan_jumlah = (v || []).length; jaw.kedatangan_selang_rata_menit = s.headway ?? ''; jaw.kedatangan_berhenti_rata_detik = s.dwell ?? '';
           jaw.kedatangan_rinci = JSON.stringify(v || []);
-        } else jaw[k] = Array.isArray(v) ? v.join('; ') : v;
+        } else if (k === 'lintasan') Object.assign(jaw, ringkasLintasan(v));
+        else jaw[k] = Array.isArray(v) ? v.join('; ') : v;
       });
       const perItem = {};
       r.foto.forEach(f => (perItem[f.item] ||= []).push(f.url));

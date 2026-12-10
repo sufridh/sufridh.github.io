@@ -16,7 +16,7 @@ var KOTA = {
   surakarta: { nama: 'Surakarta', layanan: ['Batik Solo Trans (koridor 1–5)', 'Feeder Batik Solo Trans', 'Trans Jateng (Solo–Sragen / Solo–Wonogiri)'] },
   makassar:  { nama: 'Makassar',  layanan: ['Trans Sulsel'] }
 };
-var JENIS = { halte: 'Halte', terminal: 'Terminal', armada: 'Armada' };
+var JENIS = { halte: 'Halte', terminal: 'Terminal', armada: 'Armada', peta: 'Usulan peta' };
 var JUDUL = 'Survey Riset Transportasi dan Wellbeing';
 /** Folder Google Drive tempat file Google Form (dan spreadsheet jawabannya) disimpan. */
 var FOLDER_KUESIONER = '1ExRLEGOqb4Y7lfRDJfubkomieX2KP-0T';
@@ -218,7 +218,8 @@ function ringkasan_() {
       bacaTab_(tab_(ss, k, j)).forEach(function (r) {
         hasil.push({ id: r.id, kotaSlug: k, kota: r.kota, jenisSlug: j, jenis: r.jenis, diterima: r.diterima, surveyor: r.surveyor,
                      kode_surveyor: r.kode_surveyor, lokasi: r.lokasi, sistem: r.sistem, trayek: r.trayek, lat: r.lat, lon: r.lon,
-                     akurasi_m: r.akurasi_m, jumlah_foto: r.jumlah_foto, folder_foto: r.folder_foto, mulai: r.mulai, selesai: r.selesai });
+                     akurasi_m: r.akurasi_m, jumlah_foto: r.jumlah_foto, folder_foto: r.folder_foto, mulai: r.mulai, selesai: r.selesai,
+                     tipe: r.id_tipe_usulan || '', lintasan: r.lintasan_polyline || '', lintasan_km: r.lintasan_km || '' });
       });
     });
   });
@@ -236,7 +237,8 @@ function petaKota_(kota) {
   Object.keys(JENIS).forEach(function (j) {
     bacaTab_(tab_(ss, kota, j)).forEach(function (r) {
       out.push({ id: r.id, jenis: j, lokasi: r.lokasi, trayek: r.trayek, lat: r.lat, lon: r.lon,
-                 kode: r.kode_surveyor, surveyor: r.surveyor, diterima: r.diterima });
+                 kode: r.kode_surveyor, surveyor: r.surveyor, diterima: r.diterima,
+                 tipe: r.id_tipe_usulan || '', jalur: r.lintasan_polyline || '' });
     });
   });
   return { ok: true, waktu: new Date().toISOString(), titik: out };

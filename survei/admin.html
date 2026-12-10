@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/survei.css?v=20261210c">
+<link rel="stylesheet" href="assets/survei.css?v=20261210d">
 <style>
 :root{--pri:#3a3a8c;--pri-soft:#ebeaf6}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
@@ -65,6 +65,7 @@ tr.klik{cursor:pointer}tr.klik:hover td{background:#f7faf9}
           <a class="btn" id="lSheet" target="_blank" rel="noopener">Buka Google Sheets</a>
           <a class="btn" id="lFolder" target="_blank" rel="noopener">Folder foto</a>
           <button class="btn pri" id="unduhXlsx">Unduh Excel lengkap</button>
+          <button class="btn" id="unduhGeo">Unduh usulan peta (GeoJSON)</button>
         </div>
       </div>
 
@@ -83,7 +84,7 @@ tr.klik{cursor:pointer}tr.klik:hover td{background:#f7faf9}
       <div class="grid g4" id="kotaC" style="margin-top:14px"></div>
 
       <div class="grid" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px" id="duo">
-        <div class="card pad"><h3 style="margin-bottom:10px">Titik pengamatan</h3><div id="peta"></div><p class="small mut" style="margin:8px 0 0">Hijau: halte · biru: terminal · oranye: armada. Lingkaran menunjukkan akurasi GPS.</p></div>
+        <div class="card pad"><h3 style="margin-bottom:10px">Titik pengamatan</h3><div id="peta"></div><p class="small mut" style="margin:8px 0 0">Hijau: halte · nila: terminal · jingga: armada · merah muda: usulan peta (garis putus-putus untuk trayek baru). Lingkaran menunjukkan akurasi GPS.</p></div>
         <div class="card pad"><h3 style="margin-bottom:10px">Kinerja surveyor</h3><div class="scroll"><table id="tSurveyor"><thead><tr><th>Surveyor</th><th>Kota</th><th class="n">Halte</th><th class="n">Terminal</th><th class="n">Armada</th><th class="n">Foto</th><th>Terakhir</th></tr></thead><tbody></tbody></table></div></div>
       </div>
 
@@ -104,10 +105,10 @@ tr.klik{cursor:pointer}tr.klik:hover td{background:#f7faf9}
 <aside class="drawer" id="drawer" aria-hidden="true"><div class="hd"><h3 style="flex:1" id="dJudul">Detail observasi</h3><button class="btn ghost" id="dTutup">Tutup</button></div><div class="bd" id="dIsi"></div></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/config.js?v=20261210c"></script>
+<script src="assets/config.js?v=20261210d"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="assets/instrumen.js?v=20261210c"></script>
-<script src="assets/admin.js?v=20261210c"></script>
+<script src="assets/instrumen.js?v=20261210d"></script>
+<script src="assets/admin.js?v=20261210d"></script>
 </body>
 </html>

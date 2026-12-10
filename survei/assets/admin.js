@@ -8,8 +8,8 @@ const pad = n => String(n).padStart(2, '0');
 const tgl = iso => { if (!iso) return '–'; const d = new Date(iso); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}.${pad(d.getMinutes())}`; };
 const hariIni = d => { const x = new Date(d), n = new Date(); return x.getFullYear() === n.getFullYear() && x.getMonth() === n.getMonth() && x.getDate() === n.getDate(); };
 const tglLokal = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const WARNA = { halte: '#2f7d4f', terminal: '#3a3a8c', armada: '#d4841a' };
-const NAMA_J = { halte: 'Halte', terminal: 'Terminal', armada: 'Armada' };
+const WARNA = { halte: '#2f7d4f', terminal: '#3a3a8c', armada: '#d4841a', peta: '#d6336c' };
+const NAMA_J = { halte: 'Halte', terminal: 'Terminal', armada: 'Armada', peta: 'Usulan peta' };
 let kunci = sessionStorage.getItem('srtw-admin') || '';
 let D = null, timer = null, peta = null, lapisan = null, cache = {};
 const F = { kota: '', jenis: '', surveyor: '', dari: '', sampai: '' };
@@ -52,7 +52,7 @@ function isiSaringan() {
     el.onclick = e => { const b = e.target.closest('button'); if (!b) return; F[key] = b.dataset.v; isiSaringan(); render(); };
   };
   chip('#fKota', [['', 'Semua kota'], ...Object.entries(KOTA).map(([k, v]) => [k, v.nama])], 'kota');
-  chip('#fJenis', [['', 'Semua jenis'], ['halte', 'Halte'], ['terminal', 'Terminal'], ['armada', 'Armada']], 'jenis');
+  chip('#fJenis', [['', 'Semua jenis'], ['halte', 'Halte'], ['terminal', 'Terminal'], ['armada', 'Armada'], ['peta', 'Usulan peta']], 'jenis');
   const sv = [...new Map(D.observasi.map(o => [o.kode_surveyor, o.surveyor])).entries()].sort((a, b) => String(a[0]).localeCompare(String(b[0])));
   $('#fSurveyor').innerHTML = `<option value="">Semua surveyor</option>` + sv.map(([k, n]) => `<option value="${esc(k)}" ${F.surveyor === k ? 'selected' : ''}>${esc(k)} · ${esc(n)}</option>`).join('');
 }
@@ -78,7 +78,7 @@ function render() {
   $('#kotaC').innerHTML = Object.entries(KOTA).map(([k, v]) => {
     const A = D.observasi.filter(o => o.kotaSlug === k), last = A.map(o => o.diterima).sort().pop();
     return `<div class="card pad cityc" style="--c:${v.warna}"><b style="font-size:17px">${esc(v.nama)}</b><div class="small mut">Terakhir masuk: ${tgl(last)}</div>
-      <div class="nums">${['halte', 'terminal', 'armada'].map(j => `<div><b>${A.filter(o => o.jenisSlug === j).length}</b><span>${NAMA_J[j]}</span></div>`).join('')}</div></div>`;
+      <div class="nums">${['halte', 'terminal', 'armada', 'peta'].map(j => `<div><b>${A.filter(o => o.jenisSlug === j).length}</b><span>${NAMA_J[j]}</span></div>`).join('')}</div></div>`;
   }).join('');
   // surveyor
   const M = new Map();
@@ -91,6 +91,14 @@ function render() {
   renderPeta(L);
 }
 
+function dekode(s) {
+  let i = 0, la = 0, lo = 0; const o = [];
+  while (i < s.length) {
+    for (let k = 0; k < 2; k++) { let sh = 0, r = 0, b; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); const v = (r & 1) ? ~(r >> 1) : (r >> 1); if (k) lo += v; else la += v; }
+    o.push([la / 1e5, lo / 1e5]);
+  }
+  return o;
+}
 function renderPeta(L) {
   if (!window.L) return;
   if (!peta) {
@@ -101,10 +109,21 @@ function renderPeta(L) {
   lapisan.clearLayers();
   const pts = [];
   L.forEach(o => {
+    if (o.lintasan) {
+      const ll = dekode(o.lintasan);
+      if (ll.length > 1) {
+        ll.forEach(p => pts.push(p));
+        window.L.polyline(ll, { color: '#fff', weight: 7, opacity: .9, interactive: false }).addTo(lapisan);
+        window.L.polyline(ll, { color: WARNA[o.jenisSlug], weight: 4, dashArray: o.jenisSlug === 'peta' ? '9 6' : null })
+          .bindTooltip(`${esc(o.jenis)} · ${esc(o.trayek || '')} ${esc(o.jenisSlug === 'peta' ? o.lokasi : '')} · ${esc(o.lintasan_km)} km · ${esc(o.kode_surveyor)}`, { sticky: true })
+          .on('click', () => detail(D.observasi.indexOf(o))).addTo(lapisan);
+      }
+      if (o.jenisSlug === 'peta') return;
+    }
     if (o.lat === '' || o.lat == null) return;
     const ll = [+o.lat, +o.lon]; pts.push(ll);
     if (+o.akurasi_m > 0 && +o.akurasi_m < 500) window.L.circle(ll, { radius: +o.akurasi_m, color: WARNA[o.jenisSlug], weight: 1, opacity: .4, fillOpacity: .06, interactive: false }).addTo(lapisan);
-    const m = window.L.circleMarker(ll, { radius: 6, color: '#fff', weight: 1.5, fillColor: WARNA[o.jenisSlug], fillOpacity: 1 });
+    const m = o.jenisSlug === 'peta' ? window.L.marker(ll, { icon: window.L.divIcon({ className: 'usul-ic', html: '<i></i>', iconSize: [18, 18] }) }) : window.L.circleMarker(ll, { radius: 6, color: '#fff', weight: 1.5, fillColor: WARNA[o.jenisSlug], fillOpacity: 1 });
     const el = document.createElement('div');
     el.innerHTML = `<b>${esc(o.jenis)} · ${esc(o.lokasi || o.trayek)}</b><br>${esc(o.kode_surveyor)} · ${esc(o.surveyor)}<br>${tgl(o.diterima)}<br><a href="#" data-i="${D.observasi.indexOf(o)}">Lihat detail</a>`;
     el.querySelector('a').onclick = ev => { ev.preventDefault(); detail(D.observasi.indexOf(o)); };
@@ -128,7 +147,8 @@ const META_LBL = { diterima: 'Diterima server', id: 'ID observasi', kota: 'Kota'
 function labelMap(jenis) {
   const m = { ...META_LBL }, I = (window.INSTRUMEN || {})[jenis];
   if (I) I.bagian.forEach(b => b.butir.forEach(x => { m[x.id] = `${b.judul}: ${x.t}`; }));
-  Object.assign(m, { kedatangan_jumlah: 'Jumlah kedatangan dicatat', kedatangan_selang_rata_menit: 'Rata-rata selang kedatangan (menit)', kedatangan_berhenti_rata_detik: 'Rata-rata lama berhenti (detik)', kedatangan_rinci: 'Rincian kedatangan', catatan_umum: 'Catatan umum', foto_lain: 'Foto tambahan' });
+  Object.assign(m, { id_tipe_usulan: 'Jenis usulan', id_operator: 'Operator', lintasan_polyline: 'Lintasan (encoded polyline, presisi 5)', lintasan_titik: 'Jumlah titik GPS lintasan', lintasan_km: 'Panjang lintasan (km)', lintasan_mulai: 'Mulai rekam', lintasan_selesai: 'Selesai rekam', lintasan_durasi_menit: 'Durasi rekam (menit)', lintasan_akurasi_median_m: 'Median akurasi GPS (m)', lintasan_henti: 'Titik henti yang ditandai',
+    kedatangan_jumlah: 'Jumlah kedatangan dicatat', kedatangan_selang_rata_menit: 'Rata-rata selang kedatangan (menit)', kedatangan_berhenti_rata_detik: 'Rata-rata lama berhenti (detik)', kedatangan_rinci: 'Rincian kedatangan', catatan_umum: 'Catatan umum', foto_lain: 'Foto tambahan' });
   return m;
 }
 const idFile = u => (String(u).match(/[-\w]{25,}/) || [])[0];
@@ -149,6 +169,8 @@ async function detail(i) {
       if (k === 'folder_foto') return `<dt>Folder foto</dt><dd><a href="${esc(v)}" target="_blank" rel="noopener">Buka di Drive</a></dd>`;
       if (k === 'kedatangan_rinci') { let a = []; try { a = JSON.parse(v); } catch (x) {} return `<dt>Rincian kedatangan</dt><dd>${a.map(x => `${esc(x.trayek || '?')} · tiba ${esc(x.tiba)} · berangkat ${esc(x.berangkat || '–')} · naik ${esc(x.naik)} / turun ${esc(x.turun)}`).join('<br>')}</dd>`; }
       if (['kotaSlug', 'jenisSlug', 'id_gpsWaktu'].includes(k)) return '';
+      if (k === 'lintasan_polyline') return `<dt>${esc(nm(k))}</dt><dd><span class="small mut">${String(v).length.toLocaleString('id-ID')} karakter · tampil di peta dasbor dan ikut dalam unduhan GeoJSON</span></dd>`;
+      if (k === 'lintasan_henti') { let a = []; try { a = JSON.parse(v); } catch (x) {} return `<dt>${esc(nm(k))}</dt><dd>${a.map(x => `${x.urut}. ${esc(x.nama || 'tanpa nama')} · ${esc(x.jam)} · ${(+x.lat).toFixed(5)}, ${(+x.lon).toFixed(5)}`).join('<br>')}</dd>`; }
       return `<dt>${esc(nm(k))}</dt><dd>${esc(/^(diterima|mulai|selesai)$/.test(k) ? new Date(v).toLocaleString('id-ID') : v)}</dd>`;
     }).join('');
     $('#dIsi').innerHTML = `<dl>${rows}</dl>${o.lat !== '' ? `<p style="margin-top:14px"><a href="https://www.google.com/maps?q=${+o.lat},${+o.lon}" target="_blank" rel="noopener">Buka lokasi di Google Maps</a></p>` : ''}<p class="small mut">Foto tampil bila Anda masuk ke akun Google pemilik folder.</p>`;
@@ -175,6 +197,34 @@ $('#unduhXlsx').onclick = async () => {
     unduh(`observasi-${F.kota || 'semua-kota'}-${stamp()}.xlsx`, new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
   } catch (x) { toast(x.message); }
   finally { b.disabled = false; b.textContent = 'Unduh Excel lengkap'; }
+};
+
+$('#unduhGeo').onclick = async () => {
+  const b = $('#unduhGeo'); b.disabled = true; b.textContent = 'Menyiapkan…';
+  try {
+    const fitur = [];
+    for (const jenis of ['peta', 'armada']) {
+      const j = await get({ action: 'data', kota: F.kota || '', jenis });
+      j.tabel.forEach(t => t.baris.forEach(r => {
+        if (F.surveyor && r.kode_surveyor !== F.surveyor) return;
+        const prop = { id: r.id, kota: r.kota, sumber: jenis === 'peta' ? 'Usulan peta' : 'Observasi armada', jenis_usulan: r.id_tipe_usulan || (jenis === 'armada' ? 'Trayek (rekaman armada)' : ''),
+          kode_trayek: r.trayek || '', nama: r.lokasi || '', sistem: r.sistem || '', jenis_kendaraan: r.id_jenis_kendaraan || '', operator: r.id_operator || '', jenis_lokasi: r.id_jenis_lokasi || '',
+          surveyor: r.surveyor, kode_surveyor: r.kode_surveyor, diterima: r.diterima, status_operasi: r.status_operasi || '', status_verifikasi: 'belum diverifikasi' };
+        if (r.lintasan_polyline) {
+          fitur.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: dekode(String(r.lintasan_polyline)).map(p => [p[1], p[0]]) },
+            properties: { ...prop, geom: 'lintasan', km: +r.lintasan_km || null, durasi_menit: +r.lintasan_durasi_menit || null, mulai_rekam: r.lintasan_mulai || '', selesai_rekam: r.lintasan_selesai || '', median_akurasi_m: +r.lintasan_akurasi_median_m || null } });
+          let H = []; try { H = JSON.parse(r.lintasan_henti || '[]'); } catch (x) {}
+          H.forEach(h => fitur.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [+h.lon, +h.lat] }, properties: { ...prop, geom: 'titik henti', urut: h.urut, nama_henti: h.nama || '', jam: h.jam || '' } }));
+        }
+        if (jenis === 'peta' && !/trayek/i.test(r.id_tipe_usulan || '') && r.lat !== '' && r.lat != null)
+          fitur.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [+r.lon, +r.lat] }, properties: { ...prop, geom: 'titik usulan', akurasi_m: +r.akurasi_m || null } });
+      }));
+    }
+    if (!fitur.length) { toast('Belum ada usulan atau lintasan terekam.'); return; }
+    unduh(`usulan-peta-${F.kota || 'semua-kota'}-${stamp()}.geojson`, new Blob([JSON.stringify({ type: 'FeatureCollection', name: 'usulan_peta', crs: { type: 'name', properties: { name: 'urn:ogc:def:crs:OGC:1.3:CRS84' } }, features: fitur })], { type: 'application/geo+json' }));
+    toast(`${fitur.length} fitur diunduh.`);
+  } catch (x) { toast(x.message); }
+  finally { b.disabled = false; b.textContent = 'Unduh usulan peta (GeoJSON)'; }
 };
 
 if (kunci) { muat().then(() => { tampil('dasbor'); mulaiLangsung(); }).catch(() => { sessionStorage.removeItem('srtw-admin'); kunci = ''; tampil('masuk'); }); }
