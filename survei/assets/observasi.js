@@ -284,9 +284,23 @@ function pasangCariJalur() {
       if (buka && cbItems.length) { e.preventDefault(); pilihJalur(cbItems[cbIdx >= 0 ? cbIdx : 0].k); }
     } else if (e.key === 'Escape') { tutupDaftarJalur(); }
   });
-  /* pointerdown + preventDefault agar kolom tidak kehilangan fokus sebelum pilihan terbaca (penting di layar sentuh) */
-  el.addEventListener('pointerdown', e => { const o = e.target.closest('.cb-opt'); e.preventDefault(); if (o) pilihJalur(cbItems[+o.dataset.i].k); });
-  ci.addEventListener('blur', () => setTimeout(tutupDaftarJalur, 120));
+  /* Mouse: pilih saat pointerdown (preventDefault menjaga fokus kolom).
+     Sentuh: jangan preventDefault agar daftar bisa digulir; pilih hanya bila jari diangkat tanpa bergeser (ketukan). */
+  let sx = 0, sy = 0, geser = false, sentuh = false;
+  el.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') { const o = e.target.closest('.cb-opt'); e.preventDefault(); if (o) pilihJalur(cbItems[+o.dataset.i].k); return; }
+    sentuh = true; geser = false; sx = e.clientX; sy = e.clientY;
+  });
+  el.addEventListener('pointermove', e => { if (sentuh && (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8)) geser = true; });
+  el.addEventListener('pointerup', e => {
+    if (e.pointerType === 'mouse' || !sentuh) return;
+    const o = e.target.closest('.cb-opt'); const ok = !geser; sentuh = false;
+    if (ok && o) { e.preventDefault(); pilihJalur(cbItems[+o.dataset.i].k); }
+  });
+  el.addEventListener('pointercancel', () => { geser = true; setTimeout(() => { sentuh = false; }, 400); }); /* peramban mengambil alih untuk menggulir */
+  /* Menggulir daftar membuat kolom kehilangan fokus: jangan tutup daftar selama jari masih di daftar */
+  ci.addEventListener('blur', () => setTimeout(() => { if (!sentuh && document.activeElement !== ci) tutupDaftarJalur(); }, 150));
+  document.addEventListener('pointerdown', e => { if (!el.classList.contains('hide') && !el.contains(e.target) && e.target !== ci) tutupDaftarJalur(); });
   if (!window._escSorot) { window._escSorot = 1; document.addEventListener('keydown', e => { if (e.key === 'Escape' && sorotan && document.activeElement !== $('#jalurCari')) sorot(''); }); }
 }
 
