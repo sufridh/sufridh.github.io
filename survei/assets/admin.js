@@ -8,7 +8,7 @@ const pad = n => String(n).padStart(2, '0');
 const tgl = iso => { if (!iso) return '–'; const d = new Date(iso); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}.${pad(d.getMinutes())}`; };
 const hariIni = d => { const x = new Date(d), n = new Date(); return x.getFullYear() === n.getFullYear() && x.getMonth() === n.getMonth() && x.getDate() === n.getDate(); };
 const tglLokal = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const WARNA = { halte: '#15803d', terminal: '#1d4ed8', armada: '#c2410c' };
+const WARNA = { halte: '#2f7d4f', terminal: '#3a3a8c', armada: '#d4841a' };
 const NAMA_J = { halte: 'Halte', terminal: 'Terminal', armada: 'Armada' };
 let kunci = sessionStorage.getItem('srtw-admin') || '';
 let D = null, timer = null, peta = null, lapisan = null, cache = {};

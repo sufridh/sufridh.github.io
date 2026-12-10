@@ -102,6 +102,11 @@ function doGet(e) {
     if (q.action === 'cek') {
       return json_({ ok: P.getProperty('KODE_SURVEYOR') === String(q.kode || '').trim().toUpperCase() });
     }
+    if (q.action === 'peta') {
+      if (P.getProperty('KODE_SURVEYOR') !== String(q.kode || '').trim().toUpperCase()) return json_({ ok: false, error: 'Kode akses surveyor tidak berlaku.' });
+      if (!KOTA[q.kota]) return json_({ ok: false, error: 'Kota tidak dikenal.' });
+      return json_(petaKota_(q.kota));
+    }
     if (q.action === 'ringkasan' || q.action === 'data') {
       if (q.key !== P.getProperty('ADMIN_KEY')) return json_({ ok: false, error: 'Kunci admin salah.' });
       return json_(q.action === 'ringkasan' ? ringkasan_() : dataKota_(q.kota, q.jenis));
@@ -224,6 +229,19 @@ function ringkasan_() {
            kuesioner: P.getProperty('FORMS') ? JSON.parse(P.getProperty('FORMS')) : {} };
 }
 
+/** Titik observasi satu kota untuk peta progres tim (tanpa isian rinci). */
+function petaKota_(kota) {
+  var ss = SpreadsheetApp.openById(P.getProperty('SHEET_ID'));
+  var out = [];
+  Object.keys(JENIS).forEach(function (j) {
+    bacaTab_(tab_(ss, kota, j)).forEach(function (r) {
+      out.push({ id: r.id, jenis: j, lokasi: r.lokasi, trayek: r.trayek, lat: r.lat, lon: r.lon,
+                 kode: r.kode_surveyor, surveyor: r.surveyor, diterima: r.diterima });
+    });
+  });
+  return { ok: true, waktu: new Date().toISOString(), titik: out };
+}
+
 function dataKota_(kota, jenis) {
   var ss = SpreadsheetApp.openById(P.getProperty('SHEET_ID'));
   var ks = kota && KOTA[kota] ? [kota] : Object.keys(KOTA);
@@ -239,6 +257,17 @@ function dataKota_(kota, jenis) {
 /* ------------------------------------------------------------------ kuesioner */
 
 var SKALA7 = ['Sangat tidak setuju', 'Sangat setuju'];
+var DESKRIPSI_DATA = 'Jawaban Anda bersifat rahasia dan hanya dipakai untuk keperluan penelitian. Hasil disajikan secara agregat tanpa identitas pribadi. ' +
+  'Alamat tempat tinggal hanya dipakai untuk memetakan sebaran responden, dan nomor HP hanya dipakai untuk menghubungi pemenang undian hadiah. ' +
+  'Keduanya disimpan terpisah dari publikasi dan tidak dibagikan kepada pihak lain.';
+var JUDUL_ALAMAT = 'Alamat tempat tinggal';
+var BANTU_ALAMAT = 'Tulis nama jalan atau gang, RT/RW, dan kelurahan. Nomor rumah boleh tidak ditulis. Contoh: Jl. Kramat Raya Gg. Mawar, RT 03/RW 05, Kel. Kenari';
+var JUDUL_HP = 'Nomor HP/WhatsApp untuk undian hadiah (opsional)';
+var BANTU_HP = 'Isi bila ingin ikut undian hadiah bagi responden. Nomor ini tidak dipakai dalam analisis. Contoh: 081234567890';
+function validasiHp_() {
+  return FormApp.createTextValidation().setHelpText('Tulis nomor HP Indonesia yang diawali 08, 62, atau +62, tanpa spasi.')
+    .requireTextMatchesPattern('^(\\+62|62|0)8[0-9]{7,12}$').build();
+}
 var KOLOM_STS = ['−3', '−2', '−1', '0', '+1', '+2', '+3'];
 
 var SERVPERF = [
@@ -364,13 +393,33 @@ function buatKuesioner() {
   info();
 }
 
+/** Menambahkan butir alamat dan nomor HP ke formulir yang sudah ada (aman dijalankan ulang). */
+function tambahKontak() {
+  var forms = JSON.parse(P.getProperty('FORMS') || '{}');
+  Object.keys(forms).forEach(function (k) {
+    var f = FormApp.openById(forms[k].id);
+    f.setDescription(f.getDescription().replace(/Jawaban Anda bersifat rahasia[\s\S]*$/, DESKRIPSI_DATA));
+    var items = f.getItems();
+    var judul = items.map(function (it) { return it.getTitle(); });
+    if (judul.indexOf(JUDUL_ALAMAT) < 0) {
+      var idx = judul.indexOf('Kecamatan tempat tinggal');
+      var a = f.addTextItem().setTitle(JUDUL_ALAMAT).setHelpText(BANTU_ALAMAT).setRequired(true);
+      if (idx >= 0) f.moveItem(a.getIndex(), idx + 1);
+    }
+    if (judul.indexOf(JUDUL_HP) < 0) {
+      f.addTextItem().setTitle(JUDUL_HP).setHelpText(BANTU_HP).setValidation(validasiHp_());
+    }
+    Logger.log(KOTA[k].nama + ': alamat dan nomor HP sudah ada.');
+  });
+}
+
 function buatForm_(k) {
   var kota = KOTA[k].nama;
   var f = FormApp.create('Kuesioner Penumpang Bus/BRT — ' + kota);
   f.setTitle('Kuesioner Penumpang Bus/BRT Kota ' + kota)
    .setDescription('Survei ini bagian dari riset tentang kualitas layanan bus/BRT, pengalaman perjalanan, dan kesejahteraan penumpang di Kota ' + kota + '. ' +
      'Pengisian memakan waktu sekitar 15–20 menit. Tidak ada jawaban benar atau salah; jawablah sesuai pengalaman Anda.\n\n' +
-     'Jawaban Anda bersifat rahasia, hanya dipakai untuk keperluan penelitian, dan disajikan secara agregat tanpa identitas pribadi.')
+     DESKRIPSI_DATA)
    .setProgressBar(true)
    .setCollectEmail(false)
    .setAllowResponseEdits(false)
@@ -409,6 +458,7 @@ function buatForm_(k) {
   f.addMultipleChoiceItem().setTitle('Status pekerjaan').setChoiceValues(['Bekerja penuh waktu', 'Bekerja paruh waktu', 'Tidak bekerja']).setRequired(true);
   var kec = KECAMATAN[k].concat(['Di luar Kota ' + kota]);
   f.addListItem().setTitle('Kecamatan tempat tinggal').setChoiceValues(kec).setRequired(true);
+  f.addTextItem().setTitle(JUDUL_ALAMAT).setHelpText(BANTU_ALAMAT).setRequired(true);
   f.addListItem().setTitle('Kecamatan tujuan perjalanan yang paling sering').setChoiceValues(kec).setRequired(true);
   f.addMultipleChoiceItem().setTitle('Apakah Anda penyandang disabilitas atau pengguna kursi roda?').setChoiceValues(['Ya', 'Tidak']).setRequired(true);
 
@@ -479,5 +529,6 @@ function buatForm_(k) {
 
   f.addPageBreakItem().setTitle('Penutup');
   f.addParagraphTextItem().setTitle('Saran atau masukan untuk layanan bus/BRT di Kota ' + kota + ' (opsional)');
+  f.addTextItem().setTitle(JUDUL_HP).setHelpText(BANTU_HP).setValidation(validasiHp_());
   return f;
 }

@@ -7,21 +7,21 @@
 <title>Survey Riset Transportasi dan Wellbeing</title>
 <meta name="description" content="Portal survei lapangan riset kualitas layanan bus/BRT dan kesejahteraan penumpang di Jakarta, Palembang, Surakarta, dan Makassar: observasi halte, terminal, dan armada, serta kuesioner penumpang.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/survei.css">
 <style>
-.hero{background:#0f2a2e;color:#e9f3f1;position:relative;overflow:hidden}
+.hero{background:#1d1b4b radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/22px 22px;color:#ece9f7;position:relative;overflow:hidden}
 .hero .wrap{position:relative;padding-top:clamp(40px,7vw,84px);padding-bottom:clamp(40px,7vw,84px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center}
 .hero h1{color:#fff;font-size:clamp(32px,5vw,52px);margin-bottom:14px}
-.hero p{font-size:17px;color:#bcd3cf;max-width:56ch}
+.hero p{font-size:17px;color:#c4c0dd;max-width:56ch}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.hero .btn.pri{background:#3fbfa8;border-color:#3fbfa8;color:#0f2a2e}
-.hero .btn.out{background:transparent;color:#e9f3f1;border-color:rgba(233,243,241,.35)}
+.hero .btn.pri{background:#e9a23b;border-color:#e9a23b;color:#1d1b33}
+.hero .btn.out{background:transparent;color:#ece9f7;border-color:rgba(236,233,247,.35)}
 .hero svg.map{width:100%;height:auto;display:block}
 .sec{padding:clamp(30px,5vw,56px) 0}
 .sec h2{font-size:26px;margin-bottom:6px}
 .city{display:flex;flex-direction:column;overflow:hidden}
-.city .strip{height:6px;background:var(--c)}
+.city .strip{height:6px;background:repeating-linear-gradient(90deg,var(--c) 0 28px,color-mix(in srgb,var(--c) 70%,#fff) 28px 32px)}
 .city .body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
 .city h3{font-size:21px}
 .city .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
@@ -31,7 +31,7 @@
 .qr .box img,.qr .box canvas{width:116px!important;height:116px!important}
 ol.langkah{counter-reset:l;list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 ol.langkah li{counter-increment:l;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px}
-ol.langkah li::before{content:counter(l);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0f2a2e;color:#fff;font-weight:800;font-size:14px;margin-bottom:10px}
+ol.langkah li::before{content:counter(l);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;font-size:14px;margin-bottom:10px;box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--pri)}
 footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);font-size:14px}
 @media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero svg.map{max-width:440px}}
 </style>
@@ -40,21 +40,21 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
 <header class="hero">
   <div class="wrap">
     <div>
-      <p style="color:#3fbfa8;font-weight:700;margin-bottom:10px">Survei lapangan · Jakarta, Palembang, Surakarta, Makassar</p>
+      <p style="color:#e9a23b;font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;margin-bottom:14px">Survei lapangan · Jakarta, Palembang, Surakarta, Makassar</p>
       <h1>Survey Riset Transportasi dan Wellbeing</h1>
       <p>Portal kerja tim survei untuk riset kualitas layanan bus/BRT, pengalaman perjalanan, dan kesejahteraan penumpang. Surveyor mencatat kondisi halte, terminal, dan armada dengan foto; penumpang mengisi kuesioner melalui Google Form.</p>
       <div class="cta"><a class="btn pri" href="#observasi">Mulai observasi</a><a class="btn out" href="#kuesioner">Kuesioner penumpang</a></div>
     </div>
     <svg class="map" viewBox="0 0 420 300" role="img" aria-label="Ilustrasi jaringan trayek dengan halte dan terminal">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173b40"/><stop offset="1" stop-color="#12312f"/></linearGradient></defs>
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28266a"/><stop offset="1" stop-color="#211f58"/></linearGradient></defs>
       <rect x="0" y="0" width="420" height="300" rx="20" fill="url(#g)"/>
-      <g stroke="#24494d" stroke-width="1"><path d="M0 60H420M0 120H420M0 180H420M0 240H420M70 0V300M140 0V300M210 0V300M280 0V300M350 0V300"/></g>
-      <path d="M30 236 C90 230 110 170 170 160 S260 150 290 100 S360 52 400 46" fill="none" stroke="#3fbfa8" stroke-width="7" stroke-linecap="round"/>
-      <path d="M40 80 C110 90 150 120 170 160 S200 240 260 252 S360 260 396 236" fill="none" stroke="#f2a65a" stroke-width="5" stroke-linecap="round"/>
-      <path d="M120 30 C140 90 170 120 210 128 S300 180 320 270" fill="none" stroke="#7cc4f2" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>
-      <g fill="#fff" stroke="#0f2a2e" stroke-width="3"><circle cx="170" cy="160" r="11"/><circle cx="290" cy="100" r="8"/><circle cx="260" cy="252" r="8"/><circle cx="90" cy="222" r="7"/><circle cx="400" cy="46" r="7"/><circle cx="62" cy="82" r="7"/></g>
-      <g transform="translate(150 120)"><rect x="-6" y="-46" width="52" height="34" rx="8" fill="#fff"/><path d="M4 -38h32M4 -30h24M4 -22h28" stroke="#0f2a2e" stroke-width="3" stroke-linecap="round"/><path d="M14 -12 20 -2 26 -12z" fill="#fff"/></g>
-      <g transform="translate(300 180)" fill="none" stroke="#e9f3f1" stroke-width="2.2"><rect x="0" y="0" width="64" height="38" rx="7" fill="#0f2a2e"/><path d="M0 22h64M12 38v6M52 38v6"/><circle cx="14" cy="30" r="2" fill="#e9f3f1"/><circle cx="50" cy="30" r="2" fill="#e9f3f1"/><path d="M10 8h44" stroke="#3fbfa8"/></g>
+      <g stroke="#34327a" stroke-width="1"><path d="M0 60H420M0 120H420M0 180H420M0 240H420M70 0V300M140 0V300M210 0V300M280 0V300M350 0V300"/></g>
+      <path d="M30 236 C90 230 110 170 170 160 S260 150 290 100 S360 52 400 46" fill="none" stroke="#e9a23b" stroke-width="7" stroke-linecap="round"/>
+      <path d="M40 80 C110 90 150 120 170 160 S200 240 260 252 S360 260 396 236" fill="none" stroke="#ef7a52" stroke-width="5" stroke-linecap="round"/>
+      <path d="M120 30 C140 90 170 120 210 128 S300 180 320 270" fill="none" stroke="#5fc6cf" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <g fill="#fff" stroke="#1d1b4b" stroke-width="3"><circle cx="170" cy="160" r="11"/><circle cx="290" cy="100" r="8"/><circle cx="260" cy="252" r="8"/><circle cx="90" cy="222" r="7"/><circle cx="400" cy="46" r="7"/><circle cx="62" cy="82" r="7"/></g>
+      <g transform="translate(150 120)"><rect x="-6" y="-46" width="52" height="34" rx="8" fill="#fff"/><path d="M4 -38h32M4 -30h24M4 -22h28" stroke="#1d1b4b" stroke-width="3" stroke-linecap="round"/><path d="M14 -12 20 -2 26 -12z" fill="#fff"/></g>
+      <g transform="translate(300 180)" fill="none" stroke="#ece9f7" stroke-width="2.2"><rect x="0" y="0" width="64" height="38" rx="7" fill="#1d1b4b"/><path d="M0 22h64M12 38v6M52 38v6"/><circle cx="14" cy="30" r="2" fill="#ece9f7"/><circle cx="50" cy="30" r="2" fill="#ece9f7"/><path d="M10 8h44" stroke="#e9a23b"/></g>
     </svg>
   </div>
 </header>
@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
   </div>
 </section>
 
-<section class="sec" id="kuesioner" style="background:#e8eeec">
+<section class="sec" id="kuesioner" style="background:#ebe3d2">
   <div class="wrap">
     <h2>Kuesioner penumpang</h2>
     <p class="mut" style="max-width:70ch">Satu Google Form untuk setiap kota. Bagikan tautan atau tunjukkan kode QR kepada penumpang. Isinya: profil sosial-ekonomi dan kebiasaan bepergian, kualitas layanan (skala 1–7), perasaan selama perjalanan (skala −3 sampai +3), kemudahan menjangkau kegiatan, dan kualitas hidup.</p>

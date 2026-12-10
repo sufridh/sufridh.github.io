@@ -11,8 +11,8 @@ window.SURVEI_CONFIG = {
   }
 };
 window.KOTA_SURVEI = {
-  jakarta:   { nama: 'Jakarta',   warna: '#0b6e63', ket: 'Transjakarta, Mikrotrans, KRL, MRT, LRT' },
-  palembang: { nama: 'Palembang', warna: '#b45309', ket: 'Teman Bus Trans Musi, Feeder LRT, LRT Sumsel' },
-  surakarta: { nama: 'Surakarta', warna: '#1d4ed8', ket: 'Batik Solo Trans, Trans Jateng, KRL, KA BIAS' },
-  makassar:  { nama: 'Makassar',  warna: '#be123c', ket: 'Trans Sulsel, pete-pete' }
+  jakarta:   { nama: 'Jakarta',   warna: '#b83f1a', ket: 'Transjakarta, Mikrotrans, KRL, MRT, LRT' },
+  palembang: { nama: 'Palembang', warna: '#8a5c0c', ket: 'Teman Bus Trans Musi, Feeder LRT, LRT Sumsel' },
+  surakarta: { nama: 'Surakarta', warna: '#7b4a2a', ket: 'Batik Solo Trans, Trans Jateng, KRL, KA BIAS' },
+  makassar:  { nama: 'Makassar',  warna: '#0f6b78', ket: 'Trans Sulsel, pete-pete' }
 };
