@@ -144,7 +144,7 @@ async function viewBeranda() {
     </div>
     <div class="card" style="overflow:hidden">
       <div class="peta-bar"><div class="opts" id="petaFilter">${[['', 'Semua'], ['halte', 'Halte'], ['terminal', 'Terminal'], ['armada', 'Armada'], ['peta', 'Usulan']].map(([v, l], i) => `<label class="opt"><input type="radio" name="pf" value="${v}" ${i ? '' : 'checked'}><span>${l}</span></label>`).join('')}</div><span class="small mut" id="petaInfo">Memuat peta…</span></div>
-      <div class="peta-bar peta-jalur"><label class="sw"><input type="checkbox" id="jalurTampil" checked><span>Trayek</span></label><div class="cari"><input class="in" id="jalurCari" list="dl-jalur" placeholder="Sorot trayek, mis. ${esc((DATA.trayek.find(t => /bus/i.test(t.m)) || DATA.trayek[0] || { k: '1' }).k)}" autocomplete="off"><button class="btn ghost hide" id="jalurHapus" type="button" aria-label="Hapus sorotan">✕</button></div><datalist id="dl-jalur"></datalist></div>
+      <div class="peta-bar peta-jalur"><label class="sw"><input type="checkbox" id="jalurTampil" checked><span>Trayek</span></label><div class="cari"><input class="in" id="jalurCari" role="combobox" aria-expanded="false" aria-controls="jalurList" aria-autocomplete="list" inputmode="search" placeholder="Sorot trayek, mis. ${esc((DATA.trayek.find(t => /bus/i.test(t.m)) || DATA.trayek[0] || { k: '1' }).k)}" autocomplete="off"><button class="btn ghost hide" id="jalurHapus" type="button" aria-label="Hapus sorotan">✕</button><div class="cb-list hide" id="jalurList" role="listbox"></div></div></div>
       <div id="peta" style="height:min(62vh,480px)"></div>
       <div class="peta-leg small"><span><i style="background:#2f7d4f"></i>Halte</span><span><i style="background:#3a3a8c"></i>Terminal</span><span><i style="background:#d4841a"></i>Armada</span><span><i style="background:#fff;border:2px solid #1d1b33"></i>Observasi Anda</span>${DATA.halte.length ? '<span><i style="background:#fff;border:1.5px solid #8d88a8;width:8px;height:8px"></i>Halte belum diamati</span>' : ''}<span><b class="ln"></b>Trayek</span><span><b class="ln on"></b>Trayek disorot</span><span><b class="ln usul"></b>Usulan trayek</span><span><i class="dia"></i>Usulan halte/terminal</span></div>
     </div>
@@ -156,8 +156,8 @@ async function viewBeranda() {
   $('#petaSaya').onclick = lokasiSaya;
   $('#petaFilter').onchange = e => { filterPeta = e.target.value; gambarPeta(); };
   $('#jalurTampil').onchange = e => { tampilJalur = e.target.checked; gambarJalur(); };
-  $('#jalurCari').oninput = e => { const v = e.target.value.trim(); const t = JALUR.find(x => x.k === v || `${x.k} · ${x.n}` === v); if (t) sorot(t.k); else if (!v) sorot(''); };
-  $('#jalurHapus').onclick = () => { $('#jalurCari').value = ''; sorot(''); };
+  pasangCariJalur();
+  $('#jalurHapus').onclick = () => { $('#jalurCari').value = ''; sorot(''); tutupDaftarJalur(); };
   bangunPeta();
   $$('[data-baru]').forEach(b => b.onclick = () => mulai(b.dataset.baru));
   const ks = $('#kirimSemua'); if (ks) ks.onclick = () => kirimAntrean(true);
@@ -214,22 +214,139 @@ function gambarJalur() {
   const redup = !!sorotan;
   JALUR.forEach(t => {
     if (t.k === sorotan || !tampilJalur) return;
-    L.polyline(t.ll, { renderer: rendJalur, color: WARNA_JALUR, weight: rel(t.m) ? 2 : 2.5, opacity: redup ? .22 : .5, dashArray: rel(t.m) ? '6 5' : null, lineCap: 'round' })
-      .bindTooltip(`<b>${esc(t.k)}</b> · ${esc(t.n)}`, { sticky: true }).on('click', () => { const c = $('#jalurCari'); if (c) c.value = t.k; sorot(t.k); }).addTo(lapJalur);
+    L.polyline(t.ll, { renderer: rendJalur, color: WARNA_JALUR, weight: rel(t.m) ? 2 : 2.5, opacity: redup ? .22 : .5, dashArray: rel(t.m) ? '6 5' : null, lineCap: 'round', interactive: false })
+      .addTo(lapJalur);
   });
   const t = JALUR.find(x => x.k === sorotan);
   if (t) {
     L.polyline(t.ll, { renderer: rendJalur, color: '#fff', weight: 9, opacity: .9, lineCap: 'round', interactive: false }).addTo(lapJalur);
-    L.polyline(t.ll, { renderer: rendJalur, color: WARNA_SOROT, weight: 5, opacity: .9, dashArray: rel(t.m) ? '10 6' : null, lineCap: 'round' })
-      .bindTooltip(`<b>${esc(t.k)}</b> · ${esc(t.n)}`, { sticky: true }).addTo(lapJalur);
+    L.polyline(t.ll, { renderer: rendJalur, color: WARNA_SOROT, weight: 5, opacity: .9, dashArray: rel(t.m) ? '10 6' : null, lineCap: 'round', interactive: false }).addTo(lapJalur);
   }
 }
 function sorot(k) {
   sorotan = k;
   const b = $('#jalurHapus'); if (b) b.classList.toggle('hide', !k);
+  const ci = $('#jalurCari'); if (ci && k && ci.value !== k) ci.value = k;
+  if (peta) { peta.closePopup(); hapusHover(); }
   gambarJalur(); gambarPeta();
   const t = JALUR.find(x => x.k === k);
   if (t && peta) peta.fitBounds(L.latLngBounds(t.ll.flat()), { padding: [24, 24] });
+}
+
+/* ---------- Pilih trayek: daftar sendiri (datalist bawaan sering tidak muncul) ---------- */
+let cbIdx = -1, cbItems = [];
+const normJ = x => String(x || '').toLowerCase();
+function isiDaftarJalur(q) {
+  const el = $('#jalurList'); if (!el) return;
+  q = normJ(q).trim();
+  let a = JALUR.slice();
+  if (q) {
+    const skor = t => { const k = normJ(t.k), n = normJ(t.n); return k === q ? 0 : k.startsWith(q) ? 1 : k.includes(q) ? 2 : n.includes(q) ? 3 : 9; };
+    a = a.map(t => [skor(t), t]).filter(x => x[0] < 9).sort((x, y) => x[0] - y[0] || String(x[1].k).localeCompare(String(y[1].k), 'id', { numeric: true })).map(x => x[1]);
+  } else a.sort((x, y) => String(x.k).localeCompare(String(y.k), 'id', { numeric: true }));
+  cbItems = a.slice(0, 80); cbIdx = -1;
+  if (!JALUR.length) el.innerHTML = '<div class="cb-kosong">Data trayek belum dimuat…</div>';
+  else if (!a.length) el.innerHTML = '<div class="cb-kosong">Tidak ada trayek yang cocok.</div>';
+  else el.innerHTML = cbItems.map((t, i) => `<div class="cb-opt${t.k === sorotan ? ' on' : ''}" role="option" id="cb-${i}" data-i="${i}"><b>${esc(t.k)}</b><span>${esc(t.n)}</span></div>`).join('') + (a.length > 80 ? `<div class="cb-kosong">+${a.length - 80} lainnya, ketik untuk mempersempit</div>` : '');
+}
+function bukaDaftarJalur(semua) {
+  const el = $('#jalurList'), ci = $('#jalurCari'); if (!el || !ci) return;
+  isiDaftarJalur(semua ? '' : ci.value);
+  el.classList.remove('hide'); ci.setAttribute('aria-expanded', 'true');
+  const on = el.querySelector('.cb-opt.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+}
+function tutupDaftarJalur() {
+  const el = $('#jalurList'), ci = $('#jalurCari'); if (el) el.classList.add('hide'); if (ci) ci.setAttribute('aria-expanded', 'false'); cbIdx = -1;
+}
+function pilihJalur(k) {
+  const ci = $('#jalurCari'); if (ci) { ci.value = k; ci.blur(); }
+  tutupDaftarJalur(); sorot(k);
+}
+function pasangCariJalur() {
+  const ci = $('#jalurCari'), el = $('#jalurList'); if (!ci || !el) return;
+  /* Fokus/ketuk: tampilkan semua trayek (walau kolom sudah terisi), ketik: saring */
+  ci.addEventListener('focus', () => { bukaDaftarJalur(true); try { ci.select(); } catch (e) {} });
+  ci.addEventListener('click', () => { if (el.classList.contains('hide')) bukaDaftarJalur(true); });
+  ci.addEventListener('input', () => { const v = ci.value.trim(); if (!v && sorotan) sorot(''); bukaDaftarJalur(false); const ex = JALUR.find(x => normJ(x.k) === normJ(v)); if (ex && ex.k !== sorotan && cbItems.length === 1) cbIdx = 0; });
+  ci.addEventListener('keydown', e => {
+    const buka = !el.classList.contains('hide');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (!buka) { bukaDaftarJalur(true); return; }
+      if (!cbItems.length) return;
+      cbIdx = (cbIdx + (e.key === 'ArrowDown' ? 1 : -1) + cbItems.length) % cbItems.length;
+      el.querySelectorAll('.cb-opt').forEach((o, i) => { o.classList.toggle('akt', i === cbIdx); if (i === cbIdx) { o.scrollIntoView({ block: 'nearest' }); ci.setAttribute('aria-activedescendant', o.id); } });
+    } else if (e.key === 'Enter') {
+      if (buka && cbItems.length) { e.preventDefault(); pilihJalur(cbItems[cbIdx >= 0 ? cbIdx : 0].k); }
+    } else if (e.key === 'Escape') { tutupDaftarJalur(); }
+  });
+  /* pointerdown + preventDefault agar kolom tidak kehilangan fokus sebelum pilihan terbaca (penting di layar sentuh) */
+  el.addEventListener('pointerdown', e => { const o = e.target.closest('.cb-opt'); e.preventDefault(); if (o) pilihJalur(cbItems[+o.dataset.i].k); });
+  ci.addEventListener('blur', () => setTimeout(tutupDaftarJalur, 120));
+}
+
+/* ---------- Ketuk/hover trayek di peta: toleransi lebar + pilihan bila tumpang tindih ---------- */
+let lapHover = null, hoverK = '', hoverT = 0, popBaru = 0;
+function bboxJalur(t) {
+  if (t.bb) return t.bb;
+  let a = 90, b = 180, c = -90, d = -180;
+  t.ll.forEach(ln => ln.forEach(p => { if (p[0] < a) a = p[0]; if (p[0] > c) c = p[0]; if (p[1] < b) b = p[1]; if (p[1] > d) d = p[1]; }));
+  return (t.bb = [a, b, c, d]);
+}
+function cariJalur(ll, px) {
+  if (!peta || !JALUR.length || (!tampilJalur && !sorotan)) return [];
+  const tol = px * 360 / (256 * Math.pow(2, peta.getZoom())) * 1.15;
+  const pt = peta.latLngToLayerPoint(ll), out = [];
+  for (const t of JALUR) {
+    if (!tampilJalur && t.k !== sorotan) continue;
+    const bb = bboxJalur(t);
+    if (ll.lat < bb[0] - tol || ll.lat > bb[2] + tol || ll.lng < bb[1] - tol || ll.lng > bb[3] + tol) continue;
+    let dm = Infinity;
+    for (const ln of t.ll) for (let i = 1; i < ln.length; i++) {
+      const a = ln[i - 1], b = ln[i];
+      if (Math.max(a[0], b[0]) < ll.lat - tol || Math.min(a[0], b[0]) > ll.lat + tol || Math.max(a[1], b[1]) < ll.lng - tol || Math.min(a[1], b[1]) > ll.lng + tol) continue;
+      const d = L.LineUtil.pointToSegmentDistance(pt, peta.latLngToLayerPoint(a), peta.latLngToLayerPoint(b));
+      if (d < dm) dm = d;
+    }
+    if (dm <= px) out.push({ t, d: dm });
+  }
+  return out.sort((x, y) => x.d - y.d);
+}
+function hapusHover() {
+  hoverK = ''; if (lapHover) lapHover.clearLayers();
+  if (peta) { peta.closeTooltip(); peta.getContainer().style.cursor = ''; }
+}
+function pasangKlikJalur() {
+  lapHover = L.layerGroup().addTo(peta); hoverK = ''; popBaru = 0;
+  const tolK = () => (L.Browser.mobile || L.Browser.touch) ? 20 : 11;
+  peta.on('popupopen', () => { popBaru = Date.now(); });
+  peta.on('click', e => {
+    if (Date.now() - popBaru < 60) return; /* klik ini milik penanda halte/titik, bukan trayek */
+    const ci = $('#jalurCari'); if (ci && document.activeElement === ci) ci.blur();
+    const h = cariJalur(e.latlng, tolK());
+    if (!h.length) return;
+    if (h.length === 1) { sorot(h[0].t.k); return; }
+    const box = document.createElement('div'); box.className = 'jl-pil';
+    box.innerHTML = `<div class="jl-jdl">${h.length} trayek di sini, pilih satu</div>` + h.slice(0, 8).map((x, i) => `<button type="button" class="jl-btn" data-k="${i}"><b>${esc(x.t.k)}</b><span>${esc(x.t.n)}</span></button>`).join('') + (h.length > 8 ? `<div class="jl-jdl">+${h.length - 8} lainnya. Perbesar peta.</div>` : '');
+    box.addEventListener('click', ev => { const b = ev.target.closest('.jl-btn'); if (b) sorot(h[+b.dataset.k].t.k); });
+    L.popup({ className: 'jl-popup', maxWidth: 280, autoPanPadding: [20, 20] }).setLatLng(e.latlng).setContent(box).openOn(peta);
+  });
+  if (L.Browser.mobile) return;
+  peta.on('mousemove', e => {
+    const n = Date.now(); if (n - hoverT < 45) return; hoverT = n;
+    if (peta._popup && peta.hasLayer(peta._popup)) return;
+    const h = cariJalur(e.latlng, 9);
+    const c = peta.getContainer();
+    if (!h.length) { if (hoverK) hapusHover(); return; }
+    const t = h[0].t; c.style.cursor = 'pointer';
+    const info = `<b>${esc(t.k)}</b> · ${esc(t.n)}${h.length > 1 ? ` <span class="mut">(+${h.length - 1} lainnya)</span>` : ''}`;
+    if (hoverK !== t.k) {
+      hoverK = t.k; lapHover.clearLayers();
+      if (t.k !== sorotan) L.polyline(t.ll, { renderer: rendJalur, color: WARNA_SOROT, weight: 4.5, opacity: .75, lineCap: 'round', interactive: false }).addTo(lapHover);
+    }
+    peta.openTooltip(info, e.latlng, { direction: 'top', offset: [0, -8], className: 'jl-tip', opacity: .97 });
+  });
+  peta.on('mouseout', hapusHover);
+  peta.on('zoomstart movestart', hapusHover);
 }
 let TITIK = []; try { TITIK = JSON.parse(localStorage.getItem('srtw-peta-' + kota) || '[]'); } catch (e) { TITIK = []; }
 const WJ = { halte: '#2f7d4f', terminal: '#3a3a8c', armada: '#d4841a' };
@@ -259,6 +376,7 @@ function bangunPeta() {
   peta.createPane('usulan').style.zIndex = 380;
   rendUsul = L.canvas({ pane: 'usulan', tolerance: 6 });
   lapUsul = L.layerGroup().addTo(peta);
+  pasangKlikJalur();
   lapHalte = L.layerGroup().addTo(peta); lapTitik = L.layerGroup().addTo(peta); lapSaya = L.layerGroup().addTo(peta);
   muatJalur().then(() => { gambarJalur(); gambarPeta(); if (sorotan) sorot(sorotan); });
   let zLama = peta.getZoom();
