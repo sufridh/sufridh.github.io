@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · Survey Riset Transportasi dan Wellbeing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="assets/survei.css">
+<style>
+:root{--pri:#0f2a2e;--pri-soft:#e3eeec}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.kpi b{display:block;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:650}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#peta{height:420px;border-radius:var(--r);border:1px solid var(--line)}
+.cityc{border-left:5px solid var(--c)}
+.cityc .nums{display:flex;gap:16px;margin-top:8px}
+.cityc .nums div b{display:block;font-size:22px;font-weight:800}
+.cityc .nums div span{font-size:12.5px;color:var(--mut)}
+tr.klik{cursor:pointer}tr.klik:hover td{background:#f7faf9}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(620px,100vw);background:var(--card);z-index:50;box-shadow:-10px 0 30px rgba(0,0,0,.15);transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .hd{display:flex;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.drawer .bd{overflow:auto;padding:14px 18px 30px;flex:1}
+.drawer dl{display:grid;grid-template-columns:minmax(0,40%) minmax(0,60%);gap:6px 14px;margin:0;font-size:14px}
+.drawer dt{color:var(--mut);font-weight:600}
+.drawer dd{margin:0;overflow-wrap:anywhere}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px}
+.thumbs a img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(21,128,61,.5);animation:pulse 2s infinite}
+@media (max-width:860px){#duo{grid-template-columns:1fr!important}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(21,128,61,.45)}70%{box-shadow:0 0 0 8px rgba(21,128,61,0)}100%{box-shadow:0 0 0 0 rgba(21,128,61,0)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span>Admin survei<br><span class="mut small long">Survey Riset Transportasi dan Wellbeing</span></span></a>
+  <span class="sp"></span><span class="pill hide" id="liveP"><span class="live"><i></i></span><span id="liveT">Langsung</span></span>
+  <button class="btn ghost hide" id="keluar">Keluar</button>
+</div></header>
+
+<main id="app">
+  <div class="wrap hide" id="vMasuk" style="max-width:480px;padding-top:40px;padding-bottom:60px">
+    <h1 style="font-size:30px;margin-bottom:8px">Masuk sebagai admin</h1>
+    <p class="mut">Halaman ini menampilkan seluruh data observasi dan fitur unduh data. Kunci admin hanya dipegang koordinator riset.</p>
+    <form class="card pad" id="fMasuk" style="margin-top:16px">
+      <div class="fld"><label class="f" for="kunci">Kunci admin</label><input class="in" id="kunci" type="password" autocomplete="current-password" required></div>
+      <div class="err hide" id="mErr"></div>
+      <button class="btn pri" style="width:100%" type="submit">Masuk</button>
+    </form>
+  </div>
+
+  <div class="hide" id="vDasbor">
+    <div class="wrap" style="padding-top:22px;padding-bottom:50px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between">
+        <div><h1 style="font-size:30px">Pemantauan observasi</h1><p class="mut" style="margin:4px 0 0" id="sub">Memuat data…</p></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <a class="btn" id="lSheet" target="_blank" rel="noopener">Buka Google Sheets</a>
+          <a class="btn" id="lFolder" target="_blank" rel="noopener">Folder foto</a>
+          <button class="btn pri" id="unduhXlsx">Unduh Excel lengkap</button>
+        </div>
+      </div>
+
+      <div class="card pad" style="margin-top:18px;display:grid;gap:12px">
+        <div class="chips" id="fKota"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <div class="chips" id="fJenis"></div>
+          <select class="in" id="fSurveyor" style="width:auto;min-width:200px"></select>
+          <label class="small mut">Dari <input class="in" type="date" id="fDari" style="width:auto;min-height:40px"></label>
+          <label class="small mut">Sampai <input class="in" type="date" id="fSampai" style="width:auto;min-height:40px"></label>
+          <button class="btn ghost" id="reset">Atur ulang</button>
+        </div>
+      </div>
+
+      <div class="kpi" id="kpi" style="margin-top:14px"></div>
+      <div class="grid g4" id="kotaC" style="margin-top:14px"></div>
+
+      <div class="grid" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px" id="duo">
+        <div class="card pad"><h3 style="margin-bottom:10px">Titik pengamatan</h3><div id="peta"></div><p class="small mut" style="margin:8px 0 0">Hijau: halte · biru: terminal · oranye: armada. Lingkaran menunjukkan akurasi GPS.</p></div>
+        <div class="card pad"><h3 style="margin-bottom:10px">Kinerja surveyor</h3><div class="scroll"><table id="tSurveyor"><thead><tr><th>Surveyor</th><th>Kota</th><th class="n">Halte</th><th class="n">Terminal</th><th class="n">Armada</th><th class="n">Foto</th><th>Terakhir</th></tr></thead><tbody></tbody></table></div></div>
+      </div>
+
+      <div class="card pad" style="margin-top:14px">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px"><h3>Observasi terbaru</h3><button class="btn" id="unduhCsv">Unduh CSV sesuai saringan</button></div>
+        <div class="scroll"><table class="stack" id="tObs"><thead><tr><th>Diterima</th><th>Kota</th><th>Jenis</th><th>Surveyor</th><th>Lokasi</th><th>Trayek</th><th class="n">Foto</th><th class="n">Durasi</th><th>GPS</th></tr></thead><tbody></tbody></table></div>
+        <p class="small mut" id="nObs" style="margin:8px 0 0"></p>
+      </div>
+
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card pad"><h3 style="margin-bottom:8px">Kode akses surveyor</h3><p class="small mut">Berikan kode ini kepada surveyor bersama kode surveyor pribadinya.</p><p style="font-size:24px;font-weight:800;letter-spacing:1px;margin:6px 0 0" id="kodeAkses">—</p></div>
+        <div class="card pad"><h3 style="margin-bottom:8px">Kuesioner Google Form</h3><div id="kue" class="small"></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<aside class="drawer" id="drawer" aria-hidden="true"><div class="hd"><h3 style="flex:1" id="dJudul">Detail observasi</h3><button class="btn ghost" id="dTutup">Tutup</button></div><div class="bd" id="dIsi"></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="assets/instrumen.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

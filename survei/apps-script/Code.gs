@@ -1,0 +1,483 @@
+/**
+ * Survey Riset Transportasi dan Wellbeing
+ * Backend observasi lapangan + pembuat kuesioner Google Form.
+ *
+ * Cara pakai (sekali saja):
+ *   1. Jalankan fungsi `siapkan` → membuat spreadsheet data observasi, folder foto
+ *      di Drive, kunci admin, dan kode akses surveyor.
+ *   2. Jalankan fungsi `buatKuesioner` empat kali → setiap eksekusi membuat 1 Google Form (Jakarta, Palembang, Surakarta, Makassar).
+ *   3. Terapkan sebagai aplikasi web: Execute as = Me, Who has access = Anyone.
+ *   4. Jalankan `info` untuk melihat semua tautan, kunci admin, dan kode surveyor.
+ */
+
+var KOTA = {
+  jakarta:   { nama: 'Jakarta',   layanan: ['Transjakarta BRT (koridor utama)', 'Transjakarta non-BRT (Angkutan Umum Integrasi)', 'Transjabodetabek', 'Royaltrans', 'Transjakarta Rusun', 'Mikrotrans (JakLingko)'] },
+  palembang: { nama: 'Palembang', layanan: ['Teman Bus Trans Musi', 'Feeder LRT Musi Emas'] },
+  surakarta: { nama: 'Surakarta', layanan: ['Batik Solo Trans (koridor 1–5)', 'Feeder Batik Solo Trans', 'Trans Jateng (Solo–Sragen / Solo–Wonogiri)'] },
+  makassar:  { nama: 'Makassar',  layanan: ['Trans Sulsel'] }
+};
+var JENIS = { halte: 'Halte', terminal: 'Terminal', armada: 'Armada' };
+var JUDUL = 'Survey Riset Transportasi dan Wellbeing';
+/** Folder Google Drive tempat file Google Form (dan spreadsheet jawabannya) disimpan. */
+var FOLDER_KUESIONER = '1ExRLEGOqb4Y7lfRDJfubkomieX2KP-0T';
+var P = PropertiesService.getScriptProperties();
+
+/* ------------------------------------------------------------------ setup */
+
+function siapkan() {
+  var props = P.getProperties();
+  if (!props.SHEET_ID) {
+    var ss = SpreadsheetApp.create(JUDUL + ' — Data Observasi');
+    var first = ss.getSheets()[0];
+    first.setName('Ringkasan');
+    first.getRange('A1').setValue('Data observasi lapangan. Setiap kota dan jenis objek punya tab sendiri; kolom bertambah otomatis.');
+    P.setProperty('SHEET_ID', ss.getId());
+  }
+  if (!props.FOLDER_ID) {
+    var root = DriveApp.createFolder(JUDUL + ' — Foto Observasi');
+    P.setProperty('FOLDER_ID', root.getId());
+    Object.keys(KOTA).forEach(function (k) { root.createFolder(KOTA[k].nama); });
+  }
+  if (!props.ADMIN_KEY) P.setProperty('ADMIN_KEY', acak_(24));
+  if (!props.KODE_SURVEYOR) P.setProperty('KODE_SURVEYOR', 'SRTW-' + acak_(6).toUpperCase());
+  var ss2 = SpreadsheetApp.openById(P.getProperty('SHEET_ID'));
+  Object.keys(KOTA).forEach(function (k) {
+    Object.keys(JENIS).forEach(function (j) { tab_(ss2, k, j); });
+  });
+  info();
+}
+
+function info() {
+  var p = P.getProperties();
+  var forms = p.FORMS ? JSON.parse(p.FORMS) : {};
+  var out = {
+    spreadsheet: p.SHEET_ID ? 'https://docs.google.com/spreadsheets/d/' + p.SHEET_ID + '/edit' : null,
+    folderFoto: p.FOLDER_ID ? 'https://drive.google.com/drive/folders/' + p.FOLDER_ID : null,
+    kunciAdmin: p.ADMIN_KEY,
+    kodeSurveyor: p.KODE_SURVEYOR,
+    kuesioner: forms,
+    spreadsheetKuesioner: p.QSHEET_ID ? 'https://docs.google.com/spreadsheets/d/' + p.QSHEET_ID + '/edit' : null,
+    webApp: ScriptApp.getService().getUrl()
+  };
+  Logger.log(JSON.stringify(out, null, 2));
+  return out;
+}
+
+function acak_(n) {
+  var c = 'abcdefghijkmnpqrstuvwxyz23456789', s = '';
+  for (var i = 0; i < n; i++) s += c.charAt(Math.floor(Math.random() * c.length));
+  return s;
+}
+
+/* ------------------------------------------------------------------ sheets */
+
+var META = ['diterima', 'id', 'kota', 'jenis', 'surveyor', 'kode_surveyor', 'perangkat', 'mulai', 'selesai',
+            'lat', 'lon', 'akurasi_m', 'lokasi', 'sistem', 'trayek', 'jumlah_foto', 'folder_foto'];
+
+function tab_(ss, kota, jenis) {
+  var name = KOTA[kota].nama + ' – ' + JENIS[jenis];
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.getRange(1, 1, 1, META.length).setValues([META]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function header_(sh) {
+  var lc = sh.getLastColumn();
+  return lc ? sh.getRange(1, 1, 1, lc).getValues()[0] : [];
+}
+
+/* ------------------------------------------------------------------ web app */
+
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var q = (e && e.parameter) || {};
+  try {
+    if (q.action === 'cek') {
+      return json_({ ok: P.getProperty('KODE_SURVEYOR') === String(q.kode || '').trim().toUpperCase() });
+    }
+    if (q.action === 'ringkasan' || q.action === 'data') {
+      if (q.key !== P.getProperty('ADMIN_KEY')) return json_({ ok: false, error: 'Kunci admin salah.' });
+      return json_(q.action === 'ringkasan' ? ringkasan_() : dataKota_(q.kota, q.jenis));
+    }
+    return json_({ ok: true, layanan: JUDUL });
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  }
+}
+
+function doPost(e) {
+  var body;
+  try { body = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'Format data tidak dikenali.' }); }
+  if (String(body.kode || '').trim().toUpperCase() !== P.getProperty('KODE_SURVEYOR')) {
+    return json_({ ok: false, error: 'Kode akses surveyor tidak berlaku.' });
+  }
+  if (!KOTA[body.kota]) return json_({ ok: false, error: 'Kota tidak dikenal.' });
+  try {
+    if (body.action === 'foto') return json_(simpanFoto_(body));
+    if (body.action === 'observasi') return json_(simpanObservasi_(body));
+    return json_({ ok: false, error: 'Aksi tidak dikenal.' });
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  }
+}
+
+function folderObs_(kota, id) {
+  var root = DriveApp.getFolderById(P.getProperty('FOLDER_ID'));
+  var kf = root.getFoldersByName(KOTA[kota].nama);
+  var kotaF = kf.hasNext() ? kf.next() : root.createFolder(KOTA[kota].nama);
+  var tgl = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd');
+  var tf = kotaF.getFoldersByName(tgl);
+  var tglF = tf.hasNext() ? tf.next() : kotaF.createFolder(tgl);
+  var of = tglF.getFoldersByName(id);
+  return of.hasNext() ? of.next() : tglF.createFolder(id);
+}
+
+function simpanFoto_(b) {
+  var id = String(b.id || '').replace(/[^\w\-]/g, '');
+  if (!id) throw new Error('ID observasi kosong.');
+  var m = String(b.data || '').match(/^data:(image\/[a-z+]+);base64,(.+)$/);
+  if (!m) throw new Error('Foto tidak valid.');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  var folder;
+  try { folder = folderObs_(b.kota, id); } finally { lock.releaseLock(); }
+  var nama = String(b.nama || 'foto').replace(/[^\w\-.]/g, '_').slice(0, 80);
+  var file = folder.createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], nama));
+  return { ok: true, fileId: file.getId(), url: file.getUrl(), folder: folder.getUrl() };
+}
+
+function simpanObservasi_(b) {
+  var id = String(b.id || '').replace(/[^\w\-]/g, '');
+  if (!JENIS[b.jenis]) throw new Error('Jenis objek tidak dikenal.');
+  var ss = SpreadsheetApp.openById(P.getProperty('SHEET_ID'));
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var sh = tab_(ss, b.kota, b.jenis);
+    // jangan simpan dua kali bila dikirim ulang
+    var last = sh.getLastRow();
+    if (last > 1) {
+      var ids = sh.getRange(2, 2, last - 1, 1).getValues();
+      for (var i = 0; i < ids.length; i++) if (ids[i][0] === id) return { ok: true, duplikat: true };
+    }
+    var row = {
+      diterima: new Date(), id: id, kota: KOTA[b.kota].nama, jenis: JENIS[b.jenis],
+      surveyor: b.surveyor || '', kode_surveyor: b.kodeSurveyor || '', perangkat: b.perangkat || '',
+      mulai: b.mulai || '', selesai: b.selesai || '', lat: b.lat || '', lon: b.lon || '', akurasi_m: b.akurasi || '',
+      lokasi: b.lokasi || '', sistem: b.sistem || '', trayek: b.trayek || '',
+      jumlah_foto: b.jumlahFoto || 0, folder_foto: b.folderFoto || ''
+    };
+    var jaw = b.jawaban || {};
+    Object.keys(jaw).forEach(function (k) {
+      var v = jaw[k];
+      row[k] = (v && typeof v === 'object') ? JSON.stringify(v) : v;
+    });
+    var head = header_(sh);
+    var baru = Object.keys(row).filter(function (k) { return head.indexOf(k) < 0; });
+    if (baru.length) {
+      sh.getRange(1, head.length + 1, 1, baru.length).setValues([baru]).setFontWeight('bold');
+      head = head.concat(baru);
+    }
+    sh.appendRow(head.map(function (k) { return row.hasOwnProperty(k) ? row[k] : ''; }));
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
+}
+
+/* ------------------------------------------------------------------ admin */
+
+function bacaTab_(sh) {
+  var v = sh.getDataRange().getValues();
+  if (v.length < 2) return [];
+  var h = v[0];
+  return v.slice(1).map(function (r) {
+    var o = {};
+    h.forEach(function (k, i) { o[k] = r[i] instanceof Date ? r[i].toISOString() : r[i]; });
+    return o;
+  });
+}
+
+function ringkasan_() {
+  var ss = SpreadsheetApp.openById(P.getProperty('SHEET_ID'));
+  var hasil = [];
+  Object.keys(KOTA).forEach(function (k) {
+    Object.keys(JENIS).forEach(function (j) {
+      bacaTab_(tab_(ss, k, j)).forEach(function (r) {
+        hasil.push({ id: r.id, kotaSlug: k, kota: r.kota, jenisSlug: j, jenis: r.jenis, diterima: r.diterima, surveyor: r.surveyor,
+                     kode_surveyor: r.kode_surveyor, lokasi: r.lokasi, sistem: r.sistem, trayek: r.trayek, lat: r.lat, lon: r.lon,
+                     akurasi_m: r.akurasi_m, jumlah_foto: r.jumlah_foto, folder_foto: r.folder_foto, mulai: r.mulai, selesai: r.selesai });
+      });
+    });
+  });
+  return { ok: true, waktu: new Date().toISOString(), observasi: hasil,
+           sheet: 'https://docs.google.com/spreadsheets/d/' + P.getProperty('SHEET_ID') + '/edit',
+           folder: 'https://drive.google.com/drive/folders/' + P.getProperty('FOLDER_ID'),
+           kodeSurveyor: P.getProperty('KODE_SURVEYOR'),
+           kuesioner: P.getProperty('FORMS') ? JSON.parse(P.getProperty('FORMS')) : {} };
+}
+
+function dataKota_(kota, jenis) {
+  var ss = SpreadsheetApp.openById(P.getProperty('SHEET_ID'));
+  var ks = kota && KOTA[kota] ? [kota] : Object.keys(KOTA);
+  var js = jenis && JENIS[jenis] ? [jenis] : Object.keys(JENIS);
+  var out = [];
+  ks.forEach(function (k) { js.forEach(function (j) {
+    var sh = tab_(ss, k, j);
+    out.push({ kota: KOTA[k].nama, jenis: JENIS[j], kolom: header_(sh), baris: bacaTab_(sh) });
+  }); });
+  return { ok: true, tabel: out };
+}
+
+/* ------------------------------------------------------------------ kuesioner */
+
+var SKALA7 = ['Sangat tidak setuju', 'Sangat setuju'];
+var KOLOM_STS = ['−3', '−2', '−1', '0', '+1', '+2', '+3'];
+
+var SERVPERF = [
+  ['Tangibles (bukti fisik)', [
+    ['TG1', 'Bagian dalam bus/BRT (kursi, lantai, jendela) bersih.'],
+    ['TG2', 'Kursi di dalam bus/BRT dalam kondisi baik dan nyaman diduduki.'],
+    ['TG3', 'Suhu dan sirkulasi udara di dalam bus/BRT nyaman.'],
+    ['TG4', 'Kondisi mesin dan kendaraan bus/BRT terawat.'],
+    ['TG5', 'Halte memiliki fasilitas yang memadai (atap, tempat duduk, penerangan).'],
+    ['TG6', 'Petugas dan pengemudi berpenampilan rapi.']]],
+  ['Reliability (keandalan)', [
+    ['RL1', 'Bus/BRT datang dan berangkat sesuai jadwal.'],
+    ['RL2', 'Waktu menunggu bus/BRT di halte wajar.'],
+    ['RL3', 'Waktu tempuh bus/BRT sampai tujuan wajar.'],
+    ['RL4', 'Bus/BRT berhenti di setiap halte yang semestinya.'],
+    ['RL5', 'Jumlah armada bus/BRT cukup, termasuk pada jam sibuk.']]],
+  ['Responsiveness (daya tanggap)', [
+    ['RS1', 'Petugas cepat menanggapi permintaan atau keluhan penumpang.'],
+    ['RS2', 'Petugas bersedia membantu penumpang yang membutuhkan.'],
+    ['RS3', 'Petugas bersedia memberi informasi yang saya butuhkan (misalnya halte tujuan).'],
+    ['RS4', 'Informasi rute dan jadwal mudah diperoleh dan dipahami.']]],
+  ['Assurance (jaminan)', [
+    ['AS1', 'Pengemudi mengemudikan bus/BRT dengan aman dan halus.'],
+    ['AS2', 'Pengemudi menaati peraturan lalu lintas.'],
+    ['AS3', 'Petugas dan pengemudi bersikap sopan kepada penumpang.'],
+    ['AS4', 'Penumpang terlindungi dari kejahatan selama di bus/BRT dan halte (misalnya ada CCTV atau petugas).'],
+    ['AS5', 'Petugas memahami rute dan prosedur layanan dengan baik.']]],
+  ['Empathy (empati)', [
+    ['EM1', 'Petugas memahami kebutuhan khusus penumpang (lansia, penyandang disabilitas, ibu hamil, penumpang yang membawa anak).'],
+    ['EM2', 'Petugas tidak terburu-buru saat penumpang naik dan turun.'],
+    ['EM3', 'Bus/BRT dan halte mudah digunakan oleh lansia dan penyandang disabilitas.'],
+    ['EM4', 'Jam operasional bus/BRT sesuai dengan kebutuhan saya.']]],
+  ['Interaksi antarpenumpang', [
+    ['PI1', 'Penumpang lain tidak membuat kebisingan yang mengganggu.'],
+    ['PI2', 'Penumpang lain menjaga kebersihan (tidak membuang sampah dan tidak makan sembarangan).'],
+    ['PI3', 'Penumpang lain bersikap sopan, termasuk memberikan kursi prioritas kepada yang membutuhkan.'],
+    ['PI4', 'Penumpang lain naik dan turun dengan tertib (tidak berdesakan dan tidak menghambat keberangkatan).'],
+    ['PI5', 'Penumpang lain tidak mengganggu, tidak merundung, dan tidak melakukan hal yang tidak pantas.']]]
+];
+
+var STS = [
+  ['Rasa aman (safety)', [
+    ['SF1', 'Dari sisi keselamatan dan keamanan, perjalanan saya dengan bus/BRT berjalan:', 'sangat buruk', 'sangat baik'],
+    ['SF2', 'Terkait risiko kecelakaan selama naik bus/BRT, saya merasa:', 'sangat cemas', 'sangat tenang'],
+    ['SF3', 'Terkait risiko kejahatan (pencopetan, pelecehan) selama perjalanan, saya merasa:', 'sangat cemas', 'sangat tenang'],
+    ['SF4', 'Terkait keselamatan saya saat menunggu, naik, dan turun dari bus/BRT, saya merasa:', 'sangat cemas', 'sangat tenang']]],
+  ['Kenyamanan (comfort)', [
+    ['CF1', 'Dari sisi kenyamanan tubuh, perjalanan saya dengan bus/BRT berjalan:', 'sangat buruk', 'sangat baik'],
+    ['CF2', 'Setibanya di tujuan, badan saya terasa:', 'sangat lelah', 'sangat segar'],
+    ['CF3', 'Selama di dalam bus/BRT, saya merasa:', 'sangat sesak', 'sangat leluasa'],
+    ['CF4', 'Saat menunggu di halte dalam cuaca panas atau hujan, saya merasa:', 'sangat cemas, tidak terlindungi', 'sangat tenang, terlindungi']]],
+  ['Kemudahan (convenience)', [
+    ['CV1', 'Dari sisi kemudahan dan kelancaran, perjalanan saya dengan bus/BRT berjalan:', 'sangat buruk', 'sangat baik'],
+    ['CV2', 'Terkait waktu perjalanan saya, saya merasa:', 'sangat terburu-buru', 'sangat santai'],
+    ['CV3', 'Saat menunggu dan berpindah moda, saya merasa:', 'sangat gelisah', 'sangat tenang'],
+    ['CV4', 'Perjalanan dari rumah ke halte dan sebaliknya terasa:', 'sangat sulit', 'sangat mudah']]],
+  ['Kesenangan (pleasure)', [
+    ['PL1', 'Sebagai sebuah pengalaman, perjalanan saya dengan bus/BRT terasa:', 'sangat tidak menyenangkan', 'sangat menyenangkan'],
+    ['PL2', 'Selama di dalam bus/BRT, saya merasa:', 'sangat bosan', 'sangat antusias'],
+    ['PL3', 'Selama di dalam bus/BRT, saat beristirahat, membaca, atau memakai ponsel, saya merasa:', 'sangat tidak nyaman, terburu-buru', 'sangat nyaman, tenang'],
+    ['PL4', 'Setelah perjalanan dengan bus/BRT, suasana hati saya:', 'jauh memburuk', 'jauh membaik']]],
+  ['Penilaian keseluruhan', [
+    ['TS1', 'Secara keseluruhan, perjalanan saya dengan bus/BRT:', 'berjalan sangat buruk', 'berjalan sangat baik'],
+    ['TS2', 'Secara keseluruhan, perjalanan saya dengan bus/BRT memiliki standar:', 'sangat rendah', 'sangat tinggi']]]
+];
+
+var PA = [
+  ['PA1', 'Dengan cara saya bepergian saat ini, mudah bagi saya melakukan kegiatan sehari-hari.'],
+  ['PA2', 'Dengan cara saya bepergian saat ini, saya dapat menjalani hidup sesuai keinginan saya.'],
+  ['PA3', 'Dengan cara saya bepergian saat ini, saya dapat melakukan semua kegiatan yang saya sukai.'],
+  ['PA4', 'Dengan cara saya bepergian saat ini, akses ke kegiatan yang saya inginkan memuaskan.']
+];
+var QOL = [
+  ['QL1', 'Saya puas dengan kehidupan saya saat ini.'],
+  ['QL2', 'Dibandingkan tahun lalu, saya lebih puas dengan kehidupan saya saat ini.'],
+  ['QL3', 'Kehidupan saya sehari-hari terasa utuh dan tercukupi.'],
+  ['QL4', 'Saya merasa tidak tenang dan banyak kesulitan dalam kehidupan sehari-hari.'],
+  ['QL5', 'Saya merasa bahagia.'],
+  ['QL6', 'Saya merasa sehat.']
+];
+
+/** Daftar kecamatan per kota (batas RBI BIG). */
+var KECAMATAN = {"jakarta": ["Cakung", "Cempaka Putih", "Cengkareng", "Cilandak", "Cilincing", "Cipayung", "Ciracas", "Duren Sawit", "Gambir", "Grogol Petamburan", "Jagakarsa", "Jatinegara", "Johar Baru", "Kalideres", "Kebayoran Baru", "Kebayoran Lama", "Kebon Jeruk", "Kelapa Gading", "Kemayoran", "Kembangan", "Koja", "Kramatjati", "Makasar", "Mampang Prapatan", "Matraman", "Menteng", "Pademangan", "Pal Merah", "Pancoran", "Pasar Minggu", "Pasar Rebo", "Penjaringan", "Pesanggrahan", "Pulogadung", "Sawah Besar", "Senen", "Setiabudi", "Taman Sari", "Tambora", "Tanah Abang", "Tanjung Priok", "Tebet"], "palembang": ["Alang-alang Lebar", "Bukitkecil", "Gandus", "Ilir Barat Dua", "Ilir Barat Satu", "Ilir Timur Dua", "Ilir Timur Satu", "Ilir Timur Tiga", "Jakabaring", "Kalidoni", "Kemuning", "Kertapati", "Plaju", "Sako", "Seberang Ulu Dua", "Seberang Ulu Satu", "Sematangborang", "Sukarami"], "surakarta": ["Banjarsari", "Jebres", "Laweyan", "Pasar Kliwon", "Serengan"], "makassar": ["Biringkanaya", "Bontoala", "Makassar", "Mamajang", "Manggala", "Mariso", "Panakkukang", "Rappocini", "Tallo", "Tamalanrea", "Tamalate", "Ujung Pandang", "Ujung Tanah", "Wajo", "Kepulauan Sangkarrang"]};
+
+function angka_(min, max) {
+  return FormApp.createTextValidation().setHelpText('Isi dengan angka ' + min + '–' + max + '.').requireNumberBetween(min, max).build();
+}
+
+function buatKuesioner() {
+  var tujuan = DriveApp.getFolderById(FOLDER_KUESIONER);
+  if (!P.getProperty('QSHEET_ID')) {
+    var qs = SpreadsheetApp.create(JUDUL + ' — Jawaban Kuesioner');
+    P.setProperty('QSHEET_ID', qs.getId());
+    DriveApp.getFileById(qs.getId()).moveTo(tujuan);
+  }
+  var forms = P.getProperty('FORMS') ? JSON.parse(P.getProperty('FORMS')) : {};
+  // Satu formulir per eksekusi agar tidak melewati batas waktu 6 menit. Jalankan ulang sampai keempat formulir selesai.
+  var sisa = Object.keys(KOTA).filter(function (k) { return !forms[k]; });
+  if (sisa.length) {
+    var k = sisa[0];
+    // buang formulir setengah jadi dari eksekusi sebelumnya yang terhenti
+    var sah = Object.keys(forms).map(function (x) { return forms[x].id; });
+    var it = DriveApp.getFilesByName('Kuesioner Penumpang Bus/BRT \u2014 ' + KOTA[k].nama);
+    while (it.hasNext()) { var fl = it.next(); if (sah.indexOf(fl.getId()) < 0) fl.setTrashed(true); }
+    var f = buatForm_(k);
+    f.setDestination(FormApp.DestinationType.SPREADSHEET, P.getProperty('QSHEET_ID'));
+    DriveApp.getFileById(f.getId()).moveTo(tujuan);
+    forms[k] = { isi: f.getPublishedUrl(), sunting: f.getEditUrl(), id: f.getId() };
+    P.setProperty('FORMS', JSON.stringify(forms));
+    Logger.log('Selesai: ' + KOTA[k].nama + '. Sisa: ' + (sisa.length - 1) + ' formulir.');
+  }
+  // beri nama tab jawaban sesuai kota
+  var ss = SpreadsheetApp.openById(P.getProperty('QSHEET_ID'));
+  ss.getSheets().forEach(function (sh) {
+    var url = sh.getFormUrl();
+    if (!url) return;
+    Object.keys(forms).forEach(function (k) {
+      if (url.indexOf(forms[k].id) >= 0 && sh.getName() !== 'Jawaban ' + KOTA[k].nama) sh.setName('Jawaban ' + KOTA[k].nama);
+    });
+  });
+  var awal = ss.getSheetByName('Sheet1') || ss.getSheetByName('Lembar1');
+  if (awal && ss.getSheets().length > 1) ss.deleteSheet(awal);
+  info();
+}
+
+function buatForm_(k) {
+  var kota = KOTA[k].nama;
+  var f = FormApp.create('Kuesioner Penumpang Bus/BRT — ' + kota);
+  f.setTitle('Kuesioner Penumpang Bus/BRT Kota ' + kota)
+   .setDescription('Survei ini bagian dari riset tentang kualitas layanan bus/BRT, pengalaman perjalanan, dan kesejahteraan penumpang di Kota ' + kota + '. ' +
+     'Pengisian memakan waktu sekitar 15–20 menit. Tidak ada jawaban benar atau salah; jawablah sesuai pengalaman Anda.\n\n' +
+     'Jawaban Anda bersifat rahasia, hanya dipakai untuk keperluan penelitian, dan disajikan secara agregat tanpa identitas pribadi.')
+   .setProgressBar(true)
+   .setCollectEmail(false)
+   .setAllowResponseEdits(false)
+   .setShowLinkToRespondAgain(true)
+   .setConfirmationMessage('Terima kasih atas waktu dan jawaban Anda. Partisipasi Anda sangat membantu penelitian ini.');
+
+  // Persetujuan
+  // Setiap pertanyaan penyaring diletakkan di bagian tersendiri agar lompatan "kirim formulir" bekerja.
+  var setuju = f.addMultipleChoiceItem().setTitle('Apakah Anda bersedia mengikuti survei ini?').setRequired(true);
+  setuju.setChoices([setuju.createChoice('Ya, saya bersedia', FormApp.PageNavigationType.CONTINUE),
+                     setuju.createChoice('Tidak bersedia', FormApp.PageNavigationType.SUBMIT)]);
+  f.addPageBreakItem().setTitle('Penyaringan');
+  var umur = f.addMultipleChoiceItem().setTitle('Apakah usia Anda 17 tahun atau lebih?').setRequired(true);
+  umur.setChoices([umur.createChoice('Ya', FormApp.PageNavigationType.CONTINUE),
+                   umur.createChoice('Tidak', FormApp.PageNavigationType.SUBMIT)]);
+  f.addPageBreakItem().setTitle('Penggunaan bus/BRT');
+  var pakai = f.addMultipleChoiceItem().setTitle('Dalam satu bulan terakhir, apakah Anda menggunakan bus/BRT di Kota ' + kota + '?').setRequired(true);
+  pakai.setChoices([pakai.createChoice('Ya', FormApp.PageNavigationType.CONTINUE),
+                    pakai.createChoice('Tidak', FormApp.PageNavigationType.SUBMIT)]);
+  f.addPageBreakItem().setTitle('Layanan yang digunakan');
+  f.addCheckboxItem().setTitle('Layanan bus/BRT apa saja yang Anda gunakan dalam satu bulan terakhir?')
+    .setChoiceValues(KOTA[k].layanan).showOtherOption(true).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Dari layanan tersebut, mana yang paling sering Anda gunakan?')
+    .setHelpText('Pertanyaan-pertanyaan berikutnya merujuk pada layanan ini.')
+    .setChoiceValues(KOTA[k].layanan).showOtherOption(true).setRequired(true);
+  f.addTextItem().setTitle('Koridor atau kode trayek yang paling sering Anda naiki')
+    .setHelpText('Contoh: Koridor 1, 9A, JAK.01, K2. Boleh dikosongkan bila tidak ingat.');
+
+  // A. Profil sosial
+  f.addPageBreakItem().setTitle('Bagian A. Profil responden');
+  f.addTextItem().setTitle('Usia (tahun)').setValidation(angka_(17, 100)).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Jenis kelamin').setChoiceValues(['Perempuan', 'Laki-laki']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Status pernikahan').setChoiceValues(['Belum menikah', 'Menikah', 'Cerai hidup/cerai mati']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Pendidikan terakhir').setChoiceValues(['Tidak sekolah', 'SD/sederajat', 'SMP/sederajat', 'SMA/SMK/sederajat', 'Diploma (D1–D3)', 'Sarjana (S1/D4)', 'Magister (S2)', 'Doktor (S3)']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Pekerjaan utama').setChoiceValues(['PNS/ASN/TNI/Polri', 'Pegawai lembaga atau instansi nonpemerintah', 'Pegawai BUMN/BUMD', 'Pegawai perusahaan asing', 'Pegawai swasta', 'Wiraswasta/usaha sendiri', 'Pelajar/mahasiswa', 'Pensiunan', 'Tidak bekerja']).showOtherOption(true).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Status pekerjaan').setChoiceValues(['Bekerja penuh waktu', 'Bekerja paruh waktu', 'Tidak bekerja']).setRequired(true);
+  var kec = KECAMATAN[k].concat(['Di luar Kota ' + kota]);
+  f.addListItem().setTitle('Kecamatan tempat tinggal').setChoiceValues(kec).setRequired(true);
+  f.addListItem().setTitle('Kecamatan tujuan perjalanan yang paling sering').setChoiceValues(kec).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Apakah Anda penyandang disabilitas atau pengguna kursi roda?').setChoiceValues(['Ya', 'Tidak']).setRequired(true);
+
+  // B. Ekonomi rumah tangga
+  f.addPageBreakItem().setTitle('Bagian B. Ekonomi rumah tangga');
+  f.addMultipleChoiceItem().setTitle('Pendapatan rumah tangga per bulan').setChoiceValues([
+    'Sampai Rp1.000.000', 'Rp1.000.001–Rp2.000.000', 'Rp2.000.001–Rp3.000.000', 'Rp3.000.001–Rp4.000.000', 'Rp4.000.001–Rp5.000.000',
+    'Rp5.000.001–Rp6.000.000', 'Rp6.000.001–Rp7.000.000', 'Rp7.000.001–Rp8.000.000', 'Rp8.000.001–Rp9.000.000', 'Rp9.000.001–Rp10.000.000',
+    'Lebih dari Rp10.000.000']).setRequired(true);
+  f.addTextItem().setTitle('Pengeluaran transportasi Anda sendiri per bulan (Rp)').setHelpText('Tulis angka saja, tanpa titik. Contoh: 300000').setValidation(angka_(0, 100000000)).setRequired(true);
+  f.addTextItem().setTitle('Pengeluaran transportasi seluruh rumah tangga per bulan (Rp)').setHelpText('Tulis angka saja, tanpa titik.').setValidation(angka_(0, 1000000000)).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Jumlah anggota keluarga serumah (termasuk Anda)').setChoiceValues(['1', '2', '3', '4', '5', '6 atau lebih']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Jumlah anggota keluarga serumah yang rutin bepergian (sekolah, kuliah, bekerja)').setChoiceValues(['1', '2', '3', '4', '5 atau lebih']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Jenis tempat tinggal').setChoiceValues([
+    'Rumah milik sendiri (dibeli atau dibangun sendiri)', 'Perumahan bersubsidi pemerintah', 'Rumah susun milik (rusunami)',
+    'Hunian pengganti dari program penataan kota (relokasi)', 'Sewa/kontrak/kos milik perorangan atau swasta', 'Sewa milik pemerintah (misalnya rusunawa)'])
+    .showOtherOption(true).setRequired(true);
+
+  // C. Perilaku perjalanan
+  f.addPageBreakItem().setTitle('Bagian C. Kebiasaan bepergian');
+  f.addMultipleChoiceItem().setTitle('Apakah Anda bergantung pada angkutan umum karena tidak memiliki atau tidak dapat memakai kendaraan pribadi?').setChoiceValues(['Ya', 'Tidak']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Jumlah mobil yang dimiliki rumah tangga').setChoiceValues(['Tidak punya', '1', '2', '3 atau lebih']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Jumlah sepeda motor yang dimiliki rumah tangga').setChoiceValues(['Tidak punya', '1', '2', '3', '4 atau lebih']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Moda utama yang Anda gunakan sehari-hari').setChoiceValues(['Angkutan umum bus/BRT', 'Angkutan umum rel (KRL, LRT, MRT)', 'Mobil', 'Sepeda motor', 'Jalan kaki/sepeda']).showOtherOption(true).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Tujuan perjalanan yang paling sering dengan bus/BRT').setChoiceValues(['Bekerja', 'Sekolah/kuliah', 'Belanja', 'Rekreasi', 'Berobat']).showOtherOption(true).setRequired(true);
+  f.addCheckboxItem().setTitle('SIM yang Anda miliki').setChoiceValues(['SIM A', 'SIM B1', 'SIM C', 'Tidak memiliki SIM']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Total waktu tempuh perjalanan sekali jalan, dari asal sampai tujuan').setChoiceValues(['30 menit atau kurang', '31–60 menit', 'Lebih dari 60 menit']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Dalam satu hari, berapa perjalanan yang biasanya Anda lakukan?').setHelpText('Satu perjalanan = sekali jalan dari satu tempat ke tempat lain.').setChoiceValues(['1–2 perjalanan', '3–4 perjalanan', '5–6 perjalanan', '7–8 perjalanan', '9–10 perjalanan']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Dalam satu minggu, berapa kali Anda naik bus/BRT?').setChoiceValues(['1–2 kali', '3–4 kali', '5–6 kali', '7–8 kali', '9–10 kali', '11–12 kali', 'Lebih dari 12 kali']).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Sudah berapa lama Anda menggunakan layanan bus/BRT ini?').setChoiceValues(['Kurang dari 6 bulan', '6–12 bulan', '1–3 tahun', 'Lebih dari 3 tahun']).setRequired(true);
+  var akses = ['Jalan kaki', 'Ojek daring', 'Ojek pangkalan', 'Kendaraan pribadi (diparkir)', 'Diantar/dijemput', 'Angkot', 'Sepeda'];
+  f.addMultipleChoiceItem().setTitle('Cara Anda menuju halte/terminal keberangkatan').setChoiceValues(akses).showOtherOption(true).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Cara Anda dari halte/terminal tujuan ke tempat tujuan akhir').setChoiceValues(akses).showOtherOption(true).setRequired(true);
+  f.addTextItem().setTitle('Waktu dari tempat asal ke halte (menit)').setValidation(angka_(0, 300)).setRequired(true);
+  f.addTextItem().setTitle('Waktu menunggu bus/BRT di halte (menit)').setValidation(angka_(0, 300)).setRequired(true);
+  f.addTextItem().setTitle('Waktu di dalam bus/BRT (menit)').setValidation(angka_(0, 600)).setRequired(true);
+  f.addMultipleChoiceItem().setTitle('Dalam satu kali perjalanan, berapa kali Anda berganti kendaraan?').setChoiceValues(['Tidak berganti', '1 kali', '2 kali', '3 kali', 'Lebih dari 3 kali']).setRequired(true);
+
+  // D. SERVPERF
+  SERVPERF.forEach(function (dim, i) {
+    var pb = f.addPageBreakItem().setTitle('Bagian D' + (i + 1) + '. Kualitas layanan: ' + dim[0]);
+    if (i === 0) pb.setHelpText('Berikut pernyataan tentang layanan bus/BRT yang paling sering Anda gunakan. Seberapa setuju Anda dengan setiap pernyataan?\n1 = sangat tidak setuju, 7 = sangat setuju.');
+    dim[1].forEach(function (it) {
+      f.addScaleItem().setTitle(it[1]).setBounds(1, 7).setLabels(SKALA7[0], SKALA7[1]).setRequired(true);
+    });
+  });
+
+  // E. Perasaan selama perjalanan (STS −3…+3)
+  STS.forEach(function (dim, i) {
+    var pb = f.addPageBreakItem().setTitle('Bagian E' + (i + 1) + '. Perasaan selama perjalanan: ' + dim[0]);
+    pb.setHelpText('Pikirkan perjalanan dengan bus/BRT yang paling sering Anda lakukan dalam satu bulan terakhir. ' +
+      'Pilih angka yang paling menggambarkan perasaan Anda: −3 berarti sangat condong ke keadaan di sebelah kiri, +3 sangat condong ke keadaan di sebelah kanan, dan 0 netral.');
+    dim[1].forEach(function (it) {
+      f.addGridItem().setTitle(it[1]).setHelpText('−3 = ' + it[2] + '   ·   +3 = ' + it[3])
+        .setRows([it[2] + '  ⟷  ' + it[3]]).setColumns(KOLOM_STS).setRequired(true);
+    });
+  });
+
+  // F. Aksesibilitas yang dirasakan
+  var pa = f.addPageBreakItem().setTitle('Bagian F. Kemudahan menjangkau kegiatan');
+  pa.setHelpText('Seberapa setuju Anda dengan pernyataan berikut? 1 = sangat tidak setuju, 7 = sangat setuju.');
+  PA.forEach(function (it) { f.addScaleItem().setTitle(it[1]).setBounds(1, 7).setLabels(SKALA7[0], SKALA7[1]).setRequired(true); });
+
+  // G. Kualitas hidup
+  var ql = f.addPageBreakItem().setTitle('Bagian G. Kualitas hidup');
+  ql.setHelpText('Seberapa setuju Anda dengan pernyataan berikut? 1 = sangat tidak setuju, 7 = sangat setuju.');
+  QOL.forEach(function (it) { f.addScaleItem().setTitle(it[1]).setBounds(1, 7).setLabels(SKALA7[0], SKALA7[1]).setRequired(true); });
+
+  f.addPageBreakItem().setTitle('Penutup');
+  f.addParagraphTextItem().setTitle('Saran atau masukan untuk layanan bus/BRT di Kota ' + kota + ' (opsional)');
+  return f;
+}
