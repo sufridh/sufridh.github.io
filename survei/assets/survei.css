@@ -141,6 +141,16 @@ textarea.in{min-height:84px;resize:vertical}
 .peta-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .leaflet-container{font:inherit;font-size:13px}
 #peta{position:relative;z-index:0}
+.peta-jalur{padding:10px 14px;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.peta-jalur .cari{position:relative;flex:1;min-width:200px;max-width:380px}
+.peta-jalur .cari .in{min-height:40px;padding:7px 38px 7px 12px;font-size:14.5px}
+.peta-jalur .cari .btn{position:absolute;right:2px;top:2px;min-height:36px;padding:4px 10px;color:var(--mut)}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:650;cursor:pointer;user-select:none}
+.sw input{appearance:none;width:34px;height:20px;border-radius:999px;background:var(--line2);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--ink)}.sw input:checked::after{transform:translateX(14px)}
+.peta-leg b.ln{display:inline-block;width:20px;height:3px;border-radius:2px;background:#8d88a8;opacity:.7;margin-right:6px;vertical-align:3px}
+.peta-leg b.ln.on{height:5px;background:#1d1b33;opacity:1;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #d4c8b2}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:60;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;border-left:5px solid var(--acc);font-size:14.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:opacity .2s,transform .2s;max-width:min(92vw,520px);text-align:center}
