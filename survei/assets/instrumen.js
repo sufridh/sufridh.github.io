@@ -10,7 +10,7 @@ window.INSTRUMEN = (function () {
   const INFO = ['Ada, jelas dan terbaru', 'Ada, kurang jelas/usang', 'Tidak ada'];
   const PI = ['Tidak teramati', 'Sedikit', 'Sering/mengganggu'];
   const KEDATANGAN = { id: 'kedatangan', t: 'Catatan kedatangan armada', j: 'kedatangan', ref: 'R1 · R2 · R3 · R4',
-    h: 'Catat setiap armada yang berhenti selama pengamatan (disarankan minimal 30 menit). Waktu tunggu antarkedatangan (headway) dan lama berhenti (dwell time) dihitung dari catatan ini.' };
+    h: 'Catat setiap armada yang berhenti selama pengamatan (disarankan minimal 30 menit). Dari catatan ini sistem menghitung jarak waktu antarbus (berapa menit sekali bus datang) dan lama bus berhenti di halte.' };
   const PENUMPANG = {
     judul: 'Perilaku penumpang', ket: 'Amati penumpang lain, bukan petugas.',
     butir: [
@@ -117,7 +117,7 @@ window.INSTRUMEN = (function () {
         { judul: 'Integrasi dengan moda lain', butir: [
           { id: 'integrasi', t: 'Moda lain yang terhubung langsung', j: 'cek', o: ['Angkot/feeder', 'Bus antarkota', 'Kereta/LRT/MRT', 'Ojek pangkalan', 'Titik jemput ojek daring', 'Parkir kendaraan pribadi', 'Parkir sepeda'], foto: 1 }
         ] },
-        { judul: 'Aktivitas armada', butir: [KEDATANGAN] },
+        { judul: 'Log waktu', butir: [KEDATANGAN] },
         PENUMPANG
       ]
     },
@@ -200,7 +200,7 @@ window.INSTRUMEN = (function () {
           LINTASAN,
           { id: 'tarif', t: 'Tarif yang dibayar', j: 'angka', unit: 'rupiah' },
           { id: 'cara_bayar', t: 'Cara pembayaran', j: 'cek', o: ['Tunai', 'Kartu uang elektronik', 'QRIS/dompet digital', 'Gratis'] },
-          { id: 'selang_info', t: 'Perkiraan selang kedatangan antararmada', j: 'pilih', o: ['Kurang dari 10 menit', '10–20 menit', '20–40 menit', 'Lebih dari 40 menit', 'Tidak tahu'] }
+          { id: 'selang_info', t: 'Perkiraan jarak waktu antarbus (berapa menit sekali bus datang)', j: 'pilih', o: ['Kurang dari 10 menit', '10–20 menit', '20–40 menit', 'Lebih dari 40 menit', 'Tidak tahu'] }
         ] },
         { judul: 'Keterangan', ket: 'Membantu koordinator memeriksa usulan sebelum dimasukkan ke peta resmi.', butir: [
           { id: 'status_operasi', t: 'Status layanan', j: 'pilih', o: ['Beroperasi rutin', 'Beroperasi tidak tentu', 'Tidak yakin'] },

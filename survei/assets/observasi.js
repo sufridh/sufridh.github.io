@@ -60,15 +60,9 @@ async function api(body) {
 
 /* ---------------------------------------------------------------- data kota */
 let DATA = { sistem: [], trayek: [], halte: [], terminal: [] };
-const dataP = fetch(`data/${kota}.json`).then(r => r.json()).then(d => { DATA = d; isiDaftar(); }).catch(() => {});
-function isiDaftar() {
-  const dl = (id, arr) => { const el = document.getElementById(id); if (el) el.innerHTML = arr.map(v => `<option value="${esc(v)}">`).join(''); };
-  dl('dl-halte', DATA.halte.map(h => h.n));
-  dl('dl-terminal', DATA.terminal);
-  dl('dl-trayek', DATA.trayek.map(t => t.k));
-  const dt = document.getElementById('dl-trayek');
-  if (dt) dt.innerHTML = DATA.trayek.map(t => `<option value="${esc(t.k)}">${esc(t.n)}</option>`).join('');
-}
+/* Versi data: naikkan bila berkas data/*.json diperbarui agar peramban tidak memakai salinan lama. */
+const VDATA = '20261211a';
+const dataP = fetch(`data/${kota}.json?v=${VDATA}`).then(r => r.json()).then(d => { DATA = d; }).catch(() => {});
 
 /* ---------------------------------------------------------------- status jaringan */
 function statusJaringan() {
@@ -178,7 +172,7 @@ function baris(r) {
   const aksi = r.status === 'draf' ? `<button class="btn" data-aksi="lanjut" data-id="${esc(r.id)}">Lanjutkan</button><button class="btn ghost bad" data-aksi="hapus" data-id="${esc(r.id)}">Hapus</button>`
     : (r.status === 'gagal' || r.status === 'antre') ? `<button class="btn" data-aksi="kirim" data-id="${esc(r.id)}">Kirim ulang</button>` : '';
   return `<div class="row"><span class="ic" style="width:36px;height:36px;border-radius:10px;background:var(--pri-soft);display:grid;place-items:center;flex:none">${IC[r.jenis].replace('<svg', '<svg style="width:20px;height:20px;stroke:var(--pri)"')}</span>
-    <div class="grow"><b>${esc(judul)}</b><div class="small mut">${tglJam(r.dibuat)} · ${r.foto.length} foto${r.error && r.status === 'gagal' ? ' · ' + esc(r.error) : ''}</div></div>${tag}<div style="display:flex;gap:6px">${aksi}</div></div>`;
+    <div class="grow"><b>${esc(judul)}</b><div class="small mut">${tglJam(r.dibuat)} · ${r.foto.length} foto${r.error && r.status === 'gagal' ? ' · ' + esc(r.error) : ''}</div></div>${tag}<div class="row-aksi">${aksi}</div></div>`;
 }
 
 /* ---------------------------------------------------------------- peta progres tim */
@@ -200,7 +194,7 @@ function dekode(s) {
   return o;
 }
 function muatJalur() {
-  if (!jalurP) jalurP = fetch(`data/${kota}-jalur.json?v=20261210f`).then(r => r.json()).then(j => {
+  if (!jalurP) jalurP = fetch(`data/${kota}-jalur.json?v=${VDATA}`).then(r => r.json()).then(j => {
     JALUR = (j.t || []).map(t => ({ ...t, ll: t.g.map(dekode) }));
   }).catch(() => { JALUR = []; });
   return jalurP;
@@ -209,7 +203,6 @@ const rel = m => /kereta|krl|mrt|lrt/i.test(m || '');
 function gambarJalur() {
   if (!peta || !lapJalur) return;
   lapJalur.clearLayers();
-  const dl = $('#dl-jalur'); if (dl && !dl.children.length) dl.innerHTML = JALUR.map(t => `<option value="${esc(t.k)}">${esc(t.k)} · ${esc(t.n)}</option>`).join('');
   if (!tampilJalur && !sorotan) return;
   const redup = !!sorotan;
   JALUR.forEach(t => {
@@ -397,9 +390,12 @@ async function muatPeta(tampil) {
     const el = $('#petaInfo'); if (el) el.textContent = navigator.onLine ? 'Peta belum bisa dimuat. Coba Perbarui.' : 'Luring: menampilkan data peta terakhir.';
   }
 }
+// Leaflet 1.9.4 dapat menjadwalkan penggambaran ulang kanvas yang sudah dilepas saat peta dihapus; abaikan penggambaran itu.
+if (window.L && L.Canvas) { const gambarUlang = L.Canvas.prototype._redraw; L.Canvas.prototype._redraw = function () { if (this._ctx) gambarUlang.call(this); else this._redrawRequest = null; }; }
+function hapusPeta(m) { m.stop(); m.remove(); }
 function bangunPeta() {
   tipJalur = null;
-  if (peta) { peta.remove(); peta = null; }
+  if (peta) { hapusPeta(peta); peta = null; }
   const el = $('#peta'); if (!el) return;
   if (!window.L) { el.innerHTML = '<p class="mut" style="padding:20px">Peta tidak dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.</p>'; return; }
   peta = L.map(el, { preferCanvas: true, zoomControl: true });
@@ -414,7 +410,8 @@ function bangunPeta() {
   lapHalte = L.layerGroup().addTo(peta); lapTitik = L.layerGroup().addTo(peta); lapSaya = L.layerGroup().addTo(peta);
   muatJalur().then(() => { gambarJalur(); gambarPeta(); if (sorotan) sorot(sorotan); });
   let zLama = peta.getZoom();
-  peta.on('zoomend', () => { const z = peta.getZoom(); if ((z < 15) !== (zLama < 15)) gambarPeta(); zLama = z; });
+  let tHalte = 0;
+  peta.on('moveend', () => { const z = peta.getZoom(); if (DATA.halte.length > 300) { clearTimeout(tHalte); if ((z < 15) !== (zLama < 15)) gambarPeta(); else if (z >= 15) tHalte = setTimeout(() => gambarHalte(), 120); } zLama = z; });
   const H = DATA.halte.filter(h => h.la != null);
   if (H.length) {
     const q = (a, f) => { const x = a.slice().sort((m, n) => m - n); return x[Math.min(x.length - 1, Math.max(0, Math.round(f * (x.length - 1))))]; };
@@ -432,21 +429,31 @@ function sudahDiamati() {
   TITIK.forEach(t => { if (t.jenis !== 'armada' && t.jenis !== 'peta' && t.lokasi) { const k = t.jenis + '|' + kunciNama(t.lokasi); if (!m.has(k)) m.set(k, []); m.get(k).push(t); } });
   return m;
 }
+/* Halte belum diamati. Di kota padat (lebih dari 300 halte) hanya halte di sekitar layar yang digambar
+   saat peta diperbesar, sehingga peta tetap ringan di ponsel. */
+function gambarHalte(S) {
+  if (!peta || !lapHalte) return;
+  lapHalte.clearLayers();
+  if (filterPeta && filterPeta !== 'halte') return;
+  S = S || sudahDiamati();
+  const padat = DATA.halte.length > 300, rapat = padat && peta.getZoom() < 15;
+  const bb = padat && !rapat ? peta.getBounds().pad(0.25) : null;
+  DATA.halte.forEach(h => {
+    if (h.la == null) return;
+    const diJalur = sorotan && h.r && h.r.includes(sorotan);
+    if (!diJalur && (rapat || (bb && !bb.contains([h.la, h.lo])))) return;
+    if (S.has('halte|' + kunciNama(h.n))) return;
+    L.circleMarker([h.la, h.lo], diJalur ? { radius: 4.5, color: WARNA_SOROT, weight: 2, fillColor: '#fff', fillOpacity: 1 } : { radius: 3, color: WARNA_JALUR, weight: 1.2, opacity: sorotan ? .35 : .8, fillColor: '#fff', fillOpacity: sorotan ? .35 : .9 })
+      .bindTooltip(esc(h.n) + ' · belum diamati' + (h.q === 'C' ? ' · lokasi perkiraan' : '') + (h.r && h.r.length ? '<br><span style="opacity:.7">' + esc(h.r.slice(0, 6).join(', ')) + (h.r.length > 6 ? '…' : '') + '</span>' : '')).addTo(lapHalte);
+  });
+}
 function gambarPeta() {
   if (!peta) return;
-  lapTitik.clearLayers(); lapHalte.clearLayers(); if (lapUsul) lapUsul.clearLayers();
+  lapTitik.clearLayers(); if (lapUsul) lapUsul.clearLayers();
   const kodeAda = new Set(JALUR.map(x => String(x.k).toLowerCase()));
   const S = sudahDiamati();
   const rapat = DATA.halte.length > 300 && peta.getZoom() < 15;
-  if (!filterPeta || filterPeta === 'halte') {
-    DATA.halte.forEach(h => {
-      if (h.la == null || S.has('halte|' + kunciNama(h.n))) return;
-      const diJalur = sorotan && h.r && h.r.includes(sorotan);
-      if (!diJalur && rapat) return;
-      L.circleMarker([h.la, h.lo], diJalur ? { radius: 4.5, color: WARNA_SOROT, weight: 2, fillColor: '#fff', fillOpacity: 1 } : { radius: 3, color: WARNA_JALUR, weight: 1.2, opacity: sorotan ? .35 : .8, fillColor: '#fff', fillOpacity: sorotan ? .35 : .9 })
-        .bindTooltip(esc(h.n) + ' · belum diamati' + (h.q === 'C' ? ' · lokasi perkiraan' : '') + (h.r && h.r.length ? '<br><span style="opacity:.7">' + esc(h.r.slice(0, 6).join(', ')) + (h.r.length > 6 ? '…' : '') + '</span>' : '')).addTo(lapHalte);
-    });
-  }
+  gambarHalte(S);
   const usulJalur = t => t.jalur && (t.jenis === 'peta' || (t.jenis === 'armada' && JALUR.length && !kodeAda.has(String(t.trayek || '').toLowerCase())));
   if (!filterPeta || filterPeta === 'peta') TITIK.forEach(t => {
     const saya = profil && t.kode === profil.kode;
@@ -732,7 +739,7 @@ function renderKedatangan() {
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
       <div><label class="f small">Kode trayek</label><input class="in" data-combo="trayek" data-kdt="${i}" data-f="trayek" value="${esc(r.trayek)}"></div>
       <div><label class="f small">Jam tiba</label><input class="in" type="time" step="1" data-kdt="${i}" data-f="tiba" value="${esc(r.tiba)}"></div>
-      <div><label class="f small">Jam berangkat</label>${r.berangkat ? `<input class="in" type="time" step="1" data-kdt="${i}" data-f="berangkat" value="${esc(r.berangkat)}">` : `<button class="btn pri" type="button" data-aksi="berangkat" data-k="${i}" style="width:100%">Berangkat sekarang</button>`}</div>
+      <div><label class="f small">Jam berangkat</label>${r.berangkat ? `<input class="in" type="time" step="1" data-kdt="${i}" data-f="berangkat" value="${esc(r.berangkat)}">` : `<button class="btn pri" type="button" data-aksi="berangkat" data-k="${i}" style="width:100%;white-space:normal;line-height:1.15">Berangkat sekarang</button>`}</div>
       <div><label class="f small">Penumpang naik</label><input class="in" type="number" inputmode="numeric" min="0" data-kdt="${i}" data-f="naik" value="${esc(r.naik)}"></div>
       <div><label class="f small">Penumpang turun</label><input class="in" type="number" inputmode="numeric" min="0" data-kdt="${i}" data-f="turun" value="${esc(r.turun)}"></div>
       <div><label class="f small">Tertinggal (tidak terangkut)</label><input class="in" type="number" inputmode="numeric" min="0" data-kdt="${i}" data-f="tinggal" value="${esc(r.tinggal ?? '')}"></div>
@@ -744,7 +751,7 @@ function renderKedatangan() {
 function ringkasKedatangan() {
   const L = rec.jawaban.kedatangan || [], el = $('#kdtRingkas'); if (!el) return;
   const s = hitungKedatangan(L);
-  el.textContent = L.length ? `${L.length} kedatangan · rata-rata selang ${s.headway ?? '–'} menit · rata-rata lama berhenti ${s.dwell ?? '–'} detik` : '';
+  el.textContent = L.length ? `${L.length} kedatangan · bus datang rata-rata tiap ${String(s.headway ?? '–').replace('.', ',')} menit · rata-rata berhenti ${String(s.dwell ?? '–').replace('.', ',')} detik` : '';
 }
 function hitungKedatangan(L) {
   const t = L.map(r => detik(r.tiba)).filter(x => x != null).sort((a, b) => a - b);
@@ -852,7 +859,7 @@ function renderLintasan() {
 }
 function petaRekam() {
   const el = $('#ltsPeta');
-  if (rek.peta) { rek.peta.remove(); rek.peta = null; }
+  if (rek.peta) { hapusPeta(rek.peta); rek.peta = null; }
   if (!el || !window.L || el.offsetParent === null) return;
   rek.peta = L.map(el, { zoomControl: true, preferCanvas: true });
   window.dasarPeta(rek.peta);
@@ -1161,7 +1168,7 @@ async function segarRiwayat() { const el = $('#riwayat'); if (!el) return; const
 
 /* ---------------------------------------------------------------- mulai */
 header();
-document.body.insertAdjacentHTML('beforeend', '<datalist id="dl-halte"></datalist><datalist id="dl-terminal"></datalist><datalist id="dl-trayek"></datalist><div class="toast" id="toast" role="status" aria-live="polite"></div>');
+document.body.insertAdjacentHTML('beforeend', '<div class="toast" id="toast" role="status" aria-live="polite"></div>');
 dataP.then(() => { if (!rec && $('#peta')) bangunPeta(); if (rec) { const s = $('.sec[data-i="0"]'); if (s) { s.innerHTML = renderIdentitas(); refreshFoto(); } } });
 main().addEventListener('input', onInput);
 main().addEventListener('change', onInput);

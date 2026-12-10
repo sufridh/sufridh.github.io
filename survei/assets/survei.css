@@ -115,9 +115,11 @@ textarea.in{min-height:84px;resize:vertical}
 
 /* daftar */
 .list{display:flex;flex-direction:column}
-.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
-.row .grow{flex:1}
+.row .grow{flex:1 1 170px;min-width:0}
+.row-aksi{display:flex;gap:6px;margin-left:auto}
+.row-aksi:empty{display:none}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
 .tag.ok{background:var(--ok-soft);color:var(--ok)}
 .tag.wait{background:var(--warn-soft);color:var(--warn)}

@@ -148,7 +148,7 @@ function labelMap(jenis) {
   const m = { ...META_LBL }, I = (window.INSTRUMEN || {})[jenis];
   if (I) I.bagian.forEach(b => b.butir.forEach(x => { m[x.id] = `${x.ref && /^(HLT|BUS)-/.test(x.ref) ? x.ref + ' · ' : ''}${b.judul}: ${x.t}`; if (x.n) m[x.id + '__n'] = `${x.ref ? x.ref + ' · ' : ''}${x.n.t} (${x.n.unit})`; }));
   Object.assign(m, { id_tipe_usulan: 'Jenis usulan', id_operator: 'Operator', lintasan_polyline: 'Lintasan (encoded polyline, presisi 5)', lintasan_titik: 'Jumlah titik GPS lintasan', lintasan_km: 'Panjang lintasan (km)', lintasan_mulai: 'Mulai rekam', lintasan_selesai: 'Selesai rekam', lintasan_durasi_menit: 'Durasi rekam (menit)', lintasan_akurasi_median_m: 'Median akurasi GPS (m)', lintasan_henti: 'Titik henti yang ditandai',
-    kedatangan_jumlah: 'Jumlah kedatangan dicatat', kedatangan_selang_rata_menit: 'Rata-rata selang kedatangan (menit)', kedatangan_berhenti_rata_detik: 'Rata-rata lama berhenti (detik)', kedatangan_rinci: 'Rincian kedatangan', kedatangan_tertinggal_total: 'Jumlah penumpang tertinggal', catatan_umum: 'Catatan umum', foto_lain: 'Foto tambahan' });
+    kedatangan_jumlah: 'Jumlah kedatangan dicatat', kedatangan_selang_rata_menit: 'Rata-rata jarak waktu antarbus (menit)', kedatangan_berhenti_rata_detik: 'Rata-rata lama bus berhenti (detik)', kedatangan_rinci: 'Rincian kedatangan', kedatangan_tertinggal_total: 'Jumlah penumpang tertinggal', catatan_umum: 'Catatan umum', foto_lain: 'Foto tambahan' });
   return m;
 }
 const idFile = u => (String(u).match(/[-\w]{25,}/) || [])[0];
@@ -186,7 +186,11 @@ $('#unduhCsv').onclick = () => {
   unduh(`observasi-ringkas-${stamp()}.csv`, new Blob(['﻿' + [k.join(','), ...L.map(o => k.map(x => q(o[x])).join(','))].join('\n')], { type: 'text/csv;charset=utf-8' }));
 };
 $('#unduhXlsx').onclick = async () => {
-  if (!window.XLSX) { toast('Pustaka Excel gagal dimuat. Muat ulang halaman.'); return; }
+  /* Pustaka Excel (~900 KB) baru dimuat saat tombol ditekan agar halaman admin cepat terbuka. */
+  if (!window.XLSX) {
+    try { await new Promise((ok, gagal) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = ok; sc.onerror = gagal; document.head.appendChild(sc); }); }
+    catch (e) { toast('Pustaka Excel gagal dimuat. Periksa koneksi lalu coba lagi.'); return; }
+  }
   const b = $('#unduhXlsx'); b.disabled = true; b.textContent = 'Menyiapkan…';
   try {
     const j = await get({ action: 'data', kota: F.kota || '', jenis: F.jenis || '' });

@@ -47,3 +47,8 @@ window.dasarPeta = function (peta, opsi) {
   peta.on('baselayerchange', e => { pilihManual = true; aktif = lap.indexOf(e.layer); });
   return kontrol;
 };
+
+/* Simpan halaman, aset, dan data di perangkat agar portal cepat dibuka ulang dan tetap terbuka saat sinyal lemah. */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}

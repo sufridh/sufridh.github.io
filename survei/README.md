@@ -34,4 +34,11 @@ Portal kerja tim survei: observasi lapangan (halte, terminal, armada), usulan da
 - Butir observasi ada di `assets/instrumen.js`. Kolom baru di Sheets bertambah otomatis.
 - Butir halte dan armada mengikuti *Lembar Observasi Bus & Halte* (kode HLT-S/T dan BUS-S/T; jawaban Ya, Tidak, atau TT). Daftar lengkap kolom ada di `docs/kodebuku_observasi.csv`.
 - Setelah mengubah CSS/JS, naikkan versi `?v=` pada tautan aset di keenam halaman HTML agar browser surveyor memuat berkas terbaru.
+- Setelah memperbarui `data/*.json`, naikkan `VDATA` di `assets/observasi.js` dan `?v=` pada tautan `preload` data di halaman kota.
+- `sw.js` menyimpan halaman, aset, dan data di ponsel surveyor agar portal cepat dibuka ulang dan tetap terbuka saat sinyal lemah. Halaman HTML selalu diambil dari jaringan lebih dulu; bila mengubah `sw.js`, naikkan `VER` di dalamnya.
+
+## Kuesioner (Google Form)
+- Keempat formulir kini sama butirnya (118 butir); yang berbeda hanya nama kota, daftar layanan bus, dan daftar kecamatan. Kode setiap butir skala ada di `docs/kodebuku_kuesioner.csv`.
+- Bila satu formulir disunting langsung di Google Forms, jalankan `eksporStrukturForm` di Apps Script untuk membandingkan keempatnya, lalu samakan formulir lain dengan `samakanPalembang`, `samakanSurakarta`, atau `samakanMakassar` berdasarkan rencana `_rencana_samakan_formulir.json` di folder 05 Survey. Penyuntingan dilakukan per butir (ID butir tetap) sehingga kolom jawaban yang sudah ada tidak terputus.
+- `buatForm_` di `apps-script/Code.gs` sudah mengikuti susunan terbaru, untuk membuat formulir kota baru.
 - Bila `apps-script/Code.gs` diubah, terapkan ulang lewat **Terapkan → Kelola deployment → Edit → Versi baru** agar URL tetap sama.
