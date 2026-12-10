@@ -60,7 +60,7 @@ async function api(body) {
 
 /* ---------------------------------------------------------------- data kota */
 let DATA = { sistem: [], trayek: [], halte: [], terminal: [] };
-const dataP = fetch(`data/${kota}.json`).then(r => r.json()).then(d => { DATA = d; (window.requestIdleCallback || (f => setTimeout(f, 300)))(isiDaftar); }).catch(() => {});
+const dataP = fetch(`data/${kota}.json`).then(r => r.json()).then(d => { DATA = d; isiDaftar(); }).catch(() => {});
 function isiDaftar() {
   const dl = (id, arr) => { const el = document.getElementById(id); if (el) el.innerHTML = arr.map(v => `<option value="${esc(v)}">`).join(''); };
   dl('dl-halte', DATA.halte.map(h => h.n));
@@ -184,7 +184,7 @@ function baris(r) {
 /* ---------------------------------------------------------------- peta progres tim */
 let peta = null, lapTitik = null, lapHalte = null, lapSaya = null, lapJalur = null, lapUsul = null, rendUsul = null, filterPeta = '', petaT = null;
 const WARNA_USUL = '#d6336c';
-let rendSorot = null, JALUR = [], jalurP = null, tampilJalur = true, sorotan = '', rendJalur = null;
+let JALUR = [], jalurP = null, tampilJalur = true, sorotan = '', rendJalur = null;
 const WARNA_JALUR = '#8d88a8', WARNA_SOROT = '#1d1b33';
 function dekode(s) {
   let i = 0, la = 0, lo = 0; const o = [];
@@ -205,7 +205,6 @@ function muatJalur() {
   }).catch(() => { JALUR = []; });
   return jalurP;
 }
-muatJalur();
 const rel = m => /kereta|krl|mrt|lrt/i.test(m || '');
 function gambarJalur() {
   if (!peta || !lapJalur) return;
@@ -213,18 +212,15 @@ function gambarJalur() {
   const dl = $('#dl-jalur'); if (dl && !dl.children.length) dl.innerHTML = JALUR.map(t => `<option value="${esc(t.k)}">${esc(t.k)} · ${esc(t.n)}</option>`).join('');
   if (!tampilJalur && !sorotan) return;
   const redup = !!sorotan;
-  /* Satu jalur gabungan per gaya (bukan satu per trayek): jauh lebih ringan digambar ulang saat zoom/geser */
-  const biasa = [], kereta = [];
   JALUR.forEach(t => {
     if (t.k === sorotan || !tampilJalur) return;
-    (rel(t.m) ? kereta : biasa).push(...t.ll);
+    L.polyline(t.ll, { renderer: rendJalur, color: WARNA_JALUR, weight: rel(t.m) ? 2 : 2.5, opacity: redup ? .22 : .5, dashArray: rel(t.m) ? '6 5' : null, lineCap: 'round', interactive: false })
+      .addTo(lapJalur);
   });
-  if (biasa.length) L.polyline(biasa, { renderer: rendJalur, smoothFactor: 2, color: WARNA_JALUR, weight: 2.5, opacity: redup ? .22 : .5, lineCap: 'round', interactive: false }).addTo(lapJalur);
-  if (kereta.length) L.polyline(kereta, { renderer: rendJalur, smoothFactor: 2, color: WARNA_JALUR, weight: 2, opacity: redup ? .22 : .5, dashArray: '6 5', lineCap: 'round', interactive: false }).addTo(lapJalur);
   const t = JALUR.find(x => x.k === sorotan);
   if (t) {
-    L.polyline(t.ll, { renderer: rendSorot, color: '#fff', weight: 9, opacity: .9, lineCap: 'round', interactive: false }).addTo(lapJalur);
-    L.polyline(t.ll, { renderer: rendSorot, color: WARNA_SOROT, weight: 5, opacity: .9, dashArray: rel(t.m) ? '10 6' : null, lineCap: 'round', interactive: false }).addTo(lapJalur);
+    L.polyline(t.ll, { renderer: rendJalur, color: '#fff', weight: 9, opacity: .9, lineCap: 'round', interactive: false }).addTo(lapJalur);
+    L.polyline(t.ll, { renderer: rendJalur, color: WARNA_SOROT, weight: 5, opacity: .9, dashArray: rel(t.m) ? '10 6' : null, lineCap: 'round', interactive: false }).addTo(lapJalur);
   }
 }
 let viewSebelum = null;
@@ -289,22 +285,13 @@ function pasangCariJalur() {
     } else if (e.key === 'Escape') { tutupDaftarJalur(); }
   });
   /* pointerdown + preventDefault agar kolom tidak kehilangan fokus sebelum pilihan terbaca (penting di layar sentuh) */
-  /* Mouse: pilih saat pointerdown. Sentuh: pilih saat ketukan selesai (click), supaya menggulir daftar tidak memilih/menutupnya. */
-  let sentuhDaftar = false;
-  el.addEventListener('pointerdown', e => {
-    const o = e.target.closest('.cb-opt');
-    if (e.pointerType === 'mouse') { e.preventDefault(); if (o) pilihJalur(cbItems[+o.dataset.i].k); }
-    else sentuhDaftar = true;
-  });
-  const lepasSentuh = () => setTimeout(() => { sentuhDaftar = false; }, 400);
-  el.addEventListener('pointerup', lepasSentuh); el.addEventListener('pointercancel', lepasSentuh);
-  el.addEventListener('click', e => { const o = e.target.closest('.cb-opt'); if (o && cbItems[+o.dataset.i]) pilihJalur(cbItems[+o.dataset.i].k); });
-  ci.addEventListener('blur', () => setTimeout(() => { if (!sentuhDaftar) tutupDaftarJalur(); }, 120));
+  el.addEventListener('pointerdown', e => { const o = e.target.closest('.cb-opt'); e.preventDefault(); if (o) pilihJalur(cbItems[+o.dataset.i].k); });
+  ci.addEventListener('blur', () => setTimeout(tutupDaftarJalur, 120));
   if (!window._escSorot) { window._escSorot = 1; document.addEventListener('keydown', e => { if (e.key === 'Escape' && sorotan && document.activeElement !== $('#jalurCari')) sorot(''); }); }
 }
 
 /* ---------- Ketuk/hover trayek di peta: toleransi lebar + pilihan bila tumpang tindih ---------- */
-let hoverTip = null, lapHover = null, hoverK = '', hoverT = 0, popBaru = 0;
+let lapHover = null, hoverK = '', hoverT = 0, popBaru = 0;
 function bboxJalur(t) {
   if (t.bb) return t.bb;
   let a = 90, b = 180, c = -90, d = -180;
@@ -330,9 +317,10 @@ function cariJalur(ll, px) {
   }
   return out.sort((x, y) => x.d - y.d);
 }
+let tipJalur = null;
 function hapusHover() {
   hoverK = ''; if (lapHover) lapHover.clearLayers();
-  if (peta) { if (hoverTip) { try { hoverTip.close(); } catch (e) {} hoverTip = null; } peta.getContainer().style.cursor = ''; }
+  if (peta) { if (tipJalur) tipJalur.close(); peta.getContainer().style.cursor = ''; } /* Map.closeTooltip() wajib diberi argumen; tanpa itu melempar galat dan menggagalkan zoom/geser */
 }
 function pasangKlikJalur() {
   lapHover = L.layerGroup().addTo(peta); hoverK = ''; popBaru = 0; viewSebelum = null;
@@ -353,6 +341,11 @@ function pasangKlikJalur() {
     const box = document.createElement('div'); box.className = 'jl-pil';
     box.innerHTML = `<div class="jl-jdl">${h.length} trayek di sini, pilih satu</div>` + h.slice(0, 8).map((x, i) => `<button type="button" class="jl-btn${x.t.k === sorotan ? ' on' : ''}" data-k="${i}"><b>${esc(x.t.k)}</b><span>${esc(x.t.n)}${x.t.k === sorotan ? ' · disorot' : ''}</span></button>`).join('') + (sorotan ? '<button type="button" class="jl-btn" data-lepas="1"><b>✕</b><span>Batalkan sorotan</span></button>' : '') + (h.length > 8 ? `<div class="jl-jdl">+${h.length - 8} lainnya. Perbesar peta.</div>` : '');
     box.addEventListener('click', ev => { const b = ev.target.closest('.jl-btn'); if (!b) return; if (b.dataset.lepas) sorot(''); else sorot(h[+b.dataset.k].t.k); });
+    /* Daftar bisa lebih tinggi dari peta: batasi tinggi, aktifkan gulir, dan cegah peta merebut gulir/geser */
+    box.style.maxHeight = Math.max(140, peta.getSize().y - 90) + 'px';
+    box.style.overflowY = 'auto'; box.style.overscrollBehavior = 'contain'; box.style.touchAction = 'pan-y'; box.style.webkitOverflowScrolling = 'touch';
+    L.DomEvent.disableScrollPropagation(box);
+    ['pointerdown', 'touchstart', 'touchmove', 'mousedown', 'dblclick'].forEach(t => box.addEventListener(t, ev => ev.stopPropagation(), { passive: true }));
     L.popup({ className: 'jl-popup', maxWidth: 280, autoPanPadding: [20, 20] }).setLatLng(e.latlng).setContent(box).openOn(peta);
   });
   if (L.Browser.mobile) return;
@@ -366,10 +359,10 @@ function pasangKlikJalur() {
     const info = `<b>${esc(t.k)}</b> · ${esc(t.n)}${h.length > 1 ? ` <span class="mut">(+${h.length - 1} lainnya)</span>` : ''}`;
     if (hoverK !== t.k) {
       hoverK = t.k; lapHover.clearLayers();
-      if (t.k !== sorotan) L.polyline(t.ll, { renderer: rendSorot, color: WARNA_SOROT, weight: 4.5, opacity: .75, lineCap: 'round', interactive: false }).addTo(lapHover);
+      if (t.k !== sorotan) L.polyline(t.ll, { renderer: rendJalur, color: WARNA_SOROT, weight: 4.5, opacity: .75, lineCap: 'round', interactive: false }).addTo(lapHover);
     }
-    if (!hoverTip) hoverTip = L.tooltip({ direction: 'top', offset: [0, -8], className: 'jl-tip', opacity: .97 });
-    hoverTip.setContent(info).setLatLng(e.latlng); if (!peta.hasLayer(hoverTip)) peta.openTooltip(hoverTip);
+    if (!tipJalur) tipJalur = L.tooltip({ direction: 'top', offset: [0, -8], className: 'jl-tip', opacity: .97 });
+    tipJalur.setContent(info).setLatLng(e.latlng); peta.openTooltip(tipJalur);
   });
   peta.on('mouseout', hapusHover);
   peta.on('zoomstart movestart', hapusHover);
@@ -382,16 +375,16 @@ async function muatPeta(tampil) {
     const r = await fetch(`${CFG.api}?action=peta&kota=${kota}&kode=${encodeURIComponent(profil.akses)}`);
     const j = await r.json();
     if (!j.ok) throw new Error(j.error);
-    const baru = JSON.stringify(j.titik || []), sama = baru === JSON.stringify(TITIK);
     TITIK = j.titik || [];
     try { localStorage.setItem('srtw-peta-' + kota, JSON.stringify(TITIK)); localStorage.setItem('srtw-peta-t-' + kota, j.waktu); } catch (e) {}
-    if (!sama || tampil) gambarPeta();
+    gambarPeta();
     if (tampil) toast('Peta diperbarui.');
   } catch (x) {
     const el = $('#petaInfo'); if (el) el.textContent = navigator.onLine ? 'Peta belum bisa dimuat. Coba Perbarui.' : 'Luring: menampilkan data peta terakhir.';
   }
 }
 function bangunPeta() {
+  tipJalur = null;
   if (peta) { peta.remove(); peta = null; }
   const el = $('#peta'); if (!el) return;
   if (!window.L) { el.innerHTML = '<p class="mut" style="padding:20px">Peta tidak dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.</p>'; return; }
@@ -399,8 +392,6 @@ function bangunPeta() {
   window.dasarPeta(peta);
   peta.createPane('jalur').style.zIndex = 350;
   rendJalur = L.canvas({ pane: 'jalur', tolerance: 6 });
-  peta.createPane('sorot').style.zIndex = 390; /* di atas trayek lain dan usulan */
-  rendSorot = L.canvas({ pane: 'sorot', tolerance: 6 });
   lapJalur = L.layerGroup().addTo(peta);
   peta.createPane('usulan').style.zIndex = 380;
   rendUsul = L.canvas({ pane: 'usulan', tolerance: 6 });
@@ -409,8 +400,7 @@ function bangunPeta() {
   lapHalte = L.layerGroup().addTo(peta); lapTitik = L.layerGroup().addTo(peta); lapSaya = L.layerGroup().addTo(peta);
   muatJalur().then(() => { gambarJalur(); gambarPeta(); if (sorotan) sorot(sorotan); });
   let zLama = peta.getZoom();
-  let hT = 0;
-  peta.on('moveend', () => { clearTimeout(hT); hT = setTimeout(() => { if (peta && peta.getZoom() >= 15) gambarHalte(); else if (peta && zLama >= 15) gambarPeta(); zLama = peta ? peta.getZoom() : zLama; }, 120); });
+  peta.on('zoomend', () => { const z = peta.getZoom(); if ((z < 15) !== (zLama < 15)) gambarPeta(); zLama = z; });
   const H = DATA.halte.filter(h => h.la != null);
   if (H.length) {
     const q = (a, f) => { const x = a.slice().sort((m, n) => m - n); return x[Math.min(x.length - 1, Math.max(0, Math.round(f * (x.length - 1))))]; };
@@ -428,31 +418,21 @@ function sudahDiamati() {
   TITIK.forEach(t => { if (t.jenis !== 'armada' && t.jenis !== 'peta' && t.lokasi) { const k = t.jenis + '|' + kunciNama(t.lokasi); if (!m.has(k)) m.set(k, []); m.get(k).push(t); } });
   return m;
 }
-function gambarHalte(S) {
-  lapHalte.clearLayers();
-  S = S || sudahDiamati();
-  const zoomRapat = DATA.halte.length > 300 && peta.getZoom() < 15;
-  if (filterPeta && filterPeta !== 'halte') return zoomRapat;
-  /* Hanya halte yang terlihat di layar (plus margin) yang dibuat; ribuan penanda sekaligus yang membuat peta berat */
-  const bd = peta.getBounds().pad(.25);
-  let n = 0;
-  for (const h of DATA.halte) {
-    if (h.la == null || !bd.contains([h.la, h.lo]) && !(sorotan && h.r && h.r.includes(sorotan))) continue;
-    if (S.has('halte|' + kunciNama(h.n))) continue;
-    const diJalur = sorotan && h.r && h.r.includes(sorotan);
-    if (!diJalur && zoomRapat) continue;
-    if (++n > 1500) break;
-    L.circleMarker([h.la, h.lo], diJalur ? { radius: 4.5, color: WARNA_SOROT, weight: 2, fillColor: '#fff', fillOpacity: 1 } : { radius: 3, color: WARNA_JALUR, weight: 1.2, opacity: sorotan ? .35 : .8, fillColor: '#fff', fillOpacity: sorotan ? .35 : .9 })
-      .bindTooltip(esc(h.n) + ' · belum diamati' + (h.q === 'C' ? ' · lokasi perkiraan' : '') + (h.r && h.r.length ? '<br><span style="opacity:.7">' + esc(h.r.slice(0, 6).join(', ')) + (h.r.length > 6 ? '…' : '') + '</span>' : '')).addTo(lapHalte);
-  }
-  return zoomRapat;
-}
 function gambarPeta() {
   if (!peta) return;
-  lapTitik.clearLayers(); if (lapUsul) lapUsul.clearLayers();
+  lapTitik.clearLayers(); lapHalte.clearLayers(); if (lapUsul) lapUsul.clearLayers();
   const kodeAda = new Set(JALUR.map(x => String(x.k).toLowerCase()));
   const S = sudahDiamati();
-  const rapat = gambarHalte(S);
+  const rapat = DATA.halte.length > 300 && peta.getZoom() < 15;
+  if (!filterPeta || filterPeta === 'halte') {
+    DATA.halte.forEach(h => {
+      if (h.la == null || S.has('halte|' + kunciNama(h.n))) return;
+      const diJalur = sorotan && h.r && h.r.includes(sorotan);
+      if (!diJalur && rapat) return;
+      L.circleMarker([h.la, h.lo], diJalur ? { radius: 4.5, color: WARNA_SOROT, weight: 2, fillColor: '#fff', fillOpacity: 1 } : { radius: 3, color: WARNA_JALUR, weight: 1.2, opacity: sorotan ? .35 : .8, fillColor: '#fff', fillOpacity: sorotan ? .35 : .9 })
+        .bindTooltip(esc(h.n) + ' · belum diamati' + (h.q === 'C' ? ' · lokasi perkiraan' : '') + (h.r && h.r.length ? '<br><span style="opacity:.7">' + esc(h.r.slice(0, 6).join(', ')) + (h.r.length > 6 ? '…' : '') + '</span>' : '')).addTo(lapHalte);
+    });
+  }
   const usulJalur = t => t.jalur && (t.jenis === 'peta' || (t.jenis === 'armada' && JALUR.length && !kodeAda.has(String(t.trayek || '').toLowerCase())));
   if (!filterPeta || filterPeta === 'peta') TITIK.forEach(t => {
     const saya = profil && t.kode === profil.kode;

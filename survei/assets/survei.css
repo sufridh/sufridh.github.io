@@ -213,6 +213,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .cb-kosong{padding:12px;color:var(--mut);font-size:13px}
 /* Popup pilihan trayek tumpang tindih + tooltip hover */
 .jl-popup .leaflet-popup-content{margin:10px 12px;min-width:200px}
+.jl-pil{padding-right:2px}
 .jl-jdl{font-size:12px;color:var(--mut);margin:0 0 6px}
 .jl-btn{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:1px solid #d9d3c4;background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 6px;min-height:44px;font:inherit;font-size:14px;cursor:pointer}
 .jl-btn:hover,.jl-btn:active{background:#f3efe6}
