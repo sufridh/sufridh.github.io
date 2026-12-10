@@ -289,13 +289,22 @@ function pasangCariJalur() {
     } else if (e.key === 'Escape') { tutupDaftarJalur(); }
   });
   /* pointerdown + preventDefault agar kolom tidak kehilangan fokus sebelum pilihan terbaca (penting di layar sentuh) */
-  el.addEventListener('pointerdown', e => { const o = e.target.closest('.cb-opt'); e.preventDefault(); if (o) pilihJalur(cbItems[+o.dataset.i].k); });
-  ci.addEventListener('blur', () => setTimeout(tutupDaftarJalur, 120));
+  /* Mouse: pilih saat pointerdown. Sentuh: pilih saat ketukan selesai (click), supaya menggulir daftar tidak memilih/menutupnya. */
+  let sentuhDaftar = false;
+  el.addEventListener('pointerdown', e => {
+    const o = e.target.closest('.cb-opt');
+    if (e.pointerType === 'mouse') { e.preventDefault(); if (o) pilihJalur(cbItems[+o.dataset.i].k); }
+    else sentuhDaftar = true;
+  });
+  const lepasSentuh = () => setTimeout(() => { sentuhDaftar = false; }, 400);
+  el.addEventListener('pointerup', lepasSentuh); el.addEventListener('pointercancel', lepasSentuh);
+  el.addEventListener('click', e => { const o = e.target.closest('.cb-opt'); if (o && cbItems[+o.dataset.i]) pilihJalur(cbItems[+o.dataset.i].k); });
+  ci.addEventListener('blur', () => setTimeout(() => { if (!sentuhDaftar) tutupDaftarJalur(); }, 120));
   if (!window._escSorot) { window._escSorot = 1; document.addEventListener('keydown', e => { if (e.key === 'Escape' && sorotan && document.activeElement !== $('#jalurCari')) sorot(''); }); }
 }
 
 /* ---------- Ketuk/hover trayek di peta: toleransi lebar + pilihan bila tumpang tindih ---------- */
-let lapHover = null, hoverK = '', hoverT = 0, popBaru = 0;
+let hoverTip = null, lapHover = null, hoverK = '', hoverT = 0, popBaru = 0;
 function bboxJalur(t) {
   if (t.bb) return t.bb;
   let a = 90, b = 180, c = -90, d = -180;
@@ -323,7 +332,7 @@ function cariJalur(ll, px) {
 }
 function hapusHover() {
   hoverK = ''; if (lapHover) lapHover.clearLayers();
-  if (peta) { peta.closeTooltip(); peta.getContainer().style.cursor = ''; }
+  if (peta) { if (hoverTip) { try { hoverTip.close(); } catch (e) {} hoverTip = null; } peta.getContainer().style.cursor = ''; }
 }
 function pasangKlikJalur() {
   lapHover = L.layerGroup().addTo(peta); hoverK = ''; popBaru = 0; viewSebelum = null;
@@ -359,7 +368,8 @@ function pasangKlikJalur() {
       hoverK = t.k; lapHover.clearLayers();
       if (t.k !== sorotan) L.polyline(t.ll, { renderer: rendSorot, color: WARNA_SOROT, weight: 4.5, opacity: .75, lineCap: 'round', interactive: false }).addTo(lapHover);
     }
-    peta.openTooltip(info, e.latlng, { direction: 'top', offset: [0, -8], className: 'jl-tip', opacity: .97 });
+    if (!hoverTip) hoverTip = L.tooltip({ direction: 'top', offset: [0, -8], className: 'jl-tip', opacity: .97 });
+    hoverTip.setContent(info).setLatLng(e.latlng); if (!peta.hasLayer(hoverTip)) peta.openTooltip(hoverTip);
   });
   peta.on('mouseout', hapusHover);
   peta.on('zoomstart movestart', hapusHover);
