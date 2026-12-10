@@ -146,9 +146,9 @@ const META_LBL = { diterima: 'Diterima server', id: 'ID observasi', kota: 'Kota'
   id_periode: 'Periode', id_cuaca: 'Cuaca', lat: 'Lintang', lon: 'Bujur', akurasi_m: 'Akurasi GPS (m)', id_ref_lat: 'Lintang halte (data trayek)', id_ref_lon: 'Bujur halte (data trayek)', foto_umum: 'Foto tampak umum', jumlah_foto: 'Jumlah foto', folder_foto: 'Folder foto', perangkat: 'Perangkat' };
 function labelMap(jenis) {
   const m = { ...META_LBL }, I = (window.INSTRUMEN || {})[jenis];
-  if (I) I.bagian.forEach(b => b.butir.forEach(x => { m[x.id] = `${b.judul}: ${x.t}`; }));
+  if (I) I.bagian.forEach(b => b.butir.forEach(x => { m[x.id] = `${x.ref && /^(HLT|BUS)-/.test(x.ref) ? x.ref + ' · ' : ''}${b.judul}: ${x.t}`; if (x.n) m[x.id + '__n'] = `${x.ref ? x.ref + ' · ' : ''}${x.n.t} (${x.n.unit})`; }));
   Object.assign(m, { id_tipe_usulan: 'Jenis usulan', id_operator: 'Operator', lintasan_polyline: 'Lintasan (encoded polyline, presisi 5)', lintasan_titik: 'Jumlah titik GPS lintasan', lintasan_km: 'Panjang lintasan (km)', lintasan_mulai: 'Mulai rekam', lintasan_selesai: 'Selesai rekam', lintasan_durasi_menit: 'Durasi rekam (menit)', lintasan_akurasi_median_m: 'Median akurasi GPS (m)', lintasan_henti: 'Titik henti yang ditandai',
-    kedatangan_jumlah: 'Jumlah kedatangan dicatat', kedatangan_selang_rata_menit: 'Rata-rata selang kedatangan (menit)', kedatangan_berhenti_rata_detik: 'Rata-rata lama berhenti (detik)', kedatangan_rinci: 'Rincian kedatangan', catatan_umum: 'Catatan umum', foto_lain: 'Foto tambahan' });
+    kedatangan_jumlah: 'Jumlah kedatangan dicatat', kedatangan_selang_rata_menit: 'Rata-rata selang kedatangan (menit)', kedatangan_berhenti_rata_detik: 'Rata-rata lama berhenti (detik)', kedatangan_rinci: 'Rincian kedatangan', kedatangan_tertinggal_total: 'Jumlah penumpang tertinggal', catatan_umum: 'Catatan umum', foto_lain: 'Foto tambahan' });
   return m;
 }
 const idFile = u => (String(u).match(/[-\w]{25,}/) || [])[0];
@@ -167,7 +167,7 @@ async function detail(i) {
       const v = r[k];
       if (k.endsWith('__foto')) return `<dt>${esc(nm(k))}</dt><dd><div class="thumbs">${String(v).split('\n').map(u => idFile(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener"><img loading="lazy" src="https://drive.google.com/thumbnail?id=${esc(idFile(u))}&sz=w300" alt="Foto"></a>` : '').join('')}</div></dd>`;
       if (k === 'folder_foto') return `<dt>Folder foto</dt><dd><a href="${esc(v)}" target="_blank" rel="noopener">Buka di Drive</a></dd>`;
-      if (k === 'kedatangan_rinci') { let a = []; try { a = JSON.parse(v); } catch (x) {} return `<dt>Rincian kedatangan</dt><dd>${a.map(x => `${esc(x.trayek || '?')} · tiba ${esc(x.tiba)} · berangkat ${esc(x.berangkat || '–')} · naik ${esc(x.naik)} / turun ${esc(x.turun)}`).join('<br>')}</dd>`; }
+      if (k === 'kedatangan_rinci') { let a = []; try { a = JSON.parse(v); } catch (x) {} return `<dt>Rincian kedatangan</dt><dd>${a.map(x => `${esc(x.trayek || '?')} · tiba ${esc(x.tiba)} · berangkat ${esc(x.berangkat || '–')} · naik ${esc(x.naik)} / turun ${esc(x.turun)}${x.tinggal !== undefined && x.tinggal !== '' ? ' · tertinggal ' + esc(x.tinggal) : ''}`).join('<br>')}</dd>`; }
       if (['kotaSlug', 'jenisSlug', 'id_gpsWaktu'].includes(k)) return '';
       if (k === 'lintasan_polyline') return `<dt>${esc(nm(k))}</dt><dd><span class="small mut">${String(v).length.toLocaleString('id-ID')} karakter · tampil di peta dasbor dan ikut dalam unduhan GeoJSON</span></dd>`;
       if (k === 'lintasan_henti') { let a = []; try { a = JSON.parse(v); } catch (x) {} return `<dt>${esc(nm(k))}</dt><dd>${a.map(x => `${x.urut}. ${esc(x.nama || 'tanpa nama')} · ${esc(x.jam)} · ${(+x.lat).toFixed(5)}, ${(+x.lon).toFixed(5)}`).join('<br>')}</dd>`; }

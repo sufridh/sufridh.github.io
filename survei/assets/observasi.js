@@ -200,7 +200,7 @@ function dekode(s) {
   return o;
 }
 function muatJalur() {
-  if (!jalurP) jalurP = fetch(`data/${kota}-jalur.json?v=20261210e`).then(r => r.json()).then(j => {
+  if (!jalurP) jalurP = fetch(`data/${kota}-jalur.json?v=20261210f`).then(r => r.json()).then(j => {
     JALUR = (j.t || []).map(t => ({ ...t, ll: t.g.map(dekode) }));
   }).catch(() => { JALUR = []; });
   return jalurP;
@@ -359,7 +359,8 @@ function simpanNanti() { clearTimeout(simpanT); simpanT = setTimeout(() => rec &
 
 const TIPE_USULAN = [['trayek', 'Trayek baru'], ['halte', 'Halte atau titik henti baru'], ['terminal', 'Terminal atau sub-terminal baru']];
 const tipeSlug = r => (TIPE_USULAN.find(t => t[1] === ((r && r.meta.tipe_usulan) || '')) || [''])[0];
-function bagianRec() { return INS[rec.jenis].bagian.map((b, i) => ({ ...b, id: 'b' + i })).filter(b => !b.khusus || b.khusus === tipeSlug(rec)); }
+const jenisHalte = r => /^Tempat perhentian/.test((r && r.meta.jenis_lokasi) || '') ? 'tpb' : 'halte';
+function bagianRec() { return INS[rec.jenis].bagian.map((b, i) => ({ ...b, id: 'b' + i })).filter(b => (!b.khusus || b.khusus === tipeSlug(rec)) && (!b.lokasi || b.lokasi === jenisHalte(rec))); }
 function daftarBagian() { return [{ judul: 'Identitas', id: '_id' }, ...bagianRec(), { judul: 'Periksa dan kirim', id: '_akhir' }]; }
 
 function bukaForm(r, ke = 0) {
@@ -488,6 +489,7 @@ function renderButir(b) {
     <div class="item-h"><b>${esc(b.t)}</b>${b.ref ? `<span class="ref">${esc(b.ref)}</span>` : ''}</div>
     ${b.h ? `<p class="small mut" style="margin-top:-4px">${esc(b.h)}</p>` : ''}
     ${input}
+    ${b.n ? `<div class="num" style="margin-top:10px"><span class="unit" style="min-width:fit-content">${esc(b.n.t)}</span><input class="in" type="number" inputmode="decimal" min="0" data-id="${b.id}__n" value="${esc(rec.jawaban[b.id + '__n'] ?? '')}" style="max-width:110px"><span class="unit">${esc(b.n.unit || '')}</span></div>` : ''}
     <div class="tools">${b.foto ? fotoTools(b.id, b.foto === 2) : ''}<button class="btn" type="button" data-catat="${b.id}">${IC.note}Catatan</button></div>
     <div class="photos" data-ph="${b.id}"></div>
     <div class="fld ${cat || wajibCat ? '' : 'hide'}" data-cat="${b.id}" style="margin:10px 0 0"><textarea class="in" data-id="${b.id}__catatan" placeholder="${wajibCat ? 'Wajib diisi: jelaskan apa yang teramati' : 'Tulis keterangan tambahan'}">${esc(cat || '')}</textarea></div>
@@ -513,6 +515,7 @@ function onInput(e) {
     if (t.type === 'checkbox') rec.meta[k] = $$(`input[name="${CSS.escape(t.name)}"]:checked`).map(x => x.value).join('; ');
     else rec.meta[k] = t.value;
     if (k === 'tipe_usulan') { simpan(rec).then(() => bukaForm(rec)); return; }
+    if (k === 'jenis_lokasi' && rec.jenis === 'halte' && INS.halte.bagian.some(b => b.lokasi)) { const y = scrollY; simpan(rec).then(() => { bukaForm(rec); scrollTo(0, y); }); return; }
     simpanNanti(); return;
   }
   if (t.dataset.henti != null) { const h = (rec.jawaban.lintasan || {}).henti?.[+t.dataset.henti]; if (h) { h.nama = t.value; simpanNanti(); if (e.type === 'change') gambarRekam(); } return; }
@@ -556,7 +559,7 @@ function onClick(e) {
     else { a.dataset.yakin = '1'; a.textContent = 'Yakin hapus rekaman?'; setTimeout(() => { if (a.isConnected) { delete a.dataset.yakin; a.textContent = 'Hapus rekaman'; } }, 3500); }
     return;
   }
-  if (a && a.dataset.aksi === 'tiba') { (rec.jawaban.kedatangan ||= []).push({ trayek: '', tiba: jamSekarang(), berangkat: '', naik: '', turun: '', tepat: '', tertib: '' }); simpanNanti(); renderKedatangan(); return; }
+  if (a && a.dataset.aksi === 'tiba') { (rec.jawaban.kedatangan ||= []).push({ trayek: '', tiba: jamSekarang(), berangkat: '', naik: '', turun: '', tinggal: '', tepat: '', tertib: '' }); simpanNanti(); renderKedatangan(); return; }
   if (a && a.dataset.aksi === 'berangkat') { const r = rec.jawaban.kedatangan[+a.dataset.k]; r.berangkat = jamSekarang(); simpanNanti(); renderKedatangan(); return; }
   if (a && a.dataset.aksi === 'hapusKdt') { rec.jawaban.kedatangan.splice(+a.dataset.k, 1); simpanNanti(); renderKedatangan(); return; }
   const d = e.target.closest('[data-hapusfoto]');
@@ -574,6 +577,7 @@ function renderKedatangan() {
       <div><label class="f small">Jam berangkat</label>${r.berangkat ? `<input class="in" type="time" step="1" data-kdt="${i}" data-f="berangkat" value="${esc(r.berangkat)}">` : `<button class="btn pri" type="button" data-aksi="berangkat" data-k="${i}" style="width:100%">Berangkat sekarang</button>`}</div>
       <div><label class="f small">Penumpang naik</label><input class="in" type="number" inputmode="numeric" min="0" data-kdt="${i}" data-f="naik" value="${esc(r.naik)}"></div>
       <div><label class="f small">Penumpang turun</label><input class="in" type="number" inputmode="numeric" min="0" data-kdt="${i}" data-f="turun" value="${esc(r.turun)}"></div>
+      <div><label class="f small">Tertinggal (tidak terangkut)</label><input class="in" type="number" inputmode="numeric" min="0" data-kdt="${i}" data-f="tinggal" value="${esc(r.tinggal ?? '')}"></div>
     </div>
     <div class="grid g2" style="margin-top:10px;gap:10px"><div><label class="f small">Berhenti tepat di area halte?</label>${optHTML(`k:${i}:tepat`, ['Ya', 'Tidak'], r.tepat)}</div><div><label class="f small">Naik-turun tertib?</label>${optHTML(`k:${i}:tertib`, ['Ya', 'Tidak'], r.tertib)}</div></div>
   </div>`).join('') : '<p class="small mut">Belum ada kedatangan yang dicatat.</p>';
@@ -906,6 +910,7 @@ async function kirimAntrean(tampil, fokusId) {
           const s = hitungKedatangan(v || []);
           jaw.kedatangan_jumlah = (v || []).length; jaw.kedatangan_selang_rata_menit = s.headway ?? ''; jaw.kedatangan_berhenti_rata_detik = s.dwell ?? '';
           jaw.kedatangan_rinci = JSON.stringify(v || []);
+          jaw.kedatangan_tertinggal_total = (v || []).reduce((p, x) => p + (+x.tinggal || 0), 0);
         } else if (k === 'lintasan') Object.assign(jaw, ringkasLintasan(v));
         else jaw[k] = Array.isArray(v) ? v.join('; ') : v;
       });

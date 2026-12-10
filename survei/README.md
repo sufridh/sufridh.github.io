@@ -32,5 +32,6 @@ Portal kerja tim survei: observasi lapangan (halte, terminal, armada), usulan da
 
 ## Mengubah instrumen
 - Butir observasi ada di `assets/instrumen.js`. Kolom baru di Sheets bertambah otomatis.
+- Butir halte dan armada mengikuti *Lembar Observasi Bus & Halte* (kode HLT-S/T dan BUS-S/T; jawaban Ya, Tidak, atau TT). Daftar lengkap kolom ada di `docs/kodebuku_observasi.csv`.
 - Setelah mengubah CSS/JS, naikkan versi `?v=` pada tautan aset di keenam halaman HTML agar browser surveyor memuat berkas terbaru.
 - Bila `apps-script/Code.gs` diubah, terapkan ulang lewat **Terapkan → Kelola deployment → Edit → Versi baru** agar URL tetap sama.

@@ -1,6 +1,11 @@
 /* Instrumen observasi lapangan: halte, terminal, armada, dan usulan data peta.
+   Halte dan armada mengikuti Lembar Observasi Bus & Halte (kode HLT-/BUS-, S = standar SNI, T = tambahan SERVPERF & passenger interaction); jawaban Ya, Tidak, atau TT (tidak teramati).
    Setiap butir: id, t (judul), h (petunjuk), j (jenis isian), o (pilihan), foto (0 tidak, 1 opsional, 2 wajib), ref (kode indikator). */
 window.INSTRUMEN = (function () {
+  const LINTASAN = { id: 'lintasan', t: 'Rekam lintasan perjalanan', j: 'lintasan', ref: 'Peta trayek',
+            h: 'Tekan Mulai rekam saat armada berangkat dari halte naik dan Selesai saat Anda turun. Tandai setiap titik armada berhenti menaikkan atau menurunkan penumpang.' };
+  const YT = ['Ya', 'Tidak', 'TT'];
+  const JENIS_HALTE = ['Halte BRT (platform tinggi/tertutup)', 'Halte bus (shelter terbuka)', 'Tempat perhentian bus (TPB), rambu saja', 'Lainnya'];
   const ADA3 = ['Ada, kondisi baik', 'Ada, kurang baik/rusak', 'Tidak ada'];
   const INFO = ['Ada, jelas dan terbaru', 'Ada, kurang jelas/usang', 'Tidak ada'];
   const PI = ['Tidak teramati', 'Sedikit', 'Sering/mengganggu'];
@@ -31,38 +36,39 @@ window.INSTRUMEN = (function () {
   return {
     halte: {
       nama: 'Halte', ikon: 'halte',
-      ket: 'Pengamatan fasilitas dan aktivitas di satu halte atau titik henti.',
-      identitas: { lokasi: 'Nama halte', lokasiDaftar: 'halte', jenisLokasi: ['Halte BRT (platform tinggi/tertutup)', 'Halte bus (shelter terbuka)', 'Titik henti dengan rambu saja', 'Lainnya'] },
+      ket: 'Ketersediaan dan kondisi fasilitas halte atau tempat perhentian bus (TPB) menurut standar SNI, SERVPERF, dan interaksi penumpang.',
+      identitas: { lokasi: 'Nama halte', lokasiDaftar: 'halte', jenisLokasi: JENIS_HALTE },
       bagian: [
-        { judul: 'Fasilitas fisik', ket: 'Bandingkan dengan kebutuhan penumpang pada saat pengamatan.', butir: [
-          { id: 'atap', t: 'Atap atau peneduh', j: 'pilih', o: ['Menaungi seluruh area tunggu', 'Menaungi sebagian', 'Tidak ada'], ref: 'TG5 · T4', foto: 1 },
-          { id: 'tempat_duduk', t: 'Tempat duduk', j: 'pilih', o: ['Ada, cukup', 'Ada, kurang', 'Tidak ada'], ref: 'TG5 · T4', foto: 1 },
-          { id: 'jumlah_kursi', t: 'Jumlah tempat duduk', j: 'angka', unit: 'kursi', ref: 'T4' },
-          { id: 'penerangan', t: 'Penerangan', j: 'pilih', o: ['Ada, berfungsi baik', 'Ada, sebagian mati/redup', 'Tidak ada'], ref: 'TG5' },
-          { id: 'kebersihan', t: 'Kebersihan halte', j: 'pilih', o: ['Bersih', 'Cukup bersih', 'Kotor (sampah, coretan, genangan)'], ref: 'T4', foto: 1 },
-          { id: 'tempat_sampah', t: 'Tempat sampah', j: 'pilih', o: ['Ada', 'Tidak ada'], ref: 'T4' },
-          { id: 'kondisi_fisik', t: 'Kondisi bangunan halte', j: 'pilih', o: ['Baik', 'Rusak ringan', 'Rusak berat'], ref: 'T4', foto: 1 },
-          { id: 'orang_menunggu', t: 'Jumlah orang menunggu saat pengamatan dimulai', j: 'angka', unit: 'orang', ref: 'T4 · PI6' },
-          { id: 'daya_tampung', t: 'Daya tampung area tunggu dibanding jumlah penunggu', j: 'pilih', o: ['Lega', 'Pas', 'Melebihi daya tampung'], ref: 'T4', foto: 1 }
+        { judul: 'Fasilitas utama halte', lokasi: 'halte', ket: 'Standar pelayanan (SNI). Pilih TT bila tidak dapat diamati.', butir: [
+          { id: 'hlt_s01', t: 'Identitas halte berupa nama dan/atau nomor', j: 'pilih', o: YT, ref: 'HLT-S01', foto: 1 },
+          { id: 'hlt_s02', t: 'Rambu petunjuk', j: 'pilih', o: YT, ref: 'HLT-S02', foto: 1 },
+          { id: 'hlt_s03', t: 'Papan informasi trayek', j: 'pilih', o: YT, ref: 'HLT-S03', foto: 1 },
+          { id: 'hlt_s04', t: 'Lampu penerangan', j: 'pilih', o: YT, ref: 'HLT-S04' },
+          { id: 'hlt_s05', t: 'Tempat duduk', j: 'pilih', o: YT, ref: 'HLT-S05', foto: 1 }
         ] },
-        { judul: 'Informasi', ket: 'Informasi yang bisa dibaca penumpang di halte.', butir: [
-          { id: 'papan_nama', t: 'Papan nama halte', j: 'pilih', o: ['Terlihat jelas', 'Ada, sulit terbaca', 'Tidak ada'], ref: 'RS4' },
-          { id: 'peta_rute', t: 'Peta rute', j: 'pilih', o: INFO, ref: 'RS4', foto: 1 },
-          { id: 'jadwal', t: 'Jadwal atau perkiraan kedatangan', j: 'pilih', o: INFO, ref: 'RS4 · R1', foto: 1 },
-          { id: 'info_digital', t: 'Papan informasi digital', j: 'pilih', o: ['Ada, berfungsi', 'Ada, tidak berfungsi', 'Tidak ada'], ref: 'RS2' }
+        { judul: 'Fasilitas utama TPB', lokasi: 'tpb', ket: 'Standar pelayanan (SNI) untuk tempat perhentian bus tanpa bangunan halte.', butir: [
+          { id: 'hlt_s06', t: 'Rambu petunjuk', j: 'pilih', o: YT, ref: 'HLT-S06', foto: 1 },
+          { id: 'hlt_s07', t: 'Papan informasi trayek', j: 'pilih', o: YT, ref: 'HLT-S07', foto: 1 },
+          { id: 'hlt_s08', t: 'Identifikasi TPB berupa nama dan/atau nomor', j: 'pilih', o: YT, ref: 'HLT-S08', foto: 1 }
         ] },
-        LOKASI_AKSES,
-        { judul: 'Keamanan', butir: [
-          { id: 'cctv', t: 'Kamera CCTV', j: 'pilih', o: ['Terlihat', 'Tidak terlihat'], ref: 'AS4 · A2', foto: 1 },
-          { id: 'petugas_jaga', t: 'Petugas di halte', j: 'pilih', o: ['Ada', 'Tidak ada'], ref: 'AS4 · RS1' },
-          { id: 'pembatas_jalan', t: 'Pembatas antara area tunggu dan lalu lintas', j: 'pilih', o: ['Ada', 'Tidak ada'], ref: 'A3' },
-          { id: 'kesan_aman', t: 'Kesan keamanan lingkungan halte menurut surveyor', j: 'skala', min: 1, max: 5, label: ['Sangat tidak aman', 'Sangat aman'], ref: 'A2' }
+        { judul: 'Fasilitas tambahan', ket: 'Standar pelayanan (SNI).', butir: [
+          { id: 'hlt_s09', t: 'Telepon umum', j: 'pilih', o: YT, ref: 'HLT-S09' },
+          { id: 'hlt_s10', t: 'Tempat sampah', j: 'pilih', o: YT, ref: 'HLT-S10' },
+          { id: 'hlt_s11', t: 'Pagar', j: 'pilih', o: YT, ref: 'HLT-S11' },
+          { id: 'hlt_s12', t: 'Papan iklan/pengumuman', j: 'pilih', o: YT, ref: 'HLT-S12' }
         ] },
-        { judul: 'Integrasi dengan moda lain', butir: [
-          { id: 'integrasi', t: 'Fasilitas yang tersedia di sekitar halte (radius 50 m)', j: 'cek', o: ['Parkir sepeda', 'Parkir sepeda motor', 'Pangkalan ojek', 'Titik jemput ojek daring', 'Pemberhentian angkot', 'Tidak ada'], foto: 1 }
+        { judul: 'SERVPERF dan interaksi penumpang', ket: 'Pertanyaan tambahan. Ikuti petunjuk cara mengamati pada setiap butir.', butir: [
+          { id: 'hlt_t01', t: 'Apakah halte memiliki atap yang utuh dan melindungi dari panas serta hujan?', h: 'Cek kebocoran dan luas atap dibanding jumlah penunggu.', j: 'pilih', o: YT, ref: 'HLT-T01', foto: 1 },
+          { id: 'hlt_t02', t: 'Apakah jadwal atau perkiraan waktu kedatangan bus tersedia dan terbaru?', h: 'Papan, layar, atau aplikasi resmi.', j: 'pilih', o: YT, ref: 'HLT-T02', foto: 1 },
+          { id: 'hlt_t03', t: 'Apakah jam operasional layanan diinformasikan di halte?', h: 'Salin jam yang tertera ke catatan.', j: 'pilih', o: YT, ref: 'HLT-T03', catatanWajib: 'Ya' },
+          { id: 'hlt_t04', t: 'Apakah halte dapat dicapai pengguna kursi roda atau lansia (ramp, pegangan, jalur tidak terhalang)?', h: 'Telusuri jalur dari trotoar sampai titik naik.', j: 'pilih', o: YT, ref: 'HLT-T04', foto: 1 },
+          { id: 'hlt_t05', t: 'Apakah lantai halte sejajar atau hampir sejajar dengan lantai bus?', h: 'Ukur atau perkirakan selisih tinggi dan celah.', j: 'pilih', o: YT, ref: 'HLT-T05', n: { t: 'Selisih tinggi', unit: 'cm' }, foto: 1 },
+          { id: 'hlt_t06', t: 'Apakah terlihat CCTV di halte?', h: 'Terlihat terpasang; fungsi tidak bisa dipastikan dari pengamatan.', j: 'pilih', o: YT, ref: 'HLT-T06' },
+          { id: 'hlt_t07', t: 'Apakah ada petugas yang berjaga di halte?', h: 'Catat jumlah petugas.', j: 'pilih', o: YT, ref: 'HLT-T07', n: { t: 'Jumlah petugas', unit: 'orang' } },
+          { id: 'hlt_t08', t: 'Apakah seluruh calon penumpang terangkut oleh bus pertama yang datang?', h: 'Hitung orang yang tertinggal pada setiap kedatangan di Log waktu; ulangi pada jam sibuk.', j: 'pilih', o: YT, ref: 'HLT-T08' },
+          { id: 'hlt_t09', t: 'Apakah penumpang antre dan mendahulukan yang turun sebelum naik?', h: 'Amati tiap kedatangan bus.', j: 'pilih', o: YT, ref: 'HLT-T09' }
         ] },
-        { judul: 'Aktivitas armada', butir: [KEDATANGAN] },
-        PENUMPANG
+        { judul: 'Log waktu', butir: [KEDATANGAN] }
       ]
     },
 
@@ -118,60 +124,71 @@ window.INSTRUMEN = (function () {
 
     armada: {
       nama: 'Armada', ikon: 'armada',
-      ket: 'Pengamatan di dalam armada selama satu perjalanan, dari naik sampai turun.',
+      ket: 'Pengamatan di dalam bus selama satu perjalanan, dari naik sampai turun, menurut standar SNI, SERVPERF, dan interaksi penumpang.',
       identitas: { lokasi: 'Halte naik', lokasiDaftar: 'halte', armada: true },
       bagian: [
-        { judul: 'Lintasan', ket: 'Opsional untuk trayek yang sudah ada di peta, sangat dianjurkan untuk trayek yang belum ada. Perekaman berjalan selama Anda mengisi bagian lain, asalkan halaman ini tetap terbuka.', butir: [
-          { id: 'lintasan', t: 'Rekam lintasan perjalanan', j: 'lintasan', ref: 'Peta trayek',
-            h: 'Tekan Mulai rekam saat armada berangkat dari halte naik dan Selesai saat Anda turun. Tandai setiap titik armada berhenti menaikkan atau menurunkan penumpang.' }
+        { judul: 'Lintasan', ket: 'Opsional untuk trayek yang sudah ada di peta, sangat dianjurkan untuk trayek yang belum ada. Perekaman berjalan selama Anda mengisi bagian lain, asalkan halaman ini tetap terbuka.', butir: [LINTASAN] },
+        { judul: 'Log waktu', ket: 'Dipakai untuk menjawab BUS-T13 sampai BUS-T15. Batas waktu tunggu dan waktu tempuh ditetapkan koordinator.', butir: [
+          { id: 'jam_tiba_halte', t: 'Jam surveyor tiba di halte naik', j: 'waktu' },
+          { id: 'jam_bus_datang', t: 'Jam bus datang', j: 'waktu' },
+          { id: 'jam_jadwal', t: 'Jam kedatangan menurut jadwal (bila ada)', j: 'waktu' },
+          { id: 'jam_berangkat', t: 'Jam bus berangkat dari halte naik', j: 'waktu' },
+          { id: 'jam_turun', t: 'Jam tiba di halte turun', j: 'waktu' }
         ] },
-        { judul: 'Kondisi armada', butir: [
-          { id: 'eksterior', t: 'Tampilan luar armada', j: 'pilih', o: ['Baik dan terawat', 'Kusam', 'Rusak/penyok'], ref: 'T1 · TG4', foto: 2 },
-          { id: 'asap', t: 'Asap knalpot', j: 'pilih', o: ['Tidak terlihat', 'Tipis', 'Pekat'], ref: 'TG4' },
-          { id: 'mogok', t: 'Gangguan atau mogok selama perjalanan', j: 'pilih', o: ['Tidak ada', 'Ada'], ref: 'T1', catatanWajib: 'Ada' },
-          { id: 'kebisingan_mesin', t: 'Kebisingan dan getaran mesin', j: 'pilih', o: ['Rendah', 'Sedang', 'Tinggi'], ref: 'T2' }
+        { judul: 'Standar pelayanan bus', ket: 'Standar pelayanan (SNI). Pilih TT bila tidak dapat diamati.', butir: [
+          { id: 'bus_s01', t: 'Peralatan keselamatan', h: 'Alat pemecah kaca, alat pemadam api ringan, dan alat penerangan, dipasang di tempat yang mudah dicapai dan dilengkapi stiker tata cara penggunaan. Pilih Ya hanya bila ketiganya ada; sebutkan yang tidak ada di catatan.', j: 'pilih', o: YT, ref: 'BUS-S01', foto: 1 },
+          { id: 'bus_s02', t: 'Fasilitas kesehatan berupa perlengkapan P3K', j: 'pilih', o: YT, ref: 'BUS-S02' },
+          { id: 'bus_s03', t: 'Informasi tanggap darurat', h: 'Stiker berisi nomor telepon dan/atau SMS pengaduan, ditempel di tempat strategis dan mudah terlihat.', j: 'pilih', o: YT, ref: 'BUS-S03', foto: 1 },
+          { id: 'bus_s04', t: 'Fasilitas pegangan penumpang berdiri', j: 'pilih', o: YT, ref: 'BUS-S04' },
+          { id: 'bus_s05', t: 'Pintu keluar dan/atau masuk penumpang', j: 'pilih', o: YT, ref: 'BUS-S05' },
+          { id: 'bus_s06', t: 'Ban depan tidak menggunakan ban vulkanisir', j: 'pilih', o: YT, ref: 'BUS-S06' },
+          { id: 'bus_s07', t: 'Rel gorden jendela tidak mengganggu evakuasi', h: 'Posisinya tidak menghalangi saat kaca harus dipecahkan dalam keadaan darurat.', j: 'pilih', o: YT, ref: 'BUS-S07' },
+          { id: 'bus_s08', t: 'Alat pembatas kecepatan', j: 'pilih', o: YT, ref: 'BUS-S08' },
+          { id: 'bus_s09', t: 'Pintu keluar masuk pengemudi', h: 'Sekurang-kurangnya untuk bus sedang.', j: 'pilih', o: YT, ref: 'BUS-S09' },
+          { id: 'bus_s10', t: 'Kelistrikan untuk audio visual yang memenuhi SNI', j: 'pilih', o: YT, ref: 'BUS-S10' },
+          { id: 'bus_s11', t: 'Sabuk keselamatan minimal dua titik pada semua tempat duduk', j: 'pilih', o: YT, ref: 'BUS-S11' }
         ] },
-        { judul: 'Kenyamanan di dalam armada', butir: [
-          { id: 'interior', t: 'Kebersihan bagian dalam (kursi, lantai, jendela)', j: 'pilih', o: ['Bersih', 'Cukup bersih', 'Kotor'], ref: 'TG1 · T2', foto: 2 },
-          { id: 'kursi', t: 'Kondisi kursi', j: 'pilih', o: ['Baik', 'Sebagian rusak', 'Banyak yang rusak'], ref: 'TG2 · T2', foto: 1 },
-          { id: 'ac', t: 'Pendingin udara', j: 'pilih', o: ['Berfungsi, sejuk', 'Berfungsi, kurang sejuk', 'Tidak berfungsi', 'Tidak ada AC'], ref: 'TG3 · T2' },
-          { id: 'suhu', t: 'Suhu kabin (bila ada termometer)', j: 'angka', unit: '°C', ref: 'TG3' },
-          { id: 'pegangan', t: 'Pegangan tangan untuk penumpang berdiri', j: 'pilih', o: ['Cukup', 'Kurang', 'Tidak ada'], ref: 'T3' }
+        { judul: 'Kondisi bus', ket: 'Pertanyaan tambahan SERVPERF.', butir: [
+          { id: 'bus_t01', t: 'Apakah lantai bus bebas dari sampah, genangan, dan kotoran?', h: 'Periksa bagian depan, tengah, dan belakang.', j: 'pilih', o: YT, ref: 'BUS-T01', foto: 1 },
+          { id: 'bus_t02', t: 'Apakah kursi dan jendela bersih?', h: 'Noda, coretan, debu tebal.', j: 'pilih', o: YT, ref: 'BUS-T02', foto: 2 },
+          { id: 'bus_t03', t: 'Apakah semua kursi utuh dan terpasang kuat (tidak sobek, patah, atau goyang)?', h: 'Catat jumlah kursi rusak.', j: 'pilih', o: YT, ref: 'BUS-T03', n: { t: 'Kursi rusak', unit: 'kursi' }, foto: 1 },
+          { id: 'bus_t04', t: 'Apakah AC atau ventilasi berfungsi dan udara tidak pengap atau berbau?', h: 'Catat suhu bila membawa termometer, dan tingkat kepadatan di catatan.', j: 'pilih', o: YT, ref: 'BUS-T04', n: { t: 'Suhu kabin', unit: '°C' } },
+          { id: 'bus_t05', t: 'Apakah badan bus dan jendela utuh (tidak penyok besar atau retak)?', h: 'Pintu sudah dicek di BUS-S05.', j: 'pilih', o: YT, ref: 'BUS-T05', foto: 2 },
+          { id: 'bus_t06', t: 'Apakah bus bebas dari tanda gangguan mesin (asap pekat, bunyi atau getaran tidak wajar)?', h: 'Pengamatan indrawi, bukan pemeriksaan teknis.', j: 'pilih', o: YT, ref: 'BUS-T06' },
+          { id: 'bus_t07', t: 'Apakah pengemudi dan petugas berpakaian rapi atau berseragam beridentitas?', h: 'Seragam, tanda pengenal.', j: 'pilih', o: YT, ref: 'BUS-T07' },
+          { id: 'bus_t08', t: 'Apakah informasi rute di dalam dan di luar bus jelas (nomor/koridor, tujuan, daftar halte)?', h: 'Stiker, layar, papan rute.', j: 'pilih', o: YT, ref: 'BUS-T08', foto: 1 },
+          { id: 'bus_t09', t: 'Apakah terlihat CCTV di dalam bus?', h: 'Terlihat terpasang; fungsi tidak dipastikan.', j: 'pilih', o: YT, ref: 'BUS-T09' },
+          { id: 'bus_t10', t: 'Apakah tersedia kursi prioritas yang ditandai jelas?', h: 'Hitung jumlahnya.', j: 'pilih', o: YT, ref: 'BUS-T10', n: { t: 'Kursi prioritas', unit: 'kursi' } },
+          { id: 'bus_t11', t: 'Apakah tersedia ruang kursi roda dan akses naik yang mudah (lantai rendah, ramp, pegangan)?', h: 'Cek pintu yang dipakai untuk naik.', j: 'pilih', o: YT, ref: 'BUS-T11', foto: 1 }
         ] },
-        { judul: 'Kepadatan', ket: 'Hitung saat armada paling padat selama perjalanan.', butir: [
-          { id: 'jumlah_kursi', t: 'Jumlah kursi penumpang', j: 'angka', unit: 'kursi', ref: 'T3' },
-          { id: 'penumpang_duduk', t: 'Penumpang duduk', j: 'angka', unit: 'orang', ref: 'T3 · PI6' },
-          { id: 'penumpang_berdiri', t: 'Penumpang berdiri', j: 'angka', unit: 'orang', ref: 'T3 · PI6' },
-          { id: 'kepadatan', t: 'Kepadatan paling tinggi', j: 'pilih', o: ['Lengang', 'Semua kursi terisi', 'Ada yang berdiri, masih longgar', 'Berdesakan'], ref: 'T3 · RS3 · PI6', foto: 1 }
+        { judul: 'Operasi dan pengemudi', ket: 'Selama perjalanan. Pertanyaan tambahan SERVPERF dan interaksi penumpang.', butir: [
+          { id: 'bus_t12', t: 'Apakah bus berhenti di setiap halte yang semestinya?', h: 'Berhenti bila ada penumpang naik/turun, sesuai prosedur operator. Catat halte yang dilewati.', j: 'pilih', o: YT, ref: 'BUS-T12', catatanWajib: 'Tidak' },
+          { id: 'bus_t13', t: 'Apakah bus berangkat dan tiba sesuai jadwal?', h: 'Bandingkan dengan jadwal di Log waktu. Tanpa jadwal, pilih TT.', j: 'pilih', o: YT, ref: 'BUS-T13' },
+          { id: 'bus_t14', t: 'Apakah waktu tunggu di halte tidak melebihi batas yang ditetapkan tim?', h: 'Hitung dari Log waktu: jam bus datang dikurangi jam tiba di halte.', j: 'pilih', o: YT, ref: 'BUS-T14' },
+          { id: 'bus_t15', t: 'Apakah waktu tempuh tidak melebihi batas yang ditetapkan tim?', h: 'Hitung dari Log waktu: jam tiba di halte turun dikurangi jam berangkat.', j: 'pilih', o: YT, ref: 'BUS-T15' },
+          { id: 'bus_t16', t: 'Apakah bus melaju tanpa pengereman, akselerasi, atau belokan yang menyentak?', h: 'Hitung jumlah sentakan.', j: 'pilih', o: YT, ref: 'BUS-T16', n: { t: 'Jumlah sentakan', unit: 'kali' } },
+          { id: 'bus_t17', t: 'Apakah pintu selalu tertutup selama bus berjalan?', h: 'Catat kejadian pintu terbuka.', j: 'pilih', o: YT, ref: 'BUS-T17', n: { t: 'Pintu terbuka saat berjalan', unit: 'kali' } },
+          { id: 'bus_t18', t: 'Apakah pengemudi mematuhi lampu lalu lintas, marka, dan jalur?', h: 'Catat jenis dan jumlah pelanggaran yang terlihat.', j: 'pilih', o: YT, ref: 'BUS-T18', n: { t: 'Jumlah pelanggaran', unit: 'kali' }, catatanWajib: 'Tidak' },
+          { id: 'bus_t19', t: 'Apakah pengemudi tidak memakai ponsel saat mengemudi?', h: 'Hanya bila posisi pengemudi terlihat; bila tidak terlihat, pilih TT.', j: 'pilih', o: YT, ref: 'BUS-T19' }
         ] },
-        { judul: 'Keandalan perjalanan', butir: [
-          { id: 'jam_tiba_halte', t: 'Jam surveyor tiba di halte naik', j: 'waktu', ref: 'R2' },
-          { id: 'jam_armada_datang', t: 'Jam armada datang', j: 'waktu', ref: 'R1 · R2' },
-          { id: 'jam_jadwal', t: 'Jam kedatangan menurut jadwal (bila ada)', j: 'waktu', ref: 'R1' },
-          { id: 'jam_turun', t: 'Jam turun di halte tujuan', j: 'waktu', ref: 'RL3' },
-          { id: 'berhenti_halte', t: 'Berhenti di halte yang semestinya', j: 'pilih', o: ['Ya, di semua halte', 'Melewati beberapa halte', 'Berhenti di luar halte'], ref: 'R4 · A3', catatanWajib: 'Melewati beberapa halte' },
-          { id: 'lama_berhenti', t: 'Perkiraan rata-rata lama berhenti di halte', j: 'angka', unit: 'detik', ref: 'R3' },
-          { id: 'naik_turun', t: 'Kemudahan naik dan turun', j: 'pilih', o: ['Mudah, lantai sejajar', 'Ada tangga, masih mudah', 'Sulit'], ref: 'R3 · EM3', foto: 1 }
+        { judul: 'Pelayanan petugas', ket: 'Selama perjalanan. Pilih TT bila tidak ada kejadian.', butir: [
+          { id: 'bus_t20', t: 'Apakah pengemudi dan petugas berbicara serta bersikap sopan kepada penumpang?', h: 'Nada bicara, sapaan, bentakan.', j: 'pilih', o: YT, ref: 'BUS-T20' },
+          { id: 'bus_t21', t: 'Apakah petugas memberi penjelasan rute, transit, atau pembayaran dengan benar dan tanpa ragu?', h: 'Dari pertanyaan penumpang atau surveyor; cocokkan dengan peta rute.', j: 'pilih', o: YT, ref: 'BUS-T21' },
+          { id: 'bus_t22', t: 'Apakah petugas segera menanggapi permintaan atau keluhan penumpang?', h: 'Catat jeda tanggapan.', j: 'pilih', o: YT, ref: 'BUS-T22', n: { t: 'Jeda tanggapan', unit: 'detik' } },
+          { id: 'bus_t23', t: 'Apakah petugas membantu penumpang yang kesulitan (naik, turun, barang, tempat duduk)?', h: 'TT bila tidak ada penumpang yang butuh bantuan.', j: 'pilih', o: YT, ref: 'BUS-T23' },
+          { id: 'bus_t24', t: 'Apakah halte berikutnya atau tujuan diumumkan, atau dijawab petugas saat ditanya?', h: 'Pengumuman suara, layar, atau petugas.', j: 'pilih', o: YT, ref: 'BUS-T24' },
+          { id: 'bus_t25', t: 'Apakah petugas mendahulukan lansia, penyandang disabilitas, ibu hamil, atau pembawa anak?', h: 'Misalnya mencarikan kursi. TT bila tidak ada penumpang tersebut.', j: 'pilih', o: YT, ref: 'BUS-T25' },
+          { id: 'bus_t26', t: 'Apakah bus menunggu sampai penumpang selesai naik/turun dan stabil sebelum bergerak?', h: 'Perhatikan terutama penumpang lansia.', j: 'pilih', o: YT, ref: 'BUS-T26' }
         ] },
-        { judul: 'Pengemudi dan petugas', ket: 'Hindari memotret wajah pengemudi, petugas, atau penumpang dari dekat.', butir: [
-          { id: 'penampilan', t: 'Penampilan pengemudi dan petugas', j: 'pilih', o: ['Berseragam dan rapi', 'Berseragam, kurang rapi', 'Tidak berseragam'], ref: 'TG6 · T5' },
-          { id: 'cara_mengemudi', t: 'Cara mengemudi', j: 'pilih', o: ['Halus', 'Beberapa kali mengerem/menyentak mendadak', 'Ugal-ugalan'], ref: 'AS1 · A1' },
-          { id: 'kecepatan', t: 'Kecepatan', j: 'pilih', o: ['Wajar', 'Terlalu cepat', 'Terlalu lambat (ngetem)'], ref: 'A1' },
-          { id: 'taat_lalin', t: 'Ketaatan pada aturan lalu lintas', j: 'pilih', o: ['Taat', 'Satu–dua pelanggaran', 'Sering melanggar'], ref: 'AS2', h: 'Contoh pelanggaran: menerobos lampu merah, melawan arus, menaikkan penumpang di tengah jalan.' },
-          { id: 'ada_petugas', t: 'Petugas/pramudi pendamping di dalam armada', j: 'pilih', o: ['Ada', 'Tidak ada'], ref: 'RS1' },
-          { id: 'bantu_penumpang', t: 'Petugas atau pengemudi membantu penumpang yang membutuhkan', j: 'pilih', o: ['Terlihat membantu', 'Tidak membantu', 'Tidak ada kejadian yang teramati'], ref: 'RS1 · RS2 · E1' },
-          { id: 'sikap', t: 'Sikap pengemudi dan petugas terhadap penumpang', j: 'pilih', o: ['Sopan dan ramah', 'Biasa saja', 'Kasar'], ref: 'AS3 · E2' },
-          { id: 'tunggu_naik_turun', t: 'Menunggu penumpang selesai naik dan turun', j: 'pilih', o: ['Ya, menunggu', 'Terburu-buru'], ref: 'EM2' },
-          { id: 'pengumuman_halte', t: 'Pengumuman halte berikutnya', j: 'pilih', o: ['Suara dan layar', 'Suara saja', 'Layar saja', 'Tidak ada'], ref: 'RS2' },
-          { id: 'info_rute', t: 'Peta atau informasi rute di dalam armada', j: 'pilih', o: ['Ada', 'Tidak ada'], ref: 'RS4' }
-        ] },
-        { judul: 'Empati dan keselamatan', butir: [
-          { id: 'kursi_prioritas', t: 'Kursi prioritas bertanda', j: 'pilih', o: ['Ada', 'Tidak ada'], ref: 'E1 · EM1' },
-          { id: 'prioritas_dipakai', t: 'Kursi prioritas diberikan kepada yang membutuhkan', j: 'pilih', o: ['Ya', 'Tidak', 'Tidak ada kejadian yang teramati'], ref: 'E1 · PI3' },
-          { id: 'kursi_roda', t: 'Ramp atau area kursi roda', j: 'pilih', o: ['Ada', 'Tidak ada'], ref: 'EM3' },
-          { id: 'alat_keselamatan', t: 'Perlengkapan keselamatan yang terlihat', j: 'cek', o: ['Palu pemecah kaca', 'APAR', 'Pintu darurat bertanda', 'Tombol berhenti/darurat', 'CCTV', 'Tidak ada'], ref: 'AS4', foto: 1 }
-        ] },
-        PENUMPANG
+        { judul: 'Perilaku penumpang', ket: 'Selama perjalanan. Amati penumpang lain dan catat kejadian tanpa identitas orang.', butir: [
+          { id: 'bus_t27', t: 'Apakah suasana bebas dari kebisingan penumpang lain (suara keras, musik, telepon)?', h: 'Ya bila tidak ada gangguan selama segmen yang diamati. Catat jumlah kejadian.', j: 'pilih', o: YT, ref: 'BUS-T27', n: { t: 'Jumlah kejadian', unit: 'kali' } },
+          { id: 'bus_t28', t: 'Apakah penumpang tidak membuang sampah di dalam bus?', h: 'Catat jumlah kejadian.', j: 'pilih', o: YT, ref: 'BUS-T28', n: { t: 'Jumlah kejadian', unit: 'kali' } },
+          { id: 'bus_t29', t: 'Apakah penumpang tidak makan atau minum sembarangan?', h: 'Sesuaikan dengan aturan operator.', j: 'pilih', o: YT, ref: 'BUS-T29' },
+          { id: 'bus_t30', t: 'Apakah kursi prioritas diberikan kepada yang membutuhkan?', h: 'TT bila tidak ada yang membutuhkan.', j: 'pilih', o: YT, ref: 'BUS-T30' },
+          { id: 'bus_t31', t: 'Apakah penumpang bersikap sopan satu sama lain (tidak mendorong, cekcok, atau mengganggu)?', h: 'Catat jenis kejadian tanpa identitas orang.', j: 'pilih', o: YT, ref: 'BUS-T31', catatanWajib: 'Tidak' },
+          { id: 'bus_t32', t: 'Apakah naik dan turun berlangsung tertib tanpa berdesakan?', h: 'Amati di beberapa halte.', j: 'pilih', o: YT, ref: 'BUS-T32' },
+          { id: 'bus_t33', t: 'Apakah keberangkatan bus tidak tertunda karena ulah penumpang?', h: 'Misalnya lambat naik atau menahan pintu. Catat lama tertunda.', j: 'pilih', o: YT, ref: 'BUS-T33', n: { t: 'Lama tertunda', unit: 'detik' } }
+        ] }
       ]
     },
     peta: {
@@ -180,8 +197,7 @@ window.INSTRUMEN = (function () {
       identitas: { usulan: true },
       bagian: [
         { judul: 'Lintasan', khusus: 'trayek', ket: 'Ikuti satu perjalanan penuh bila memungkinkan, dari ujung ke ujung trayek. Bila hanya sebagian, jelaskan di catatan umum.', butir: [
-          { id: 'lintasan', t: 'Rekam lintasan perjalanan', j: 'lintasan', ref: 'Peta trayek',
-            h: 'Tekan Mulai rekam saat armada berangkat dari halte naik dan Selesai saat Anda turun. Tandai setiap titik armada berhenti menaikkan atau menurunkan penumpang.' },
+          LINTASAN,
           { id: 'tarif', t: 'Tarif yang dibayar', j: 'angka', unit: 'rupiah' },
           { id: 'cara_bayar', t: 'Cara pembayaran', j: 'cek', o: ['Tunai', 'Kartu uang elektronik', 'QRIS/dompet digital', 'Gratis'] },
           { id: 'selang_info', t: 'Perkiraan selang kedatangan antararmada', j: 'pilih', o: ['Kurang dari 10 menit', '10–20 menit', '20–40 menit', 'Lebih dari 40 menit', 'Tidak tahu'] }
