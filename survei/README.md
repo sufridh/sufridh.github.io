@@ -11,11 +11,15 @@ Portal kerja tim survei: observasi lapangan (halte, terminal, armada), usulan da
 
 ## Alur data
 - Situs mengirim data ke aplikasi web Google Apps Script (`assets/config.js` → `api`).
-- Isian masuk ke Google Sheets **"Survey Riset Transportasi dan Wellbeing — Data Observasi"** (satu tab per kota × jenis objek).
-- Foto masuk ke Google Drive **"Survey Riset Transportasi dan Wellbeing — Foto Observasi"** / kota / tanggal / ID observasi. Setiap foto diberi cap kota, waktu, koordinat GPS, dan kode surveyor.
-- Kuesioner: 4 Google Form di folder Drive "05 Survey", jawabannya di spreadsheet **"… — Jawaban Kuesioner"**. Kode butir ada di `docs/kodebuku_kuesioner.csv`.
+- Semua berkas proyek ada di folder Drive **05 Survey**:
+  - `01 Panduan Surveyor`: slide pembekalan surveyor (Google Slides).
+  - `02 Kuesioner Penumpang`: 4 Google Form, spreadsheet **"… — Jawaban Kuesioner"**, dan gambar header formulir. Kode butir ada di `docs/kodebuku_kuesioner.csv`.
+  - `03 Data Observasi`: Google Sheets **"… — Data Observasi"** (satu tab per kota × jenis: Halte, Terminal, Armada, Usulan peta).
+  - `04 Foto Observasi` / kota / tanggal / ID observasi. Setiap foto diberi cap kota, waktu, koordinat GPS, dan kode surveyor.
+- Fungsi `rapikanDrive` di Apps Script menyusun ulang struktur ini bila ada berkas yang berpindah.
 
 ## Peta progres tim dan usulan peta
+- Data Makassar diperbarui dengan halte Trans Sulsel K1, K2, K4, K5 (Des 2026); titik ber-`q: "C"` adalah lokasi perkiraan dari urutan halte.
 - Peta di halaman kota menampilkan trayek aktif (`data/<kota>-jalur.json`, garis abu-abu), halte yang belum diamati, titik observasi tim, serta usulan baru (garis putus-putus dan belah ketupat merah muda).
 - **Tambah ke peta**: surveyor mengusulkan trayek baru dengan merekam lintasan GPS selama perjalanan (beserta titik henti), atau mengusulkan halte/terminal baru (GPS + foto). Observasi armada juga dapat merekam lintasan.
 - Lintasan disimpan sebagai *encoded polyline* (presisi 5) di kolom `lintasan_polyline`; titik henti di `lintasan_henti` (JSON). Tombol **Unduh usulan peta (GeoJSON)** di halaman admin mengubahnya menjadi garis dan titik untuk QGIS.

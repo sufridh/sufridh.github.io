@@ -200,7 +200,7 @@ function dekode(s) {
   return o;
 }
 function muatJalur() {
-  if (!jalurP) jalurP = fetch(`data/${kota}-jalur.json?v=20261210d`).then(r => r.json()).then(j => {
+  if (!jalurP) jalurP = fetch(`data/${kota}-jalur.json?v=20261210e`).then(r => r.json()).then(j => {
     JALUR = (j.t || []).map(t => ({ ...t, ll: t.g.map(dekode) }));
   }).catch(() => { JALUR = []; });
   return jalurP;
@@ -292,7 +292,7 @@ function gambarPeta() {
       const diJalur = sorotan && h.r && h.r.includes(sorotan);
       if (!diJalur && rapat) return;
       L.circleMarker([h.la, h.lo], diJalur ? { radius: 4.5, color: WARNA_SOROT, weight: 2, fillColor: '#fff', fillOpacity: 1 } : { radius: 3, color: WARNA_JALUR, weight: 1.2, opacity: sorotan ? .35 : .8, fillColor: '#fff', fillOpacity: sorotan ? .35 : .9 })
-        .bindTooltip(esc(h.n) + ' · belum diamati' + (h.r && h.r.length ? '<br><span style="opacity:.7">' + esc(h.r.slice(0, 6).join(', ')) + (h.r.length > 6 ? '…' : '') + '</span>' : '')).addTo(lapHalte);
+        .bindTooltip(esc(h.n) + ' · belum diamati' + (h.q === 'C' ? ' · lokasi perkiraan' : '') + (h.r && h.r.length ? '<br><span style="opacity:.7">' + esc(h.r.slice(0, 6).join(', ')) + (h.r.length > 6 ? '…' : '') + '</span>' : '')).addTo(lapHalte);
     });
   }
   const usulJalur = t => t.jalur && (t.jenis === 'peta' || (t.jenis === 'armada' && JALUR.length && !kodeAda.has(String(t.trayek || '').toLowerCase())));

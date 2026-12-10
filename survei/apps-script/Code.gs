@@ -534,3 +534,69 @@ function buatForm_(k) {
   f.addTextItem().setTitle(JUDUL_HP).setHelpText(BANTU_HP).setValidation(validasiHp_());
   return f;
 }
+
+/* ------------------------------------------------------------------ rapikan Drive */
+
+function folderAnak_(induk, nama) { var it = induk.getFoldersByName(nama); return it.hasNext() ? it.next() : induk.createFolder(nama); }
+/** Memindahkan seluruh isi folder src ke dst; subfolder bernama sama digabung. */
+function gabung_(src, dst) {
+  var fs = src.getFolders();
+  while (fs.hasNext()) { var f = fs.next(), ada = dst.getFoldersByName(f.getName()); if (ada.hasNext()) { gabung_(f, ada.next()); f.setTrashed(true); } else f.moveTo(dst); }
+  var fl = src.getFiles();
+  while (fl.hasNext()) fl.next().moveTo(dst);
+}
+
+/**
+ * Merapikan folder proyek "05 Survey" (aman dijalankan ulang):
+ *   01 Panduan Surveyor · 02 Kuesioner Penumpang (4 formulir, spreadsheet jawaban, aset header)
+ *   03 Data Observasi (spreadsheet) · 04 Foto Observasi/<kota>/<tanggal>/<ID observasi>
+ * Folder foto lama dipindahkan isinya lalu dibuang ke tempat sampah bila kosong.
+ */
+function rapikanDrive() {
+  var root = DriveApp.getFolderById(FOLDER_KUESIONER);
+  var fPanduan = folderAnak_(root, '01 Panduan Surveyor'), fKue = folderAnak_(root, '02 Kuesioner Penumpang'),
+      fData = folderAnak_(root, '03 Data Observasi'), fFoto = folderAnak_(root, '04 Foto Observasi');
+  // folder lama (folder foto awal, sempat dirapikan menjadi 01/02/03)
+  [P.getProperty('ROOT_ID'), P.getProperty('FOLDER_ID')].forEach(function (id) {
+    if (!id || id === root.getId() || id === fFoto.getId()) return;
+    var lama; try { lama = DriveApp.getFolderById(id); } catch (e) { return; }
+    if (lama.isTrashed()) return;
+    var peta = { '01 Panduan Surveyor': fPanduan, '02 Data Observasi': fData, '03 Foto Observasi': fFoto };
+    var sub = lama.getFolders();
+    while (sub.hasNext()) {
+      var f = sub.next(), tujuan = peta[f.getName()];
+      if (tujuan) { gabung_(f, tujuan); f.setTrashed(true); }
+      else if (KOTA_NAMA_().indexOf(f.getName()) >= 0) { var ada = fFoto.getFoldersByName(f.getName()); if (ada.hasNext()) { gabung_(f, ada.next()); f.setTrashed(true); } else f.moveTo(fFoto); }
+    }
+    if (!lama.getFolders().hasNext() && !lama.getFiles().hasNext()) lama.setTrashed(true);
+  });
+  KOTA_NAMA_().forEach(function (n) { folderAnak_(fFoto, n); });
+  P.setProperty('FOLDER_ID', fFoto.getId());
+  P.setProperty('ROOT_ID', root.getId());
+  // spreadsheet observasi
+  DriveApp.getFileById(P.getProperty('SHEET_ID')).moveTo(fData);
+  // kuesioner: formulir, spreadsheet jawaban, gambar header
+  var forms = JSON.parse(P.getProperty('FORMS') || '{}');
+  Object.keys(forms).forEach(function (k) { DriveApp.getFileById(forms[k].id).moveTo(fKue); });
+  if (P.getProperty('QSHEET_ID')) DriveApp.getFileById(P.getProperty('QSHEET_ID')).moveTo(fKue);
+  var aset = null, gb = root.getFiles();
+  while (gb.hasNext()) { var g = gb.next(); if (/^header-[a-z]+\.png$/.test(g.getName())) { aset = aset || folderAnak_(fKue, 'Aset header formulir'); g.moveTo(aset); } }
+  // data uji
+  var ss = SpreadsheetApp.openById(P.getProperty('SHEET_ID'));
+  ss.getSheets().forEach(function (sh) {
+    var v = sh.getDataRange().getValues(); if (v.length < 2) return;
+    var c = v[0].indexOf('kode_surveyor'); if (c < 0) return;
+    for (var r = v.length - 1; r >= 1; r--) if (v[r][c] === 'UJI-00') sh.deleteRow(r + 1);
+  });
+  var kf = fFoto.getFolders();
+  while (kf.hasNext()) {
+    var tf = kf.next().getFolders();
+    while (tf.hasNext()) {
+      var t = tf.next(), of = t.getFolders();
+      while (of.hasNext()) { var o = of.next(); if (/^UJI-/.test(o.getName())) o.setTrashed(true); }
+      if (!t.getFolders().hasNext() && !t.getFiles().hasNext()) t.setTrashed(true);
+    }
+  }
+  Logger.log(JSON.stringify({ panduan: fPanduan.getId(), kuesioner: fKue.getId(), data: fData.getId(), foto: fFoto.getId() }));
+}
+function KOTA_NAMA_() { return Object.keys(KOTA).map(function (k) { return KOTA[k].nama; }); }
