@@ -103,7 +103,7 @@ function renderPeta(L) {
   if (!window.L) return;
   if (!peta) {
     peta = window.L.map('peta', { scrollWheelZoom: true }).setView([-4, 112], 5);
-    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(peta);
+    window.dasarPeta(peta);
     lapisan = window.L.layerGroup().addTo(peta);
   }
   lapisan.clearLayers();

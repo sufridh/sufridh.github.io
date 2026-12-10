@@ -252,7 +252,7 @@ function bangunPeta() {
   const el = $('#peta'); if (!el) return;
   if (!window.L) { el.innerHTML = '<p class="mut" style="padding:20px">Peta tidak dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.</p>'; return; }
   peta = L.map(el, { preferCanvas: true, zoomControl: true });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '© OpenStreetMap © CARTO' }).addTo(peta);
+  window.dasarPeta(peta);
   peta.createPane('jalur').style.zIndex = 350;
   rendJalur = L.canvas({ pane: 'jalur', tolerance: 6 });
   lapJalur = L.layerGroup().addTo(peta);
@@ -697,7 +697,7 @@ function petaRekam() {
   if (rek.peta) { rek.peta.remove(); rek.peta = null; }
   if (!el || !window.L || el.offsetParent === null) return;
   rek.peta = L.map(el, { zoomControl: true, preferCanvas: true });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '© OpenStreetMap © CARTO' }).addTo(rek.peta);
+  window.dasarPeta(rek.peta);
   const rd = L.canvas();
   JALUR.forEach(t => L.polyline(t.ll, { renderer: rd, color: WARNA_JALUR, weight: 2, opacity: .4, interactive: false }).addTo(rek.peta));
   rek.casing = L.polyline([], { renderer: rd, color: '#fff', weight: 9, opacity: .95, interactive: false }).addTo(rek.peta);
