@@ -219,3 +219,5 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .jl-btn b{flex:none}
 .jl-btn span{color:#6b6880;font-size:12.5px;line-height:1.3}
 .jl-tip{font-size:12.5px}
+.jl-btn.on{border-color:#1d1b33;background:#f3efe6}
+.peta-jalur .cari .btn{min-width:44px;min-height:40px;top:0}
