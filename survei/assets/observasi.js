@@ -566,14 +566,14 @@ function renderIdentitas() {
   if (I.usulan) return renderIdentitasUsulan();
   if (arm) {
     f.push(`<div class="fld"><label class="f req">Sistem layanan</label>${optHTML('m:sistem', sistem, m.sistem)}</div>`);
-    f.push(`<div class="fld"><label class="f req" for="mTrayek">Kode trayek/koridor</label><input class="in" id="mTrayek" data-meta="trayek" list="dl-trayek" value="${esc(m.trayek || '')}" placeholder="Contoh: 1, 9A, JAK.01, K2"><div class="hint" id="trHint"></div></div>`);
+    f.push(`<div class="fld"><label class="f req" for="mTrayek">Kode trayek/koridor</label><input class="in" id="mTrayek" data-meta="trayek" data-combo="trayek" value="${esc(m.trayek || '')}" placeholder="Contoh: 1, 9A, JAK.01, K2"><div class="hint" id="trHint"></div></div>`);
     f.push(`<div class="grid g2" style="gap:0 14px"><div class="fld"><label class="f" for="mArah">Arah/tujuan akhir</label><input class="in" id="mArah" data-meta="arah" value="${esc(m.arah || '')}"></div>
       <div class="fld"><label class="f" for="mNo">Nomor lambung atau pelat</label><input class="in" id="mNo" data-meta="nomor_armada" value="${esc(m.nomor_armada || '')}" autocapitalize="characters"></div></div>`);
     f.push(`<div class="fld"><label class="f">Jenis kendaraan</label>${optHTML('m:jenis_kendaraan', ['Bus besar (12 m atau lebih)', 'Bus sedang', 'Mikrobus', 'Angkot/minibus', 'Kereta/LRT/MRT'], m.jenis_kendaraan)}</div>`);
-    f.push(`<div class="grid g2" style="gap:0 14px"><div class="fld"><label class="f req" for="mLok">Halte naik</label><input class="in" id="mLok" data-meta="lokasi" list="dl-halte" value="${esc(m.lokasi || '')}"></div>
-      <div class="fld"><label class="f" for="mTurun">Halte turun</label><input class="in" id="mTurun" data-meta="halte_turun" list="dl-halte" value="${esc(m.halte_turun || '')}"></div></div>`);
+    f.push(`<div class="grid g2" style="gap:0 14px"><div class="fld"><label class="f req" for="mLok">Halte naik</label><input class="in" id="mLok" data-meta="lokasi" data-combo="halte" value="${esc(m.lokasi || '')}"></div>
+      <div class="fld"><label class="f" for="mTurun">Halte turun</label><input class="in" id="mTurun" data-meta="halte_turun" data-combo="halte" value="${esc(m.halte_turun || '')}"></div></div>`);
   } else {
-    f.push(`<div class="fld"><label class="f req" for="mLok">${esc(I.lokasi)}</label><input class="in" id="mLok" data-meta="lokasi" list="dl-${I.lokasiDaftar}" value="${esc(m.lokasi || '')}" placeholder="Ketik untuk mencari, atau tulis nama baru"><div class="hint" id="lokHint">${DATA.halte.length ? 'Daftar berasal dari data trayek aktif; nama yang belum ada boleh ditulis langsung.' : ''}</div></div>`);
+    f.push(`<div class="fld"><label class="f req" for="mLok">${esc(I.lokasi)}</label><input class="in" id="mLok" data-meta="lokasi" data-combo="${I.lokasiDaftar}" value="${esc(m.lokasi || '')}" placeholder="Ketik untuk mencari, atau tulis nama baru"><div class="hint" id="lokHint">${DATA.halte.length ? 'Daftar berasal dari data trayek aktif; nama yang belum ada boleh ditulis langsung.' : ''}</div></div>`);
     f.push(`<div class="fld"><label class="f">Jenis ${I.lokasi.split(' ')[1]}</label>${optHTML('m:jenis_lokasi', I.jenisLokasi, m.jenis_lokasi)}</div>`);
     f.push(`<div class="fld"><label class="f">Sistem layanan yang singgah</label>${optHTML('m:sistem', sistem, (m.sistem || '').split('; ').filter(Boolean), 'checkbox')}</div>`);
     f.push(`<div class="fld"><label class="f" for="mTrayek">Kode trayek yang singgah</label><input class="in" id="mTrayek" data-meta="trayek" value="${esc(m.trayek || '')}" placeholder="Pisahkan dengan koma, contoh: 1, 1A, 9"><div class="hint">Terisi otomatis bila nama halte dipilih dari daftar; periksa dan sesuaikan dengan papan di lokasi.</div></div>`);
@@ -592,7 +592,7 @@ function renderIdentitasUsulan() {
   f.push(`<div class="fld"><label class="f req">Yang ingin ditambahkan</label>${optHTML('m:tipe_usulan', TIPE_USULAN.map(t => t[1]), m.tipe_usulan)}</div>`);
   if (!tp) return `<h2 style="margin-bottom:6px">Tambah ke peta</h2><p class="mut small" style="margin-bottom:14px">Usulan langsung tampil di peta tim sebagai data yang belum diverifikasi. Koordinator memeriksanya sebelum dimasukkan ke peta resmi.</p>${f.join('')}`;
   if (tp === 'trayek') {
-    f.push(`<div class="grid g2" style="gap:0 14px"><div class="fld"><label class="f" for="mTrayek">Kode trayek</label><input class="in" id="mTrayek" data-meta="trayek" list="dl-trayek" value="${esc(m.trayek || '')}" placeholder="Seperti tertulis di armada, mis. K7 atau 05A"><div class="hint" id="trHint">Kosongkan bila trayek tidak berkode.</div></div>
+    f.push(`<div class="grid g2" style="gap:0 14px"><div class="fld"><label class="f" for="mTrayek">Kode trayek</label><input class="in" id="mTrayek" data-meta="trayek" data-combo="trayek" value="${esc(m.trayek || '')}" placeholder="Seperti tertulis di armada, mis. K7 atau 05A"><div class="hint" id="trHint">Kosongkan bila trayek tidak berkode.</div></div>
       <div class="fld"><label class="f req" for="mLok">Nama trayek atau rute</label><input class="in" id="mLok" data-meta="lokasi" value="${esc(m.lokasi || '')}" placeholder="Asal – tujuan, mis. Terminal Kertapati – Pasar 16 Ilir"></div></div>`);
     f.push(`<div class="fld"><label class="f">Sistem layanan</label>${optHTML('m:sistem', [...DATA.sistem, 'Angkutan tidak resmi/lainnya'], m.sistem)}</div>`);
     f.push(`<div class="fld"><label class="f">Jenis kendaraan</label>${optHTML('m:jenis_kendaraan', ['Bus besar (12 m atau lebih)', 'Bus sedang', 'Mikrobus', 'Angkot/minibus'], m.jenis_kendaraan)}</div>`);
@@ -601,7 +601,7 @@ function renderIdentitasUsulan() {
     f.push(fotoBlok('Foto armada', false, 'Usahakan kode trayek, papan rute, atau nomor lambung terbaca.'));
   } else {
     const jl = tp === 'halte' ? ['Halte BRT (platform tinggi/tertutup)', 'Halte bus (shelter terbuka)', 'Titik henti dengan rambu saja', 'Titik henti tidak resmi (tanpa rambu)', 'Lainnya'] : INS.terminal.identitas.jenisLokasi;
-    f.push(`<div class="fld"><label class="f req" for="mLok">Nama ${tp === 'halte' ? 'halte atau titik henti' : 'terminal'}</label><input class="in" id="mLok" data-meta="lokasi" list="dl-${tp}" value="${esc(m.lokasi || '')}" placeholder="${tp === 'halte' ? 'Seperti di papan nama, atau nama tempat terdekat' : 'Seperti di papan nama'}"><div class="hint" id="lokHint"></div></div>`);
+    f.push(`<div class="fld"><label class="f req" for="mLok">Nama ${tp === 'halte' ? 'halte atau titik henti' : 'terminal'}</label><input class="in" id="mLok" data-meta="lokasi" data-combo="${tp}" value="${esc(m.lokasi || '')}" placeholder="${tp === 'halte' ? 'Seperti di papan nama, atau nama tempat terdekat' : 'Seperti di papan nama'}"><div class="hint" id="lokHint"></div></div>`);
     f.push(`<div class="fld"><label class="f">Jenis ${tp === 'halte' ? 'titik henti' : 'terminal'}</label>${optHTML('m:jenis_lokasi', jl, m.jenis_lokasi)}</div>`);
     f.push(`<div class="fld"><label class="f" for="mTrayek">Trayek yang singgah</label><input class="in" id="mTrayek" data-meta="trayek" value="${esc(m.trayek || '')}" placeholder="Pisahkan dengan koma, mis. K2, K5"></div>`);
     f.push(gpsBlok(true, `Berdiri tepat di ${tp === 'halte' ? 'titik henti' : 'gerbang atau area naik terminal'}, lalu tekan Perbarui lokasi sampai akurasinya di bawah 20 m.`));
@@ -648,15 +648,21 @@ function renderButir(b) {
   </div>`;
 }
 
+let autoTr = '';
 function onInput(e) {
   if (!rec) return;
   const t = e.target;
   if (t.dataset.foto && e.type === 'change') { tambahFoto(t.dataset.foto, t.files); t.value = ''; return; }
   if (t.dataset.meta) {
     rec.meta[t.dataset.meta] = t.value;
-    if (t.dataset.meta === 'lokasi' && e.type === 'change' && rec.jenis === 'halte') {
+    if (t.dataset.meta === 'lokasi' && rec.jenis === 'halte') {
       const h = DATA.halte.find(x => x.n.toLowerCase() === t.value.trim().toLowerCase());
-      if (h) { rec.meta.ref_lat = h.la; rec.meta.ref_lon = h.lo; if (!rec.meta.trayek) { rec.meta.trayek = h.r.join(', '); $('#mTrayek').value = rec.meta.trayek; } }
+      if (h) {
+        rec.meta.ref_lat = h.la; rec.meta.ref_lon = h.lo;
+        const tr = $('#mTrayek'), auto = (h.r || []).join(', ');
+        /* isi otomatis bila kolom trayek kosong atau masih berisi isian otomatis sebelumnya (bukan ketikan surveyor) */
+        if (tr && auto && (!rec.meta.trayek || rec.meta.trayek === autoTr)) { rec.meta.trayek = auto; autoTr = auto; tr.value = auto; }
+      }
     }
     if (t.dataset.meta === 'lokasi') peringatanGanda();
     if (t.dataset.meta === 'trayek') cekTrayekBaru();
@@ -724,7 +730,7 @@ function renderKedatangan() {
   el.innerHTML = L.length ? L.map((r, i) => `<div class="card" style="padding:12px;margin-bottom:10px;box-shadow:none">
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><b style="flex:1">Kedatangan ${i + 1}</b><button class="btn ghost bad" type="button" data-aksi="hapusKdt" data-k="${i}" style="min-height:34px;padding:4px 8px">Hapus</button></div>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
-      <div><label class="f small">Kode trayek</label><input class="in" list="dl-trayek" data-kdt="${i}" data-f="trayek" value="${esc(r.trayek)}"></div>
+      <div><label class="f small">Kode trayek</label><input class="in" data-combo="trayek" data-kdt="${i}" data-f="trayek" value="${esc(r.trayek)}"></div>
       <div><label class="f small">Jam tiba</label><input class="in" type="time" step="1" data-kdt="${i}" data-f="tiba" value="${esc(r.tiba)}"></div>
       <div><label class="f small">Jam berangkat</label>${r.berangkat ? `<input class="in" type="time" step="1" data-kdt="${i}" data-f="berangkat" value="${esc(r.berangkat)}">` : `<button class="btn pri" type="button" data-aksi="berangkat" data-k="${i}" style="width:100%">Berangkat sekarang</button>`}</div>
       <div><label class="f small">Penumpang naik</label><input class="in" type="number" inputmode="numeric" min="0" data-kdt="${i}" data-f="naik" value="${esc(r.naik)}"></div>
@@ -839,7 +845,7 @@ function renderLintasan() {
       : `<button class="btn pri" type="button" data-aksi="rekMulai"><i class="rk-dot"></i>${ada ? 'Lanjutkan rekaman' : 'Mulai rekam'}</button>${ada && lt.status !== 'selesai' ? '<button class="btn" type="button" data-aksi="rekSelesai">Selesai</button>' : ''}${ada ? '<button class="btn ghost bad" type="button" data-aksi="rekUlang">Hapus rekaman</button>' : ''}`}</div>
     <p class="small mut" id="rkSt" style="margin:10px 0"></p>
     <div id="ltsPeta" class="rk-peta"></div>
-    ${lt.henti.length ? `<h3 style="margin:16px 0 6px;font-size:15px">Titik henti (${lt.henti.length})</h3><div class="rk-henti">${lt.henti.map((h, i) => `<div class="rk-h"><span class="no">${i + 1}</span><span class="small mut">${esc(h.jam || '')}</span><input class="in" data-henti="${i}" list="dl-halte" value="${esc(h.nama || '')}" placeholder="Nama halte atau tempat (opsional)"><button class="btn ghost bad" type="button" data-aksi="hapusHenti" data-k="${i}" aria-label="Hapus titik henti">✕</button></div>`).join('')}</div>` : ''}
+    ${lt.henti.length ? `<h3 style="margin:16px 0 6px;font-size:15px">Titik henti (${lt.henti.length})</h3><div class="rk-henti">${lt.henti.map((h, i) => `<div class="rk-h"><span class="no">${i + 1}</span><span class="small mut">${esc(h.jam || '')}</span><input class="in" data-henti="${i}" data-combo="halte" value="${esc(h.nama || '')}" placeholder="Nama halte atau tempat (opsional)"><button class="btn ghost bad" type="button" data-aksi="hapusHenti" data-k="${i}" aria-label="Hapus titik henti">✕</button></div>`).join('')}</div>` : ''}
   </div>`;
   perbaruiRekamUI();
   petaRekam();
@@ -1087,6 +1093,71 @@ async function kirimAntrean(tampil, fokusId) {
   if (!rec) viewBeranda();
 }
 async function segarRiwayat() { const el = $('#riwayat'); if (!el) return; const recs = await semua(); el.innerHTML = recs.map(baris).join(''); }
+
+
+/* ---------- Kombo pilihan (halte/terminal/trayek): pengganti datalist bawaan yang sering tidak muncul ---------- */
+(() => {
+  const box = document.createElement('div'); box.className = 'cb-list hide'; box.setAttribute('role', 'listbox'); box.id = 'cbUmum';
+  let inp = null, items = [], idx = -1, sentuh = false, geser = false, sx = 0, sy = 0;
+  const sumber = k => k === 'halte' ? DATA.halte.map(h => ({ v: h.n, s: (h.r || []).slice(0, 6).join(', ') }))
+    : k === 'terminal' ? DATA.terminal.map(v => ({ v, s: '' }))
+    : DATA.trayek.map(t => ({ v: t.k, s: t.n }));
+  function tutup() { box.classList.add('hide'); idx = -1; if (inp) inp.setAttribute('aria-expanded', 'false'); }
+  function isi() {
+    if (!inp) return;
+    const q = inp.value.trim().toLowerCase(), all = sumber(inp.dataset.combo);
+    if (!all.length) { items = []; box.innerHTML = '<div class="cb-kosong">Data belum dimuat…</div>'; }
+    else {
+      let a = all;
+      if (q) {
+        const sk = x => { const v = x.v.toLowerCase(); return v === q ? 0 : v.startsWith(q) ? 1 : v.includes(q) ? 2 : x.s.toLowerCase().includes(q) ? 3 : 9; };
+        a = all.map(x => [sk(x), x]).filter(x => x[0] < 9).sort((x, y) => x[0] - y[0] || x[1].v.localeCompare(y[1].v, 'id', { numeric: true })).map(x => x[1]);
+      } else a = all.slice().sort((x, y) => x.v.localeCompare(y.v, 'id', { numeric: true }));
+      items = a.slice(0, 60); idx = -1;
+      box.innerHTML = items.length ? items.map((x, i) => `<div class="cb-opt" role="option" data-i="${i}"><b style="min-width:0">${esc(x.v)}</b>${x.s ? `<span>${esc(x.s)}</span>` : ''}</div>`).join('') + (a.length > 60 ? `<div class="cb-kosong">+${a.length - 60} lainnya, ketik untuk mempersempit</div>` : '')
+        : '<div class="cb-kosong">Tidak ada yang cocok. Nama baru boleh ditulis langsung.</div>';
+    }
+    box.scrollTop = 0;
+  }
+  function buka(el) {
+    inp = el; const p = el.parentElement; if (!p) return;
+    p.style.position = 'relative'; p.appendChild(box);
+    box.style.top = (el.offsetTop + el.offsetHeight + 4) + 'px';
+    el.setAttribute('aria-expanded', 'true'); isi(); box.classList.remove('hide');
+  }
+  function pilih(i) {
+    const x = items[i]; if (!x || !inp) return;
+    inp.value = x.v; tutup();
+    inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  const kombo = t => t && t.matches && t.matches('input[data-combo]') ? t : null;
+  document.addEventListener('focusin', e => { const t = kombo(e.target); if (t) buka(t); });
+  document.addEventListener('click', e => { const t = kombo(e.target); if (t && box.classList.contains('hide')) buka(t); });
+  document.addEventListener('input', e => { const t = kombo(e.target); if (t) { if (t !== inp || box.classList.contains('hide')) buka(t); else isi(); } });
+  document.addEventListener('keydown', e => {
+    if (!inp || e.target !== inp || box.classList.contains('hide')) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (!items.length) return;
+      idx = (idx + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      box.querySelectorAll('.cb-opt').forEach((o, i) => { o.classList.toggle('akt', i === idx); if (i === idx) o.scrollIntoView({ block: 'nearest' }); });
+    } else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); pilih(idx); }
+    else if (e.key === 'Escape') tutup();
+  });
+  /* Mouse: pilih saat pointerdown. Sentuh: pilih hanya pada ketukan (tanpa bergeser) agar daftar bisa digulir. */
+  box.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') { e.preventDefault(); const o = e.target.closest('.cb-opt'); if (o) pilih(+o.dataset.i); return; }
+    sentuh = true; geser = false; sx = e.clientX; sy = e.clientY;
+  });
+  box.addEventListener('pointermove', e => { if (sentuh && (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8)) geser = true; });
+  box.addEventListener('pointerup', e => {
+    if (e.pointerType === 'mouse' || !sentuh) return;
+    const o = e.target.closest('.cb-opt'), ok = !geser; sentuh = false;
+    if (ok && o) { e.preventDefault(); pilih(+o.dataset.i); }
+  });
+  box.addEventListener('pointercancel', () => { geser = true; setTimeout(() => { sentuh = false; }, 400); });
+  document.addEventListener('focusout', e => { if (kombo(e.target)) setTimeout(() => { if (!sentuh && document.activeElement !== inp) tutup(); }, 150); });
+  document.addEventListener('pointerdown', e => { if (!box.classList.contains('hide') && !box.contains(e.target) && e.target !== inp) tutup(); });
+})();
 
 /* ---------------------------------------------------------------- mulai */
 header();
