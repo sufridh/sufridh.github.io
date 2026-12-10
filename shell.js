@@ -47,7 +47,7 @@
       id: "trayek-4-kota",
       file: "trayek4kota.html",
       title: "Trayek Angkutan Umum 4 Kota",
-      sub: "293 active transit routes: stops, terminals, BTS funding, districts crossed"
+      sub: "295 active transit routes: stops, terminals, BTS funding, districts crossed"
     },
     {
       id: "gaza-food-security",
