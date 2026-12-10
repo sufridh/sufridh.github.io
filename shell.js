@@ -44,10 +44,10 @@
       sub: "Bahaya tsunami, habitat, dan tambang dari peta resmi pemerintah"
     },
     {
-      id: "trayek-6-kota",
-      file: "trayek6kota.html",
-      title: "Trayek Angkutan Umum 6 Kota",
-      sub: "656 transit routes: status, BTS funding transition, districts crossed"
+      id: "trayek-4-kota",
+      file: "trayek4kota.html",
+      title: "Trayek Angkutan Umum 4 Kota",
+      sub: "293 active transit routes: stops, terminals, BTS funding, districts crossed"
     },
     {
       id: "gaza-food-security",
