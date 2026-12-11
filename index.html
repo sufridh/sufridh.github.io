@@ -12,11 +12,13 @@
 <link rel="stylesheet" href="theme.css">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;-webkit-tap-highlight-color:transparent}
+button,a,summary{touch-action:manipulation}
 body{font-family:var(--at-sans);color:var(--at-ink);background:#5aa9ea;-webkit-font-smoothing:antialiased}
 #map{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #map.grab{cursor:grabbing}
-#map svg.atlas{display:block;width:100%;height:100%}
+#map svg.atlas{display:block;width:100%;height:100%;transform-origin:0 0;-webkit-touch-callout:none}
 
 /* map styling */
 .atlas .isle{stroke:#1f5a4e;stroke-width:1.1;stroke-linejoin:round;cursor:pointer;transition:filter .2s,stroke-width .2s}
@@ -100,7 +102,8 @@ details#layers input{accent-color:var(--at-blue);margin:0}
 #panel.open{transform:none}
 #pclose{position:absolute;z-index:3;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--at-ink);background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
 #pclose svg{width:16px;height:16px;fill:none;stroke:var(--at-ink);stroke-width:2.6;stroke-linecap:round}
-#pbody{flex:1;overflow-y:auto;overscroll-behavior:contain}
+#pbody{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#dir .box{overscroll-behavior:contain;touch-action:pan-y}
 .phead{display:flex;align-items:center;gap:10px;background:var(--pc,var(--at-navy));color:#fff;padding:14px 56px 14px 18px;border-bottom:3px solid var(--at-ink)}
 .phead.dark{color:var(--at-ink)}
 .phead.isle{background:var(--at-navy)}
@@ -824,7 +827,7 @@ el("path",{d:"M0 0l-7 -12h-30a6 6 0 0 1 -6 -6v-12a6 6 0 0 1 6 -6h74a6 6 0 0 1 6 
 var ht = el("text",{x:0,y:-21,"text-anchor":"middle"},hg); ht.textContent="Anda di sini";
 
 /* ---------------- camera ---------------- */
-var vb=[0,0,1000,P.H], S=1, tok=null;
+var vb=[0,0,1000,P.H], S=1, tok=null, MAXW=0;
 var WORLD=[-120,-120,1240,P.H+240];
 function lmScale(){ var z=1000/vb[2]; var vw=Math.max(.48, Math.min(1, (MAP.clientWidth||1200)/1250)); return vw*Math.max(.62, Math.min(1.2, Math.pow(z,.4)*.8)); }
 function apply(v){
@@ -847,6 +850,7 @@ function boxFor(b, pad){
   return [cx-w/2-(pad[3]-pad[1])/2*s, cy-h/2-(pad[0]-pad[2])/2*s, w, h];
 }
 function fly(to, dur){
+  if(typeof commitLive==="function") commitLive(); cancelAnimationFrame(glide);
   if(RM){ apply(to); return; }
   var from=vb.slice(), t0=performance.now(), my={}; tok=my; dur=dur||1300;
   var dist=Math.hypot((to[0]+to[2]/2)-(from[0]+from[2]/2),(to[1]+to[3]/2)-(from[1]+from[3]/2));
@@ -859,7 +863,7 @@ function fly(to, dur){
     apply([cx-w/2,cy-h/2,w,h]); if(t<1) requestAnimationFrame(step); else apply(to); })(t0);
 }
 function clampV(v){
-  var w=Math.max(28, Math.min(WORLD[2], v[2])), h=w*(MAP.clientHeight/MAP.clientWidth);
+  var maxW=Math.max(WORLD[2], MAXW||0), w=Math.max(28, Math.min(maxW, v[2])), h=w*(MAP.clientHeight/MAP.clientWidth);
   var cx=v[0]+v[2]/2, cy=v[1]+v[3]/2;
   cx=Math.max(WORLD[0], Math.min(WORLD[0]+WORLD[2], cx)); cy=Math.max(WORLD[1], Math.min(WORLD[1]+WORLD[3], cy));
   return [cx-w/2, cy-h/2, w, h];
@@ -872,31 +876,81 @@ function padding(){
 }
 var HOME = function(){ return narrow() ? [95,-9.6,119.5,5.4] : [93.6,-11.6,141.4,6.6]; };
 function homePad(){ if(narrow()) return [130,12,90,12]; var c=document.querySelector(".cart"), w=c.classList.contains("mini")?0:c.offsetWidth; return window.innerWidth>1100 ? [40,30,60,w+40] : [c.offsetHeight+40,30,60,30]; }
+function homeBox(){ return boxFor(HOME(), homePad()); }
 function goHome(){ closePanel(true); setHere(null); setActive(null); fly(boxFor(HOME(), homePad())); }
 
-/* ---------------- interaction: pan, zoom, click ---------------- */
-var ptrs={}, drag=null, moved=false;
-function toMap(cx,cy){ var r=MAP.getBoundingClientRect(); return [vb[0]+(cx-r.left)/r.width*vb[2], vb[1]+(cy-r.top)/r.height*vb[3]]; }
-MAP.addEventListener("wheel",function(e){ e.preventDefault(); tok=null; miniCart();
-  var f=Math.exp((e.deltaY>0?1:-1)*Math.min(Math.abs(e.deltaY),120)/600), m=toMap(e.clientX,e.clientY);
-  var w=vb[2]*f, h=vb[3]*f; apply(clampV([m[0]-(m[0]-vb[0])*f, m[1]-(m[1]-vb[1])*f, w, h])); },{passive:false});
+/* ---------------- interaction: pan, zoom, click ----------------
+   While a finger or wheel is moving, the SVG is only moved with a CSS
+   transform (cheap, GPU-composited). The real viewBox is redrawn once the
+   gesture settles. Pinch keeps the point between the fingers fixed, lifting
+   one finger hands the pan to the other without a jump, and a flick glides. */
 var cart=document.querySelector(".cart");
 function miniCart(){ cart.classList.add("mini"); }
 document.getElementById("cartToggle").addEventListener("click",function(){ cart.classList.toggle("mini"); });
-MAP.addEventListener("pointerdown",function(e){ ptrs[e.pointerId]=[e.clientX,e.clientY]; moved=false; tok=null;
-  drag={x:e.clientX,y:e.clientY,vb:vb.slice()}; MAP.setPointerCapture(e.pointerId); });
-MAP.addEventListener("pointermove",function(e){
-  if(!ptrs[e.pointerId]) return; ptrs[e.pointerId]=[e.clientX,e.clientY];
-  var ids=Object.keys(ptrs);
-  if(ids.length===2){ var p1=ptrs[ids[0]], p2=ptrs[ids[1]], d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);
-    if(!drag.d0){ drag.d0=d; drag.vb2=vb.slice(); drag.c=toMap((p1[0]+p2[0])/2,(p1[1]+p2[1])/2); }
-    var f=drag.d0/d, c=drag.c, v=drag.vb2; apply(clampV([c[0]-(c[0]-v[0])*f, c[1]-(c[1]-v[1])*f, v[2]*f, v[3]*f])); moved=true; return; }
-  var dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>5) moved=true;
-  if(moved){ miniCart(); MAP.classList.add("grab"); var r=MAP.getBoundingClientRect(), k=drag.vb[2]/r.width;
-    apply(clampV([drag.vb[0]-dx*k, drag.vb[1]-dy*k, drag.vb[2], drag.vb[3]])); }
+var live=null, ptrs={}, pan=null, pinch=null, moved=false, samples=[], glide=0, wheelT=0;
+function curVB(){ return live ? (live.target||live.base) : vb; }
+function beginLive(){ if(live) return; tok=null; cancelAnimationFrame(glide); live={base:vb.slice(),target:null,raf:0}; svg.style.willChange="transform"; }
+function setLive(t){ beginLive(); live.target=t;
+  if(!live.raf) live.raf=requestAnimationFrame(function(){ if(!live) return; live.raf=0;
+    var b=live.base, t=live.target, W=MAP.clientWidth, H=MAP.clientHeight, k=b[2]/t[2];
+    svg.style.transform="translate("+((b[0]-t[0])/t[2]*W).toFixed(2)+"px,"+((b[1]-t[1])/t[3]*H).toFixed(2)+"px) scale("+k.toFixed(5)+")"; }); }
+function commitLive(){ if(!live) return; var t=live.target||live.base; if(live.raf) cancelAnimationFrame(live.raf);
+  live=null; svg.style.transform=""; svg.style.willChange=""; apply(t); }
+function toMapV(v,cx,cy){ var r=MAP.getBoundingClientRect(); return [v[0]+(cx-r.left)/r.width*v[2], v[1]+(cy-r.top)/r.height*v[3]]; }
+function ids(){ return Object.keys(ptrs); }
+function anchorPan(id){ var p=ptrs[id]; pan={id:id,x:p[0],y:p[1],vb:curVB().slice()}; samples=[]; }
+function anchorPinch(){ var k=ids(), a=ptrs[k[0]], b=ptrs[k[1]], v=curVB().slice();
+  pinch={d0:Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1])), m:toMapV(v,(a[0]+b[0])/2,(a[1]+b[1])/2), vb:v}; }
+
+MAP.addEventListener("wheel",function(e){ e.preventDefault(); miniCart();
+  var v=curVB(), f=Math.exp(Math.max(-1,Math.min(1,e.deltaY/(e.ctrlKey?60:300)))*.55), m=toMapV(v,e.clientX,e.clientY);
+  setLive(clampV([m[0]-(m[0]-v[0])*f, m[1]-(m[1]-v[1])*f, v[2]*f, v[3]*f]));
+  clearTimeout(wheelT); wheelT=setTimeout(commitLive,160); },{passive:false});
+
+MAP.addEventListener("pointerdown",function(e){
+  if(e.pointerType==="mouse" && e.button!==0) return;
+  ptrs[e.pointerId]=[e.clientX,e.clientY]; cancelAnimationFrame(glide);
+  var n=ids().length;
+  if(n===1){ moved=false; anchorPan(String(e.pointerId)); }
+  else if(n===2){ moved=true; anchorPinch(); pan=null; beginLive(); try{ MAP.setPointerCapture(e.pointerId); }catch(_){} }
 });
-function endPtr(e){ delete ptrs[e.pointerId]; if(Object.keys(ptrs).length<2 && drag) drag.d0=null; if(!Object.keys(ptrs).length){ MAP.classList.remove("grab"); setTimeout(function(){ moved=false; },0); } }
+MAP.addEventListener("pointermove",function(e){
+  var id=String(e.pointerId); if(!ptrs[id]) return; ptrs[id]=[e.clientX,e.clientY];
+  var k=ids(), r=MAP.getBoundingClientRect();
+  if(k.length>=2 && pinch){
+    var a=ptrs[k[0]], b=ptrs[k[1]], d=Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1])), f=pinch.d0/d;
+    var w=pinch.vb[2]*f, h=pinch.vb[3]*f, sx=((a[0]+b[0])/2-r.left)/r.width, sy=((a[1]+b[1])/2-r.top)/r.height;
+    setLive(clampV([pinch.m[0]-sx*w, pinch.m[1]-sy*h, w, h])); return; }
+  if(!pan || pan.id!==id) return;
+  var dx=e.clientX-pan.x, dy=e.clientY-pan.y;
+  if(!moved && Math.abs(dx)+Math.abs(dy)>6){ moved=true; miniCart(); hideTip(); MAP.classList.add("grab"); beginLive(); try{ MAP.setPointerCapture(e.pointerId); }catch(_){} }
+  if(!moved) return;
+  var s=pan.vb[2]/r.width;
+  setLive(clampV([pan.vb[0]-dx*s, pan.vb[1]-dy*s, pan.vb[2], pan.vb[3]]));
+  samples.push([performance.now(),e.clientX,e.clientY]); if(samples.length>6) samples.shift();
+});
+function endPtr(e){
+  var id=String(e.pointerId); if(!ptrs[id]) return; delete ptrs[id];
+  var k=ids();
+  if(k.length===1){ pinch=null; anchorPan(k[0]); return; }      // hand over to the remaining finger
+  if(k.length>=2){ anchorPinch(); return; }
+  MAP.classList.remove("grab"); pan=null; pinch=null;
+  if(!moved){ return; }
+  // flick: keep gliding with the release velocity, slowing down
+  var vx=0, vy=0, n=samples.length;
+  if(n>=2 && !RM){ var s0=samples[0], s1=samples[n-1], dt=Math.max(16,s1[0]-s0[0]); if(performance.now()-s1[0]<80){ vx=(s1[1]-s0[1])/dt; vy=(s1[2]-s0[2])/dt; } }
+  if(Math.hypot(vx,vy)<.25){ commitLive(); setTimeout(function(){ moved=false; },0); return; }
+  var last=performance.now();
+  (function step(now){ var dt=now-last; last=now; var v=curVB(), s=v[2]/MAP.clientWidth;
+    setLive(clampV([v[0]-vx*dt*s, v[1]-vy*dt*s, v[2], v[3]]));
+    var decay=Math.pow(.92,dt/16); vx*=decay; vy*=decay;
+    if(Math.hypot(vx,vy)>.03) glide=requestAnimationFrame(step); else commitLive(); })(last+16);
+  setTimeout(function(){ moved=false; },0);
+}
 MAP.addEventListener("pointerup",endPtr); MAP.addEventListener("pointercancel",endPtr);
+MAP.addEventListener("lostpointercapture",function(e){ if(ptrs[String(e.pointerId)]) endPtr(e); });
+// Safari's own pinch events would zoom the whole page
+["gesturestart","gesturechange"].forEach(function(ev){ document.addEventListener(ev,function(e){ e.preventDefault(); },{passive:false}); });
 
 /* hover tooltip */
 var tip=document.getElementById("tip");
@@ -904,13 +958,13 @@ function showTip(html,x,y){ tip.innerHTML=html; tip.classList.add("on"); var w=t
   if(lx+w>window.innerWidth-10) lx=x-w-16; if(ly+h>window.innerHeight-10) ly=y-h-16; tip.style.left=lx+"px"; tip.style.top=ly+"px"; }
 function hideTip(){ tip.classList.remove("on"); }
 Object.keys(ISLE_EL).forEach(function(k){ var p=ISLE_EL[k], I=ISLANDS[k];
-  p.addEventListener("mousemove",function(e){ if(drag&&moved) return; var n=ISLAND_PROJ[k].length;
+  p.addEventListener("mousemove",function(e){ if(moved) return; var n=ISLAND_PROJ[k].length;
     showTip('<span class="k">Pulau</span><b>'+I.name+'</b>'+n+' analisis · '+fmt(RUSUN_BY[k]||0)+' rusunawa<span class="go">Klik untuk memperbesar</span>', e.clientX, e.clientY); });
   p.addEventListener("mouseleave",hideTip);
   p.addEventListener("click",function(){ if(moved) return; openIsland(k); });
 });
 Object.keys(LMEL).forEach(function(id){ var g=LMEL[id], p=PROJ_BY[id];
-  g.addEventListener("mousemove",function(e){ if(drag&&moved) return; showTip('<span class="k">'+esc(p.kind)+'</span><b>'+esc(p.title)+'</b>'+esc(p.hint)+'<span class="go">Klik untuk membuka</span>', e.clientX, e.clientY); });
+  g.addEventListener("mousemove",function(e){ if(moved) return; showTip('<span class="k">'+esc(p.kind)+'</span><b>'+esc(p.title)+'</b>'+esc(p.hint)+'<span class="go">Klik untuk membuka</span>', e.clientX, e.clientY); });
   g.addEventListener("mouseleave",hideTip);
   g.addEventListener("click",function(e){ e.stopPropagation(); if(moved) return; openProject(id); });
   g.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openProject(id); } });
@@ -972,7 +1026,7 @@ document.addEventListener("keydown",function(e){
 });
 
 /* ---------------- controls ---------------- */
-function zoomBy(f){ var c=[vb[0]+vb[2]/2, vb[1]+vb[3]/2]; fly(clampV([c[0]-vb[2]*f/2, c[1]-vb[3]*f/2, vb[2]*f, vb[3]*f]), 450); }
+function zoomBy(f){ commitLive(); var c=[vb[0]+vb[2]/2, vb[1]+vb[3]/2]; fly(clampV([c[0]-vb[2]*f/2, c[1]-vb[3]*f/2, vb[2]*f, vb[3]*f]), 450); }
 document.getElementById("zin").addEventListener("click",function(){ zoomBy(.6); });
 document.getElementById("zout").addEventListener("click",function(){ zoomBy(1.6); });
 document.getElementById("zhome").addEventListener("click",goHome);
@@ -1001,8 +1055,9 @@ function updScale(){ var yc=vb[1]+vb[3]/2, lat=(2*Math.atan(Math.exp(Y0-yc/P.K))
   PROJ_BY["gaza-food-security"].loc="± "+fmt(Math.round(2*R*Math.asin(Math.sqrt(h))/100)*100)+" km ke barat"; })();
 
 /* boot */
-new ResizeObserver(function(){ apply(clampV([vb[0],vb[1],vb[2],vb[2]*(MAP.clientHeight/MAP.clientWidth)])); }).observe(MAP);
+new ResizeObserver(function(){ if(live) return; apply(clampV([vb[0],vb[1],vb[2],vb[2]*(MAP.clientHeight/MAP.clientWidth)])); }).observe(MAP);
 var hb=HOME(), first=boxFor(hb, homePad());
+MAXW=first[2]*1.08;
 apply(boxFor([hb[0]-8,hb[1]-4,hb[2]+8,hb[3]+4], [0,0,0,0]));
 layersFor(null);
 setTimeout(function(){ fly(first,1600); },200);
