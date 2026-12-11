@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#14215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&display=swap"></noscript>
 <link rel="stylesheet" href="theme.css">
 <style>
 *{box-sizing:border-box}
@@ -16,31 +17,27 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;-webkit-tap-highlight-color:transparent}
 button,a,summary{touch-action:manipulation}
 body{font-family:var(--at-sans);color:var(--at-ink);background:#5aa9ea;-webkit-font-smoothing:antialiased}
-#map{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map{position:fixed;inset:0;contain:strict;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #map.grab{cursor:grabbing}
 #map svg.atlas{display:block;width:100%;height:100%;transform-origin:0 0;-webkit-touch-callout:none;will-change:transform}
-#map.moving .atlas .isle{transition:none;filter:none;stroke-width:1.1}
 #map.moving .atlas .march,#map.moving .atlas .lm.on .halo{animation-play-state:paused}
 
 /* map styling */
-.atlas .isle{stroke:#1f5a4e;stroke-width:1.1;stroke-linejoin:round;cursor:pointer;transition:filter .2s,stroke-width .2s}
-.atlas .isle:hover{filter:brightness(1.1) saturate(1.1);stroke-width:2.6}
+.atlas .isle{stroke:#1f5a4e;stroke-linejoin:round;cursor:pointer}
 .atlas .lbl-island{font-family:var(--at-serif);font-style:italic;font-weight:700;letter-spacing:3px;fill:#173d36;paint-order:stroke;stroke:rgba(255,255,255,.6);stroke-width:2.5px}
 .atlas .lbl-sea{font-family:var(--at-serif);font-style:italic;font-weight:600;letter-spacing:1.5px;fill:#fff}
 .atlas .lbl-city{font-family:var(--at-sans);font-weight:800;letter-spacing:.8px;fill:var(--at-ink);paint-order:stroke;stroke:#fff;stroke-width:3.4px;stroke-linejoin:round}
-.atlas .lyr{transition:opacity .45s}
+.atlas .lyr{}
 .atlas .lyr.off{opacity:0}
-.atlas .march{animation:march 1.4s linear infinite}
-@keyframes march{to{stroke-dashoffset:-26}}
 .atlas .here text{font-family:var(--at-sans);font-weight:800;font-size:10px;letter-spacing:.6px;text-transform:uppercase;fill:var(--at-ink)}
 /* landmarks */
 .lm{cursor:pointer;outline:none}
 .lm .lm-in{transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
-.lm:hover .lm-in,.lm:focus-visible .lm-in{transform:translateY(-6px) scale(1.06)}
+.lm:focus-visible .lm-in{transform:translateY(-6px) scale(1.06)}
+@media(hover:hover){.lm:hover .lm-in{transform:translateY(-6px) scale(1.06)}}
 .lm .halo{fill:var(--pc);fill-opacity:0;stroke:#ffc933;stroke-width:0;transition:.25s}
 .lm:focus-visible .halo{fill-opacity:.18;stroke-width:4}
-.lm.on .halo{fill-opacity:.22;stroke-width:5;animation:halo 1.8s ease-in-out infinite}
-@keyframes halo{50%{stroke-opacity:.35}}
+.lm.on .halo{fill-opacity:.22;stroke-width:5}
 .atlas.focus .lm:not(.on){opacity:.55}
 .lm .lm-n{font-family:var(--at-sans);font-weight:800;font-size:10px;fill:var(--at-ink)}
 .lm .lm-t{font-family:var(--at-sans);font-weight:800;font-size:12px;fill:#fff;letter-spacing:.2px}
@@ -91,7 +88,7 @@ details#layers i{width:11px;height:11px;border-radius:50%;border:1.5px solid var
 details#layers input{accent-color:var(--at-blue);margin:0}
 
 /* tooltip */
-#tip{position:fixed;z-index:30;pointer-events:none;max-width:250px;background:#fff;border:2.5px solid var(--at-ink);border-radius:14px;padding:9px 12px;
+#tip{position:fixed;left:0;top:0;will-change:transform;z-index:30;pointer-events:none;max-width:250px;background:#fff;border:2.5px solid var(--at-ink);border-radius:14px;padding:9px 12px;
   font-size:11.5px;line-height:1.45;color:var(--at-ink2);box-shadow:4px 4px 0 var(--at-yellow);opacity:0;transition:opacity .12s}
 #tip.on{opacity:1}
 #tip b{display:block;font-family:var(--at-serif);font-size:15px;color:var(--at-ink);font-weight:700;margin-bottom:2px}
@@ -164,9 +161,9 @@ details#layers input{accent-color:var(--at-blue);margin:0}
 .dtable th{font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--at-mut)}
 
 /* directory overlay */
-#dir{position:fixed;z-index:40;inset:0;background:rgba(20,33,90,.55);display:none;align-items:center;justify-content:center;padding:16px}
+#dir{position:fixed;z-index:40;inset:0;background:rgba(20,33,90,.55);display:none;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px))}
 #dir.open{display:flex}
-#dir .box{width:min(560px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;border:3px solid var(--at-ink);border-radius:22px;box-shadow:8px 8px 0 var(--at-yellow);padding:0 0 18px}
+#dir .box{width:min(560px,100%);max-height:100%;overflow-y:auto;background:#fff;border:3px solid var(--at-ink);border-radius:22px;box-shadow:8px 8px 0 var(--at-yellow);padding:0 0 18px}
 #dir .dh{display:flex;align-items:center;justify-content:space-between;background:var(--at-navy);color:#fff;padding:14px 18px;border-bottom:4px solid var(--at-yellow)}
 #dir .dh b{font-family:var(--at-serif);font-size:22px;font-weight:700}
 #dir .dh button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font-size:18px;cursor:pointer}
@@ -181,18 +178,42 @@ details#layers input{accent-color:var(--at-blue);margin:0}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--at-yellow);outline-offset:2px}
 
 @media(max-width:900px){
-  .cart{left:10px;right:10px;top:10px;max-width:none;padding:12px 14px;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--at-ink),6px 6px 0 6px var(--at-yellow)}
+  .cart{left:calc(14px + env(safe-area-inset-left,0px));right:calc(14px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));max-width:none;padding:12px 14px;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--at-ink),6px 6px 0 6px var(--at-yellow)}
   .cart h1{font-size:19px;margin-top:6px}
   .cart p{display:none}
   .cart .mark b{font-size:15px}.cart .mark i{width:26px;height:26px}
+  .cart .mark{padding-right:34px}
   .hint{display:none}
-  .tr{top:auto;bottom:16px;right:12px}
+  .tr{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px))}
+  .tr .tl{display:none}
+  .tr .btn{width:44px;height:44px;padding:0;justify-content:center}
+  .tr .btn svg{width:18px;height:18px}
   .rose{display:none}
   .scale{display:none}
-  details#layers{left:64px;bottom:16px}
-  #panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:58vh;transform:translateY(calc(100% + 30px))}
+  .zoom{left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  details#layers{left:calc(66px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 66px - 14px - 44px - 10px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
+  #panel{top:auto;left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;
+    height:58vh;height:58dvh;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);transform:translateY(calc(100% + 30px + env(safe-area-inset-bottom,0px)))}
   #panel.open{transform:none}
+  /* controls that the sheet would cover: zoom rides above it, the rest step aside */
+  .zoom{transition:bottom .35s cubic-bezier(.3,1.1,.5,1)}
+  body.panel-open .zoom{bottom:calc(58vh + 20px + env(safe-area-inset-bottom,0px));bottom:calc(min(58dvh, 100dvh - 150px) + 20px + env(safe-area-inset-bottom,0px))}
+  body.panel-open .tr,body.panel-open details#layers{visibility:hidden;pointer-events:none}
   .pin-in h2{font-size:23px}
+}
+/* short screens (phones on their side): compact intro, side panel instead of bottom sheet */
+@media(max-height:520px){
+  .cart{padding:10px 12px;max-width:min(340px,48vw)}
+  .cart h1{font-size:17px;margin-top:6px}
+  .cart p,.hint{display:none}
+  .cart .acts{margin-top:8px}
+  .cart .acts .btn{padding:6px 12px}
+}
+@media(max-width:900px) and (max-height:520px) and (orientation:landscape){
+  .cart{right:auto;max-width:min(330px,46vw)}
+  #panel{top:calc(8px + env(safe-area-inset-top,0px));left:auto;width:min(46vw,420px);height:auto;max-height:none;transform:translateX(calc(100% + 40px + env(safe-area-inset-right,0px)))}
+  #panel.open{transform:none}
+  body.panel-open .zoom{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
 </style>
 </head>
@@ -212,7 +233,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 </header>
 
 <div class="tr">
-  <button class="btn" id="dirBtn" type="button" aria-expanded="false" aria-controls="dir"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Daftar isi</button>
+  <button class="btn" id="dirBtn" type="button" aria-label="Daftar isi" aria-expanded="false" aria-controls="dir"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="tl">Daftar isi</span></button>
 </div>
 
 <div class="zoom" role="group" aria-label="Zoom peta">
@@ -273,6 +294,7 @@ var NS = "http://www.w3.org/2000/svg";
 var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var fmt = function(n,d){ return Number(n).toLocaleString("id-ID",{maximumFractionDigits:d===undefined?0:d,minimumFractionDigits:d||0}); };
 function el(tag, attrs, parent){ var e=document.createElementNS(NS,tag); if(attrs) for(var k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+var NSS=[]; function nss(n,w,d){ NSS.push([n,w,d||null]); return n; }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 
 /* ---------------- projection (matches the build script) ---------------- */
@@ -732,7 +754,7 @@ var LM = {
   "gaza-food-security": {at:[97.6,-4.6], to:null, short:"Gaza"}
 };
 
-var MAP = document.getElementById("map");
+var MAP = document.getElementById("map"), VW_=MAP.clientWidth, VH_=MAP.clientHeight;
 var svg = el("svg",{"class":"atlas",role:"application","aria-label":"Peta Indonesia interaktif. Klik pulau atau landmark untuk menjelajah."},MAP);
 var defs = el("defs",null,svg);
 var dotPat = el("pattern",{id:"dots",width:7,height:7,patternUnits:"userSpaceOnUse"},defs);
@@ -741,18 +763,19 @@ var landAll = Object.keys(G.idn).map(function(k){ return G.idn[k]; }).join("");
 el("path",{id:"land",d:landAll},defs);
 el("rect",{x:-3000,y:-3000,width:7000,height:7000,fill:"#5aa9ea"},svg);
 var gr = el("g",{stroke:"#fff","stroke-opacity":".28",fill:"none"},svg);
-for(var lo=95; lo<=140; lo+=5){ var a=px(lo,9), b=px(lo,-14); el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],"vector-effect":"non-scaling-stroke","stroke-dasharray":"2 6"},gr); }
-for(var la=5; la>=-10; la-=5){ var c=px(90,la), d=px(146,la); el("line",{x1:c[0],y1:c[1],x2:d[0],y2:d[1],"vector-effect":"non-scaling-stroke","stroke-dasharray": la===0?"8 6":"2 6","stroke-opacity": la===0?".5":".28"},gr); }
+for(var lo=95; lo<=140; lo+=5){ var a=px(lo,9), b=px(lo,-14); nss(el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},gr),1,[2,6]); }
+for(var la=5; la>=-10; la-=5){ var c=px(90,la), d=px(146,la); nss(el("line",{x1:c[0],y1:c[1],x2:d[0],y2:d[1],"stroke-opacity": la===0?".5":".28"},gr),1,la===0?[8,6]:[2,6]); }
 var rip = el("g",{fill:"none","stroke-linejoin":"round"},svg);
-[[18,"#8cc5f2",.6],[11,"#b9dcf8",.75],[5,"#f2f8ff",.95]].forEach(function(r){ el("use",{href:"#land",stroke:r[1],"stroke-width":r[0],"stroke-opacity":r[2],"vector-effect":"non-scaling-stroke"},rip); });
+[[16,"#a9d3f5",.7],[5,"#f2f8ff",.95]].forEach(function(r){ nss(el("use",{href:"#land",stroke:r[1],"stroke-opacity":r[2]},rip),r[0]); });
 var nb = el("g",{fill:"#f0dfb6",stroke:"#7a6a4a","stroke-opacity":".55","stroke-width":".8"},svg);
-["mys","phl","png","tls","brn","sgp","tha","aus"].forEach(function(k){ if(G.paths[k]) el("path",{d:G.paths[k],"vector-effect":"non-scaling-stroke"},nb); });
+["mys","phl","png","tls","brn","sgp","tha","aus"].forEach(function(k){ if(G.paths[k]) nss(el("path",{d:G.paths[k]},nb),.8); });
 var isleG = el("g",null,svg), ISLE_EL={};
 Object.keys(G.idn).forEach(function(k){
-  var p=el("path",{d:G.idn[k],fill:ISLE[k],"class":"isle","data-k":k,"vector-effect":"non-scaling-stroke",tabindex:"-1"},isleG);
+  var p=nss(el("path",{d:G.idn[k],fill:ISLE[k],"class":"isle","data-k":k,tabindex:"-1"},isleG),1.1);
   ISLE_EL[k]=p;
 });
 el("use",{href:"#land",fill:"url(#dots)","pointer-events":"none"},svg);
+var hov=el("path",{fill:"#fff","fill-opacity":".16","pointer-events":"none"},svg), hovK=null;
 
 var scaled=[], deco=el("g",{"pointer-events":"none"},svg);
 function addScaled(node,lonlat,k){ var p=px(lonlat[0],lonlat[1]); scaled.push([node,p[0],p[1],k||1]); return node; }
@@ -773,24 +796,24 @@ var L={};
 function dotsPath(pts){ var d=""; pts.forEach(function(r){ var p=px(r[0],r[1]); d+="M"+p[0].toFixed(1)+" "+p[1].toFixed(1)+"h0"; }); return d; }
 L.rusun=el("g",{"class":"lyr","pointer-events":"none"},svg);
 var rd=dotsPath(HD.rusun.pts);
-el("path",{d:rd,stroke:"#fff","stroke-width":"5","stroke-linecap":"round","vector-effect":"non-scaling-stroke"},L.rusun);
-el("path",{d:rd,stroke:"#2d3a8c","stroke-width":"3","stroke-linecap":"round","vector-effect":"non-scaling-stroke"},L.rusun);
+nss(el("path",{d:rd,stroke:"#fff","stroke-linecap":"round"},L.rusun),5);
+nss(el("path",{d:rd,stroke:"#2d3a8c","stroke-linecap":"round"},L.rusun),3);
 L.coast=el("g",{"class":"lyr","pointer-events":"none"},svg);
 var cd=dotsPath(HD.pesisir.map(function(k){return [k[4],k[5]];}));
-el("path",{d:cd,stroke:"#fff","stroke-width":"8","stroke-linecap":"round","vector-effect":"non-scaling-stroke"},L.coast);
-el("path",{d:cd,stroke:"#e24f8f","stroke-width":"5.5","stroke-linecap":"round","vector-effect":"non-scaling-stroke"},L.coast);
+nss(el("path",{d:cd,stroke:"#fff","stroke-linecap":"round"},L.coast),8);
+nss(el("path",{d:cd,stroke:"#e24f8f","stroke-linecap":"round"},L.coast),5.5);
 L.parks=el("g",{"class":"lyr","pointer-events":"none"},svg);
 var a1=px(UK[0],UK[1]), a2=px(AP[0],AP[1]), mx=(a1[0]+a2[0])/2, myy=Math.max(a1[1],a2[1])+26;
-el("path",{d:"M"+a1[0]+" "+a1[1]+"Q"+mx+" "+myy+" "+a2[0]+" "+a2[1],fill:"none",stroke:"#fff","stroke-width":"2.4","stroke-dasharray":"7 6","stroke-linecap":"round","vector-effect":"non-scaling-stroke","class":"march"},L.parks);
-[a1,a2].forEach(function(p){ el("path",{d:"M"+p[0]+" "+p[1]+"h0",stroke:"#14215a","stroke-width":"14","stroke-linecap":"round","vector-effect":"non-scaling-stroke"},L.parks);
-  el("path",{d:"M"+p[0]+" "+p[1]+"h0",stroke:"#ffd23f","stroke-width":"9","stroke-linecap":"round","vector-effect":"non-scaling-stroke"},L.parks); });
+nss(el("path",{d:"M"+a1[0]+" "+a1[1]+"Q"+mx+" "+myy+" "+a2[0]+" "+a2[1],fill:"none",stroke:"#fff","stroke-linecap":"round"},L.parks),2.4,[7,6]);
+[a1,a2].forEach(function(p){ nss(el("path",{d:"M"+p[0]+" "+p[1]+"h0",stroke:"#14215a","stroke-linecap":"round"},L.parks),14);
+  nss(el("path",{d:"M"+p[0]+" "+p[1]+"h0",stroke:"#ffd23f","stroke-linecap":"round"},L.parks),9); });
 var dl=el("text",{"class":"lbl-city","font-size":"10.5","text-anchor":"middle"},L.parks); dl.textContent="± "+fmt(Math.round(HD.tnuk.distKm/10)*10)+" km";
 scaled.push([dl,mx,(a1[1]+a2[1])/2+15,1]);
 // bus routes linking the four cities to the bus landmark
 L.transit=el("g",{"class":"lyr","pointer-events":"none"},svg);
 var busAt=px(LM["trayek-4-kota"].at[0],LM["trayek-4-kota"].at[1]);
 Object.keys(CITIES).forEach(function(c){ var p=px(CITIES[c][0],CITIES[c][1]);
-  el("path",{d:"M"+p[0]+" "+p[1]+"Q"+((p[0]+busAt[0])/2)+" "+(Math.min(p[1],busAt[1])-14)+" "+busAt[0]+" "+busAt[1],fill:"none",stroke:"#e8662a","stroke-width":"2.4","stroke-dasharray":"2 6","stroke-linecap":"round","vector-effect":"non-scaling-stroke"},L.transit); });
+  nss(el("path",{d:"M"+p[0]+" "+p[1]+"Q"+((p[0]+busAt[0])/2)+" "+(Math.min(p[1],busAt[1])-14)+" "+busAt[0]+" "+busAt[1],fill:"none",stroke:"#e8662a","stroke-linecap":"round"},L.transit),2.4,[2,6]); });
 Object.keys(CITIES).forEach(function(c){ var g=el("g",null,L.transit);
   el("circle",{r:6,fill:"#fff",stroke:"#e8662a","stroke-width":3},g); el("circle",{r:2.2,fill:"#e8662a"},g);
   var t=el("text",{"class":"lbl-city","font-size":"10",x:9,y:3.5},g); t.textContent=c.toUpperCase(); addScaled(g,CITIES[c]); });
@@ -802,7 +825,7 @@ PROJ.forEach(function(p,i){
   var m=LM[p.id]; if(!m) return;
   var at=px(m.at[0],m.at[1]);
   if(m.to){ var to=px(m.to[0],m.to[1]);
-    el("path",{d:"M"+at[0]+" "+at[1]+"L"+to[0]+" "+to[1],stroke:"#14215a","stroke-width":"2","stroke-dasharray":"3 4","vector-effect":"non-scaling-stroke"},leaders);
+    nss(el("path",{d:"M"+at[0]+" "+at[1]+"L"+to[0]+" "+to[1],stroke:"#14215a"},leaders),2,[3,4]);
     var dot=el("g",null,leaders); el("circle",{r:5,fill:"#fff",stroke:"#14215a","stroke-width":2.5},dot); el("circle",{r:2,fill:PCOL[p.id]},dot); scaled.push([dot,to[0],to[1],1]); }
   var g=el("g",{"class":"lm",tabindex:"0",role:"button","aria-label":(i+1)+". "+p.title+": buka analisis","data-id":p.id,style:"--pc:"+PCOL[p.id]},lmLayer);
   var inner=el("g",{"class":"lm-in"},g);
@@ -831,21 +854,22 @@ var ht = el("text",{x:0,y:-21,"text-anchor":"middle"},hg); ht.textContent="Anda 
 /* ---------------- camera ---------------- */
 var vb=[0,0,1000,P.H], S=1, tok=null, MAXW=0;
 var WORLD=[-120,-120,1240,P.H+240];
-function lmScale(){ var z=1000/vb[2]; var vw=Math.max(.48, Math.min(1, (MAP.clientWidth||1200)/1250)); return vw*Math.max(.62, Math.min(1.2, Math.pow(z,.4)*.8)); }
+function lmScale(){ var z=1000/vb[2]; var vw=Math.max(.48, Math.min(1, (VW_||1200)/1250)); return vw*Math.max(.62, Math.min(1.2, Math.pow(z,.4)*.8)); }
 function apply(v){
   vb=v; svg.setAttribute("viewBox",v.map(function(x){return x.toFixed(2);}).join(" "));
-  S=v[2]/(MAP.clientWidth||1000);
+  S=v[2]/(VW_||1000);
   var ls=lmScale();
   for(var i=0;i<scaled.length;i++){ var o=scaled[i], k=o[3]==="lm"?ls:o[3];
     o[0].setAttribute("transform","translate("+o[1].toFixed(2)+" "+o[2].toFixed(2)+") scale("+(S*k).toFixed(4)+")"); }
   dotPat.setAttribute("patternTransform","scale("+S.toFixed(4)+")");
+  for(var j=0;j<NSS.length;j++){ var q=NSS[j]; q[0].setAttribute("stroke-width",(q[1]*S).toFixed(3)); if(q[2]) q[0].setAttribute("stroke-dasharray",q[2].map(function(x){return (x*S).toFixed(3);}).join(" ")); }
   if(hereXY) here.setAttribute("transform","translate("+hereXY[0]+" "+hereXY[1]+") scale("+S.toFixed(4)+")");
   var z=1000/v[2]; svg.classList.toggle("far", z<1.25); svg.classList.toggle("near", z>3);
   updScale();
 }
 function boxFor(b, pad){
   var a=px(b[0],b[1]), c=px(b[2],b[3]), r=[a[0],c[1],c[0]-a[0],a[1]-c[1]];
-  var fw=MAP.clientWidth||1000, fh=MAP.clientHeight||600; pad=pad||padding();
+  var fw=VW_||1000, fh=VH_||600; pad=pad||padding();
   var aw=Math.max(80,fw-pad[1]-pad[3]), ah=Math.max(80,fh-pad[0]-pad[2]);
   var s=Math.max(r[2]/aw, r[3]/ah), w=fw*s, h=fh*s;
   var cx=r[0]+r[2]/2, cy=r[1]+r[3]/2;
@@ -862,25 +886,27 @@ function fly(to, dur){
   // when the bitmap is stretched ~2x (and once at the end), not on every frame.
   (function step(now){ if(tok!==my) return;
     var t=Math.max(0,Math.min(1,(now-t0)/dur)), e=ease(t), k=1+bump*Math.sin(Math.PI*t);
-    var w=Math.exp(lf*(1-e)+lt*e)*k, h=w*(MAP.clientHeight/MAP.clientWidth);
+    var w=Math.exp(lf*(1-e)+lt*e)*k, h=w*(VH_/VW_);
     var cx=(from[0]+from[2]/2)*(1-e)+(to[0]+to[2]/2)*e, cy=(from[1]+from[3]/2)*(1-e)+(to[1]+to[3]/2)*e;
     if(t<1){ setLive([cx-w/2,cy-h/2,w,h],true); tok=my; rebaseIfStretched(w); requestAnimationFrame(step); }
     else { if(live){ live.target=to; commitLive(); } else apply(to); } })(t0);
 }
 function clampV(v){
-  var maxW=Math.max(WORLD[2], MAXW||0), w=Math.max(28, Math.min(maxW, v[2])), h=w*(MAP.clientHeight/MAP.clientWidth);
+  var maxW=Math.max(WORLD[2], MAXW||0), w=Math.max(28, Math.min(maxW, v[2])), h=w*(VH_/VW_);
   var cx=v[0]+v[2]/2, cy=v[1]+v[3]/2;
   cx=Math.max(WORLD[0], Math.min(WORLD[0]+WORLD[2], cx)); cy=Math.max(WORLD[1], Math.min(WORLD[1]+WORLD[3], cy));
   return [cx-w/2, cy-h/2, w, h];
 }
 function narrow(){ return window.innerWidth<900; }
+function landS(){ return window.innerWidth<900 && window.innerWidth>window.innerHeight && window.innerHeight<=520; }
 function padding(){
   var pn=document.getElementById("panel"), open=pn.classList.contains("open");
-  if(narrow()) return [80,16,open?Math.round(window.innerHeight*.5)+16:90,16];
+  if(landS()) return [24,open?pn.offsetWidth+28:24,24,24];
+  if(narrow()) return [80,16,open?pn.offsetHeight+24:90,16];
   return [96,open?pn.offsetWidth+40:40,70,open?40:40];
 }
 var HOME = function(){ return narrow() ? [95,-9.6,119.5,5.4] : [93.6,-11.6,141.4,6.6]; };
-function homePad(){ if(narrow()) return [130,12,90,12]; var c=document.querySelector(".cart"), w=c.classList.contains("mini")?0:c.offsetWidth; return window.innerWidth>1100 ? [40,30,60,w+40] : [c.offsetHeight+40,30,60,30]; }
+function homePad(){ if(landS()){ var lc=document.querySelector(".cart"); return [24,24,24,(lc.classList.contains("mini")?0:lc.offsetWidth)+34]; } if(narrow()) return [130,12,90,12]; var c=document.querySelector(".cart"), w=c.classList.contains("mini")?0:c.offsetWidth; return window.innerWidth>1100 ? [40,30,60,w+40] : [c.offsetHeight+40,30,60,30]; }
 function homeBox(){ return boxFor(HOME(), homePad()); }
 function goHome(){ closePanel(true); setHere(null); setActive(null); fly(boxFor(HOME(), homePad())); }
 
@@ -896,7 +922,7 @@ var live=null, ptrs={}, pan=null, pinch=null, moved=false, samples=[], glide=0, 
 function curVB(){ return live ? (live.target||live.base) : vb; }
 function beginLive(){ if(live) return; tok=null; cancelAnimationFrame(glide); live={base:vb.slice(),target:null,raf:0}; MAP.classList.add("moving"); }
 function paintLive(){ if(!live) return; live.raf=0;
-  var b=live.base, t=live.target, W=MAP.clientWidth, H=MAP.clientHeight, k=b[2]/t[2];
+  var b=live.base, t=live.target, W=VW_, H=VH_, k=b[2]/t[2];
   svg.style.transform="translate("+((b[0]-t[0])/t[2]*W).toFixed(2)+"px,"+((b[1]-t[1])/t[3]*H).toFixed(2)+"px) scale("+k.toFixed(5)+")"; }
 // now=true paints straight away (use inside our own rAF loops); otherwise coalesced to one paint per frame
 function setLive(t,now){ beginLive(); live.target=t;
@@ -912,7 +938,7 @@ function commitLive(){ if(!live) return; var t=live.target||live.base; if(live.r
    the motion settles (or when the bitmap has been stretched ~2x). */
 var cam=null, slide=null;
 function camStop(){ if(cam){ cancelAnimationFrame(cam.raf); cam=null; } if(slide){ cancelAnimationFrame(slide.raf); slide=null; } }
-function rebaseIfStretched(w){ if(!live) return; var k=live.base[2]/w; if(k>2||k<.5) commitLive(); }
+function rebaseIfStretched(w){ if(!live) return; var k=live.base[2]/w; if(k>3||k<.33) commitLive(); }
 function zoomAt(cx,cy,f,tau){
   if(slide){ cancelAnimationFrame(slide.raf); slide=null; }
   var v=curVB(), r=MAP.getBoundingClientRect(), maxW=Math.max(WORLD[2],MAXW||0);
@@ -925,7 +951,7 @@ function camStep(now){ if(!cam) return; cam.raf=0;
   var dt=Math.max(6,Math.min(50,now-cam.last)); cam.last=now;   // rAF time can predate the event's: never step backwards
   var w=curVB()[2], lw=Math.log(w), lt=Math.log(cam.wT), nlw=lw+(lt-lw)*(1-Math.exp(-dt/cam.tau));
   if(Math.abs(lt-nlw)<.0012) nlw=lt;
-  var nw=Math.exp(nlw), nh=nw*(MAP.clientHeight/MAP.clientWidth);
+  var nw=Math.exp(nlw), nh=nw*(VH_/VW_);
   setLive(clampV([cam.m[0]-cam.sx*nw, cam.m[1]-cam.sy*nh, nw, nh]),true);
   rebaseIfStretched(nw);
   if(nlw!==lt) cam.raf=requestAnimationFrame(camStep);
@@ -984,7 +1010,7 @@ function endPtr(e){
   if(n>=2 && !RM){ var s0=samples[0], s1=samples[n-1], dt=Math.max(16,s1[0]-s0[0]); if(performance.now()-s1[0]<80){ vx=(s1[1]-s0[1])/dt; vy=(s1[2]-s0[2])/dt; } }
   if(Math.hypot(vx,vy)<.25){ commitLive(); setTimeout(function(){ moved=false; },0); return; }
   var last=performance.now();
-  (function step(now){ var dt=now-last; last=now; var v=curVB(), s=v[2]/MAP.clientWidth;
+  (function step(now){ var dt=now-last; last=now; var v=curVB(), s=v[2]/VW_;
     setLive(clampV([v[0]-vx*dt*s, v[1]-vy*dt*s, v[2], v[3]]),true);
     var decay=Math.pow(.935,dt/16); vx*=decay; vy*=decay;
     if(Math.hypot(vx,vy)>.03) glide=requestAnimationFrame(step); else commitLive(); })(last+16);
@@ -999,14 +1025,16 @@ MAP.addEventListener("lostpointercapture",function(e){ if(e.target===MAP && ptrs
 
 /* hover tooltip */
 var tip=document.getElementById("tip");
-function showTip(html,x,y){ tip.innerHTML=html; tip.classList.add("on"); var w=tip.offsetWidth,h=tip.offsetHeight; var lx=x+16, ly=y+16;
-  if(lx+w>window.innerWidth-10) lx=x-w-16; if(ly+h>window.innerHeight-10) ly=y-h-16; tip.style.left=lx+"px"; tip.style.top=ly+"px"; }
+var tipKey=null, tipRaf=0, tipX=0, tipY=0;
+function showTip(html,x,y){ tipX=x; tipY=y; if(tipKey!==html){ tip.innerHTML=html; tipKey=html; } tip.classList.add("on"); if(!tipRaf) tipRaf=requestAnimationFrame(placeTip); }
+function placeTip(){ tipRaf=0; var x=tipX,y=tipY,w=tip.offsetWidth,h=tip.offsetHeight,lx=x+16,ly=y+16;
+  if(lx+w>window.innerWidth-10) lx=x-w-16; if(ly+h>window.innerHeight-10) ly=y-h-16; tip.style.transform="translate("+lx+"px,"+ly+"px)"; }
 function hideTip(){ tip.classList.remove("on"); }
 Object.keys(ISLE_EL).forEach(function(k){ var p=ISLE_EL[k], I=ISLANDS[k];
-  p.addEventListener("mousemove",function(e){ if(moved||live) return; var n=ISLAND_PROJ[k].length;
+  p.addEventListener("mousemove",function(e){ if(moved||live) return; if(hovK!==k){ hovK=k; hov.setAttribute("d",G.idn[k]); } var n=ISLAND_PROJ[k].length;
     showTip('<span class="k">Pulau</span><b>'+I.name+'</b>'+n+' analisis · '+fmt(RUSUN_BY[k]||0)+' rusunawa<span class="go">Klik untuk memperbesar</span>', e.clientX, e.clientY); });
-  p.addEventListener("mouseleave",hideTip);
-  p.addEventListener("click",function(){ if(moved) return; openIsland(k); });
+  p.addEventListener("mouseleave",function(){ hideTip(); hovK=null; hov.removeAttribute("d"); });
+  p.addEventListener("click",function(){ if(moved) return; hovK=null; hov.removeAttribute("d"); openIsland(k); });
 });
 Object.keys(LMEL).forEach(function(id){ var g=LMEL[id], p=PROJ_BY[id];
   g.addEventListener("mousemove",function(e){ if(moved||live) return; showTip('<span class="k">'+esc(p.kind)+'</span><b>'+esc(p.title)+'</b>'+esc(p.hint)+'<span class="go">Klik untuk membuka</span>', e.clientX, e.clientY); });
@@ -1106,7 +1134,7 @@ function updScale(){ var yc=vb[1]+vb[3]/2, lat=(2*Math.atan(Math.exp(Y0-yc/P.K))
   PROJ_BY["gaza-food-security"].loc="± "+fmt(Math.round(2*R*Math.asin(Math.sqrt(h))/100)*100)+" km ke barat"; })();
 
 /* boot */
-new ResizeObserver(function(){ if(live) return; apply(clampV([vb[0],vb[1],vb[2],vb[2]*(MAP.clientHeight/MAP.clientWidth)])); }).observe(MAP);
+new ResizeObserver(function(){ VW_=MAP.clientWidth; VH_=MAP.clientHeight; if(live) return; apply(clampV([vb[0],vb[1],vb[2],vb[2]*(VH_/VW_)])); }).observe(MAP);
 var hb=HOME(), first=boxFor(hb, homePad());
 MAXW=first[2]*1.08;
 apply(boxFor([hb[0]-8,hb[1]-4,hb[2]+8,hb[3]+4], [0,0,0,0]));
