@@ -991,7 +991,9 @@ function endPtr(e){
   setTimeout(function(){ moved=false; },0);
 }
 MAP.addEventListener("pointerup",endPtr); MAP.addEventListener("pointercancel",endPtr);
-MAP.addEventListener("lostpointercapture",function(e){ if(ptrs[String(e.pointerId)]) endPtr(e); });
+// Touch input is implicitly captured by whatever was under the finger (an island path);
+// handing it to MAP fires lostpointercapture on that child, which must not end the drag.
+MAP.addEventListener("lostpointercapture",function(e){ if(e.target===MAP && ptrs[String(e.pointerId)]) endPtr(e); });
 // Safari's own pinch events would zoom the whole page
 ["gesturestart","gesturechange"].forEach(function(ev){ document.addEventListener(ev,function(e){ e.preventDefault(); },{passive:false}); });
 
