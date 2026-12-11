@@ -8,21 +8,39 @@ with its data embedded, so the whole site is static — no build step, no server
 
 | Page | File | Layout |
 | --- | --- | --- |
-| Portfolio home | `index.html` | scrolling |
-| Jakarta Waste Infrastructure | `projects/jakarta-waste.html` | full-screen app |
-| Methodology & Data Sources | `projects/jakarta-waste-methodology.html` | scrolling |
-| Perubahan Tutupan Lahan Jawa | `projects/perubahan-lahan-jawa.html` | scrolling |
-| Populasi Pesisir Utara | `projects/pesisir-utara.html` | full-screen app |
-| Rusunawa Nasional | `projects/rusunawa.html` | full-screen app |
-| Gaza Food Security | `projects/gaza-food-security.html` | full-screen app |
+| Portfolio home: a full-screen illustrated map; click a landmark or an island to open each analysis | `index.html` | full-screen app |
+| Badak Jawa — 3D storymap (MapLibre GL, terrain) | `ujung-kulon.html` | full-screen app |
+| Badak Jawa — 2D storymap (Leaflet, lighter fallback) | `ujung-kulon-2d.html` | full-screen app |
+| Jakarta Waste Infrastructure | `jakarta-waste.html` | full-screen app |
+| Methodology & Data Sources | `jakarta-waste-methodology.html` | scrolling |
+| Trayek Angkutan Umum 4 Kota | `trayek4kota.html` | scrolling |
+| Perubahan Tutupan Lahan Jawa | `perubahan-lahan-jawa.html` | scrolling |
+| Populasi Pesisir Utara | `pesisir-utara.html` | full-screen app |
+| Rusunawa Nasional | `Rusunawa.html` | full-screen app |
+| Gaza Food Security | `gaza-food-security.html` | full-screen app |
+
+The `survei/` and `botabek/` folders are separate sites and do not use the shared shell.
 
 ## Shared assets
 
-- **`assets/theme.css`** — design tokens (palette, radii, Plus Jakarta Sans), the fixed
-  top navigation, and the homepage layout. Tokens are prefixed `--pf-` so they never
-  collide with variables the dashboards already define.
-- **`assets/shell.js`** — injects the top bar and the project switcher into each analysis
-  page, and tells `theme.css` whether the page is a full-height `app` or a scrolling `page`.
+- **`theme.css`** — the "Atlas" design system: illustrated-map paper and sea colours,
+  wayfinding-sign teal and "you are here" orange, indigo ink linework, Fraunces + Plus Jakarta
+  Sans. New tokens are `--at-*`; the older `--pf-*` tokens are kept unchanged because the
+  dashboards use them internally. Also styles the fixed top bar and the project directory.
+- **`shell.js`** — injects the top bar and the project directory into each analysis page,
+  and tells `theme.css` whether the page is a full-height `app` or a scrolling `page`.
+
+### 3D storymap services
+`ujung-kulon.html` loads MapLibre GL JS 4.7.1 (unpkg), the OpenFreeMap vector basemap
+(falls back to Esri Light Gray if unreachable), Esri World Imagery, and AWS Terrain Tiles
+(terrarium) for relief. If the terrain tiles fail it continues as a pitched 2D map; if WebGL is
+unavailable it links to `ujung-kulon-2d.html`. No API keys are needed.
+
+### Homepage data
+`index.html` embeds a simplified Natural Earth coastline (via the `world-atlas` npm package)
+and small extracts of each dashboard's own data (land cover series, route counts, rusunawa
+points, coastal regencies, IPC phases, tsunami hazard shares) for its charts. If a dashboard's
+numbers change, the homepage charts need regenerating too.
 
 ## Publishing to GitHub Pages
 
@@ -52,18 +70,18 @@ opening the file directly.
 
 ## Adding another analysis
 
-1. Drop the HTML file into `projects/`.
-2. Add an entry to the `PROJECTS` array at the top of `assets/shell.js`.
+1. Drop the HTML file into the repo root.
+2. Add an entry to the `PROJECTS` array at the top of `shell.js`.
 3. Before `</head>` in the new file, add:
 
    ```html
-   <link rel="stylesheet" href="../assets/theme.css">
-   <script defer src="../assets/shell.js" data-project="your-id" data-layout="app"></script>
+   <link rel="stylesheet" href="theme.css">
+   <script defer src="shell.js" data-base="" data-dir="" data-project="your-id" data-layout="app"></script>
    ```
 
    Use `data-layout="page"` instead if the page scrolls normally rather than filling
    the viewport.
-4. Add a matching card to `index.html`.
+4. In the script of `index.html`, add an entry to the `PROJ` list (panel text and chart), to `LM` (where its landmark stands) and to `ART` (the landmark drawing).
 
 ## Sources
 

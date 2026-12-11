@@ -1,10 +1,18 @@
 /* ==========================================================================
-   Geospatial Analysis — shared design system
-   Tokens lifted from the Jakarta Waste Infrastructure Dashboard so every
-   page in the portfolio shares one palette, one typeface, one set of radii.
+   Geospatial Analysis — shared design system ("Atlas")
+   Three map traditions in one system:
+   · illustrated pictorial maps — bright sea, coloured islands, little pictograms
+   · civic wayfinding signs     — framed maps, bold panels, "you are here" tags
+   · ink cartography            — navy linework, fine circles and dashes
+   UI colours: navy, blue, white and yellow.
+   The old --pf-* tokens stay as they were so the dashboards keep their colours;
+   the new look lives in --at-* tokens and in the nav shell.
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&display=swap');
+
 :root{
+  /* legacy tokens (used inside dashboards) */
   --pf-bg:#eef1f5;
   --pf-panel:#ffffff;
   --pf-card:#f7f9fc;
@@ -23,108 +31,161 @@
   --pf-teal:#0d9488;
   --pf-navh:46px;
   --pf-font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  /* atlas tokens: navy, blue, white, yellow */
+  --at-paper:#f3f6ff;
+  --at-paper2:#e4ebfb;
+  --at-card:#ffffff;
+  --at-sea:#5aa9ea;
+  --at-sea2:#8cc5f2;
+  --at-land:#ffffff;
+  --at-ink:#14215a;           /* navy */
+  --at-ink2:#2b3a78;
+  --at-mut:#5a6690;
+  --at-faint:#9aa6c8;
+  --at-rule:#dbe3f6;
+  --at-rule2:#b8c5ea;
+  --at-teal:#2f5ce0;          /* primary blue (name kept for compatibility) */
+  --at-teal2:#14215a;         /* navy */
+  --at-tealsoft:#e3ebff;
+  --at-blue:#2f5ce0;
+  --at-navy:#14215a;
+  --at-sky:#e3ebff;
+  --at-yellow:#ffc933;
+  --at-yellow2:#ffe38a;
+  --at-here:#ffc933;          /* "you are here" yellow */
+  --at-hereink:#14215a;       /* text on yellow */
+  /* chart series (validated: light surface #fbf7ee) */
+  --at-c1:#3f55a8;            /* indigo   */
+  --at-c2:#c98a1e;            /* ochre    */
+  --at-c3:#0d9a8f;            /* teal     */
+  --at-c4:#cf4a2e;            /* vermilion*/
+  --at-c5:#7a5ab0;            /* plum     */
+  --at-c6:#5f9a3c;            /* sage     */
+  --at-serif:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --at-sans:var(--pf-font);
 }
 
 /* --------------------------------------------------------------------------
    1. Top navigation, injected on every project page by shell.js
+   A wayfinding sign strip: white panel, navy and yellow base rail, serif wordmark.
    -------------------------------------------------------------------------- */
 
 #pfNav{
   position:fixed;top:0;left:0;right:0;height:var(--pf-navh);
   display:flex;align-items:center;gap:12px;
-  padding:0 16px;
-  background:rgba(255,255,255,.97);
-  backdrop-filter:saturate(140%) blur(8px);
-  border-bottom:1px solid var(--pf-line);
-  font-family:var(--pf-font);
-  color:var(--pf-ink);
+  padding:0 14px 3px;
+  background:#fff;
+  background-image:linear-gradient(0deg,var(--at-yellow) 0 3px,var(--at-navy) 3px 4px,transparent 4px);
+  font-family:var(--at-sans);
+  color:var(--at-ink);
   z-index:100000;
-  box-shadow:0 1px 3px rgba(15,23,42,.04);
+  box-shadow:0 1px 0 rgba(29,39,88,.08),0 6px 18px -12px rgba(29,39,88,.35);
 }
 #pfNav *{box-sizing:border-box}
 
 #pfNav .pf-home{
-  display:inline-flex;align-items:center;gap:8px;
-  text-decoration:none;color:var(--pf-ink);
-  font-size:13px;font-weight:800;letter-spacing:-.2px;
-  padding:6px 10px;border-radius:9px;
+  display:inline-flex;align-items:center;gap:9px;
+  text-decoration:none;color:var(--at-ink);
+  font-family:var(--at-serif);font-size:15px;font-weight:650;letter-spacing:-.2px;
+  font-variation-settings:"opsz" 36;
+  padding:4px 10px 4px 4px;border-radius:999px;
   transition:background .15s,color .15s;
   white-space:nowrap;
 }
-#pfNav .pf-home:hover{background:var(--pf-accsoft);color:var(--pf-acc)}
-#pfNav .pf-home svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#pfNav .pf-home:hover{background:var(--at-tealsoft)}
+#pfNav .pf-home .pf-compass{
+  width:28px;height:28px;flex:none;border-radius:50%;
+  background:var(--at-navy);display:grid;place-items:center;
+}
+#pfNav .pf-home .pf-compass svg{width:20px;height:20px}
+#pfNav .pf-home > svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
-#pfNav .pf-sep{width:1px;height:20px;background:var(--pf-line);flex:none}
+#pfNav .pf-sep{width:1px;height:20px;background:var(--at-rule2);flex:none}
 
 #pfNav .pf-title{
-  font-size:12.5px;font-weight:600;color:var(--pf-mut);
+  font-size:12.5px;font-weight:600;color:var(--at-mut);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   min-width:0;
 }
-#pfNav .pf-title b{color:var(--pf-ink);font-weight:700}
+#pfNav .pf-title b{color:var(--at-ink);font-weight:700}
 
 #pfNav .pf-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
 
 #pfNav .pf-link{
   display:inline-flex;align-items:center;gap:6px;
   text-decoration:none;
-  background:var(--pf-accsoft);color:var(--pf-acc);
-  border:1px solid var(--pf-accline);
+  background:transparent;color:var(--at-ink);
+  border:1.5px solid var(--at-ink);
   font-size:11.5px;font-weight:700;
-  padding:7px 12px;border-radius:9px;
+  padding:5px 12px;border-radius:999px;
   transition:.15s;white-space:nowrap;
 }
-#pfNav .pf-link:hover{background:var(--pf-acc);color:#fff;border-color:var(--pf-acc)}
+#pfNav .pf-link:hover{background:var(--at-ink);color:var(--at-paper)}
 #pfNav .pf-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 #pfNav .pf-switch{
   display:inline-flex;align-items:center;gap:7px;
-  background:var(--pf-ink);color:#fff;border:1px solid var(--pf-ink);
+  background:var(--at-blue);color:#fff;border:1.5px solid var(--at-ink);box-shadow:2px 2px 0 var(--at-ink);
   font-family:inherit;font-size:11.5px;font-weight:700;
-  padding:7px 12px;border-radius:9px;cursor:pointer;transition:.15s;
+  padding:6px 12px;border-radius:8px;cursor:pointer;transition:.15s;
   white-space:nowrap;
 }
-#pfNav .pf-switch:hover{background:var(--pf-acc);border-color:var(--pf-acc)}
+#pfNav .pf-switch:hover{background:var(--at-ink)}
 #pfNav .pf-switch svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
 #pfNav .pf-switch[aria-expanded="true"] svg{transform:rotate(180deg)}
+#pfNav a:focus-visible,#pfNav button:focus-visible,#pfMenu a:focus-visible{outline:2px solid var(--at-here);outline-offset:2px}
 
+/* Project switcher: a directory board */
 #pfMenu{
-  position:fixed;top:calc(var(--pf-navh) + 6px);right:12px;
-  width:290px;max-width:calc(100vw - 24px);
-  background:var(--pf-panel);
-  border:1px solid var(--pf-line);
-  border-radius:13px;
-  box-shadow:0 14px 44px rgba(15,23,42,.18);
-  padding:7px;
-  font-family:var(--pf-font);
+  position:fixed;top:calc(var(--pf-navh) + 8px);right:12px;
+  width:330px;max-width:calc(100vw - 24px);
+  background:var(--at-card);
+  border:5px solid var(--at-navy);
+  border-radius:16px;
+  box-shadow:0 18px 50px rgba(29,39,88,.28);
+  padding:0 0 8px;
+  font-family:var(--at-sans);
   z-index:100001;
   display:none;
-  max-height:calc(100vh - var(--pf-navh) - 20px);
+  max-height:calc(100vh - var(--pf-navh) - 24px);
   overflow-y:auto;
 }
-#pfMenu.open{display:block}
+#pfMenu.open{display:block;animation:pfDrop .18s ease-out}
+@keyframes pfDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 #pfMenu .pf-mhead{
-  font-size:9.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;
-  color:var(--pf-acc);padding:8px 11px 6px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--at-serif);font-size:17px;font-weight:650;letter-spacing:-.2px;
+  color:#fff;background:var(--at-navy);padding:6px 12px 10px;margin-bottom:6px;border-bottom:4px solid var(--at-yellow);
 }
+#pfMenu .pf-mhead small{font-family:var(--at-sans);font-size:9.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;opacity:.8}
 #pfMenu a{
-  display:block;text-decoration:none;color:var(--pf-ink);
-  padding:9px 11px;border-radius:9px;transition:background .13s;
+  display:grid;grid-template-columns:26px 1fr 14px;gap:10px;align-items:center;
+  text-decoration:none;color:var(--at-ink);
+  padding:8px 12px;margin:0 6px;border-radius:10px;transition:background .13s;
 }
-#pfMenu a:hover{background:var(--pf-card)}
-#pfMenu a.on{background:var(--pf-accsoft)}
-#pfMenu a.on .pf-mt{color:var(--pf-acc)}
+#pfMenu a:hover{background:var(--at-paper)}
+#pfMenu a .pf-mn{
+  width:26px;height:26px;border-radius:50%;border:1.5px solid var(--at-ink);
+  display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--at-ink);
+}
+#pfMenu a .pf-ma{width:14px;height:14px;stroke:var(--at-faint);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+#pfMenu a:hover .pf-ma{transform:translateX(2px);stroke:var(--at-blue)}
+#pfMenu a.on{background:var(--at-tealsoft)}
+#pfMenu a.on .pf-mn{background:var(--at-here);border-color:var(--at-ink);color:var(--at-hereink)}
+#pfMenu a.on .pf-mt:after{
+  content:"Anda di sini";margin-left:7px;vertical-align:1px;
+  font-family:var(--at-sans);font-size:8.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  background:var(--at-here);color:var(--at-hereink);border-radius:4px;padding:2px 5px;
+}
 #pfMenu .pf-mt{font-size:12.5px;font-weight:700;letter-spacing:-.1px;display:block}
-#pfMenu .pf-ms{font-size:10.5px;color:var(--pf-mut);display:block;margin-top:2px;line-height:1.4}
-#pfMenu .pf-mdiv{height:1px;background:var(--pf-line);margin:6px 9px}
+#pfMenu .pf-ms{font-size:10.5px;color:var(--at-mut);display:block;margin-top:2px;line-height:1.4}
+#pfMenu .pf-mk{font-size:8.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--at-blue);display:block;margin-bottom:1px}
+#pfMenu .pf-mdiv{height:0;border-top:1.5px dashed var(--at-rule2);margin:8px 14px}
 
-/* Layout compensation. "app" pages are 100vh flex/grid dashboards; "page"
-   pages scroll normally. Both get pushed down by the nav bar. */
 /* Layout compensation. The nav is fixed to the viewport, so the space it
-   occupies is reserved with padding on <html>. A body margin would be at the
-   mercy of margin-collapsing and of whatever the page already sets on <body>;
-   padding on the root element is not. "app" pages fill the remaining height,
-   "page" pages scroll normally below it. */
+   occupies is reserved with padding on <html>. "app" pages fill the remaining
+   height, "page" pages scroll normally below it. */
 html[data-pf-layout]{
   box-sizing:border-box!important;
   padding-top:var(--pf-navh)!important;
@@ -142,203 +203,13 @@ html[data-pf-layout="app"] body{
 }
 
 @media(max-width:640px){
-  #pfNav{padding:0 10px;gap:8px}
+  #pfNav{padding:0 10px 3px;gap:8px}
   #pfNav .pf-sep,#pfNav .pf-title{display:none}
   #pfNav .pf-link .pf-lt{display:none}
-  #pfNav .pf-link{padding:7px 9px}
+  #pfNav .pf-link{padding:5px 8px}
+  #pfNav .pf-home .pf-wm{display:none}
 }
-
-/* --------------------------------------------------------------------------
-   2. Homepage
-   -------------------------------------------------------------------------- */
-
-.pf-home-body{
-  margin:0;background:var(--pf-bg);color:var(--pf-ink);
-  font-family:var(--pf-font);
-  -webkit-font-smoothing:antialiased;
-}
-.pf-wrap{max-width:1120px;margin:0 auto;padding:0 26px}
-
-.pf-hero{padding:58px 0 26px}
-.pf-eyebrow{
-  font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
-  color:var(--pf-acc);
-}
-.pf-hero h1{
-  font-size:40px;font-weight:800;letter-spacing:-1.1px;line-height:1.1;
-  margin:9px 0 0;max-width:17ch;
-}
-.pf-hero .pf-lede{
-  margin-top:15px;max-width:62ch;
-  font-size:15px;line-height:1.65;color:var(--pf-mut);font-weight:500;
-}
-.pf-hero .pf-lede b{color:var(--pf-ink);font-weight:700}
-
-/* --- atlas: every location the analyses cover, on one frame --- */
-.pf-atlas{
-  background:var(--pf-panel);border:1px solid var(--pf-line);
-  border-radius:14px;padding:10px 10px 12px;margin-top:6px;
-}
-.pf-atlas-map{
-  background:var(--pf-card);border-radius:10px;
-  padding:6px 4px;overflow:hidden;
-}
-.pf-atlas-map svg{display:block;width:100%;height:auto}
-.hero-lbl{
-  font-family:var(--pf-font);font-size:9.5px;font-weight:800;
-  letter-spacing:.7px;fill:var(--pf-mut);text-transform:uppercase;
-}
-.hero-reveal{clip-path:inset(0 0 0 0);animation:pfWipe 1.1s cubic-bezier(.3,0,.2,1) .15s both}
-.hero-mark{animation:pfFade .5s ease-out 1.05s both}
-@keyframes pfWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes pfFade{from{opacity:0}to{opacity:1}}
-
-.pf-atlas-foot{
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  padding:11px 8px 2px;
-}
-.pf-key{display:flex;gap:16px;flex-wrap:wrap}
-.pf-key span{
-  display:inline-flex;align-items:center;gap:7px;
-  font-size:11px;font-weight:600;color:var(--pf-mut);
-}
-.pf-key i{width:8px;height:8px;border-radius:50%;flex:none}
-.pf-key-n{
-  margin-left:auto;font-size:11px;font-weight:800;color:var(--pf-ink);
-  font-variant-numeric:tabular-nums;
-}
-
-.pf-figures{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
-  margin-top:26px;
-}
-.pf-fig{
-  background:var(--pf-panel);border:1px solid var(--pf-line);
-  border-radius:12px;padding:14px 16px;
-}
-.pf-fig b{display:block;font-size:22px;font-weight:800;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
-.pf-fig span{display:block;font-size:10.5px;color:var(--pf-mut);font-weight:600;margin-top:3px;line-height:1.35}
-
-.pf-sechead{
-  display:flex;align-items:baseline;gap:12px;
-  margin:46px 0 16px;padding-bottom:11px;
-  border-bottom:1px solid var(--pf-line);
-}
-.pf-sechead h2{font-size:16px;font-weight:800;letter-spacing:-.3px;margin:0}
-.pf-sechead span{font-size:11.5px;color:var(--pf-mut);font-weight:500}
-
-.pf-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:16px;
-}
-
-.pf-card{
-  display:flex;flex-direction:column;
-  background:var(--pf-panel);
-  border:1px solid var(--pf-line);
-  border-radius:14px;
-  overflow:hidden;
-  text-decoration:none;color:inherit;
-  transition:border-color .16s,box-shadow .16s,transform .16s;
-}
-.pf-card:hover{
-  border-color:var(--pf-line2);
-  box-shadow:0 10px 30px rgba(15,23,42,.09);
-  transform:translateY(-2px);
-}
-.pf-card:focus-visible{outline:2px solid var(--pf-acc);outline-offset:3px}
-
-.pf-plate{
-  height:132px;background:var(--pf-card);
-  border-bottom:1px solid var(--pf-line);
-  position:relative;overflow:hidden;
-}
-.pf-plate svg{position:absolute;inset:0;width:100%;height:100%}
-.pf-plate .pf-badge{
-  position:absolute;top:11px;left:13px;
-  font-size:9px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
-  background:rgba(255,255,255,.93);
-  border:1px solid var(--pf-line);
-  color:var(--pf-mut);
-  padding:4px 8px;border-radius:7px;
-}
-
-/* featured card: plate and text side by side */
-.pf-card.wide{grid-column:1/-1;flex-direction:row}
-.pf-card.wide .pf-plate{
-  width:46%;height:auto;min-height:208px;flex:none;
-  border-bottom:none;border-right:1px solid var(--pf-line);
-}
-.pf-card.wide .pf-body{padding:22px 26px 24px;justify-content:center}
-.pf-card.wide .pf-body h3{font-size:19px;letter-spacing:-.4px}
-.pf-card.wide .pf-body p{font-size:13px;max-width:52ch}
-
-.pf-body{padding:15px 17px 17px;display:flex;flex-direction:column;flex:1}
-.pf-body h3{font-size:15px;font-weight:800;letter-spacing:-.3px;margin:0;line-height:1.3}
-.pf-body .pf-sub{font-size:11px;color:var(--pf-acc);font-weight:700;margin-top:4px}
-.pf-body p{font-size:12.5px;line-height:1.6;color:var(--pf-mut);margin:9px 0 0;font-weight:500}
-
-.pf-meta{
-  display:flex;flex-wrap:wrap;gap:5px;margin-top:13px;padding-top:12px;
-  border-top:1px solid var(--pf-line);
-}
-.pf-tag{
-  font-size:9.5px;font-weight:700;letter-spacing:.2px;
-  background:var(--pf-card);border:1px solid var(--pf-line);
-  color:var(--pf-mut);padding:4px 8px;border-radius:20px;
-}
-.pf-tag.acc{background:var(--pf-accsoft);border-color:var(--pf-accline);color:var(--pf-acc)}
-
-.pf-open{
-  margin-top:13px;display:inline-flex;align-items:center;gap:7px;
-  font-size:11.5px;font-weight:800;color:var(--pf-acc);
-}
-.pf-open svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s}
-.pf-card:hover .pf-open svg{transform:translateX(3px)}
-
-.pf-note{
-  background:var(--pf-accsoft);border:1px solid var(--pf-accline);
-  border-radius:12px;padding:15px 18px;margin-top:22px;
-  font-size:12.5px;line-height:1.65;color:var(--pf-mut);font-weight:500;
-}
-.pf-note b{color:var(--pf-ink);font-weight:700}
-
-.pf-foot{
-  margin-top:52px;padding:22px 0 40px;border-top:1px solid var(--pf-line);
-  font-size:11px;color:var(--pf-faint);line-height:1.7;
-}
-.pf-foot a{color:var(--pf-mut);text-decoration:none;font-weight:600}
-.pf-foot a:hover{color:var(--pf-acc)}
-
-@media(max-width:780px){
-  .pf-wrap{padding:0 18px}
-  .pf-hero{padding:40px 0 22px}
-  .pf-hero h1{font-size:30px;letter-spacing:-.8px}
-  .pf-hero .pf-lede{font-size:14px}
-  .pf-figures{grid-template-columns:1fr 1fr}
-  .pf-grid{grid-template-columns:1fr}
-  .pf-atlas-foot{padding:10px 4px 2px;gap:10px}
-  .pf-key{gap:11px}
-  .pf-key span{font-size:10px}
-  .pf-key-n{margin-left:0;width:100%}
-  .pf-card.wide{flex-direction:column}
-  .pf-card.wide .pf-plate{
-    width:100%;height:132px;min-height:0;
-    border-right:none;border-bottom:1px solid var(--pf-line);
-  }
-  .pf-card.wide .pf-body{padding:15px 17px 17px}
-  .pf-card.wide .pf-body h3{font-size:15px;letter-spacing:-.3px}
-  .pf-card.wide .pf-body p{font-size:12.5px}
-}
-
 @media(prefers-reduced-motion:reduce){
-  .pf-card,.pf-open svg,#pfNav .pf-switch svg{transition:none}
-  .pf-card:hover{transform:none}
-  .hero-reveal,.hero-mark{animation:none}
+  #pfMenu.open{animation:none}
+  #pfNav .pf-switch svg,#pfMenu a .pf-ma{transition:none}
 }
-
-/* photo plate (storymap card) */
-.pf-plate.pf-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;transition:transform .4s}
-.pf-card:hover .pf-plate.pf-photo img{transform:scale(1.03)}
-.pf-plate .pf-credit{position:absolute;right:8px;bottom:7px;font-size:9px;font-weight:600;color:#fff;background:rgba(15,23,42,.55);padding:3px 7px;border-radius:6px}
-.pf-plate.pf-photo .pf-badge{left:auto;right:13px}
