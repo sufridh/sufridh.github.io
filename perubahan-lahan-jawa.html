@@ -271,6 +271,39 @@
   @media print {
     .fab-toggle, .fab-panel, .scroll-progress { display: none !important; }
   }
+
+  /* ─── 13 · Keandalan data (Des 2026) ─── */
+  body{--rp-empty:#eef1f5}
+  body[data-theme="dark"]{--rp-empty:#1b2538}
+  .rel-card{margin-bottom:14px}
+  .rel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .rel-head>div:first-child{flex:1 1 320px}
+  .rel-lede{font-size:13px;line-height:1.55;color:var(--text);margin:8px 0 10px;max-width:880px}
+  #relPulse svg,#relAgree svg{display:block;overflow:visible}
+  .rp-col{fill:#1d4ed8;opacity:.85}.rp-col.neg{fill:#c2410c}
+  .rp-v{font:700 10.5px var(--sans);fill:var(--text);font-variant-numeric:tabular-nums}
+  .rp-l{font:700 10.5px var(--sans);fill:var(--text)}
+  .rp-s{font:500 10px var(--sans);fill:var(--muted)}
+  .rp-p{font:700 10px var(--sans);fill:var(--text)}
+  .rp-a{font:500 9.5px var(--sans);fill:var(--muted);font-variant-numeric:tabular-nums}
+  .rp-base{stroke:var(--border-strong)}
+  .rp-tick{stroke:var(--border);stroke-dasharray:2 3}
+  .rp-row:hover rect:not(.rp-hit){stroke:var(--text);stroke-width:.4}
+  .rp-hit{cursor:pointer}
+  .rel-leg{margin-top:8px}
+  .rel-grid{align-items:start}
+  .ra-g{stroke:var(--border)}
+  .ra-ref{stroke:var(--faint);stroke-dasharray:4 4}.ra-ref.one{stroke:var(--text);stroke-dasharray:none;opacity:.5}
+  .ra-rl{font:600 9.5px var(--sans);fill:var(--muted)}
+  .ra-d{stroke:var(--surface);stroke-width:1.5;fill-opacity:.85;cursor:pointer}.ra-d:hover{stroke:var(--text);fill-opacity:1}
+  .rt-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 3.2em;gap:10px;align-items:center;width:100%;border:0;background:none;padding:7px 6px;border-radius:8px;cursor:pointer;font:600 12.5px var(--sans);color:var(--text);text-align:left}
+  .rt-r:hover{background:var(--bg)}
+  .rt-n{display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.rt-n i{flex:none;width:8px;height:8px;border-radius:50%}
+  .rt-b{height:10px;background:var(--bg);border-radius:4px;overflow:hidden}.rt-b i{display:block;height:100%;background:#1d4ed8;opacity:.8;border-radius:0 4px 4px 0}
+  .rt-v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+  .rel-tip{position:fixed;z-index:3000;pointer-events:none;max-width:290px;background:var(--surface);border:1px solid var(--border-strong);border-radius:9px;box-shadow:0 10px 28px rgba(15,23,42,.2);padding:8px 11px;font:500 11.5px/1.5 var(--sans);color:var(--text);opacity:0;transition:opacity .1s}
+  .rel-tip.on{opacity:1}.rel-tip .rp-hint{color:var(--muted);font-size:10.5px}
+  #c2Caveat a,.gov-note a{color:var(--blue);font-weight:600}
 </style>
 
 <link rel="stylesheet" href="theme.css">
@@ -327,6 +360,7 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
   <a href="#sec10" class="fab-link" data-target="sec10">10 · Jelajahi kab/kota (Esri)</a>
   <a href="#sec11" class="fab-link" data-target="sec11">11 · Peta kepadatan</a>
   <a href="#sec12" class="fab-link" data-target="sec12">12 · LPP vs LPAP</a>
+  <a href="#sec13" class="fab-link" data-target="sec13">13 · Keandalan data</a>
   <div class="fab-panel-divider"></div>
   <button type="button" class="fab-action" id="themeToggleBtn">
     <span class="fab-action-icon" id="themeIcon">🌙</span><span id="themeLabel">Mode gelap</span>
@@ -388,7 +422,7 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
     </div>
     <div class="card">
       <div class="card-title">Laju perubahan per periode kepresidenan</div>
-      <div class="card-sub">Rata-rata hektare per tahun dalam setiap periode; perubahan tercepat terjadi pada periode Jokowi</div>
+      <div class="card-sub">Rata-rata hektare per tahun dalam setiap periode; laju tertinggi tercatat pada periode Jokowi</div>
       <div class="legend">
         <span class="legend-item"><span class="dot" style="background:#c61e1e"></span>Permukiman</span>
         <span class="legend-item"><span class="dot" style="background:#a8d5f5"></span>Sawah</span>
@@ -397,6 +431,7 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
       <div style="position:relative;height:220px">
         <canvas id="c2" role="img" aria-label="Grafik batang berkelompok laju perubahan lahan per periode kepresidenan"></canvas>
       </div>
+      <div class="gov-note" id="c2Caveat"></div>
     </div>
   </div>
 
@@ -874,6 +909,45 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
       <div class="card-title">10 kabupaten/kota dengan LPP tertinggi</div>
       <div class="card-sub" id="lppLpapRankSubPop">Laju pertumbuhan penduduk (%/tahun), 2000–2020</div>
       <table class="density-rank-table" id="lppLpapRankTablePop"><thead><tr><th>#</th><th>Wilayah</th><th style="text-align:right;">LPP %/th</th><th style="text-align:right;">LPAP %/th</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <!-- Section 13 (Des 2026) -->
+  <div class="section-label" id="sec13">13 — Membaca data dengan hati-hati: denyut pembaruan &amp; kesepakatan sumber</div>
+  <div class="section-note">Dua pemeriksaan atas data yang dipakai di halaman ini, dihitung dari angka yang sama tanpa sumber baru. Keduanya tidak membatalkan tren di atas, tetapi menunjukkan bagian mana yang aman dibaca sebagai laju tahunan dan mana yang tidak.</div>
+  <div class="card rel-card">
+    <div class="rel-head">
+      <div><div class="card-title">Kapan perubahan tercatat?</div>
+      <div class="card-sub" style="margin-bottom:6px">Setiap baris satu kabupaten/kota, dikelompokkan per provinsi; lebar kolom sebanding dengan panjang selang survei. Biru = kelas bertambah, oranye = berkurang, abu-abu = angka persis sama dengan survei sebelumnya. Batang di atas: perubahan luas se-Jawa pada tiap selang (ha).</div></div>
+      <div class="mode-toggle" id="relClass" role="group" aria-label="Pilih kelas tutupan lahan">
+        <button type="button" class="mode-btn active" data-c="Permukiman">Permukiman</button>
+        <button type="button" class="mode-btn" data-c="Sawah">Sawah</button>
+        <button type="button" class="mode-btn" data-c="Hutan">Hutan</button>
+      </div>
+    </div>
+    <p class="rel-lede" id="relPulseLede"></p>
+    <div id="relPulse"></div>
+    <div class="legend rel-leg"><span class="legend-item"><span class="dot" style="background:rgba(29,78,216,.85)"></span>Bertambah</span><span class="legend-item"><span class="dot" style="background:rgba(194,65,12,.85)"></span>Berkurang</span><span class="legend-item"><span class="dot" style="background:var(--rp-empty);outline:1px solid var(--border-strong)"></span>Tidak ada perubahan tercatat</span><span class="legend-item" style="color:var(--muted)">Warna makin pekat = perubahan makin besar (akar kuadrat, dipotong di persentil 95)</span></div>
+    <div class="gov-note">Pola ini konsisten dengan peta KLHK yang diperbarui bertahap per wilayah, bukan dipantau ulang setiap tahun di seluruh Jawa. Perubahan yang terjadi bertahun-tahun bisa tercatat sekaligus pada tahun pembaruan. Karena itu, angka pada selang pendek (mis. 2019–2020) sebaiknya tidak dibaca sebagai "tidak ada perubahan", dan laju per periode kepresidenan, gubernur atau bupati sangat bergantung pada kapan peta diperbarui.</div>
+  </div>
+  <div class="grid-2 rel-grid">
+    <div class="card">
+      <div class="rel-head">
+        <div><div class="card-title">Seberapa sepakat KLHK dan Esri?</div>
+        <div class="card-sub" style="margin-bottom:6px">Permukiman KLHK vs area terbangun Esri Sentinel-2 per kabupaten/kota pada tahun yang beririsan. Titik di garis "sama" berarti kedua sumber mencatat luas yang sama.</div></div>
+        <div class="mode-toggle" id="relYear" role="group" aria-label="Pilih tahun">
+          <button type="button" class="mode-btn" data-y="2019">2019</button><button type="button" class="mode-btn" data-y="2020">2020</button><button type="button" class="mode-btn active" data-y="2021">2021</button><button type="button" class="mode-btn" data-y="2022">2022</button>
+        </div>
+      </div>
+      <p class="rel-lede" id="relAgreeLede"></p>
+      <div class="legend" id="relLeg"></div>
+      <div id="relAgree"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Selisih terbesar</div>
+      <div class="card-sub">Rasio area terbangun Esri terhadap permukiman KLHK. Klik untuk membuka kab/kota di bagian 6.</div>
+      <div id="relTop"></div>
+      <div class="gov-note">Kedua kelas tidak identik. "Permukiman" KLHK adalah kawasan permukiman hasil interpretasi visual dengan unit pemetaan yang relatif besar. "Area terbangun" Esri adalah piksel 10 m berisi bangunan atau perkerasan dari klasifikasi otomatis. Rumah yang tersebar di antara kebun dan tegalan, seperti banyak terdapat di Madura, cenderung tertangkap Esri tetapi masuk kelas pertanian di KLHK. Mana yang "benar" bergantung pada pertanyaan: luas hunian sebagai kawasan, atau tapak fisik bangunan.</div>
     </div>
   </div>
 
@@ -3253,6 +3327,119 @@ document.getElementById('lppLpapPeriodToggle').addEventListener('click', functio
       kpiValEls.forEach(function (el) { kpiIo.observe(el); });
     }
   }
+})();
+</script>
+<script>
+// ══════════════════════════════════════════════════════════════
+//  13 — Membaca data dengan hati-hati (ditambahkan Des 2026)
+//  · denyut pembaruan KLHK: kapan perubahan tercatat, per kab/kota
+//  · kesepakatan KLHK vs Esri per kab/kota
+//  Semua dihitung dari DATA.CITY_DATA dan ESRI_CITY_DATA yang sudah ada.
+// ══════════════════════════════════════════════════════════════
+(function relSection(){
+  const CD=DATA.CITY_DATA, Y=CD.years.map(Number), C=CD.cities, PROV=CD.province;
+  const PORD=['DKI Jakarta','Banten','Jawa Barat','Jawa Tengah','DI Yogyakarta','Jawa Timur'];
+  const PCOL=LPP_LPAP_PROV_COLORS;
+  const NS='http://www.w3.org/2000/svg';
+  const SV=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+  const nf=(v,d=0)=>Number(v).toLocaleString('id-ID',{maximumFractionDigits:d,minimumFractionDigits:d});
+  const sgn=v=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v));
+  let tipEl=null;
+  const tip=(e,h)=>{if(!tipEl){tipEl=document.createElement('div');tipEl.className='rel-tip';document.body.appendChild(tipEl)}tipEl.innerHTML=h;tipEl.classList.add('on');const w=tipEl.offsetWidth,hh=tipEl.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+hh>innerHeight-8)y=e.clientY-hh-14;tipEl.style.left=x+'px';tipEl.style.top=y+'px'};
+  const untip=()=>tipEl&&tipEl.classList.remove('on');
+  const goCity=k=>{const inp=document.getElementById('citySearch');if(inp){inp.value=k}updateCity(k);const s=document.getElementById('sec6');if(s)s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+
+  /* ---------- A. denyut pembaruan ---------- */
+  const NAMES=Object.keys(C).sort((a,b)=>PORD.indexOf(PROV[a])-PORD.indexOf(PROV[b])||a.localeCompare(b,'id'));
+  let cls='Permukiman';
+  const stats=c=>{const tot=NAMES.reduce((s,k)=>s+C[k][c][Y.length-1]-C[k][c][0],0);
+    const S=Y.slice(1).map((y,t)=>{let s=0,n=0;for(const k of NAMES){const d=C[k][c][t+1]-C[k][c][t];s+=d;if(Math.abs(d)>1)n++}return{y0:Y[t],y1:y,sum:s,n}});
+    const gross=S.reduce((a,o)=>a+Math.abs(o.sum),0);S.forEach(o=>{o.tot=tot;o.gross=gross;o.share=gross?Math.abs(o.sum)/gross:0});return S};
+  function drawPulse(){
+    const host=document.getElementById('relPulse');if(!host)return;host.innerHTML='';
+    const S=stats(cls), tot=S[0].tot;
+    const W=Math.max(320,host.clientWidth), lw=W<560?62:118, rw=8, x0=lw, x1=W-rw, top=96, rh=W<560?3.4:4.4;
+    const provGap=6, nP=PORD.filter(p=>NAMES.some(k=>PROV[k]===p)).length;
+    const H=top+NAMES.length*rh+provGap*(nP-1)+26;
+    const X=y=>x0+(y-Y[0])/(Y[Y.length-1]-Y[0])*(x1-x0);
+    const s=SV('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img','aria-label':'Perubahan luas per selang survei untuk setiap kabupaten/kota'},host);
+    // A1: share of 2000–2022 net change per interval (column height), time-proportional width
+    const maxSh=Math.max(...S.map(o=>o.share),0.01), bh=58, by=top-14;
+    S.forEach(o=>{const xa=X(o.y0)+1,xb=X(o.y1)-1,h=Math.abs(o.share)/maxSh*bh;
+      const r=SV('rect',{x:xa,y:by-h,width:Math.max(1,xb-xa),height:Math.max(o.share?1:0,h),rx:2,class:'rp-col'+(o.sum<0?' neg':'')},s);
+      if(o.share>=.08&&xb-xa>26){const t=SV('text',{x:(xa+xb)/2,y:by-h-4,'text-anchor':'middle',class:'rp-v'},s);t.textContent=(o.sum<0?'−':'+')+(Math.abs(o.sum)>=1e4?nf(Math.abs(o.sum)/1e3)+'rb':nf(Math.abs(o.sum)))}
+      const hit=SV('rect',{x:xa,y:by-bh-14,width:Math.max(1,xb-xa),height:bh+14,fill:'transparent'},s);
+      hit.addEventListener('mousemove',e=>tip(e,`<b>${o.y0}–${o.y1}</b><br>${sgn(o.sum)} ha ${cls.toLowerCase()} (${Math.round(o.share*100)}% dari seluruh perubahan antarselang)<br>${o.n} dari ${NAMES.length} kab/kota berubah`));hit.addEventListener('mouseleave',untip)});
+    SV('line',{x1:x0,x2:x1,y1:by,y2:by,class:'rp-base'},s);
+    const lab=SV('text',{x:x0-8,y:by-bh/2,'text-anchor':'end',class:'rp-l'},s);lab.textContent=W<560?'ha':'Perubahan se-Jawa';
+    const lab2=SV('text',{x:x0-8,y:by-bh/2+12,'text-anchor':'end',class:'rp-s'},s);lab2.textContent=W<560?'':'ha per selang';
+    // A2: heatmap rows
+    const vals=[];NAMES.forEach(k=>{for(let t=1;t<Y.length;t++){const d=C[k][cls][t]-C[k][cls][t-1];if(Math.abs(d)>1)vals.push(Math.abs(d))}});
+    vals.sort((a,b)=>a-b);const cap=vals[Math.floor(vals.length*.95)]||1;
+    const col=d=>{const a=Math.min(1,Math.sqrt(Math.abs(d)/cap));return d>0?`rgba(29,78,216,${.15+.85*a})`:`rgba(194,65,12,${.15+.85*a})`};
+    let y=top, lastP=null;
+    NAMES.forEach(k=>{const p=PROV[k];if(lastP&&p!==lastP)y+=provGap;
+      if(p!==lastP){const n=NAMES.filter(q=>PROV[q]===p).length,t=SV('text',{x:x0-8,y:y+n*rh/2+3,'text-anchor':'end',class:'rp-p'},s);t.textContent=W<560?p.replace('Jawa ','J. ').replace('DI Yogyakarta','DIY').replace('DKI Jakarta','DKI'):p;SV('line',{x1:x0-4,x2:x0-4,y1:y+.5,y2:y+n*rh-.5,stroke:PCOL[p],'stroke-width':2.5},s)}
+      lastP=p;
+      const g=SV('g',{class:'rp-row'},s);
+      for(let t=1;t<Y.length;t++){const d=C[k][cls][t]-C[k][cls][t-1],xa=X(Y[t-1]),xb=X(Y[t]);
+        SV('rect',{x:xa+.5,y:y,width:Math.max(.5,xb-xa-1),height:Math.max(.6,rh-.6),fill:Math.abs(d)>1?col(d):'var(--rp-empty)'},g)}
+      const hit=SV('rect',{x:x0,y:y,width:x1-x0,height:rh,fill:'transparent',class:'rp-hit'},g);
+      const yy=y;
+      hit.addEventListener('mousemove',e=>{const r=s.getBoundingClientRect(),xv=(e.clientX-r.left)/r.width*W;let t=1;while(t<Y.length-1&&X(Y[t])<xv)t++;const d=C[k][cls][t]-C[k][cls][t-1],n=Y.slice(1).filter((_,i)=>Math.abs(C[k][cls][i+1]-C[k][cls][i])>1).length;
+        tip(e,`<b>${k}</b> · ${p}<br>${Y[t-1]}–${Y[t]}: ${Math.abs(d)>1?sgn(d)+' ha':'<i>tidak ada perubahan tercatat</i>'}<br>${cls} 2000–2022: ${sgn(C[k][cls][Y.length-1]-C[k][cls][0])} ha · berubah di ${n} dari ${Y.length-1} selang<br><span class="rp-hint">Klik untuk membuka di bagian 6</span>`)});
+      hit.addEventListener('mouseleave',untip);hit.addEventListener('click',()=>{untip();goCity(k)});
+      y+=rh});
+    // year axis
+    Y.forEach((yr,i)=>{if(W<560&&[2011,2012,2013,2014,2020,2021].includes(yr))return;const t=SV('text',{x:X(yr),y:H-8,'text-anchor':'middle',class:'rp-a'},s);t.textContent=yr;SV('line',{x1:X(yr),x2:X(yr),y1:top-4,y2:H-22,class:'rp-tick'},s)});
+    // headline
+    const best=S.reduce((a,b)=>b.share>a.share?b:a), zero=S.filter(o=>o.n===0), nZeroCells=NAMES.reduce((s,k)=>s+Y.slice(1).filter((_,i)=>Math.abs(C[k][cls][i+1]-C[k][cls][i])<=1).length,0);
+    const lede=document.getElementById('relPulseLede');
+    lede.innerHTML=`<b>${Math.round(best.share*100)}%</b> dari seluruh perubahan luas ${cls.toLowerCase()} se-Jawa antarsurvei (dijumlahkan tanpa tanda; perubahan bersih 2000–2022: ${sgn(tot)} ha) tercatat pada satu selang, <b>${best.y0}–${best.y1}</b> (${sgn(best.sum)} ha), ketika ${best.n} dari ${NAMES.length} kab/kota berubah sekaligus.`+
+      (zero.length?` Sebaliknya, selang ${zero.map(o=>o.y0+'–'+o.y1).join(', ')} tidak mencatat perubahan di satu kab/kota pun.`:'')+
+      ` Secara keseluruhan ${Math.round(nZeroCells/(NAMES.length*(Y.length-1))*100)}% sel kab/kota × selang bernilai persis sama dengan survei sebelumnya.`;
+  }
+  document.getElementById('relClass').addEventListener('click',e=>{const b=e.target.closest('.mode-btn');if(!b)return;cls=b.dataset.c;document.querySelectorAll('#relClass .mode-btn').forEach(x=>x.classList.toggle('active',x===b));drawPulse()});
+
+  /* ---------- B. kesepakatan KLHK vs Esri ---------- */
+  const E=ESRI_CITY_DATA;let yr='2021';
+  function drawAgree(){
+    const host=document.getElementById('relAgree');if(!host)return;host.innerHTML='';
+    const ki=CD.years.indexOf(yr), ei=E.years.indexOf(yr);
+    const pts=NAMES.map(k=>({k,p:PROV[k],a:C[k].Permukiman[ki],b:E.cities[k]['Area Terbangun'][ei]})).filter(o=>o.a>0&&o.b>0);
+    const W=Math.max(300,host.clientWidth), H=Math.min(420,Math.max(300,W*.72)), m={l:54,r:14,t:14,b:40};
+    const lo=Math.min(...pts.map(o=>Math.min(o.a,o.b)))*.8, hi=Math.max(...pts.map(o=>Math.max(o.a,o.b)))*1.15;
+    const L=v=>Math.log10(v), X=v=>m.l+(L(v)-L(lo))/(L(hi)-L(lo))*(W-m.l-m.r), Yp=v=>H-m.b-(L(v)-L(lo))/(L(hi)-L(lo))*(H-m.t-m.b);
+    const s=SV('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img','aria-label':'Luas permukiman KLHK terhadap area terbangun Esri per kabupaten/kota'},host);
+    const ticks=[100,300,1000,3000,10000,30000,100000].filter(v=>v>=lo&&v<=hi);
+    ticks.forEach(v=>{SV('line',{x1:X(v),x2:X(v),y1:m.t,y2:H-m.b,class:'ra-g'},s);SV('line',{x1:m.l,x2:W-m.r,y1:Yp(v),y2:Yp(v),class:'ra-g'},s);
+      const f=v>=1000?nf(v/1000)+'rb':nf(v);const a=SV('text',{x:X(v),y:H-m.b+14,'text-anchor':'middle',class:'rp-a'},s);a.textContent=f;const b=SV('text',{x:m.l-6,y:Yp(v)+3.5,'text-anchor':'end',class:'rp-a'},s);b.textContent=f});
+    // reference lines 1:1, 2:1, 4:1
+    [[1,'sama'],[2,'Esri 2×'],[4,'Esri 4×']].forEach(([k,l])=>{const a=Math.max(lo,lo/k),b=Math.min(hi,hi/k);SV('line',{x1:X(a),y1:Yp(a*k),x2:X(b),y2:Yp(b*k),class:'ra-ref'+(k===1?' one':'')},s);
+      const t=SV('text',{x:X(a)+6,y:Yp(a*k)-5,class:'ra-rl'},s);t.textContent=l});
+    const ax=SV('text',{x:W-m.r,y:H-6,'text-anchor':'end',class:'rp-l'},s);ax.textContent=`Permukiman KLHK ${yr} (ha, log) →`;
+    const ay=SV('text',{x:m.l+4,y:m.t+10,class:'rp-l'},s);ay.textContent=`↑ Area terbangun Esri ${yr} (ha, log)`;
+    pts.sort((a,b)=>b.a-a.a).forEach(o=>{const c=SV('circle',{cx:X(o.a),cy:Yp(o.b),r:4.5,fill:PCOL[o.p],class:'ra-d'},s);
+      c.addEventListener('mousemove',e=>tip(e,`<b>${o.k}</b> · ${o.p}<br>KLHK permukiman: ${nf(o.a)} ha<br>Esri area terbangun: ${nf(o.b)} ha<br>Rasio Esri/KLHK: <b>${nf(o.b/o.a,1)}×</b><br><span class="rp-hint">Klik untuk membuka di bagian 6</span>`));
+      c.addEventListener('mouseleave',untip);c.addEventListener('click',()=>{untip();goCity(o.k)})});
+    // summary + top divergences
+    const sa=pts.reduce((s,o)=>s+o.a,0), sb=pts.reduce((s,o)=>s+o.b,0), rat=pts.map(o=>o.b/o.a).sort((a,b)=>a-b), med=rat[rat.length>>1];
+    const ko=pts.filter(o=>/^Kota/.test(o.k)).map(o=>o.b/o.a).sort((a,b)=>a-b), kb=pts.filter(o=>!/^Kota/.test(o.k)&&!/Kep\. Seribu/.test(o.k)).map(o=>o.b/o.a).sort((a,b)=>a-b);
+    const top=pts.slice().sort((a,b)=>b.b/b.a-a.b/a.a).slice(0,6);
+    document.getElementById('relAgreeLede').innerHTML=`Pada ${yr}, Esri mencatat area terbangun <b>${nf(sb/sa,1)}×</b> luas permukiman KLHK se-Jawa (${nf(sb/1e6,2)} vs ${nf(sa/1e6,2)} juta ha). Rasio median kota ${nf(ko[ko.length>>1],1)}×, kabupaten ${nf(kb[kb.length>>1],1)}×: kedua sumber hampir sepakat di kawasan kota yang padat, dan makin jauh berbeda di kabupaten perdesaan.`;
+    const mx=top[0].b/top[0].a;
+    document.getElementById('relTop').innerHTML=top.map(o=>`<button type="button" class="rt-r" data-k="${o.k}"><span class="rt-n"><i style="background:${PCOL[o.p]}"></i>${o.k}</span><span class="rt-b"><i style="width:${(o.b/o.a)/mx*100}%"></i></span><span class="rt-v">${nf(o.b/o.a,1)}×</span></button>`).join('');
+    document.querySelectorAll('#relTop .rt-r').forEach(b=>b.addEventListener('click',()=>goCity(b.dataset.k)));
+  }
+  document.getElementById('relYear').addEventListener('click',e=>{const b=e.target.closest('.mode-btn');if(!b)return;yr=b.dataset.y;document.querySelectorAll('#relYear .mode-btn').forEach(x=>x.classList.toggle('active',x===b));drawAgree()});
+  document.getElementById('relLeg').innerHTML=PORD.map(p=>`<span class="legend-item"><span class="dot" style="background:${PCOL[p]}"></span>${p}</span>`).join('');
+
+  // callout on the presidency-rate chart
+  const S0=stats('Permukiman'),pk=S0.reduce((a,b)=>b.sum>a.sum?b:a),pkNet=pk.sum/S0[0].tot;
+  const cn=document.getElementById('c2Caveat');if(cn)cn.innerHTML=`<b>Catatan pembacaan.</b> Peta KLHK tidak diperbarui serentak setiap tahun: ${Math.round(pkNet*100)}% pertambahan permukiman 2000–2022 tercatat pada selang ${pk.y0}–${pk.y1} saja. Laju per periode karena itu ikut dipengaruhi jadwal pembaruan peta. <a href="#sec13">Lihat bagian 13</a>.`;
+
+  const draw=()=>{drawPulse();drawAgree()};draw();
+  let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,150)});
 })();
 </script>
 </body>
