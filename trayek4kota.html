@@ -120,6 +120,69 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 @media(max-width:600px){.mleg{max-width:190px;font-size:11px}.leaflet-bottom.leaflet-left .mleg{margin-bottom:24px;margin-left:8px}.leaflet-touch .leaflet-bar a{width:34px;height:34px;line-height:34px}#map{height:62vh;min-height:360px}.leaflet-control-attribution{font-size:9px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 details.hl summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:4px}details.hl ol{margin:4px 0 6px;padding-left:1.6em;max-height:260px;overflow:auto}details.hl li{margin:0;line-height:1.35}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ─── Analisis jaringan (Des 2026) ─── */
+.na-h{font-size:clamp(22px,2.6vw,30px)!important;font-weight:800;letter-spacing:-.6px;margin-top:8px}
+.na-lede{max-width:78ch;margin:.6em 0 18px!important;font-size:14.5px!important}
+.na-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.na-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.na-grid .na-card{margin-bottom:14px}
+.na-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.na-ct{font-size:14.5px;font-weight:800}
+.na-cs{font-size:12.5px;color:var(--mut);max-width:72ch;margin:3px 0 12px;font-weight:500;line-height:1.5}
+.na-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;font-weight:600;color:var(--ink)}
+.na-leg span{display:inline-flex;align-items:center;gap:6px}
+.na-leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.na-leg i.ln{height:3px;width:16px;border-radius:2px}
+.fp{display:block;width:100%;height:auto;max-height:420px;overflow:visible}
+.fp-c{cursor:pointer;outline:none}
+.fp-bg{fill:var(--card);stroke:var(--line);stroke-width:.12}
+.fp-c:hover .fp-bg,.fp-c:focus-visible .fp-bg{stroke:var(--acc);stroke-width:.3}
+.fp-c.on .fp-bg{fill:var(--accsoft)}
+.fp-c:not(.on){opacity:.55}.fp-c:not(.on):hover{opacity:1}
+.fp-bnd{fill:var(--panel);stroke:#94a3b8;stroke-width:.14;stroke-dasharray:.6 .4}
+.fp-ln{fill:none;stroke-width:.2;stroke-linejoin:round;stroke-linecap:round;opacity:.75}
+.fp-Rel{stroke-width:.34;opacity:.95}
+#fp{position:relative;padding-top:44px;overflow-x:auto;overflow-y:hidden}
+#fp .fp{min-width:600px}
+.fp-l{position:absolute;transform:translateY(calc(-100% - 6px));border:0;background:none;padding:0;text-align:left;cursor:pointer;font-family:var(--font);color:var(--ink);white-space:nowrap;line-height:1.2;}
+.fp-l b{display:block;font-size:14px;font-weight:800}.fp-l span{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.fp-l:not(.on){opacity:.6}.fp-l:hover{opacity:1}
+.fp-sb{position:absolute;right:0;top:26px;border-bottom:2px solid var(--ink);height:8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.fp-sb span{position:absolute;right:0;bottom:10px;font-size:11px;font-weight:700;white-space:nowrap}
+.cv-r{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 6px;border-radius:9px;cursor:pointer}
+.cv-r:hover,.cv-r.on{background:var(--accsoft)}
+.cv-n{font-weight:800;font-size:13px;line-height:1.2}.cv-n span{display:block;font-weight:600;font-size:11px;color:var(--mut)}
+.cv-b{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--line);gap:2px}
+.cv-b i{display:flex;align-items:center;justify-content:center;font:800 11.5px var(--font);font-style:normal;font-variant-numeric:tabular-nums;min-width:0}
+.cv-b .b0,.cv-leg .b0{background:#1d4ed8;color:#fff}.cv-b .b1,.cv-leg .b1{background:#93b4f5;color:#0f172a}.cv-b .b2,.cv-leg .b2{background:#e2e8f0;color:#475569}
+.cv-leg{margin-top:10px}.cv-leg .b2{outline:1px solid #cbd5e1}
+.cv-wait{align-items:center;padding-left:10px;font-size:12px;color:var(--mut);background:var(--card)}
+.cv-x{grid-column:2;font-size:11px;color:var(--mut);line-height:1.35}
+.co-r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 2.2em;gap:10px;align-items:center;width:100%;border:0;background:none;padding:7px 6px;border-radius:9px;cursor:pointer;font:600 13px var(--font);color:var(--ink);text-align:left}
+.co-r:hover{background:var(--accsoft)}
+.co-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.co-n em{font-style:normal;color:var(--mut);font-size:11.5px}
+.co-b{height:12px;background:var(--line);border-radius:4px;overflow:hidden}.co-b i{display:block;height:100%;border-radius:0 4px 4px 0}
+.co-v{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+#corr .note{margin:10px 6px 0}
+#sc svg{display:block;overflow:visible}
+.sc-g{stroke:var(--line);stroke-width:1}
+.sc-a{font:600 10.5px var(--font);fill:var(--mut);font-variant-numeric:tabular-nums}
+.sc-al{font:700 11px var(--font);fill:var(--ink)}
+.sc-q{font:600 11px var(--font);fill:#94a3b8;font-style:italic}
+.sc-d{stroke:var(--panel);stroke-width:1.5;fill-opacity:.85;cursor:pointer}
+.sc-d:hover,.sc-d.sel{stroke:#7c3aed;stroke-width:2.5;fill-opacity:1}
+#scNote{margin:8px 0 0}
+.na-tip{position:fixed;z-index:3000;pointer-events:none;max-width:280px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:8px 11px;font:500 12px/1.45 var(--font);color:var(--ink);opacity:0;transition:opacity .1s}
+.na-tip.on{opacity:1}.na-tip .sub{font-size:11px}
+#lap label{min-height:34px}
+#lap input{accent-color:var(--acc)}
+.na-mleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;font-weight:600;color:var(--mut);margin-top:8px}
+.na-mleg span{display:inline-flex;align-items:center;gap:5px;color:var(--ink)}.na-mleg i{width:11px;height:11px;border-radius:2px;display:inline-block}
+#map.na-dim .leaflet-overlay-pane{opacity:.38}
+.figs .na-fig{background:var(--accsoft);border-color:var(--accline)}
+@media(max-width:900px){.na-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cv-r{grid-template-columns:6.5em minmax(0,1fr)}.na-card{padding:14px}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -142,8 +205,27 @@ details.hl summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:4p
     <h3>Skema pembiayaan</h3><div class="chk" id="fBt"></div>
     <h3>Warna garis</h3><select id="cby" aria-label="Warna garis menurut"><option value="mode">Menurut moda</option><option value="bts">Menurut skema BTS</option></select>
     </details>
+    <h3 style="margin-top:16px">Lapisan analisis</h3>
+    <div class="chk" id="lap" role="radiogroup" aria-label="Lapisan analisis">
+      <label><input type="radio" name="lap" value="none" checked>Tidak ada</label>
+      <label><input type="radio" name="lap" value="cov">Celah jangkauan</label>
+      <label><input type="radio" name="lap" value="ovl">Tumpang tindih trayek</label></div>
+    <div class="na-mleg" id="naLeg" hidden></div>
     <p class="note">Legenda ada di kiri bawah peta; ganti peta dasar (abu-abu, OSM, satelit) lewat tombol lapisan di kanan atas. Klik trase atau baris tabel untuk menampilkan halte trayek itu sebagai titik di peta (arah pergi biru tua, arah balik oranye). Trase OSRM (perkiraan jalan) digambar lebih tipis; angkot tanpa trase digambar sebagai titik asal–tujuan.</p>
   </aside>
+</section>
+<section class="band na" id="naSec" aria-labelledby="naTitle">
+  <div class="eyebrow">Analisis jaringan</div>
+  <h2 id="naTitle" class="na-h">Seberapa dekat warga ke angkutan umum?</h2>
+  <p id="naLede" class="na-lede">Menghitung jangkauan jalan kaki tiap kota…</p>
+  <div class="na-card"><div class="na-top"><div><div class="na-ct">Sidik jari jaringan</div><div class="na-cs">Keempat jaringan pada skala yang sama, dipotong di kotak batas kota. Jakarta bukan sekadar lebih besar: kerapatan trasenya lain kelas. Klik sebuah kota untuk membukanya di peta.</div></div><div class="na-leg" id="fpLeg"></div></div><div id="fp"></div></div>
+  <div class="na-grid">
+    <div class="na-card"><div class="na-ct">Jangkauan jalan kaki</div><div class="na-cs">Bagian wilayah kota menurut jarak lurus ke halte terdekat, atau ke trase angkot dan bus yang belum punya data halte (penumpang naik di sepanjang rute). Grid 200 m. Klik sebuah kota untuk melihat celahnya di peta.</div>
+      <div id="cov"></div>
+      <div class="na-leg cv-leg"><span><i class="b0"></i>≤ 400 m (±5 menit jalan)</span><span><i class="b1"></i>400–800 m</span><span><i class="b2"></i>&gt; 800 m</span></div></div>
+    <div class="na-card"><div class="na-ct">Koridor paling padat trayek</div><div class="na-cs">Titik dengan trayek bus dan angkot terbanyak yang melintas. Klik untuk memperbesar peta dengan lapisan tumpang tindih.</div><div id="corr"></div></div>
+  </div>
+  <div class="na-card"><div class="na-top"><div><div class="na-ct">Karakter trayek: panjang vs kerapatan halte</div><div class="na-cs">Setiap titik satu trayek pada kota dan saringan yang dipilih. Arahkan kursor untuk detail, klik untuk melihatnya di peta.</div></div><div class="na-leg" id="scLeg"></div></div><div id="sc"></div><p class="note" id="scNote"></p></div>
 </section>
 <section class="band">
   <div class="grid2">
@@ -267,7 +349,173 @@ function btsTable(){const cs=BTSCITY.includes(city)?[city]:BTSCITY;const rs=R.fi
  $('#btsCnt').textContent=`${rs.length} trayek eks-Teman Bus yang masih beroperasi. Klik baris untuk memperbesar peta.`}
 function render(fit){figs();sys();table();btsTable();drawMap(fit);if(sel&&!pass(sel))hl.clearLayers()}
 function setCity(c,push){city=c;document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));hl&&hl.clearLayers();sel=null;render(true);
- if(push){try{history.replaceState(null,'','#'+slug(c))}catch(e){location.hash=slug(c)}}}
+ if(push)writeHash()}
+
+/* ════════════════════════════════════════════════════════════════
+   ANALISIS JARINGAN (ditambahkan Des 2026) — semua dihitung di peramban
+   dari data/trayek4kota.json yang sama, tanpa sumber baru:
+   · sidik jari jaringan 4 kota pada skala yang sama
+   · jangkauan jalan kaki (≤400 m / 400–800 m / >800 m) per kota
+   · karakter trayek: panjang vs jarak antarhalte
+   · koridor tumpang tindih + dua lapisan analisis di peta
+   ════════════════════════════════════════════════════════════════ */
+let LAP='none';const NA_H0=location.hash;
+const NA={cov:{},covP:{},ovl:null,ovlKey:''};
+const nf=(v,d=0)=>Number(v).toLocaleString('id-ID',{maximumFractionDigits:d,minimumFractionDigits:d});
+const KY=110.57,kxOf=lat=>111.32*Math.cos(lat*Math.PI/180);
+const hav=(a,b)=>{const R6=6371e3,t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 2*R6*Math.asin(Math.sqrt(x))};
+const ctrOf=c=>{const b=D.cities[c].bb;return[(b[0]+b[2])/2,(b[1]+b[3])/2]};
+function ringsOf(c){const b=D.cities[c];
+ if(b.b)return Promise.resolve(b.b.map(e=>dec(e,4)));
+ return loadKab().then(()=>{const out=[];for(const n of b.k||[]){const f=KG[n];if(!f)continue;const g=f.geometry;const ps=g.type==='MultiPolygon'?g.coordinates:[g.coordinates];for(const p of ps)out.push(p[0].map(([x,y])=>[y,x]))}return out})}
+function densify(ll,kx,stepKm,push){for(let i=1;i<ll.length;i++){const a=ll[i-1],b=ll[i],L=Math.hypot((b[0]-a[0])*KY,(b[1]-a[1])*kx),n=Math.max(1,Math.ceil(L/stepKm));for(let k=0;k<n;k++)push(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n)}}
+
+/* ---------- jangkauan jalan kaki ---------- */
+function coverage(c){
+ if(NA.covP[c])return NA.covP[c];
+ return NA.covP[c]=ringsOf(c).then(rings=>new Promise(res=>{
+  const lat0=ctrOf(c)[0],kx=kxOf(lat0),CELL=.4,H=new Map();let unm=0,nPts=0;
+  const add=(la,lo)=>{const y=la*KY,x=lo*kx,k=Math.floor(y/CELL)+'|'+Math.floor(x/CELL);let a=H.get(k);if(!a)H.set(k,a=[]);a.push(y,x);nPts++};
+  for(const r of R){if(r.city!==c)continue;
+   for(const i of [...(r.h||[]),...(r.h2||[])]){const s=D.stops[i];if(s[1]!=null)add(s[1],s[2])}
+   if(r.gt==='line'||!r.geo.length){if(r.g!=='Rel')unm++;continue}
+   if(r.g!=='Rel'&&(r.g==='Angkot'||!r.nh))for(const e of r.geo)densify(dec(e,r.p),kx,.1,add)}
+  const RK=rings.map(g=>g.map(([la,lo])=>[la*KY,lo*kx]));
+  let y0=1e9,y1=-1e9,x0=1e9,x1=-1e9;for(const g of RK)for(const[y,x]of g){y0=Math.min(y0,y);y1=Math.max(y1,y);x0=Math.min(x0,x);x1=Math.max(x1,x)}
+  const ST=.2,cells=[],band=[0,0,0];
+  const rows=[];for(let y=y0+ST/2;y<y1;y+=ST)rows.push(y);let ri=0;
+  const step=()=>{const t=performance.now();
+   while(ri<rows.length&&performance.now()-t<12){const y=rows[ri++],xs=[];
+    for(const g of RK)for(let i=0,n=g.length,j=n-1;i<n;j=i++){const[ya,xa]=g[i],[yb,xb]=g[j];if((ya>y)!==(yb>y))xs.push(xa+(y-ya)*(xb-xa)/(yb-ya))}
+    xs.sort((a,b)=>a-b);
+    for(let k=0;k+1<xs.length;k+=2){const s=Math.ceil((xs[k]-x0)/ST-.5),e=(xs[k+1]-x0)/ST-.5;
+     for(let q=s;q<=e;q++){const x=x0+(q+.5)*ST,gi=Math.floor(y/CELL),gj=Math.floor(x/CELL);let best=1e9;
+      for(let di=-2;di<=2;di++)for(let dj=-2;dj<=2;dj++){const a=H.get((gi+di)+'|'+(gj+dj));if(!a)continue;for(let m=0;m<a.length;m+=2){const d2=(a[m]-y)**2+(a[m+1]-x)**2;if(d2<best)best=d2}}
+      const d=Math.sqrt(best),bnd=d<=.4?0:d<=.8?1:2;band[bnd]++;if(bnd)cells.push([y/KY,x/kx,bnd])}}}
+   if(ri<rows.length){setTimeout(step,0);return}
+   const tot=band[0]+band[1]+band[2];
+   res(NA.cov[c]={c,kx,ST,band,tot,area:tot*ST*ST,pct:band.map(b=>b/tot),cells,unm,nPts})};
+  step()}))}
+
+/* ---------- tumpang tindih trayek (bus + angkot, mengikuti saringan) ---------- */
+function overlap(){const rs=cityRows().filter(pass).filter(r=>r.g!=='Rel'&&r.gt!=='line'&&r.geo.length);
+ const key=city+'|'+rs.map(r=>r.i).join(',');if(NA.ovlKey===key)return NA.ovl;
+ const cs=city==='Semua'?D.order:[city],CELL=.3,M=new Map();
+ for(const c of cs){const kx=kxOf(ctrOf(c)[0]);
+  for(const r of rs){if(r.city!==c)continue;const seen=new Set();
+   for(const e of r.geo)densify(dec(e,r.p),kx,.08,(la,lo)=>{const gi=Math.floor(la*KY/CELL),gj=Math.floor(lo*kx/CELL),k=c+'|'+gi+'|'+gj;if(seen.has(k))return;seen.add(k);let o=M.get(k);if(!o)M.set(k,o={c,gi,gj,kx,r:[]});o.r.push(r)})}}
+ const cells=[...M.values()].filter(o=>o.r.length>=2);
+ for(const o of cells){o.lat=(o.gi+.5)*CELL/KY;o.lon=(o.gj+.5)*CELL/o.kx;o.n=o.r.length}
+ // koridor teratas: puncak lokal, minimal 1,5 km dari puncak yang sudah dipilih, di dalam kotak kota
+ const top=[];for(const o of [...cells].sort((a,b)=>b.n-a.n)){if(top.length>=6)break;const bb=D.cities[o.c].bb;if(o.lat<bb[0]||o.lat>bb[2]||o.lon<bb[1]||o.lon>bb[3])continue;
+  if(top.some(t=>t.c===o.c&&Math.hypot((t.lat-o.lat)*KY,(t.lon-o.lon)*o.kx)<1.5))continue;top.push(o)}
+ for(const t of top){let best=1e9,nm='';for(const s of D.stops){if(s[1]==null)continue;const d=Math.hypot((s[1]-t.lat)*KY,(s[2]-t.lon)*t.kx);if(d<best){best=d;nm=s[0]}}t.name=best<.6?nm:best<1.5?'Dekat '+nm:'Trase '+t.r.slice(0,3).map(r=>r.code).join(', ')+(t.r.length>3?' …':'')}
+ NA.ovlKey=key;return NA.ovl={cells,top,max:cells.reduce((m,o)=>Math.max(m,o.n),0),nr:rs.length}}
+
+/* ---------- lapisan peta ---------- */
+const OVC=['#c7d7fb','#8fb0f5','#4c7be8','#1d4ed8','#14215a'],OVB=[2,4,7,11,21];
+const ovCol=n=>{let i=0;while(i<OVB.length-1&&n>=OVB[i+1])i++;return OVC[i]};
+let lapL=null;
+function drawLap(){if(!lapL)return;lapL.clearLayers();const rp=map.getPane('overlayPane');
+ const dim=LAP!=='none';document.getElementById('map').classList.toggle('na-dim',dim);
+ const cs=city==='Semua'?D.order:[city];
+ if(LAP==='cov'){for(const c of cs){const v=NA.cov[c];if(!v){coverage(c).then(()=>{if(LAP==='cov')drawLap();naCov()});continue}
+   const h=v.ST/2/KY,w=v.ST/2/v.kx;for(const[la,lo,b]of v.cells)L.rectangle([[la-h,lo-w],[la+h,lo+w]],{renderer:NA.rend,stroke:false,fillColor:'#dc2626',fillOpacity:b===2?.42:.16,interactive:false}).addTo(lapL)}}
+ if(LAP==='ovl'){const o=overlap();const h=.15/KY;for(const q of o.cells){const w=.15/q.kx;L.rectangle([[q.lat-h,q.lon-w],[q.lat+h,q.lon+w]],{renderer:NA.rend,stroke:false,fillColor:ovCol(q.n),fillOpacity:.62,interactive:false}).addTo(lapL)}}
+ naLegend()}
+function naLegend(){const el=document.getElementById('naLeg');if(!el)return;
+ if(LAP==='cov')el.innerHTML=`<span><i style="background:rgba(220,38,38,.16)"></i>400–800 m</span><span><i style="background:rgba(220,38,38,.42)"></i>&gt; 800 m dari akses</span>`;
+ else if(LAP==='ovl')el.innerHTML='Jumlah trayek per sel 300 m: '+OVC.map((c,i)=>`<span><i style="background:${c}"></i>${OVB[i]}${OVB[i+1]?'–'+(OVB[i+1]-1):'+'}</span>`).join('');
+ else el.innerHTML='';el.hidden=LAP==='none'}
+
+/* ---------- tooltip ---------- */
+let tipEl=null;const tip=(e,h)=>{if(!tipEl){tipEl=document.createElement('div');tipEl.className='na-tip';document.body.appendChild(tipEl)}tipEl.innerHTML=h;tipEl.classList.add('on');const w=tipEl.offsetWidth,hh=tipEl.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+hh>innerHeight-8)y=e.clientY-hh-14;tipEl.style.left=x+'px';tipEl.style.top=y+'px'};
+const untip=()=>tipEl&&tipEl.classList.remove('on');
+const SV=(t,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const MCOL=()=>({Rel:css('--rail'),Bus:css('--bus'),Angkot:css('--ang')});
+const toMap=()=>document.getElementById('map').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+
+/* ---------- sidik jari jaringan ---------- */
+let fpCache=null;
+function naPrint(){const host=$('#fp');if(!host)return;host.innerHTML='';
+ if(!fpCache){fpCache={};for(const c of D.order){const b=D.cities[c].bb,kx=kxOf((b[0]+b[2])/2),pad=.08,W=(b[3]-b[1])*kx,H=(b[2]-b[0])*KY;
+  const P=(la,lo)=>[(lo-b[1])*kx+W*pad,(b[2]-la)*KY+H*pad];const lines={Rel:[],Bus:[],Angkot:[]};let km=0;
+  for(const r of R){if(r.city!==c||!r.geo.length||r.gt==='line')continue;km+=r.km||0;for(const e of r.geo){let d='',last=null;for(const q of dec(e,r.p)){const p=P(q[0],q[1]);if(last&&Math.hypot(p[0]-last[0],p[1]-last[1])<.12)continue;d+=(d?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2);last=p}if(d)lines[r.g].push(d)}}
+  fpCache[c]={W:W*(1+2*pad),H:H*(1+2*pad),lines,km,P,n:R.filter(r=>r.city===c).length}}}
+ const gap=6,tw=D.order.reduce((s,c)=>s+fpCache[c].W,0)+gap*(D.order.length-1),th=Math.max(...D.order.map(c=>fpCache[c].H));
+ const s=SV('svg',{viewBox:`0 0 ${tw} ${th}`,class:'fp',role:'img','aria-label':'Jaringan trayek keempat kota pada skala yang sama'},host);
+ let x=0;const MC=MCOL(),labs=[];
+ for(const c of D.order){const f=fpCache[c],on=city===c||city==='Semua',g=SV('g',{transform:`translate(${x} ${th-f.H})`,class:'fp-c'+(on?' on':''),tabindex:0,role:'button','aria-label':'Tampilkan '+c},s);
+  SV('rect',{x:0,y:0,width:f.W,height:f.H,rx:1.5,class:'fp-bg'},g);
+  const clip='fpc'+c;const cp=SV('clipPath',{id:clip},g);SV('rect',{x:0,y:0,width:f.W,height:f.H,rx:1.5},cp);
+  const gg=SV('g',{'clip-path':`url(#${clip})`},g);
+  ringsOf(c).then(rs=>{const bd=rs.map(r=>'M'+r.filter((_,i)=>i%3===0).map(q=>f.P(q[0],q[1]).map(v=>v.toFixed(2)).join(' ')).join('L')+'Z').join('');const p=SV('path',{d:bd,class:'fp-bnd'});gg.insertBefore(p,gg.firstChild)});
+  for(const m of ['Angkot','Bus','Rel'])if(f.lines[m].length)SV('path',{d:f.lines[m].join(''),stroke:MC[m],class:'fp-ln fp-'+m},gg);
+  const go=()=>setCity(c,true);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  labs.push(`<button type="button" class="fp-l${on?' on':''}" data-c="${c}" style="left:${x/tw*100}%" data-t="${(th-f.H)/th}"><b>${c}</b><span>${f.n} trayek · ${nf(f.km)} km</span></button>`);
+  x+=f.W+gap}
+ host.insertAdjacentHTML('beforeend',labs.join('')+`<div class="fp-sb" data-f="${10/tw}"><span>10 km</span></div>`);
+ host.querySelectorAll('.fp-l').forEach(b=>b.addEventListener('click',()=>setCity(b.dataset.c,true)));fpPlace()}
+function fpPlace(){const host=$('#fp'),sv=host&&host.querySelector('svg.fp');if(!sv)return;const h=sv.getBoundingClientRect().height,w=sv.getBoundingClientRect().width;host.querySelectorAll('.fp-l').forEach(b=>{b.style.top=(44+ +b.dataset.t*h)+'px';b.style.left=(parseFloat(b.style.left)/100*w)+'px'});const sb=host.querySelector('.fp-sb');if(sb){sb.style.width=(+sb.dataset.f*w)+'px';sb.style.left=(w-+sb.dataset.f*w)+'px';sb.style.right='auto'}}
+
+/* ---------- batang jangkauan ---------- */
+function naCov(){const host=$('#cov');if(!host)return;
+ const rows=D.order.map(c=>{const v=NA.cov[c];if(!v)coverage(c).then(naCov);return[c,v]});
+ host.innerHTML=rows.map(([c,v])=>{if(!v)return `<div class="cv-r"><div class="cv-n">${c}</div><div class="cv-b cv-wait">menghitung…</div></div>`;
+  const[a,b,z]=v.pct;return `<div class="cv-r${city===c?' on':''}" data-c="${c}"><div class="cv-n">${c}<span>${nf(v.area)} km²</span></div>
+  <div class="cv-b" role="img" aria-label="${c}: ${Math.round(a*100)}% ≤400 m, ${Math.round(b*100)}% 400–800 m, ${Math.round(z*100)}% lebih dari 800 m">
+   <i class="b0" style="width:${a*100}%">${a>.1?Math.round(a*100)+'%':''}</i><i class="b1" style="width:${b*100}%">${b>.1?Math.round(b*100)+'%':''}</i><i class="b2" style="width:${z*100}%">${z>.1?Math.round(z*100)+'%':''}</i></div>
+  ${v.unm?`<div class="cv-x">${v.unm} trayek angkot hanya punya titik asal–tujuan, tidak ikut dihitung</div>`:''}</div>`}).join('');
+ host.querySelectorAll('.cv-r[data-c]').forEach(r=>{r.addEventListener('click',()=>{setCity(r.dataset.c,true);setLap('cov');toMap()});
+  r.addEventListener('mousemove',e=>{const v=NA.cov[r.dataset.c];tip(e,`<b>${r.dataset.c}</b><br>≤ 400 m: ${nf(v.band[0]*v.ST*v.ST)} km²<br>400–800 m: ${nf(v.band[1]*v.ST*v.ST)} km²<br>&gt; 800 m: ${nf(v.band[2]*v.ST*v.ST)} km²<br><span class="sub">Klik untuk melihat celah di peta</span>`)});r.addEventListener('mouseleave',untip)});
+ const done=D.order.every(c=>NA.cov[c]);
+ if(done){const s=D.order.map(c=>[c,NA.cov[c].pct[0]]).sort((a,b)=>b[1]-a[1]);
+  $('#naLede').innerHTML=`<b>${s[0][0]}</b> paling rapat terjangkau: ${Math.round(s[0][1]*100)}% wilayahnya berada ≤400 m dari halte atau trase angkot. <b>${s[3][0]}</b> paling renggang, ${Math.round(s[3][1]*100)}%. Ini jarak ke titik akses, belum memperhitungkan frekuensi, jam layanan, atau kepadatan penduduk.`}
+ naFigs()}
+
+/* ---------- karakter trayek (sebar) ---------- */
+function stopGap(r){const a=(r.h||[]).map(i=>D.stops[i]).filter(s=>s[1]!=null);if(a.length<3)return null;const d=[];for(let i=1;i<a.length;i++)d.push(hav([a[i-1][1],a[i-1][2]],[a[i][1],a[i][2]]));d.sort((x,y)=>x-y);return d[d.length>>1]}
+function naScatter(){const host=$('#sc');if(!host)return;host.innerHTML='';
+ const pts=cityRows().filter(pass).map(r=>{if(r._sg===undefined)r._sg=stopGap(r);return r}).filter(r=>r._sg&&r.km);
+ const W=Math.max(300,host.clientWidth),H=Math.min(360,Math.max(260,W*.55)),m={l:46,r:12,t:12,b:34};
+ const xl=[1,150],yl=[80,8000],X=v=>m.l+(Math.log(v)-Math.log(xl[0]))/(Math.log(xl[1])-Math.log(xl[0]))*(W-m.l-m.r),Y=v=>H-m.b-(Math.log(v)-Math.log(yl[0]))/(Math.log(yl[1])-Math.log(yl[0]))*(H-m.t-m.b);
+ const s=SV('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img','aria-label':'Panjang trayek terhadap jarak antarhalte'},host);
+ for(const v of [1,2,5,10,20,50,100]){SV('line',{x1:X(v),x2:X(v),y1:m.t,y2:H-m.b,class:'sc-g'},s);const t=SV('text',{x:X(v),y:H-m.b+14,'text-anchor':'middle',class:'sc-a'},s);t.textContent=v}
+ for(const v of [100,200,500,1000,2000,5000]){SV('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),class:'sc-g'},s);const t=SV('text',{x:m.l-6,y:Y(v)+3.5,'text-anchor':'end',class:'sc-a'},s);t.textContent=v>=1000?(v/1000)+' km':v+' m'}
+ const ax=SV('text',{x:W-m.r,y:H-4,'text-anchor':'end',class:'sc-al'},s);ax.textContent='Panjang trayek satu arah (km, skala log) →';
+ const ay=SV('text',{x:m.l+4,y:m.t+10,class:'sc-al'},s);ay.textContent='↑ Jarak antarhalte median';
+ const q1=SV('text',{x:m.l+6,y:H-m.b-8,class:'sc-q'},s);q1.textContent='Pengumpan lokal: pendek, halte rapat';
+ const q2=SV('text',{x:W-m.r-6,y:m.t+26,'text-anchor':'end',class:'sc-q'},s);q2.textContent='Ekspres & jarak jauh: panjang, halte jarang';
+ const MC=MCOL();
+ for(const r of pts.sort((a,b)=>(a.g==='Rel')-(b.g==='Rel'))){const c=SV('circle',{cx:X(Math.min(xl[1],Math.max(xl[0],r.km))),cy:Y(Math.min(yl[1],Math.max(yl[0],r._sg))),r:4.5,fill:MC[r.g],class:'sc-d'+(sel===r?' sel':'')},s);
+  c.addEventListener('mousemove',e=>tip(e,`<b>${esc(r.code)}</b> · ${esc(r.system)}${city==='Semua'?' · '+esc(r.city):''}<br>${esc(r.o)}${r.d?' – '+esc(r.d):''}<br>${nf(r.km,1)} km satu arah · ${r.nh} halte<br>Jarak antarhalte median ≈ ${nf(Math.round(r._sg/10)*10)} m`));
+  c.addEventListener('mouseleave',untip);c.addEventListener('click',()=>{untip();select(r,true);toMap()})}
+ const med=a=>{a=a.slice().sort((x,y)=>x-y);return a.length?a[a.length>>1]:null};
+ const by=MODES.map(g=>[g,med(pts.filter(r=>r.g===g).map(r=>r._sg))]).filter(x=>x[1]);
+ $('#scNote').innerHTML=`${pts.length} trayek dengan ≥3 halte berkoordinat. Median jarak antarhalte: `+by.map(([g,v])=>`<b>${g}</b> ≈ ${nf(Math.round(v/10)*10)} m`).join(' · ')+'. Jarak diukur lurus antarhalte berurutan pada arah pergi, sehingga sedikit lebih pendek dari jarak tempuh di jalan.'}
+
+/* ---------- koridor tumpang tindih ---------- */
+function naCorr(){const host=$('#corr');if(!host)return;const o=overlap();
+ if(!o.top.length){host.innerHTML='<p class="note">Tidak ada sel yang dilalui dua trayek atau lebih dengan saringan saat ini.</p>';return}
+ const mx=o.top[0].n;
+ host.innerHTML=o.top.map((t,i)=>`<button type="button" class="co-r" data-i="${i}"><span class="co-n">${esc(t.name)}${city==='Semua'?` <em>${t.c}</em>`:''}</span><span class="co-b"><i style="width:${t.n/mx*100}%;background:${ovCol(t.n)}"></i></span><span class="co-v">${t.n}</span></button>`).join('')+
+  `<p class="note">Sel 300 m dengan trayek bus dan angkot terbanyak (mengikuti saringan di samping peta). Puncak berjarak ≥1,5 km satu sama lain. Banyaknya trayek di satu ruas bisa berarti simpul transfer yang baik, atau persaingan dan tumpang tindih seperti kasus M44 dan JAK 48.</p>`;
+ host.querySelectorAll('.co-r').forEach(b=>{const t=o.top[+b.dataset.i];
+  b.addEventListener('mousemove',e=>tip(e,`<b>${esc(t.name)}</b><br>${t.n} trayek: ${t.r.slice(0,14).map(r=>esc(r.code)).join(', ')}${t.r.length>14?' …':''}`));b.addEventListener('mouseleave',untip);
+  b.addEventListener('click',()=>{untip();setLap('ovl');map.setView([t.lat,t.lon],14);moved=true;toMap()})})}
+
+/* ---------- angka kunci tambahan ---------- */
+function naFigs(){const f=$('#figs');if(!f)return;f.querySelectorAll('.na-fig').forEach(e=>e.remove());
+ const km=cityRows().reduce((s,r)=>s+(r.km||0),0);const cs=city==='Semua'?D.order:[city];const vs=cs.map(c=>NA.cov[c]);
+ const cov=vs.every(Boolean)?Math.round(vs.reduce((s,v)=>s+v.band[0],0)/vs.reduce((s,v)=>s+v.tot,0)*100)+'%':'…';
+ f.insertAdjacentHTML('beforeend',`<div class="na-fig"><b>${nf(km)}</b><span>km trase (satu arah, dijumlahkan)</span></div><div class="na-fig"><b>${cov}</b><span>wilayah kota ≤400 m dari halte/trase</span></div>`)}
+
+function setLap(v){LAP=v;document.querySelectorAll('#lap input').forEach(i=>i.checked=i.value===v);drawLap();writeHash()}
+function writeHash(){try{history.replaceState(null,'','#'+slug(city)+(LAP!=='none'?'&lapisan='+(LAP==='cov'?'jangkauan':'tumpang'):''))}catch(e){}}
+function naUpdate(){naPrint();naCov();naScatter();naCorr();naFigs();drawLap();writeHash()}
+const _render=render;render=function(fit){_render(fit);if(D)naUpdate()};
+let naRZ=0;addEventListener('resize',()=>{clearTimeout(naRZ);naRZ=setTimeout(()=>{if(D){naScatter();naPrint()}},150)});
+
 (window.__DATA?Promise.resolve(window.__DATA):fetch('data/trayek4kota.json').then(r=>r.json())).then(d=>{D=d;R=d.routes.map((a,i)=>{const o={};d.cols.forEach((k,j)=>o[k]=a[j]);o.i=i;o.g=grp(o.mode);o._hn=[...(o.h||[]),...(o.h2||[])].map(i=>d.stops[i][0]).join(' ');return o});
  $('#pills').innerHTML=[...d.order,'Semua'].map(c=>`<button type="button" data-c="${c}" aria-pressed="false">${c} <span style="opacity:.75">${c==='Semua'?R.length:R.filter(r=>r.city===c).length}</span></button>`).join('');
  $('#pills').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCity(b.dataset.c,true)});
@@ -289,10 +537,13 @@ function setCity(c,push){city=c;document.querySelectorAll('#pills button').forEa
  BM['Peta dasar abu-abu (Esri)'].addTo(map);L.control.layers(BM,null,{position:'topright'}).addTo(map);
  const LC=L.control({position:'bottomleft'});LC.onAdd=()=>{const d=L.DomUtil.create('details','mleg');if(innerWidth>600)d.open=true;d.innerHTML='<summary>Legenda</summary><div class="rows" id="mlegRows"></div>';L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);return d};LC.addTo(map);legend();
  if(innerWidth<=900)$('#filt').open=false;
- bndL=L.layerGroup().addTo(map);layer=L.layerGroup().addTo(map);hl=L.layerGroup().addTo(map);
+ bndL=L.layerGroup().addTo(map);map.createPane('nalap').style.zIndex=350;lapL=L.layerGroup().addTo(map);NA.rend=L.canvas({pane:'nalap'});layer=L.layerGroup().addTo(map);hl=L.layerGroup().addTo(map);
+ $('#lap').addEventListener('change',e=>setLap(e.target.value));
+ {const MC=MCOL();const lg=[['Rel',4,'Rel'],['Bus',3,'Bus'],['Angkot',3,'Angkot']].map(([m,w,l])=>`<span><i class="ln" style="background:${MC[m]}"></i>${l}</span>`).join('');$('#fpLeg').innerHTML=lg;$('#scLeg').innerHTML=MODES.map(m=>`<span><i style="background:${MC[m]};border-radius:50%"></i>${m}</span>`).join('')}
  const retheme=()=>{for(const k in _cc)delete _cc[k];if(D)render(false)};matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
- const h=location.hash.slice(1);const c0=[...d.order,'Semua'].find(c=>slug(c)===h)||'Jakarta';setCity(c0,false);
- addEventListener('hashchange',()=>{const c=[...d.order,'Semua'].find(c=>slug(c)===location.hash.slice(1));if(c&&c!==city)setCity(c,false)});
+ const h=location.hash.slice(1).split('&')[0];const c0=[...d.order,'Semua'].find(c=>slug(c)===h)||'Jakarta';setCity(c0,false);
+ {const m=/lapisan=(\w+)/.exec(NA_H0);if(m)setLap(m[1]==='jangkauan'?'cov':m[1]==='tumpang'?'ovl':'none')}
+ addEventListener('hashchange',()=>{const c=[...d.order,'Semua'].find(c=>slug(c)===location.hash.slice(1).split('&')[0]);if(c&&c!==city)setCity(c,false)});
 }).catch(e=>{$('#figs').innerHTML='<div><b>—</b><span>Data gagal dimuat</span></div>'});
 }
 </script>

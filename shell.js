@@ -26,7 +26,7 @@
       file: "trayek4kota.html",
       kind: "Peta interaktif",
       title: "Trayek Angkutan Umum 4 Kota",
-      sub: "295 active transit routes: stops, terminals, BTS funding, districts crossed"
+      sub: "296 active transit routes: stops, terminals, BTS funding, districts crossed"
     },
     {
       id: "perubahan-lahan-jawa",
