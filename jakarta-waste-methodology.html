@@ -46,6 +46,8 @@ font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:9px;transition:.
 .back.pdf{margin-left:auto;background:var(--accsoft,#e8eefc);color:var(--acc,#1d4ed8);border:1px solid #cfdcfa}
 .back.pdf:hover{background:var(--acc,#1d4ed8);color:#fff}
 .back.pdf + .back{margin-left:8px}
+
+#doc h2,#doc h3{scroll-margin-top:96px}
 </style>
 <link rel="stylesheet" href="theme.css">
 <style>
@@ -71,6 +73,7 @@ font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:9px;transition:.
 <a href="#8-priority-areas">8 · Priority areas</a>
 <a href="#9-files">9 · Files</a>
 <a href="#10-limitations">10 · Limitations</a>
+<a href="#11-compare">11 · Compare tab &amp; derived measures</a>
 <a href="#appendix-collection-mode-radii-full-parameter-table">Appendix · Collection mode radii (full parameter table)</a></nav>
   <article id="doc"><h1 id="jakarta-tps-bank-sampah-spatial-analysis-methodology">Jakarta TPS &amp; Bank Sampah Spatial Analysis — Methodology</h1>
 <p>TPS, Bank Sampah, rusunawa, roads, land use (1:5,000, 2021) and administrative boundaries for the 5 mainland wilayah of DKI Jakarta. Metric analysis in <strong>EPSG:32748 (UTM 48S)</strong>.</p>
@@ -878,6 +881,28 @@ Conclusions drawn from either earlier version should be revisited.</p>
 <li>Non-residential generation remains area-based per land-use class.</li>
 <li>Waste also moves directly to trucks/TPST outside recorded TPS capacity.</li>
 </ol>
+<h2 id="11-compare">11 · Compare tab &amp; derived measures</h2>
+<p>The dashboard's <b>Compare</b> tab plots any two district measures against each other for the 42 kecamatan. Nothing new is modelled: every measure is read or derived from the district table that feeds the hover scorecard.</p>
+<table>
+<thead><tr><th>Measure</th><th>Definition</th><th>Better is</th></tr></thead>
+<tbody>
+<tr><td>Residents covered</td><td>Share of residents inside a TPS catchment (Section 6)</td><td>Higher</td></tr>
+<tr><td>Shortfall per km²</td><td>(Generation − clearing capacity) ÷ land area, L/day (Section 5)</td><td>Lower</td></tr>
+<tr><td>Avg distance to a TPS</td><td>Mean network distance from residents to their nearest TPS, m</td><td>Lower</td></tr>
+<tr><td>Bank Sampah per 100k</td><td>Cleaned Bank Sampah points ÷ BPS population × 100,000 (Section 7)</td><td>Higher</td></tr>
+<tr><td>Share collection can clear</td><td>Clearing capacity ÷ generation, %</td><td>Higher</td></tr>
+<tr><td>TPS per 100k residents</td><td>TPS count ÷ population × 100,000</td><td>Higher</td></tr>
+<tr><td>Motor sampah per 100k</td><td>Recorded motor sampah ÷ population × 100,000</td><td>Higher</td></tr>
+<tr><td>Carts per 100k</td><td>Recorded gerobak ÷ population × 100,000</td><td>Descriptive</td></tr>
+<tr><td>TPS reachable by truck</td><td>Share of TPS within 100 m of a truck-width road (Section 3)</td><td>Higher</td></tr>
+<tr><td>Population density</td><td>BPS population ÷ land area, per km²</td><td>Descriptive</td></tr>
+<tr><td>Waste per resident</td><td>Generation ÷ population, L/day (includes non-residential and sweeping)</td><td>Descriptive</td></tr>
+</tbody>
+</table>
+<p><b>Medians and "worse on both".</b> Dashed lines mark the median district on each axis. When both measures have a better direction, districts worse than the median on both are listed and sorted by the sum of their ranks (1 = worst).</p>
+<p><b>Spearman ρ.</b> The strength of association is a rank correlation, chosen because the measures are skewed and n is small (42). It is described as no clear (|ρ| &lt; 0.2), weak (&lt; 0.4), moderate (&lt; 0.6) or strong. It describes a pattern across districts, not a causal effect: for example, distance to a TPS and coverage are partly defined from the same catchments, so their strong correlation (ρ ≈ −0.77) is expected by construction.</p>
+<p><b>Map shading.</b> In the Compare tab districts are shaded by rank on the vertical measure (darker = worse, or higher for descriptive measures). Equipment counts come from the FASIL field, which is blank for about half of TPS (Limitation 7), so per-capita vehicle measures understate districts with poor record-keeping.</p>
+<p><b>District scorecard.</b> The hover card now shows waste produced split by source, a marker at the share collection points can clear, and the district's rank (1 = worst of 42) on coverage, shortfall, distance and Bank Sampah.</p>
 <h2 id="appendix-collection-mode-radii-full-parameter-table">Appendix · Collection mode radii (full parameter table)</h2>
 <table>
 <thead>
