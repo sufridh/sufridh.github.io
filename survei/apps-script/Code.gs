@@ -260,8 +260,17 @@ function dataKota_(kota, jenis) {
 
 var SKALA7 = ['Sangat tidak setuju', 'Sangat setuju'];
 var DESKRIPSI_DATA = 'Jawaban Anda bersifat rahasia dan hanya dipakai untuk keperluan penelitian. Hasil disajikan secara agregat tanpa identitas pribadi. ' +
-  'Lokasi hanya dipakai untuk memetakan sebaran responden, dan nomor HP hanya dipakai untuk menghubungi pemenang undian hadiah. ' +
-  'Keduanya tidak dipublikasikan  dan tidak dibagikan kepada pihak lain.';
+  'Lokasi hanya dipakai untuk memetakan sebaran responden, dan nomor HP hanya dipakai untuk menghubungi pemenang undian hadiah berupa saldo Shopeepay/ Dana. ' +
+  'Keduanya tidak dipublikasikan dan tidak dibagikan kepada pihak lain.';
+/* Pengantar formulir kuesioner (deskripsi di bawah judul formulir). */
+function pengantarForm_(kota) {
+  return 'Perkenalkan saya Zenia F Saraswati Mahasiswa S-3 Perencanaan Wilayah dan Kota, Institut Teknologi Bandung yang sedang menyelesaikan studi Penelitian Disertasi saya dengan judul ' +
+    'Relasi Persepsi Kualitas Pelayanan Angkutan Umum Massal yang Berelasi dengan Subjective Well-Being di Perkotaan Indonesia.\n\n' +
+    'Survei ini merupakan bagian dari penelitian saya mengenai kualitas layanan bus/BRT, pengalaman perjalanan, dan kualitas hidup penumpang di Kota ' + kota + ', ' +
+    'dengan waktu pengisian sekitar 15–20 menit di setiap kuisionernya. Tidak ada jawaban benar atau salah, silakan jawab sesuai pengalaman Anda.\n\n' +
+    DESKRIPSI_DATA + '\n\n' +
+    'Mohon bantuan pengisian kuisioner untuk kelancaran penelitian ini. Atas kebaikannya, saya ucapkan terima kasih.';
+}
 var JUDUL_ALAMAT = 'Alamat tempat tinggal';
 var BANTU_ALAMAT = 'Tulis nama jalan atau gang, RT/RW, dan kelurahan. Nomor rumah boleh tidak ditulis. Contoh: Jl. Kramat Raya Gg. Mawar, RT 03/RW 05, Kel. Kenari';
 var JUDUL_HP = 'Nomor HP/WhatsApp untuk undian hadiah (opsional)';
@@ -420,9 +429,7 @@ function buatForm_(k) {
   var kota = KOTA[k].nama;
   var f = FormApp.create('Kuesioner Penumpang Bus/BRT — ' + kota);
   f.setTitle('Kuesioner Penumpang Bus/BRT Kota ' + kota)
-   .setDescription('Survei ini merupakan bagian dari riset tentang kualitas layanan bus/BRT, pengalaman perjalanan, dan kesejahteraan penumpang di Kota ' + kota + ', ' +
-     'dengan waktu pengisian sekitar 15–20 menit. Tidak ada jawaban benar atau salah, silakan jawab sesuai pengalaman Anda.\n\n' +
-     DESKRIPSI_DATA)
+   .setDescription(pengantarForm_(kota))
    .setProgressBar(true)
    .setCollectEmail(false)
    .setAllowResponseEdits(false)
@@ -696,4 +703,13 @@ function pilihan_(f, q, c) {
   if (n === 'GO_TO_PAGE' && g) { var pb = f.getItems(FormApp.ItemType.PAGE_BREAK).filter(function (x) { return x.getTitle() === g; })[0]; if (pb) return q.createChoice(v, pb.asPageBreakItem()); }
   if (n && FormApp.PageNavigationType[n]) return q.createChoice(v, FormApp.PageNavigationType[n]);
   return q.createChoice(v);
+}
+
+/* Memasang pengantar terbaru pada keempat formulir kuesioner. */
+function setelPengantarForm() {
+  var forms = JSON.parse(P.getProperty('FORMS') || '{}');
+  Object.keys(forms).forEach(function (k) {
+    FormApp.openById(forms[k].id).setDescription(pengantarForm_(KOTA[k].nama));
+    Logger.log(k + ': pengantar diperbarui');
+  });
 }
