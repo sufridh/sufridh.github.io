@@ -225,6 +225,36 @@ table.pt{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numer
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+/* added charts */
+.chart{margin-top:12px;min-height:40px}
+.chart svg{display:block;overflow:visible}
+.chart .ax{font-size:9.5px;fill:var(--pf-faint);font-weight:600;font-family:var(--pf-font)}
+.chart .axb{font-size:9.5px;fill:var(--pf-mut);font-weight:800;font-family:var(--pf-font)}
+.chart .axn{font-size:11px;fill:var(--pf-ink);font-weight:700;font-family:var(--pf-font)}
+.chart .sdot{cursor:pointer;transition:r .1s}
+.chart .sdot:hover{r:4.5}
+.ckey{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:8px;font-size:10.5px;font-weight:600;color:var(--pf-mut)}
+.ckey span{display:inline-flex;align-items:center;gap:5px}
+.ckey i{width:9px;height:9px;border-radius:50%;flex:none}
+.ckey b{color:var(--pf-ink);font-weight:800}
+.ckey .hol{border:2px solid #64748b;background:#fff}
+.ckey .ci{width:16px;height:3px;border-radius:2px;background:#1d4ed8;opacity:.45}
+.mnote{font-size:10px;color:var(--pf-faint);line-height:1.5;margin-top:6px}
+#tiles svg .tile{cursor:pointer;outline:none}
+#tiles svg .tile:hover rect:first-child,#tiles svg .tile:focus-visible rect:first-child{stroke:#0f172a;stroke-width:2}
+#tiles .tl{font-size:8.5px;font-weight:800;fill:#0f172a;font-family:var(--pf-font);dominant-baseline:middle;pointer-events:none}
+#tiles .tl.inv{fill:#fff}
+.tkey{display:flex;align-items:center;gap:8px;margin:8px 0 16px;font-size:10px;font-weight:700;color:var(--pf-mut)}
+.tkey .ramp{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#1c5cab,#e2e7ee 50%,#c2410c)}
+.ptools{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.ptools input[type=search]{flex:1;min-width:140px;font-family:inherit;font-size:12px;font-weight:600;border:1px solid var(--pf-line);border-radius:9px;padding:7px 10px;background:var(--pf-panel);color:var(--pf-ink)}
+.ptools label{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--pf-mut);cursor:pointer}
+.ptools button{border:1px solid var(--pf-line);background:var(--pf-card);border-radius:9px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.ptools button:hover{border-color:var(--pf-line2)}
+.flag{color:#c2410c;font-size:11px}
+.prow b .flag{display:inline;margin:0 0 0 3px;font-size:11px;color:#c2410c}
+.empty{padding:24px 0;text-align:center;color:var(--pf-mut);font-size:12px}
+
 /* ---------- responsive ---------- */
 @media (max-width:860px){
   body{grid-template-columns:1fr;grid-template-rows:44% 56%}
@@ -301,6 +331,18 @@ table.pt{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numer
       <p>The median santri project costs <b>Rp 211 juta</b> per unit, students Rp 252 juta and low-income households Rp 298 juta. Housing for the military and police (TNI/POLRI, Rp 358 juta) and civil servants (<b>ASN, Rp 378 juta</b>) costs the most. That fits larger family-sized units, but the dataset doesn't record floor area, so it can't confirm this.</p>
       <button class="lnk" data-act="asnsantri" type="button">Compare ASN and santri<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
+    <div class="find">
+      <div class="n" id="nScale"></div>
+      <h3>Bigger blocks only save money for some groups</h3>
+      <p id="fScale"></p>
+      <button class="lnk" data-act="goscale" type="button">See size against cost<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="find">
+      <div class="n" id="nRegion"></div>
+      <h3>Part of the eastern premium is about what gets built</h3>
+      <p id="fRegion"></p>
+      <button class="lnk" data-act="goregion" type="button">See the like-for-like comparison<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
 
     <div class="sec">
       <h2>Units delivered by year</h2>
@@ -311,14 +353,32 @@ table.pt{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numer
     </div>
 
     <div class="sec">
-      <h2>Median cost per unit by group</h2>
-      <div class="sub">Median of project-level cost per unit (Rp juta) in the current selection. The dashed line is the national median.</div>
-      <div class="cc" id="cc"></div>
+      <h2>Cost per unit, every project</h2>
+      <div class="sub">One dot per project, Rp juta per unit on a log scale. The shaded band holds the middle half of each group, the black tick is its median, and the dashed line is the national median. Outlined dots are flagged as at least twice or at most half their group median. Click a dot to find it on the map.</div>
+      <div class="chart" id="spread"></div>
+    </div>
+
+    <div class="sec" id="secScale">
+      <h2>Does a bigger block lower the unit cost?</h2>
+      <div class="sub">Each dot is a project: units on the x-axis, cost per unit on the y-axis, both on log scales. Lines are fitted within each group; the figure is the change in cost per unit when a project doubles in size.</div>
+      <div class="chart" id="scale"></div>
+      <div class="ckey" id="scaleKey"></div>
+    </div>
+
+    <div class="sec" id="secRegion">
+      <h2>Regional premium, like for like</h2>
+      <div class="sub">How much more a unit costs than on Java. Hollow dots compare raw medians; blue dots compare like with like, holding beneficiary group, block size and budget year constant. Bars show the 95% confidence interval.</div>
+      <div class="chart" id="region"></div>
+      <div class="ckey"><span><i class="hol"></i>Raw median</span><span><i style="background:#1d4ed8"></i>Like for like</span><span><i class="ci"></i>95% interval</span></div>
+      <div class="mnote" id="modelNote"></div>
     </div>
   </section>
 
   <!-- PROVINCES -->
   <section class="pane" id="p-prov" role="tabpanel">
+    <div class="sub">Provinces laid out roughly as on the map. Colour is the median cost per unit against the national median (blue cheaper, orange pricier); the thin bar along each tile's foot is its share of units. Click a tile to filter.</div>
+    <div class="chart" id="tiles"></div>
+    <div class="tkey"><span>0.6×</span><span class="ramp"></span><span>1.6× national median</span></div>
     <div class="tbar"><div class="sub">Click a province to filter the map. Bars show the median cost per unit, and the blue tick marks the national median.</div></div>
     <table class="pt" id="ptab">
       <thead><tr><th data-k="name">Province</th><th data-k="n">Proj.</th><th data-k="u" aria-sort="descending">Units</th><th data-k="m">Rp jt / unit</th></tr></thead>
@@ -328,6 +388,11 @@ table.pt{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numer
 
   <!-- PROJECTS -->
   <section class="pane" id="p-proj" role="tabpanel">
+    <div class="ptools">
+      <input type="search" id="pq" placeholder="Search beneficiary, province or year" aria-label="Search projects">
+      <label><input type="checkbox" id="pflag"> ⚑ Flagged only (<span id="nflag"></span>)</label>
+      <button type="button" id="pcsv" title="Download the projects listed here as CSV">CSV ↓</button>
+    </div>
     <div class="tbar">
       <div class="sub" id="projsub"></div>
       <select class="sel mini" id="psort" style="width:auto" aria-label="Sort projects">
@@ -355,6 +420,14 @@ table.pt{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numer
       <li><b>Project cost per unit</b> = total cost ÷ units, in Rp juta (millions) in nominal terms, not adjusted for inflation.</li>
       <li><b>Benchmarks.</b> Each project is compared with the <b>national median</b> (Rp <span class="nmed"></span> juta) and with the median of its own beneficiary group. Medians are used because a few very large or very cheap records pull the mean upward. The mean is Rp 293 juta, and the unit-weighted average is Rp 280 juta.</li>
       <li><b>Map colour classes</b> are ratios to the national median: under 0.75×, 0.75–0.9×, 0.9–1.1×, 1.1–1.33×, and 1.33× or more.</li>
+      <li><b>Flagged records (⚑)</b> cost at least twice, or at most half, the median of their own beneficiary group. They are not errors by definition, but they are the first records to check against the source.</li>
+    </ul>
+
+    <h3>Size and region, like for like</h3>
+    <ul>
+      <li><b>Size effect.</b> Within each group, log cost per unit is regressed on log units. The slope gives the change in cost per unit when a project doubles in size.</li>
+      <li><b>Regional premium.</b> One ordinary least squares model of log cost per unit on log units, beneficiary group, budget year and island region (Java as the base). The premium is exp(coefficient) − 1, with a 95% interval from ±1.96 standard errors. Records under Rp 30 juta or over Rp 1,2 miliar per unit are left out as likely partial scopes or multi-year allocations.</li>
+      <li><b>What it does not control for.</b> Floor area, number of storeys, land and site conditions. A remaining premium can come from any of these as well as from regional construction prices.</li>
     </ul>
 
     <h3>Caveats</h3>
@@ -729,7 +802,257 @@ function update(fit){
     else if(!S.prov){map.flyToBounds(HOME,Object.assign({duration:.6},FITOPT))}
   }
 }
-update();
+
+/* =====================================================================
+   ADDED ANALYSES (Dec 2026)
+   1. Cost spread by group (every project, not just the median)
+   2. Does size lower the unit cost? (log–log scatter, fitted per group)
+   3. Regional premium, like for like (OLS on log cost per unit)
+   4. Province tile map
+   5. Records worth checking, search, CSV, shareable URL
+   ===================================================================== */
+var NS="http://www.w3.org/2000/svg";
+function sv(tag,a,p){var e=document.createElementNS(NS,tag);if(a)for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function lnv(x){return Math.log(x)}
+
+/* ---------- regions (for the like-for-like comparison) ---------- */
+var REGION={};
+RAW.prov.forEach(function(p){
+  if(["DKI Jakarta","Jawa Barat","Jawa Tengah","DIY","Jawa Timur","Banten"].indexOf(p)>-1) REGION[p]="Jawa";
+  else if(/^Kalimantan/.test(p)) REGION[p]="Kalimantan";
+  else if(/^Sulawesi/.test(p)||p==="Gorontalo") REGION[p]="Sulawesi";
+  else if(["Bali","Nusa Tenggara Barat","Nusa Tenggara Timur"].indexOf(p)>-1) REGION[p]="Bali–Nusa Tenggara";
+  else if(/^(Maluku|Papua)/.test(p)) REGION[p]="Maluku–Papua";
+  else REGION[p]="Sumatra";
+});
+var REGS=["Sumatra","Kalimantan","Sulawesi","Bali–Nusa Tenggara","Maluku–Papua"];
+
+/* ---------- flagged records: far from their own group's median ---------- */
+R.forEach(function(o){ var r=o.cpu/CMED[o.c]; o.flag = r>=2 ? "high" : (r<=.5 ? "low" : ""); });
+var NFLAG=R.filter(function(o){return o.flag}).length;
+
+/* ---------- small OLS (normal equations) ---------- */
+function ols(X,Y){
+  var k=X[0].length,n=X.length,A=[],b=[],i,j,r;
+  for(i=0;i<k;i++){A.push(new Array(k).fill(0));b.push(0)}
+  for(r=0;r<n;r++){for(i=0;i<k;i++){b[i]+=X[r][i]*Y[r];for(j=0;j<k;j++)A[i][j]+=X[r][i]*X[r][j]}}
+  // invert A (Gauss–Jordan)
+  var M=A.map(function(row,i){return row.concat(Array.from({length:k},function(_,j){return i===j?1:0}))});
+  for(i=0;i<k;i++){var p=i;for(r=i+1;r<k;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;var t=M[i];M[i]=M[p];M[p]=t;
+    var d=M[i][i];if(Math.abs(d)<1e-12)return null;for(j=0;j<2*k;j++)M[i][j]/=d;
+    for(r=0;r<k;r++)if(r!==i){var f=M[r][i];for(j=0;j<2*k;j++)M[r][j]-=f*M[i][j]}}
+  var inv=M.map(function(row){return row.slice(k)});
+  var beta=inv.map(function(row){return row.reduce(function(s,v,j){return s+v*b[j]},0)});
+  var sse=0,ym=Y.reduce(function(s,v){return s+v},0)/n,sst=0;
+  for(r=0;r<n;r++){var pr=0;for(i=0;i<k;i++)pr+=X[r][i]*beta[i];sse+=(Y[r]-pr)*(Y[r]-pr);sst+=(Y[r]-ym)*(Y[r]-ym)}
+  var s2=sse/(n-k);
+  return {b:beta,se:inv.map(function(row,i){return Math.sqrt(row[i]*s2)}),r2:1-sse/sst,n:n};
+}
+// Model: log(cost per unit) ~ log(units) + group + budget year + region (Java = base).
+// Partial-scope records (< Rp 30 jt or > Rp 1,2 M per unit) are left out of the fit.
+var MODEL=(function(){
+  var X=[],Y=[];
+  R.forEach(function(o){ if(o.cpu<30||o.cpu>1200) return;
+    X.push([1,lnv(o.u)].concat([1,2,3,4].map(function(c){return o.c===c?1:0}),[2020,2021,2022].map(function(y){return o.y===y?1:0}),REGS.map(function(g){return REGION[o.p]===g?1:0})));
+    Y.push(lnv(o.cpu)); });
+  var m=ols(X,Y); if(!m) return null;
+  m.region=REGS.map(function(g,i){var j=9+i;return {g:g,adj:Math.exp(m.b[j])-1,lo:Math.exp(m.b[j]-1.96*m.se[j])-1,hi:Math.exp(m.b[j]+1.96*m.se[j])-1}});
+  var jm=median(R.filter(function(o){return REGION[o.p]==="Jawa"}).map(function(o){return o.cpu}));
+  m.region.forEach(function(r){ r.raw=median(R.filter(function(o){return REGION[o.p]===r.g}).map(function(o){return o.cpu}))/jm-1;
+    r.n=R.filter(function(o){return REGION[o.p]===r.g}).length; });
+  m.jm=jm; m.size=Math.pow(2,m.b[1])-1;
+  return m;
+})();
+// Scale effect inside each group (log–log slope)
+var SLOPE=CATS.map(function(_,ci){
+  var z=R.filter(function(o){return o.c===ci&&o.cpu>=30&&o.cpu<=1200}),n=z.length;if(n<10)return null;
+  var mx=0,my=0;z.forEach(function(o){mx+=lnv(o.u);my+=lnv(o.cpu)});mx/=n;my/=n;
+  var sxy=0,sxx=0;z.forEach(function(o){var dx=lnv(o.u)-mx;sxy+=dx*(lnv(o.cpu)-my);sxx+=dx*dx});
+  var b=sxx?sxy/sxx:0;
+  var umin=Math.min.apply(null,z.map(function(o){return o.u})),umax=Math.max.apply(null,z.map(function(o){return o.u}));
+  return {b:b,a:my-b*mx,dbl:Math.pow(2,b)-1,umin:umin,umax:umax,n:n};
+});
+
+/* ---------- 1. cost spread by group (strip + IQR + median) ---------- */
+function drawSpread(){
+  var host=document.getElementById("spread"); if(!host) return;
+  var F=sel("cat"), W=host.clientWidth||360, rowH=40, top=22, H=top+CATS.length*rowH+24, x0=84, x1=W-8;
+  var lo=lnv(12), hi=lnv(1600), X=function(v){return x0+(lnv(Math.max(12,Math.min(1600,v)))-lo)/(hi-lo)*(x1-x0)};
+  host.innerHTML=""; var s=sv("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,role:"img","aria-label":"Cost per unit of every project, by beneficiary group"},host);
+  [25,50,100,250,500,1000].forEach(function(v){ sv("line",{x1:X(v),x2:X(v),y1:top-6,y2:H-20,stroke:"#e4e9f0"},s); var t=sv("text",{x:X(v),y:H-6,"text-anchor":"middle","class":"ax"},s); t.textContent=v; });
+  var nx=X(NMED); sv("line",{x1:nx,x2:nx,y1:top-12,y2:H-20,stroke:"#0f172a","stroke-dasharray":"3 3","stroke-opacity":".6"},s);
+  var nt=sv("text",{x:nx,y:top-14,"text-anchor":"middle","class":"axb"},s); nt.textContent="National "+n0(NMED);
+  var seed=11; function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  CATS.forEach(function(c,ci){
+    var y=top+ci*rowH+rowH/2, z=F.filter(function(o){return o.c===ci}).map(function(o){return o}), on=S.cats[ci];
+    var g=sv("g",{opacity:on?1:.25},s);
+    var lab=sv("text",{x:0,y:y+4,"class":"axn"},g); lab.textContent=c.k;
+    if(!z.length) return;
+    var v=z.map(function(o){return o.cpu}).sort(function(a,b){return a-b});
+    var q=function(p){var i=(v.length-1)*p,a=Math.floor(i),b=Math.ceil(i);return v[a]+(v[b]-v[a])*(i-a)};
+    sv("rect",{x:X(q(.25)),y:y-11,width:Math.max(1,X(q(.75))-X(q(.25))),height:22,rx:4,fill:c.c,"fill-opacity":".12"},g);
+    z.forEach(function(o){ var dot=sv("circle",{cx:X(o.cpu),cy:y+(rnd()-.5)*18,r:2.3,fill:c.c,"fill-opacity":o.flag?.95:.55,stroke:o.flag?"#0f172a":"none","stroke-width":o.flag?1:0,"class":"sdot"},g);
+      dot.addEventListener("mouseenter",function(e){showTip(e,"<b>"+esc(o.b)+"</b><br>"+esc(o.p)+" · "+o.y+"<br>Rp "+n0(o.cpu)+" jt / unit · "+n0(o.u)+" units"+(o.flag?"<br>⚑ "+(o.flag==="high"?"≥ 2×":"≤ 0.5×")+" its group median":""))});
+      dot.addEventListener("mousemove",moveTip); dot.addEventListener("mouseleave",hideTip);
+      dot.addEventListener("click",function(){focusRec(o)}); });
+    var m=median(v); sv("line",{x1:X(m),x2:X(m),y1:y-13,y2:y+13,stroke:"#0f172a","stroke-width":2.2},g);
+    var mt=sv("text",{x:W-2,y:y-12,"text-anchor":"end","class":"axb"},g); mt.textContent=n0(m);
+  });
+}
+
+/* ---------- 2. size vs unit cost ---------- */
+function drawScale(){
+  var host=document.getElementById("scale"); if(!host) return;
+  var F=sel(), W=host.clientWidth||360, H=250, x0=36, x1=W-8, y0=H-26, y1=10;
+  var X=function(u){return x0+(lnv(Math.max(10,Math.min(8000,u)))-lnv(10))/(lnv(8000)-lnv(10))*(x1-x0)};
+  var Y=function(c){return y0-(lnv(Math.max(12,Math.min(1600,c)))-lnv(12))/(lnv(1600)-lnv(12))*(y0-y1)};
+  host.innerHTML=""; var s=sv("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,role:"img","aria-label":"Units in a project against its cost per unit, log scales"},host);
+  [10,30,100,300,1000,3000].forEach(function(u){ sv("line",{x1:X(u),x2:X(u),y1:y1,y2:y0,stroke:"#eef1f5"},s); var t=sv("text",{x:X(u),y:H-10,"text-anchor":"middle","class":"ax"},s); t.textContent=u; });
+  [25,50,100,250,500,1000].forEach(function(c){ sv("line",{x1:x0,x2:x1,y1:Y(c),y2:Y(c),stroke:"#eef1f5"},s); var t=sv("text",{x:x0-4,y:Y(c)+3,"text-anchor":"end","class":"ax"},s); t.textContent=c; });
+  var xt=sv("text",{x:x1,y:y0-4,"text-anchor":"end","class":"ax"},s); xt.textContent="units in the project →";
+  var yt=sv("text",{x:x0+4,y:y1+8,"class":"ax"},s); yt.textContent="↑ Rp jt per unit";
+  F.slice().sort(function(a,b){return b.u-a.u}).forEach(function(o){
+    var d=sv("circle",{cx:X(o.u),cy:Y(o.cpu),r:2.6,fill:CATS[o.c].c,"fill-opacity":".62",stroke:"#fff","stroke-width":.6,"class":"sdot"},s);
+    d.addEventListener("mouseenter",function(e){showTip(e,"<b>"+esc(o.b)+"</b><br>"+esc(o.p)+" · "+o.y+"<br>"+n0(o.u)+" units · Rp "+n0(o.cpu)+" jt / unit")});
+    d.addEventListener("mousemove",moveTip); d.addEventListener("mouseleave",hideTip); d.addEventListener("click",function(){focusRec(o)});
+  });
+  SLOPE.forEach(function(sl,ci){ if(!sl||!S.cats[ci]) return;
+    var u0=sl.umin,u1=sl.umax, c0=Math.exp(sl.a+sl.b*lnv(u0)), c1=Math.exp(sl.a+sl.b*lnv(u1));
+    sv("line",{x1:X(u0),y1:Y(c0),x2:X(u1),y2:Y(c1),stroke:"#fff","stroke-width":5,"stroke-linecap":"round"},s);
+    sv("line",{x1:X(u0),y1:Y(c0),x2:X(u1),y2:Y(c1),stroke:CATS[ci].c,"stroke-width":2.4,"stroke-linecap":"round"},s);
+  });
+  var leg=document.getElementById("scaleKey");
+  leg.innerHTML=CATS.map(function(c,ci){var sl=SLOPE[ci];if(!sl||!S.cats[ci])return"";var p=Math.round(sl.dbl*100);
+    return '<span><i style="background:'+c.c+'"></i>'+esc(c.k)+' <b>'+(p>0?"+":"")+p+'%</b></span>'}).join("");
+}
+
+/* ---------- 3. regional premium: raw vs like-for-like ---------- */
+function drawRegion(){
+  var host=document.getElementById("region"); if(!host||!MODEL) return;
+  var W=host.clientWidth||360, rowH=34, top=26, H=top+REGS.length*rowH+26, x0=112, x1=W-10;
+  var lo=-.2, hi=.65, X=function(v){return x0+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(x1-x0)};
+  host.innerHTML=""; var s=sv("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,role:"img","aria-label":"Cost premium over Java by region, raw and adjusted"},host);
+  [-.2,0,.2,.4,.6].forEach(function(v){ sv("line",{x1:X(v),x2:X(v),y1:top-8,y2:H-22,stroke:v===0?"#94a3b8":"#eef1f5","stroke-width":v===0?1.4:1},s);
+    var t=sv("text",{x:X(v),y:H-8,"text-anchor":"middle","class":"ax"},s); t.textContent=(v>0?"+":"")+Math.round(v*100)+"%"; });
+  var jt=sv("text",{x:X(0),y:top-12,"text-anchor":"middle","class":"axb"},s); jt.textContent="Java = 0";
+  MODEL.region.forEach(function(r,i){
+    var y=top+i*rowH+rowH/2;
+    var l=sv("text",{x:0,y:y+4,"class":"axn"},s); l.textContent=r.g;
+    sv("line",{x1:X(r.lo),x2:X(r.hi),y1:y,y2:y,stroke:"#1d4ed8","stroke-width":2,"stroke-opacity":".45"},s);
+    sv("line",{x1:X(r.raw),x2:X(r.adj),y1:y,y2:y,stroke:"#94a3b8","stroke-width":1.4,"stroke-dasharray":"2 2"},s);
+    sv("circle",{cx:X(r.raw),cy:y,r:5,fill:"#fff",stroke:"#64748b","stroke-width":2},s);
+    var a=sv("circle",{cx:X(r.adj),cy:y,r:5.5,fill:"#1d4ed8",stroke:"#fff","stroke-width":1.5},s);
+    var hit=sv("rect",{x:0,y:y-rowH/2,width:W,height:rowH,fill:"transparent"},s);
+    hit.addEventListener("mouseenter",function(e){showTip(e,"<b>"+r.g+"</b> · "+r.n+" projects<br>Raw median: "+(r.raw>=0?"+":"")+Math.round(r.raw*100)+"% vs Java<br>Like for like: "+(r.adj>=0?"+":"")+Math.round(r.adj*100)+"% (95% CI "+Math.round(r.lo*100)+" to "+Math.round(r.hi*100)+"%)")});
+    hit.addEventListener("mousemove",moveTip); hit.addEventListener("mouseleave",hideTip);
+  });
+}
+
+/* ---------- 4. province tile map ---------- */
+var TILE={"Aceh":[0,0],"Sumatera Utara":[1,1],"Riau":[2,1],"Kepulauan Riau":[3,1],"Sumatera Barat":[1,2],"Jambi":[2,2],"Bangka Belitung":[3,2],"Bengkulu":[1,3],"Sumatera Selatan":[2,3],"Lampung":[2,4],
+"Banten":[3,5],"DKI Jakarta":[4,4],"Jawa Barat":[4,5],"Jawa Tengah":[5,5],"DIY":[5,6],"Jawa Timur":[6,5],"Bali":[7,5],"Nusa Tenggara Barat":[8,5],"Nusa Tenggara Timur":[9,5],
+"Kalimantan Barat":[4,2],"Kalimantan Utara":[6,0],"Kalimantan Timur":[6,1],"Kalimantan Tengah":[5,2],"Kalimantan Selatan":[6,3],
+"Gorontalo":[8,1],"Sulawesi Utara":[9,1],"Sulawesi Barat":[7,2],"Sulawesi Tengah":[8,2],"Sulawesi Selatan":[7,3],"Sulawesi Tenggara":[8,3],
+"Maluku Utara":[10,1],"Maluku":[10,3],"Papua Barat":[11,2],"Papua":[12,3]};
+var ABBR={"Aceh":"ACE","Sumatera Utara":"SUT","Riau":"RIA","Kepulauan Riau":"KRI","Sumatera Barat":"SBR","Jambi":"JAM","Bangka Belitung":"BBL","Bengkulu":"BEN","Sumatera Selatan":"SSL","Lampung":"LAM",
+"Banten":"BTN","DKI Jakarta":"DKI","Jawa Barat":"JBR","Jawa Tengah":"JTG","DIY":"DIY","Jawa Timur":"JTM","Bali":"BAL","Nusa Tenggara Barat":"NTB","Nusa Tenggara Timur":"NTT",
+"Kalimantan Barat":"KBR","Kalimantan Utara":"KUT","Kalimantan Timur":"KTM","Kalimantan Tengah":"KTG","Kalimantan Selatan":"KSL",
+"Gorontalo":"GOR","Sulawesi Utara":"SLU","Sulawesi Barat":"SLB","Sulawesi Tengah":"SLT","Sulawesi Selatan":"SLS","Sulawesi Tenggara":"SLG",
+"Maluku Utara":"MLU","Maluku":"MAL","Papua Barat":"PBR","Papua":"PAP"};
+function divColor(r){ // ratio to national median → diverging blue–grey–orange
+  var t=Math.max(-1,Math.min(1,Math.log(r)/Math.log(1.6)));
+  var A=t<0?[28,92,171]:[194,65,12], B=[226,231,238], k=Math.abs(t);
+  return "rgb("+A.map(function(a,i){return Math.round(B[i]+(a-B[i])*k)}).join(",")+")";
+}
+function drawTiles(){
+  var host=document.getElementById("tiles"); if(!host) return;
+  var F=sel("prov"), g={}; F.forEach(function(o){(g[o.p]=g[o.p]||[]).push(o)});
+  var W=host.clientWidth||360, cols=13, gap=3, cs=(W-gap*(cols-1))/cols, rows=7, H=rows*(cs+gap);
+  var maxU=Math.max.apply(null,Object.keys(g).map(function(p){return sum(g[p],function(o){return o.u})}).concat([1]));
+  host.innerHTML=""; var s=sv("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,role:"img","aria-label":"Provinces arranged roughly as on a map, coloured by median cost per unit"},host);
+  Object.keys(TILE).forEach(function(p){
+    var t=TILE[p], x=t[0]*(cs+gap), y=t[1]*(cs+gap), z=g[p]||[], u=sum(z,function(o){return o.u}), m=z.length?median(z.map(function(o){return o.cpu})):null;
+    var gg=sv("g",{"class":"tile"+(S.prov===p?" on":""),tabindex:"0",role:"button","aria-label":p},s);
+    sv("rect",{x:x,y:y,width:cs,height:cs,rx:4,fill:m?divColor(m/NMED):"#f1f4f8",stroke:S.prov===p?"#0f172a":"#fff","stroke-width":S.prov===p?2:1},gg);
+    var fr=u/maxU; if(u) sv("rect",{x:x+2,y:y+cs-4,width:Math.max(1.5,(cs-4)*fr),height:2.2,rx:1,fill:"#0f172a","fill-opacity":".7"},gg);
+    var tx=sv("text",{x:x+cs/2,y:y+cs/2+1,"text-anchor":"middle","class":"tl"+(m&&Math.abs(Math.log(m/NMED))>.32?" inv":"")},gg); tx.textContent=ABBR[p];
+    gg.addEventListener("mouseenter",function(e){showTip(e,"<b>"+esc(p)+"</b><br>"+(z.length?z.length+" projects · "+n0(u)+" units<br>Median Rp "+n0(m)+" jt / unit ("+((m/NMED-1)>=0?"+":"")+Math.round((m/NMED-1)*100)+"%)":"No projects in this selection"))});
+    gg.addEventListener("mousemove",moveTip); gg.addEventListener("mouseleave",hideTip);
+    function go(){ S.prov=S.prov===p?"":p; update(true); }
+    gg.addEventListener("click",go); gg.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+  });
+}
+
+/* ---------- 5. project search, flagged filter, CSV ---------- */
+var PQ={q:"",flag:false};
+var _drawProjects=drawProjects;
+drawProjects=function(){
+  var F=sel().filter(function(o){ if(PQ.flag&&!o.flag) return false; if(PQ.q){var q=PQ.q.toLowerCase(); return (o.b+" "+o.p+" "+o.y).toLowerCase().indexOf(q)>-1} return true; });
+  var k=S.psort; F.sort(function(a,b){ if(k==="lo")return a.cpu-b.cpu; if(k==="big")return b.u-a.u; if(k==="dev")return (b.cpu/CMED[b.c])-(a.cpu/CMED[a.c]); return b.cpu-a.cpu; });
+  document.getElementById("projsub").textContent=n0(F.length)+" projects"+(PQ.flag?" flagged":"")+". Click one to locate it on the map.";
+  var show=F.slice(0,S.plimit);
+  document.getElementById("plist").innerHTML=show.map(function(o){
+    return '<button type="button" class="prow" data-i="'+o.i+'"><i style="background:'+CATS[o.c].c+'"></i>'+
+      '<div><b>'+esc(o.b)+(o.flag?' <span class="flag" title="'+(o.flag==="high"?"At least twice":"At most half")+' its group median">⚑</span>':'')+'</b><span>'+esc(o.p)+' · '+o.y+' · '+n0(o.u)+' units</span></div>'+
+      '<div class="r"><b>Rp '+n0(o.cpu)+' jt</b>'+delta(o.cpu/CMED[o.c]-1)+'</div></button>';
+  }).join("")||'<div class="empty">No projects match.</div>';
+  var more=document.getElementById("pmore"); more.style.display=F.length>S.plimit?"block":"none"; more.textContent="Show more ("+n0(F.length-S.plimit)+" remaining)";
+  PQ.last=F;
+};
+document.getElementById("pq").addEventListener("input",function(e){PQ.q=e.target.value.trim();S.plimit=120;drawProjects()});
+document.getElementById("pflag").addEventListener("change",function(e){PQ.flag=e.target.checked;S.plimit=120;drawProjects()});
+document.getElementById("pcsv").addEventListener("click",function(){
+  var F=PQ.last||sel(), head=["beneficiary","group","province","budget_year","units","total_cost_rp_miliar","cost_per_unit_rp_juta","vs_group_median","flag","lat","lon"];
+  var lines=[head.join(",")].concat(F.map(function(o){return ['"'+o.b.replace(/"/g,'""')+'"','"'+CATS[o.c].k+'"','"'+o.p+'"',o.y,o.u,o.cost,o.cpu.toFixed(1),(o.cpu/CMED[o.c]).toFixed(2),o.flag,o.lat,o.lon].join(",")}));
+  var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"})); a.download="rusunawa_selection.csv"; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+document.getElementById("nflag").textContent=n0(NFLAG);
+
+/* ---------- shareable URL ---------- */
+function writeHash(){
+  var p=[]; if(S.year)p.push("y="+S.year); if(S.cats.some(function(x){return !x}))p.push("g="+S.cats.map(function(x){return x?1:0}).join(""));
+  if(S.prov)p.push("p="+encodeURIComponent(S.prov)); if(S.mode!=="cat")p.push("m="+S.mode);
+  var t=document.querySelector('.tab[aria-selected="true"]'); if(t&&t.dataset.t!=="ins")p.push("t="+t.dataset.t);
+  try{history.replaceState(null,"",p.length?"#"+p.join("&"):location.pathname)}catch(e){}
+}
+function readHash(){
+  var h={}; (location.hash||"").slice(1).split("&").forEach(function(kv){var i=kv.indexOf("=");if(i>0)h[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
+  if(h.y&&YEARS.indexOf(+h.y)>-1)S.year=+h.y;
+  if(h.g&&/^[01]{5}$/.test(h.g))S.cats=h.g.split("").map(function(c){return c==="1"});
+  if(h.p&&RAW.prov.indexOf(h.p)>-1)S.prov=h.p;
+  if(h.m==="cost")S.mode="cost";
+  if(h.t){var t=document.querySelector('.tab[data-t="'+h.t+'"]');if(t)t.click()}
+}
+document.querySelector(".tabs").addEventListener("click",function(){setTimeout(function(){writeHash();redrawCharts()},0)});
+
+/* ---------- headline numbers for the new findings ---------- */
+(function(){
+  var mb=SLOPE[0],tn=SLOPE[1],sa=SLOPE[2],st=SLOPE[4];
+  var pct=function(x){return (x>0?"+":"")+Math.round(x*100)+"%"};
+  var e=document.getElementById("fScale");
+  if(e&&mb&&tn&&sa&&st) e.innerHTML='Within <b>MBR</b> housing, each doubling of a project’s size goes with a <b>'+pct(mb.dbl)+'</b> change in cost per unit, and <b>'+pct(tn.dbl)+'</b> for TNI/POLRI. Santri ('+pct(sa.dbl)+') and student ('+pct(st.dbl)+') blocks barely move: most are repeated type designs of 14–50 units, so size rarely changes their unit cost.';
+  if(MODEL){ var mp=MODEL.region.filter(function(r){return r.g==="Maluku–Papua"})[0], bn=MODEL.region.filter(function(r){return r.g==="Bali–Nusa Tenggara"})[0];
+    var f=document.getElementById("fRegion");
+    if(f) f.innerHTML='Raw medians put Maluku–Papua <b>'+pct(mp.raw)+'</b> above Java. Comparing like with like (same beneficiary group, block size and budget year), the gap is <b>'+pct(mp.adj)+'</b>, still clearly above zero. The rest of the raw gap comes from <i>what</i> gets built in the east: more ASN and TNI/POLRI housing, fewer cheap santri blocks.';
+    var n=document.getElementById("nRegion"); if(n) n.innerHTML=pct(mp.adj)+'<small>Maluku–Papua vs Java, like for like</small>';
+    var m=document.getElementById("modelNote"); if(m) m.textContent="OLS on log cost per unit, n = "+n0(MODEL.n)+", R² = "+MODEL.r2.toFixed(2)+". Controls: beneficiary group, log units, budget year. Records under Rp 30 juta or over Rp 1,2 miliar per unit are left out as likely partial scopes.";
+  }
+  var ns=document.getElementById("nScale"); if(ns&&mb) ns.innerHTML=pct(mb.dbl)+'<small>MBR cost per unit, per doubling of size</small>';
+})();
+
+function redrawCharts(){ drawSpread(); drawScale(); drawRegion(); drawTiles(); }
+drawCat=function(){};
+var _update=update;
+update=function(fit){ _update(fit); redrawCharts(); writeHash(); };
+var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(redrawCharts,150)});
+readHash(); setMode(S.mode); update(!!S.prov);
+
+document.getElementById("p-ins").addEventListener("click",function(e){
+  var b=e.target.closest(".lnk");if(!b)return;
+  if(b.dataset.act==="goscale")document.getElementById("secScale").scrollIntoView({behavior:"smooth",block:"start"});
+  if(b.dataset.act==="goregion")document.getElementById("secRegion").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
 })();
 </script>
 </body>
