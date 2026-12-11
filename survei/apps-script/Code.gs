@@ -267,9 +267,9 @@ function pengantarForm_(kota) {
   return 'Perkenalkan saya Zenia F Saraswati Mahasiswa S-3 Perencanaan Wilayah dan Kota, Institut Teknologi Bandung yang sedang menyelesaikan studi Penelitian Disertasi saya dengan judul ' +
     'Relasi Persepsi Kualitas Pelayanan Angkutan Umum Massal yang Berelasi dengan Subjective Well-Being di Perkotaan Indonesia.\n\n' +
     'Survei ini merupakan bagian dari penelitian saya mengenai kualitas layanan bus/BRT, pengalaman perjalanan, dan kualitas hidup penumpang di Kota ' + kota + ', ' +
-    'dengan waktu pengisian sekitar 15–20 menit di setiap kuisionernya. Tidak ada jawaban benar atau salah, silakan jawab sesuai pengalaman Anda.\n\n' +
+    'dengan waktu pengisian sekitar 15–20 menit di setiap kuesionernya. Tidak ada jawaban benar atau salah, silakan jawab sesuai pengalaman Anda.\n\n' +
     DESKRIPSI_DATA + '\n\n' +
-    'Mohon bantuan pengisian kuisioner untuk kelancaran penelitian ini. Atas kebaikannya, saya ucapkan terima kasih.';
+    'Mohon bantuan pengisian kuesioner untuk kelancaran penelitian ini. Atas kebaikannya, saya ucapkan terima kasih.';
 }
 var JUDUL_ALAMAT = 'Alamat tempat tinggal';
 var BANTU_ALAMAT = 'Tulis nama jalan atau gang, RT/RW, dan kelurahan. Nomor rumah boleh tidak ditulis. Contoh: Jl. Kramat Raya Gg. Mawar, RT 03/RW 05, Kel. Kenari';
