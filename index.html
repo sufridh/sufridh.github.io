@@ -549,7 +549,7 @@ function chartSink(box){
   });
   hit.addEventListener("mouseleave",function(){ cross.setAttribute("opacity",0); tip.classList.remove("on"); });
   box.appendChild(svg);
-  var cn=document.createElement("div"); cn.className="cn"; cn.textContent="Luas daratan kering di Semarang–Demak yang lebih rendah dari pasang tertinggi. Kebijakan diterapkan di seluruh wilayah; kenaikan muka laut memakai proyeksi median SSP2-4.5."; box.appendChild(cn);
+  var cn=document.createElement("div"); cn.className="cn"; cn.textContent="Luas daratan kering di Semarang–Demak yang lebih rendah dari pasang tertinggi (belum tentu tergenang). Kebijakan diterapkan di seluruh wilayah; kenaikan muka laut memakai proyeksi median SSP2-4.5. Angka ini perkiraan model, bukan ramalan."; box.appendChild(cn);
   tableToggle(box,["Skenario","2025","2050","2075"],S.map(function(s){var v=D[s[2]];return [s[0],fmt(Math.round(v[0])),fmt(Math.round(v[25])),fmt(Math.round(v[50]))];}));
   box._reveal=function(){ svg.querySelectorAll("path[stroke-dashoffset]").forEach(function(p){ p.setAttribute("stroke-dashoffset","0"); }); };
 }
@@ -650,8 +650,8 @@ var PROJ = [
    tags:["Chart.js","KLHK","Sentinel-2","119 kab/kota"], cta:"Open analysis",
    bbox:[105.0,-8.95,114.7,-5.8], here:[108.3,-7.25], layers:[], chart:chartLand, ct:"Luas tutupan lahan, juta ha", lens:null},
   {id:"pesisir-utara", href:"pesisir-utara.html", kind:"Storymap 3D", f:["map","jawa"], title:"Tanggul Laut di Atas Tanah yang Terus Turun", sub:"Giant Sea Wall atau pemulihan air tanah?",
-   loc:"Semarang–Demak · Pekalongan", hint:"Tanah turun sepuluh kali lebih cepat daripada air laut naik.",
-   text:"<b>162 km²</b> daratan Semarang–Demak sudah lebih rendah dari air pasang tertinggi. Tujuh skenario sampai 2075 membandingkan tanggul laut dengan pengurangan penyedotan air tanah, sampai ke tiap bangunan.",
+   loc:"Semarang–Demak · Pekalongan", hint:"Di Semarang–Demak, tanah turun sekitar 9 kali lebih cepat daripada air laut naik.",
+   text:"Sekitar <b>162 km²</b> daratan Semarang–Demak sudah lebih rendah dari pasang tertinggi dan hanya kering berkat tanggul dan pompa. Tujuh skenario sampai 2075 membandingkan tanggul laut dengan pengurangan penyedotan air tanah, sampai ke tiap bangunan.",
    tags:["deck.gl","InSAR","DeltaDTM","Open Buildings"], cta:"Buka storymap",
    bbox:[109.0,-7.4,111.2,-6.3], here:[110.45,-6.95], layers:["coast"], chart:chartSink, ct:"Luas daratan di bawah pasang tertinggi (km²)", lens:"pesisir"},
   {id:"rusunawa", href:"Rusunawa.html", kind:"Peta interaktif", f:["map"], title:"Rusunawa Nasional", sub:"Public rental housing, cost and reach",
