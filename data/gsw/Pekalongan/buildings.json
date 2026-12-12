@@ -1,0 +1,89 @@
+{
+ "count": 396229,
+ "site": "Pekalongan",
+ "fields": [
+  {
+   "name": "x",
+   "dtype": "uint16",
+   "offset": 0,
+   "bytes": 792458
+  },
+  {
+   "name": "y",
+   "dtype": "uint16",
+   "offset": 792458,
+   "bytes": 792458
+  },
+  {
+   "name": "h",
+   "dtype": "uint8",
+   "offset": 1584916,
+   "bytes": 396229
+  },
+  {
+   "name": "a",
+   "dtype": "uint16",
+   "offset": 1981145,
+   "bytes": 792458
+  },
+  {
+   "name": "z",
+   "dtype": "int16",
+   "offset": 2773603,
+   "bytes": 792458
+  },
+  {
+   "name": "c",
+   "dtype": "uint8",
+   "offset": 3566061,
+   "bytes": 396229
+  },
+  {
+   "name": "S0",
+   "dtype": "uint8",
+   "offset": 3962290,
+   "bytes": 396229
+  },
+  {
+   "name": "S2a",
+   "dtype": "uint8",
+   "offset": 4358519,
+   "bytes": 396229
+  },
+  {
+   "name": "S2b",
+   "dtype": "uint8",
+   "offset": 4754748,
+   "bytes": 396229
+  },
+  {
+   "name": "S3a",
+   "dtype": "uint8",
+   "offset": 5150977,
+   "bytes": 396229
+  },
+  {
+   "name": "S3b",
+   "dtype": "uint8",
+   "offset": 5547206,
+   "bytes": 396229
+  }
+ ],
+ "units": {
+  "x": "m east of grid origin",
+  "y": "m south of grid origin",
+  "h": "height 2023 x4 (0.25 m)",
+  "a": "footprint m2",
+  "z": "ground 2025 cm above local MSL",
+  "c": "confidence x100",
+  "S0": "S0 year ground drops below HAT, minus 2000 (25 = already in 2025, 255 = not by 2075)",
+  "S2a": "S2a year ground drops below HAT, minus 2000 (25 = already in 2025, 255 = not by 2075)",
+  "S2b": "S2b year ground drops below HAT, minus 2000 (25 = already in 2025, 255 = not by 2075)",
+  "S3a": "S3a year ground drops below HAT, minus 2000 (25 = already in 2025, 255 = not by 2075)",
+  "S3b": "S3b year ground drops below HAT, minus 2000 (25 = already in 2025, 255 = not by 2075)"
+ },
+ "grid_origin_utm49s": [
+  334230.0,
+  9248220.0
+ ]
+}

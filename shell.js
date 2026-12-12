@@ -38,9 +38,9 @@
     {
       id: "pesisir-utara",
       file: "pesisir-utara.html",
-      kind: "Peta interaktif",
-      title: "Populasi Pesisir Utara",
-      sub: "Coastal population by kecamatan and desa"
+      kind: "Storymap 3D",
+      title: "Tanggul Laut di Atas Tanah yang Ambles",
+      sub: "Giant Sea Wall atau pemulihan akuifer, Semarang–Demak dan Pekalongan"
     },
     {
       id: "rusunawa",
