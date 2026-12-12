@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tanggul Laut di Atas Tanah yang Ambles: Giant Sea Wall dan pemulihan akuifer di pantai utara Jawa, storymap 3D</title>
-<meta name="description" content="Storymap 3D Semarang–Demak dan Pekalongan: penurunan muka tanah, rencana Tanggul Laut Raksasa, dan dampak pengurangan pengambilan air tanah hingga 2075.">
+<title>Tanggul Laut di Atas Tanah yang Terus Turun: Giant Sea Wall dan pemulihan air tanah di Pantura Jawa, storymap 3D</title>
+<meta name="description" content="Storymap 3D Semarang–Demak dan Pekalongan: penurunan tanah, rencana tanggul laut raksasa, dan dampak pengurangan penyedotan air tanah sampai 2075.">
 <meta name="claude:search" content="Giant Sea Wall, tanggul laut, penurunan muka tanah, land subsidence, Semarang, Demak, Pekalongan, air tanah, akuifer, storymap 3D">
 <meta name="theme-color" content="#14215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,8 +129,8 @@ table.cmp td i{display:inline-block;width:9px;height:9px;border-radius:2px;margi
 </head>
 <body>
 <main class="story">
-  <div id="map" role="region" aria-label="Model 3D pesisir: elevasi tanah, daratan di bawah pasang tertinggi, bangunan, dan tanggul laut"></div>
-  <div id="loading">Memuat medan dan bangunan…</div>
+  <div id="map" role="region" aria-label="Peta 3D pesisir: ketinggian tanah, daratan di bawah pasang tertinggi, bangunan, dan tanggul laut"></div>
+  <div id="loading">Memuat peta dan data bangunan…</div>
   <div id="tip" role="status"></div>
 
   <article id="card" aria-live="polite">
@@ -141,113 +141,113 @@ table.cmp td i{display:inline-block;width:9px;height:9px;border-radius:2px;margi
     <div id="slides">
 
       <section class="slide" data-name="Pembuka" data-site="SemarangDemak" data-scen="S0" data-year="2025" data-view="overview">
-        <div class="eyebrow">Pantai utara Jawa · Semarang–Demak · Pekalongan</div>
-        <h1>Tanggul laut di atas tanah yang ambles</h1>
-        <p>Pemerintah merencanakan <b>Tanggul Laut Raksasa</b> (<em>Giant Sea Wall</em>) di sepanjang pantai utara Jawa. Padahal daratan di belakangnya turun hingga 10 cm per tahun, sebagian besar akibat pengambilan air tanah dari akuifer di bawahnya.</p>
-        <p>Storymap ini memodelkan tujuh skenario hingga 2075 berdasarkan pengukuran satelit atas penurunan muka tanah, model elevasi pesisir, dan 1,3 juta jejak bangunan. Pertanyaannya: <b>apakah tanggul menyelesaikan penurunan muka tanah, atau justru ikut tenggelam bersamanya?</b></p>
-        <div class="how3d"><svg viewBox="0 0 24 24"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg><span>Ketinggian dibesarkan 40 kali agar selisih beberapa meter terlihat. Seret untuk menggeser; seret dengan klik kanan atau Ctrl + seret untuk memutar dan memiringkan peta. Bangunan muncul saat peta diperbesar.</span></div>
+        <div class="eyebrow">Pantura Jawa · Semarang–Demak · Pekalongan</div>
+        <h1>Tanggul laut di atas tanah yang terus turun</h1>
+        <p>Pemerintah berencana membangun <b>tanggul laut raksasa</b> (<em>Giant Sea Wall</em>) di sepanjang pantai utara Jawa. Masalahnya, tanah di belakang tanggul itu turun hingga 10 cm setiap tahun, terutama karena air tanah terus disedot dari bawahnya.</p>
+        <p>Storymap ini menghitung tujuh skenario sampai tahun 2075 dengan data satelit penurunan tanah, peta ketinggian pesisir, dan 1,3 juta bangunan. Pertanyaan utamanya: <b>apakah tanggul bisa menyelesaikan masalah, atau justru ikut tenggelam bersama tanahnya?</b></p>
+        <div class="how3d"><svg viewBox="0 0 24 24"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg><span>Ketinggian di peta dilebih-lebihkan 40 kali supaya beda beberapa meter bisa terlihat. Seret untuk menggeser peta. Untuk memutar atau memiringkan, seret dengan klik kanan atau tahan Ctrl sambil menyeret. Bangunan akan muncul saat peta diperbesar.</span></div>
         <button class="btn" data-go="next" type="button">Mulai <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
       </section>
 
-      <section class="slide" data-name="Di bawah pasang" data-site="SemarangDemak" data-scen="S0" data-year="2025" data-view="overview">
-        <h2>Sebagian besar sudah berada di bawah pasang</h2>
-        <p>Daratan berwarna merah lebih rendah daripada <b>pasang tertinggi</b> (<em>highest astronomical tide</em>, HAT), yaitu <span data-v="SemarangDemak:hat"></span> m di atas muka laut rata-rata di Semarang. Lapisan biru transparan menunjukkan ketinggian pasang tersebut.</p>
-        <div class="mini"><div><b><span data-v="SemarangDemak:area.S0.2025"></span> km²</b><span>daratan kering di bawah HAT pada 2025</span></div><div><b><span data-v="SemarangDemak:bld.S0.2025"></span></b><span>bangunan berdiri di atasnya</span></div></div>
-        <p>Daratan ini tetap kering hanya karena tanggul, pematang tambak, badan jalan yang ditinggikan, dan pompa. Sekitar <b><span data-v="SemarangDemak:popk.S0.2025"></span> ribu jiwa</b> tinggal di atasnya.</p>
-        <p class="note">Elevasi: DeltaDTM v1.1 yang dirujukkan ke muka laut rata-rata lokal (Seeger &amp; Minderhoud 2026), lalu diproyeksikan ke 2025 dengan laju penurunan terukur. HAT: prediksi pasang surut BIG 2026.</p>
+      <section class="slide" data-name="Di bawah air pasang" data-site="SemarangDemak" data-scen="S0" data-year="2025" data-view="overview">
+        <h2>Banyak daratan sudah lebih rendah dari air pasang</h2>
+        <p>Area berwarna merah lebih rendah daripada <b>pasang tertinggi</b> (<em>highest astronomical tide</em>/HAT), yaitu <span data-v="SemarangDemak:hat"></span> m di atas rata-rata permukaan laut di Semarang. Lapisan biru transparan di peta menunjukkan tinggi air pasang itu.</p>
+        <div class="mini"><div><b><span data-v="SemarangDemak:area.S0.2025"></span> km²</b><span>daratan di bawah pasang tertinggi pada 2025</span></div><div><b><span data-v="SemarangDemak:bld.S0.2025"></span></b><span>bangunan berdiri di atasnya</span></div></div>
+        <p>Daratan ini masih kering hanya karena ada tanggul, pematang tambak, jalan yang ditinggikan, dan pompa. Sekitar <b><span data-v="SemarangDemak:popk.S0.2025"></span> ribu orang</b> tinggal di sana.</p>
+        <p class="note">Ketinggian tanah: DeltaDTM v1.1 yang disesuaikan dengan rata-rata permukaan laut setempat (Seeger &amp; Minderhoud 2026), lalu diperbarui ke tahun 2025 berdasarkan laju penurunan tanah. Pasang tertinggi: prediksi pasang surut BIG 2026.</p>
       </section>
 
       <section class="slide" data-name="Laju penurunan" data-site="SemarangDemak" data-scen="S0" data-year="2025" data-view="overview" data-mode="rate">
-        <h2>Tanah turun sekitar sepuluh kali lebih cepat daripada laut naik</h2>
-        <p>Kini peta menampilkan laju penurunan muka tanah. Median di dataran rendah adalah <b><span data-v="SemarangDemak:rate.p50"></span> cm per tahun</b>, dan sepersepuluh wilayahnya turun lebih cepat dari <b><span data-v="SemarangDemak:rate.p90"></span> cm per tahun</b>.</p>
-        <p>Sementara itu, muka laut di perairan ini naik sekitar <b><span data-v="SemarangDemak:slr"></span> cm per tahun</b> (median, SSP2-4.5). Di pesisir ini, daratan turun jauh lebih cepat daripada laut naik.</p>
-        <p class="hint">Penurunan seperti ini terjadi karena lapisan lempung memampat ketika air tanah dipompa keluar. Sebagian penurunan berhenti setelah pemompaan dihentikan, tetapi tanah yang sudah turun tidak naik kembali.</p>
-        <p class="note">Gerakan vertikal tanah: InSAR, Ohenhen dkk. 2026, divalidasi dengan stasiun GNSS CSEM. Kenaikan muka laut: hanya komponen laut, agar penurunan tanah tidak terhitung dua kali.</p>
+        <h2>Tanah turun sepuluh kali lebih cepat daripada air laut naik</h2>
+        <p>Peta sekarang menunjukkan seberapa cepat tanah turun. Nilai tengahnya (median) di dataran rendah sekitar <b><span data-v="SemarangDemak:rate.p50"></span> cm per tahun</b>, dan sepersepuluh wilayahnya turun lebih dari <b><span data-v="SemarangDemak:rate.p90"></span> cm per tahun</b>.</p>
+        <p>Sebagai pembanding, permukaan laut di sini naik sekitar <b><span data-v="SemarangDemak:slr"></span> cm per tahun</b> (median skenario iklim SSP2-4.5). Jadi di pesisir ini, ancaman utamanya justru tanah yang turun, bukan laut yang naik.</p>
+        <p class="hint">Tanah turun karena lapisan lempung di bawahnya memadat saat air tanah disedot. Kalau penyedotan dihentikan, penurunan bisa melambat, tetapi tanah yang sudah turun tidak akan naik lagi.</p>
+        <p class="note">Data penurunan tanah: InSAR (Ohenhen dkk. 2026), dicek dengan stasiun GNSS CSEM. Kenaikan muka laut dihitung tanpa komponen penurunan tanah agar tidak terhitung dua kali.</p>
       </section>
 
       <section class="slide" data-name="Zona air tanah" data-site="SemarangDemak" data-scen="S0" data-year="2025" data-view="overview" data-mode="rate" data-zones="1">
-        <h2>Aturan pemompaan hanya mencakup sebagian kecil daratan yang ambles</h2>
-        <p>Garis batas pada peta adalah zona konservasi air tanah provinsi (ESDM Jawa Tengah 2022): <b style="color:#8a1430">rusak</b>, <b style="color:#d0582c">kritis</b>, <b style="color:#a2760f">rawan</b>, dan <b style="color:#4b7d2f">aman</b>. Pembatasan izin terutama berlaku di zona rusak dan kritis.</p>
-        <p>Hanya <b><span data-v="SemarangDemak:zoneShare"></span>%</b> daratan yang turun lebih dari 4 cm per tahun berada di dalam kedua zona itu. Sebagian besar penurunan tercepat, di sepanjang pesisir Demak, berada di luarnya.</p>
-        <p>Karena itu setiap kebijakan diuji dalam dua cara: <b>(a)</b> hanya di zona rusak dan kritis, dan <b>(b)</b> di seluruh dataran rendah cekungan air tanah.</p>
-        <p class="note">Zona didigitasi dari peta ESDM yang dipublikasikan (galat georeferensi sekitar 20 m) dan berlaku untuk akuifer tertekan pada kedalaman 30–150 m.</p>
+        <h2>Aturan air tanah hanya berlaku di sebagian kecil wilayah yang turun</h2>
+        <p>Garis di peta adalah zona konservasi air tanah dari Dinas ESDM Jawa Tengah (2022): <b style="color:#8a1430">rusak</b>, <b style="color:#d0582c">kritis</b>, <b style="color:#a2760f">rawan</b>, dan <b style="color:#4b7d2f">aman</b>. Izin pengambilan air tanah terutama dibatasi di zona rusak dan kritis.</p>
+        <p>Padahal hanya <b><span data-v="SemarangDemak:zoneShare"></span>%</b> dari daratan yang turun lebih dari 4 cm per tahun berada di kedua zona itu. Sebagian besar wilayah yang turun paling cepat, terutama di pesisir Demak, justru berada di luar zona.</p>
+        <p>Karena itu, setiap kebijakan diuji dengan dua cara: <b>(a)</b> hanya di zona rusak dan kritis, dan <b>(b)</b> di seluruh dataran rendah.</p>
+        <p class="note">Zona didigitasi dari peta ESDM (selisih posisi sekitar 20 m) dan berlaku untuk akuifer tertekan di kedalaman 30–150 m.</p>
       </section>
 
       <section class="slide" data-name="Tanpa kebijakan" data-site="SemarangDemak" data-scen="S0" data-year="2075" data-from="2025" data-view="overview">
-        <h2>Jika tidak ada perubahan: 2075</h2>
-        <p>Dalam skenario <b><em>business as usual</em></b> (pemompaan berlanjut dan laju penurunan tetap), luas daratan di bawah pasang hampir dua kali lipat.</p>
-        <div class="mini"><div><b><span data-v="SemarangDemak:area.S0.2075"></span> km²</b><span>di bawah HAT pada 2075 (kini <span data-v="SemarangDemak:area.S0.2025"></span> km²)</span></div><div><b><span data-v="SemarangDemak:bld.S0.2075"></span></b><span>bangunan di bawah HAT (<span data-v="SemarangDemak:bldShare.S0.2075"></span>% dari seluruh bangunan di dataran rendah)</span></div></div>
-        <p>Geser penggeser tahun di panel kanan untuk melihat perubahannya. Perbesar peta di Semarang Utara dan Sayung: setiap kolom adalah satu bangunan, yang berubah merah ketika tanahnya turun di bawah pasang.</p>
-        <p class="note">Kenaikan muka laut mengikuti proyeksi median SSP2-4.5. Dengan SSP5-8.5, tambahannya hanya beberapa sentimeter hingga 2075, jauh lebih kecil daripada penurunan tanah.</p>
+        <h2>Kalau tidak ada perubahan: tahun 2075</h2>
+        <p>Jika air tanah terus disedot seperti sekarang (<em>business as usual</em>), luas daratan di bawah air pasang hampir dua kali lipat.</p>
+        <div class="mini"><div><b><span data-v="SemarangDemak:area.S0.2075"></span> km²</b><span>di bawah pasang tertinggi pada 2075 (sekarang <span data-v="SemarangDemak:area.S0.2025"></span> km²)</span></div><div><b><span data-v="SemarangDemak:bld.S0.2075"></span></b><span>bangunan di bawahnya (<span data-v="SemarangDemak:bldShare.S0.2075"></span>% dari semua bangunan di dataran rendah)</span></div></div>
+        <p>Geser tahun di panel kanan untuk melihat perubahannya. Perbesar peta di Semarang Utara dan Sayung: setiap kolom adalah satu bangunan, dan warnanya berubah merah saat tanahnya sudah lebih rendah dari air pasang.</p>
+        <p class="note">Kenaikan muka laut memakai proyeksi median SSP2-4.5. Dengan skenario terburuk SSP5-8.5, tambahannya hanya beberapa sentimeter sampai 2075, jauh lebih kecil daripada penurunan tanah.</p>
       </section>
 
-      <section class="slide" data-name="Pemulihan akuifer" data-site="SemarangDemak" data-scen="S3b" data-year="2075" data-view="overview">
-        <h2>Hentikan pemompaan, penurunan melambat</h2>
-        <p>Ada dua kelompok kebijakan: <b>S2</b> mengurangi pengambilan air tanah (sumur diganti air perpipaan); <b>S3</b> mengurangi pengambilan sekaligus menambah imbuhan buatan (<em>artificial recharge</em>). Keduanya mulai 2027 dan diterapkan bertahap selama sepuluh tahun.</p>
-        <table class="cmp" id="tblPolicy" aria-label="Daratan dan bangunan di bawah HAT pada 2075 per skenario, Semarang–Demak"></table>
-        <p>Jika diterapkan di seluruh cekungan, pengurangan pengambilan disertai imbuhan menjaga <b><span data-v="SemarangDemak:saveKm.S3b"></span> km²</b> daratan dan <b><span data-v="SemarangDemak:saveBld.S3b"></span> bangunan</b> tetap di atas pasang dibandingkan tanpa kebijakan. Jika hanya di dalam zona, manfaatnya kecil.</p>
-        <p class="hint">Pemulihan akuifer tidak mengangkat kembali tanah yang sudah turun. <span data-v="SemarangDemak:area.S0.2025"></span> km² daratan yang kini di bawah pasang tetap harus dilindungi.</p>
+      <section class="slide" data-name="Pemulihan air tanah" data-site="SemarangDemak" data-scen="S3b" data-year="2075" data-view="overview">
+        <h2>Kurangi penyedotan, penurunan tanah melambat</h2>
+        <p>Ada dua jenis kebijakan yang diuji. <b>S2</b>: mengurangi penyedotan air tanah, misalnya dengan mengganti sumur warga dan industri dengan air PDAM. <b>S3</b>: mengurangi penyedotan sekaligus mengisi ulang air tanah lewat sumur resapan (<em>artificial recharge</em>). Keduanya dimulai tahun 2027 dan diterapkan bertahap selama sepuluh tahun.</p>
+        <table class="cmp" id="tblPolicy" aria-label="Daratan dan bangunan di bawah pasang tertinggi pada 2075 per skenario, Semarang–Demak"></table>
+        <p>Jika diterapkan di seluruh wilayah, pengurangan penyedotan ditambah pengisian ulang bisa menyelamatkan <b><span data-v="SemarangDemak:saveKm.S3b"></span> km²</b> daratan dan <b><span data-v="SemarangDemak:saveBld.S3b"></span> bangunan</b> dari posisi di bawah air pasang, dibandingkan tanpa kebijakan. Jika hanya diterapkan di dalam zona, hasilnya kecil.</p>
+        <p class="hint">Pemulihan air tanah tidak bisa mengangkat kembali tanah yang sudah turun. Daratan seluas <span data-v="SemarangDemak:area.S0.2025"></span> km² yang sekarang sudah di bawah air pasang tetap harus dilindungi.</p>
       </section>
 
       <section class="slide" data-name="Tanggul laut" data-site="SemarangDemak" data-scen="S1" data-year="2045" data-from="2030" data-view="wall">
-        <h2>Tanggul di lepas pantai, di atas tanah lunak yang sama</h2>
-        <p>Garis biru tua adalah <b>trase sementara</b> pada kontur kedalaman −5 m (trase resmi belum dipublikasikan), dibangun tahun 2030 dengan puncak 3 m di atas muka laut rata-rata. Di belakangnya terbentuk laguna seluas <span data-v="SemarangDemak:lagoon"></span> km².</p>
-        <p>Tanggul berdiri di atas lempung lunak yang sama. Fondasinya mengalami penurunan konsolidasi sekitar 1 m pada tahun-tahun awal, lalu terus turun bersama dasar laut di bawahnya, sekitar <b><span data-v="SemarangDemak:wallRate"></span> cm per tahun</b>.</p>
-        <table class="cmp" id="tblWall" aria-label="Hasil tinggi jagaan tanggul laut"></table>
-        <p>Jika pemompaan tidak dikurangi (<b>S1</b>), ruas terlemah kehilangan tinggi jagaan minimumnya pada <b><span data-v="SemarangDemak:wall.S1.lost"></span></b>. Dengan pemulihan akuifer di belakangnya (<b>S4</b>), batas itu mundur ke <b><span data-v="SemarangDemak:wall.S4.lost"></span></b>, dan tanggul hanya perlu ditinggikan jauh lebih sedikit.</p>
-        <p class="note">Tinggi jagaan (<em>freeboard</em>) = puncak tanggul dikurangi HAT dan kenaikan muka laut, pada 5% panjang tanggul yang terendah, dengan batas minimum 0,5 m. Varian puncak +5 m dan "terus ditinggikan" tersedia di dokumen metode.</p>
+        <h2>Tanggul di laut, berdiri di atas tanah lunak yang sama</h2>
+        <p>Garis biru tua adalah <b>perkiraan jalur tanggul</b> di kedalaman laut sekitar 5 m (jalur resminya belum diumumkan). Tanggul diasumsikan selesai tahun 2030 dengan puncak 3 m di atas rata-rata permukaan laut. Di belakangnya terbentuk kolam (laguna) seluas <span data-v="SemarangDemak:lagoon"></span> km².</p>
+        <p>Tanggul itu dibangun di atas lempung lunak yang juga ikut turun. Pada tahun-tahun pertama, tanggul turun sekitar 1 m karena tanah di bawahnya memadat, lalu terus turun bersama dasar laut, sekitar <b><span data-v="SemarangDemak:wallRate"></span> cm per tahun</b>.</p>
+        <table class="cmp" id="tblWall" aria-label="Batas aman tanggul laut"></table>
+        <p>Jika penyedotan air tanah tidak dikurangi (<b>S1</b>), bagian tanggul yang paling rendah sudah kehilangan batas amannya pada <b><span data-v="SemarangDemak:wall.S1.lost"></span></b>. Jika air tanah juga dipulihkan (<b>S4</b>), batas itu mundur ke <b><span data-v="SemarangDemak:wall.S4.lost"></span></b>, dan tanggul hanya perlu ditinggikan sedikit.</p>
+        <p class="note">Batas aman (<em>freeboard</em>) = tinggi puncak tanggul dikurangi tinggi air pasang dan kenaikan muka laut, dihitung pada 5% panjang tanggul yang paling rendah, dengan batas minimal 0,5 m. Hasil untuk tanggul +5 m dan tanggul yang terus ditinggikan ada di dokumen metode.</p>
       </section>
 
-      <section class="slide" data-name="Sungai di balik tanggul" data-site="SemarangDemak" data-scen="S1" data-year="2050" data-view="wall">
-        <h2>Semua sungai kini bermuara ke laguna tertutup</h2>
-        <p><b><span data-v="SemarangDemak:rivers.n"></span> daerah aliran sungai</b> seluas <b><span data-v="SemarangDemak:rivers.km2"></span> km²</b>, antara lain <span data-v="SemarangDemak:rivers.names"></span>, mengalir ke laguna di balik tanggul. Airnya tidak bisa lagi langsung dibuang ke laut, sehingga seluruhnya harus dipompa melewati tanggul.</p>
-        <p>Saat banjir rencana, muka air laguna naik 1 m dalam sekitar <b><span data-v="SemarangDemak:rivers.h"></span> jam</b> (rentang <span data-v="SemarangDemak:rivers.hr"></span> jam). Kapasitas pompa harus mengimbangi debit sungai, dan karena daratan terus turun, tinggi angkat pompa bertambah setiap tahun.</p>
-        <p class="hint">Tanggul mengatasi ancaman dari sisi laut, tetapi memperbesar masalah dari sisi sungai. Pemulihan akuifer membantu keduanya.</p>
-        <p class="note">DAS dari peta KLHK; limpasan dihitung dari debit spesifik 0,5–1,5 m³/s per km².</p>
+      <section class="slide" data-name="Sungai" data-site="SemarangDemak" data-scen="S1" data-year="2050" data-view="wall">
+        <h2>Semua sungai kini mengalir ke kolam tertutup</h2>
+        <p>Ada <b><span data-v="SemarangDemak:rivers.n"></span> daerah aliran sungai (DAS)</b> seluas <b><span data-v="SemarangDemak:rivers.km2"></span> km²</b>, di antaranya <span data-v="SemarangDemak:rivers.names"></span>, yang bermuara ke kolam di belakang tanggul. Airnya tidak bisa lagi langsung mengalir ke laut, jadi semuanya harus dipompa keluar melewati tanggul.</p>
+        <p>Saat banjir besar, air di kolam bisa naik 1 m hanya dalam sekitar <b><span data-v="SemarangDemak:rivers.h"></span> jam</b> (antara <span data-v="SemarangDemak:rivers.hr"></span> jam). Pompa harus mampu mengimbangi aliran sungai, dan karena tanah terus turun, pompa harus mengangkat air makin tinggi setiap tahun.</p>
+        <p class="hint">Tanggul menahan air dari laut, tetapi justru memperbesar masalah air dari sungai. Pemulihan air tanah membantu keduanya.</p>
+        <p class="note">Batas DAS dari peta KLHK; debit banjir dihitung dengan 0,5–1,5 m³/detik per km².</p>
       </section>
 
-      <section class="slide" data-name="Badai 100 tahun" data-site="SemarangDemak" data-scen="S0" data-year="2025" data-view="overview" data-thr="rl100">
-        <h2>Ancaman tidak hanya datang dari pasang</h2>
-        <p>Lapisan biru kini menunjukkan muka air ekstrem dengan <b>kala ulang 100 tahun</b>: pasang ditambah gelombang badai (<em>storm surge</em>), <span data-v="SemarangDemak:storm100"></span> m lebih tinggi daripada muka air maksimum tahunan.</p>
-        <p>Pertahanan pantai setinggi sekitar 20 cm di atas HAT masih mampu menahan kejadian kala ulang 10 tahun, tetapi kejadian kala ulang 100 tahun akan melimpasinya saat ini juga dan menggenangi sekitar <b><span data-v="SemarangDemak:ext.km2"></span> km²</b> yang dihuni <b><span data-v="SemarangDemak:ext.pop"></span> ribu jiwa</b>.</p>
-        <p>Tanggul +3 m akan menahan gelombang badai, tetapi terhadap muka air kala ulang 100 tahun tinggi jagaannya habis pada <b><span data-v="SemarangDemak:ext.wallS1"></span></b> tanpa pemulihan akuifer dan <b><span data-v="SemarangDemak:ext.wallS4"></span></b> dengan pemulihan.</p>
-        <p class="note">Muka air ekstrem: CoDEC GTSM–ERA5, periode 1985–2014 (Copernicus C3S), dihitung sebagai kelebihan di atas maksimum tahunan lalu ditambahkan ke pasang BIG.</p>
+      <section class="slide" data-name="Badai 100 tahunan" data-site="SemarangDemak" data-scen="S0" data-year="2025" data-view="overview" data-thr="rl100">
+        <h2>Ancaman bukan hanya dari air pasang</h2>
+        <p>Lapisan biru sekarang menunjukkan <b>air laut ekstrem 100 tahunan</b>: air pasang ditambah gelombang badai (<em>storm surge</em>), <span data-v="SemarangDemak:storm100"></span> m lebih tinggi daripada air tertinggi dalam setahun biasa.</p>
+        <p>Tanggul pantai yang ada sekarang, sekitar 20 cm di atas pasang tertinggi, masih kuat menahan kejadian 10 tahunan. Namun kejadian 100 tahunan sudah bisa melimpasinya hari ini dan merendam sekitar <b><span data-v="SemarangDemak:ext.km2"></span> km²</b> yang dihuni <b><span data-v="SemarangDemak:ext.pop"></span> ribu orang</b>.</p>
+        <p>Tanggul laut +3 m memang bisa menahan gelombang badai, tetapi batas amannya terhadap kejadian 100 tahunan habis pada <b><span data-v="SemarangDemak:ext.wallS1"></span></b> tanpa pemulihan air tanah, dan <b><span data-v="SemarangDemak:ext.wallS4"></span></b> dengan pemulihan.</p>
+        <p class="note">Data air laut ekstrem: CoDEC GTSM–ERA5 tahun 1985–2014 (Copernicus C3S), ditambahkan ke prediksi pasang surut BIG.</p>
       </section>
 
-      <section class="slide" data-name="Seberapa yakin?" data-site="SemarangDemak" data-scen="S0" data-year="2050" data-view="overview">
-        <h2>Seberapa andal angka-angka ini?</h2>
-        <p><b>Uji terhadap masa lalu.</b> Wilayah yang oleh model ditandai di bawah pasang cocok dengan wilayah yang benar-benar tergenang laut antara 2018 dan 2025 pada citra Sentinel-2: AUC <span data-v="SemarangDemak:auc"></span> di Semarang–Demak dan <span data-v="Pekalongan:auc"></span> di Pekalongan.</p>
-        <p><b>Sumber ketidakpastian.</b> Dari 300 simulasi Monte Carlo, luas daratan di bawah HAT pada 2075 berkisar <span data-v="SemarangDemak:mc.S0"></span> km² (persentil 5–95). Sekitar <b><span data-v="SemarangDemak:mc.datum"></span>%</b> variasinya berasal dari satu faktor: posisi muka laut rata-rata lokal terhadap model elevasi.</p>
-        <p>Dengan rujukan muka laut yang lebih rendah dari survei lokal (Sabri 2019), luas saat ini turun dari <span data-v="SemarangDemak:datum.hi"></span> menjadi <span data-v="SemarangDemak:datum.lo"></span> km². Urutan skenario tidak berubah.</p>
-        <p class="note">Jika pemampatan melambat dengan sendirinya (konstanta waktu 30 tahun), angka 2075 tanpa kebijakan turun dari <span data-v="SemarangDemak:cons.hi"></span> menjadi <span data-v="SemarangDemak:cons.lo"></span> km².</p>
+      <section class="slide" data-name="Seberapa akurat?" data-site="SemarangDemak" data-scen="S0" data-year="2050" data-view="overview">
+        <h2>Seberapa bisa dipercaya angka-angka ini?</h2>
+        <p><b>Dicek dengan kejadian nyata.</b> Area yang menurut model berada di bawah air pasang cocok dengan area yang benar-benar terendam laut antara 2018 dan 2025 di citra satelit Sentinel-2. Nilai AUC-nya <span data-v="SemarangDemak:auc"></span> di Semarang–Demak dan <span data-v="Pekalongan:auc"></span> di Pekalongan (makin mendekati 1, makin akurat).</p>
+        <p><b>Sumber ketidakpastian.</b> Dari 300 kali simulasi Monte Carlo, luas daratan di bawah pasang tertinggi pada 2075 berkisar <span data-v="SemarangDemak:mc.S0"></span> km². Sekitar <b><span data-v="SemarangDemak:mc.datum"></span>%</b> dari rentang itu disebabkan oleh satu hal: posisi rata-rata permukaan laut setempat terhadap peta ketinggian.</p>
+        <p>Jika memakai acuan permukaan laut yang lebih rendah dari survei lokal (Sabri 2019), luas saat ini turun dari <span data-v="SemarangDemak:datum.hi"></span> menjadi <span data-v="SemarangDemak:datum.lo"></span> km². Namun urutan skenario dari yang terburuk ke terbaik tetap sama.</p>
+        <p class="note">Jika pemadatan tanah melambat dengan sendirinya (konstanta waktu 30 tahun), luas pada 2075 tanpa kebijakan turun dari <span data-v="SemarangDemak:cons.hi"></span> menjadi <span data-v="SemarangDemak:cons.lo"></span> km².</p>
       </section>
 
       <section class="slide" data-name="Pekalongan" data-site="Pekalongan" data-scen="S0" data-year="2050" data-from="2025" data-view="overview">
-        <h2>Pekalongan: cerita yang sama, lebih cepat</h2>
-        <p>Stasiun GNSS di Pekalongan (CPKL) mencatat tanah turun sekitar <b>10,7 cm per tahun</b>. Saat ini <span data-v="Pekalongan:area.S0.2025"></span> km² berada di bawah pasang, bertambah menjadi <b><span data-v="Pekalongan:area.S0.2075"></span> km²</b> pada 2075 tanpa kebijakan, atau <span data-v="Pekalongan:area.S3b.2075"></span> km² dengan pemulihan akuifer di seluruh cekungan.</p>
-        <p>Di sini, tanggul +3 m kehilangan tinggi jagaan minimumnya pada <b><span data-v="Pekalongan:wall.S1.lost"></span></b> (S1) atau <span data-v="Pekalongan:wall.S4.lost"></span> (S4). Lagunanya lebih kecil, <span data-v="Pekalongan:lagoon"></span> km², sementara DAS seluas <span data-v="Pekalongan:rivers.km2"></span> km² bermuara ke sana: saat banjir rencana, muka airnya naik 1 m dalam sekitar <b><span data-v="Pekalongan:rivers.h"></span> jam</b>.</p>
-        <p class="note">Zona air tanah Pekalongan: Kepgub Jateng 84/2026, akuifer 40–120 m.</p>
+        <h2>Pekalongan: masalah yang sama, lebih cepat</h2>
+        <p>Stasiun GNSS di Pekalongan (CPKL) mencatat tanah turun sekitar <b>10,7 cm per tahun</b>. Saat ini <span data-v="Pekalongan:area.S0.2025"></span> km² daratan sudah di bawah air pasang. Pada 2075 luasnya menjadi <b><span data-v="Pekalongan:area.S0.2075"></span> km²</b> tanpa kebijakan, atau <span data-v="Pekalongan:area.S3b.2075"></span> km² jika air tanah dipulihkan di seluruh wilayah.</p>
+        <p>Tanggul +3 m di sini kehilangan batas amannya pada <b><span data-v="Pekalongan:wall.S1.lost"></span></b> (S1) atau <span data-v="Pekalongan:wall.S4.lost"></span> (S4). Kolam di belakangnya lebih kecil, <span data-v="Pekalongan:lagoon"></span> km², padahal sungai-sungai dengan DAS seluas <span data-v="Pekalongan:rivers.km2"></span> km² bermuara ke sana. Saat banjir besar, air kolam naik 1 m hanya dalam sekitar <b><span data-v="Pekalongan:rivers.h"></span> jam</b>.</p>
+        <p class="note">Zona air tanah Pekalongan: Keputusan Gubernur Jawa Tengah 84/2026, akuifer kedalaman 40–120 m.</p>
       </section>
 
-      <section class="slide" data-name="Jelajahi" data-site="SemarangDemak" data-scen="S4" data-year="2075" data-view="overview">
-        <h2>Kesimpulan model</h2>
-        <p>Tanggul laut di atas tanah yang ambles hanya akan tetap aman jika akuifer di belakangnya dipulihkan. Sebaliknya, pemulihan akuifer tanpa tanggul tetap menyisakan daratan yang kini di bawah pasang, yang bergantung pada pertahanan pantai yang ada. Keduanya perlu dirancang sebagai satu rencana, dan pemulihan akuifer menentukan berapa lama tanggul dapat berfungsi.</p>
-        <p class="hint">Gunakan panel di kanan untuk membandingkan ketujuh skenario di kedua lokasi, untuk tahun mana pun hingga 2075.</p>
+      <section class="slide" data-name="Kesimpulan" data-site="SemarangDemak" data-scen="S4" data-year="2075" data-view="overview">
+        <h2>Kesimpulan</h2>
+        <p>Tanggul laut yang dibangun di atas tanah yang terus turun hanya akan aman jika air tanah di belakangnya juga dipulihkan. Sebaliknya, pemulihan air tanah saja tidak menyelesaikan masalah daratan yang sudah telanjur di bawah air pasang; daratan itu tetap butuh perlindungan. Keduanya harus direncanakan bersama, dan pemulihan air tanah menentukan berapa lama tanggul bisa bertahan.</p>
+        <p class="hint">Gunakan panel di kanan untuk membandingkan ketujuh skenario di kedua lokasi, untuk tahun berapa pun sampai 2075.</p>
         <p><b>Metode dan data</b></p>
         <ol class="src">
-          <li>Ohenhen, L.O. dkk. (2026). Gerakan vertikal tanah dan kenaikan muka laut relatif pantai Jawa, InSAR 75 m dan proyeksi FACTS.</li>
-          <li>Seeger, K. &amp; Minderhoud, P.S.J. (2026). DeltaDTM v1.1 yang dirujukkan ke muka laut rata-rata lokal, <em>Nature</em>.</li>
-          <li>Badan Informasi Geospasial: prediksi pasang surut 2026, batimetri BATNAS, lapisan akuifer dan cekungan air tanah Kebijakan Satu Peta.</li>
+          <li>Ohenhen, L.O. dkk. (2026). Penurunan tanah dan kenaikan muka laut relatif di pantai Jawa: InSAR resolusi 75 m dan proyeksi FACTS.</li>
+          <li>Seeger, K. &amp; Minderhoud, P.S.J. (2026). DeltaDTM v1.1 dengan acuan rata-rata permukaan laut setempat, <em>Nature</em>.</li>
+          <li>Badan Informasi Geospasial: prediksi pasang surut 2026, batimetri BATNAS, peta akuifer dan cekungan air tanah (Kebijakan Satu Peta).</li>
           <li>Google Open Buildings 2.5D Temporal (2023).</li>
-          <li>Copernicus C3S: muka air ekstrem CoDEC GTSM–ERA5, 1985–2014.</li>
-          <li>Zona air tanah ESDM Jawa Tengah (2022) dan Kepgub Jateng 84/2026; frekuensi genangan Sentinel-2 2018–2025.</li>
+          <li>Copernicus C3S: data air laut ekstrem CoDEC GTSM–ERA5, 1985–2014.</li>
+          <li>Zona air tanah ESDM Jawa Tengah (2022) dan Keputusan Gubernur Jawa Tengah 84/2026; frekuensi genangan dari Sentinel-2 2018–2025.</li>
         </ol>
-        <p class="note">Model: z(t) = z₂₀₂₅ − penurunan alami − penurunan akibat pemompaan × respons kebijakan + pemulihan akibat imbuhan, pada grid 30 m. Genangan dihitung dari elevasi limpas dari laut. Trase tanggul bersifat sementara sampai trase resmi dipublikasikan. Hasil merupakan estimasi skenario, bukan prakiraan.</p>
+        <p class="note">Cara kerja model: ketinggian tanah tiap tahun = ketinggian 2025 − penurunan alami − penurunan akibat penyedotan (disesuaikan dengan kebijakan) + sedikit pemulihan dari pengisian ulang, dihitung pada grid 30 m. Jalur tanggul hanya perkiraan sampai jalur resmi diumumkan. Hasilnya adalah perkiraan skenario, bukan ramalan.</p>
       </section>
     </div>
     <div class="cardnav">
       <button type="button" class="prev" data-go="prev"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Kembali</button>
-      <span class="kbd">tombol ← →</span>
+      <span class="kbd">atau tekan ← →</span>
       <button type="button" class="next" data-go="next">Lanjut<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
     </div>
   </article>
@@ -263,16 +263,16 @@ table.cmp td i{display:inline-block;width:9px;height:9px;border-radius:2px;margi
       <button id="play" type="button" aria-label="Putar tahun"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>
     </div>
     <div class="readout">
-      <div><b id="rArea">–</b><span id="rAreaLbl">km² daratan di bawah HAT</span></div>
-      <div><b id="rBld">–</b><span>bangunan di bawah muka air tersebut</span></div>
+      <div><b id="rArea">–</b><span id="rAreaLbl">km² daratan di bawah pasang tertinggi</span></div>
+      <div><b id="rBld">–</b><span>bangunan di bawah permukaan air itu</span></div>
     </div>
-    <h3>Muka air</h3>
+    <h3>Ketinggian air</h3>
     <div class="seg" id="segThr"></div>
     <div class="toggles">
-      <label><input type="checkbox" id="tRate"> Laju penurunan</label>
+      <label><input type="checkbox" id="tRate"> Laju penurunan tanah</label>
       <label><input type="checkbox" id="tZones"> Zona air tanah</label>
       <label><input type="checkbox" id="tBld" checked> Bangunan</label>
-      <label><input type="checkbox" id="tPlane" checked> Lapisan muka air</label>
+      <label><input type="checkbox" id="tPlane" checked> Lapisan air</label>
     </div>
     <div class="legend" id="legend"></div>
     <div id="chartWrap">
@@ -304,13 +304,13 @@ var SITES = {
     wall:{longitude:109.635,latitude:-6.88,zoom:11.05,pitch:55,bearing:-6}}}
 };
 var SCEN = {
-  S0:{sh:'Tanpa kebijakan', lbl:'Tanpa kebijakan (business as usual)', g:'BAU', pol:null, col:'#cf4a2e'},
-  S2a:{sh:'Kurangi, zona', lbl:'Pengurangan pengambilan, di zona', g:'S2', pol:'zone', col:'#c98a1e'},
-  S2b:{sh:'Kurangi, cekungan', lbl:'Pengurangan pengambilan, seluruh cekungan', g:'S2', pol:'basin', col:'#c98a1e', dash:true},
-  S3a:{sh:'Kurangi + imbuhan, zona', lbl:'Pengurangan + imbuhan, di zona', g:'S3', pol:'zone', col:'#0d9a8f'},
-  S3b:{sh:'Kurangi + imbuhan, cekungan', lbl:'Pengurangan + imbuhan, seluruh cekungan', g:'S3', pol:'basin', col:'#0d9a8f', dash:true},
-  S1:{sh:'Tanggul saja', lbl:'Tanggul laut saja', g:'BAU', pol:null, wall:'S1', col:'#3f55a8'},
-  S4:{sh:'Tanggul + pemulihan', lbl:'Tanggul laut + pemulihan akuifer', g:'S3', pol:'basin', wall:'S4', col:'#7a5ab0'}
+  S0:{sh:'Tanpa kebijakan', lbl:'Tanpa kebijakan, penyedotan berlanjut (business as usual)', g:'BAU', pol:null, col:'#cf4a2e'},
+  S2a:{sh:'Kurangi penyedotan (zona)', lbl:'Kurangi penyedotan air tanah, hanya di zona rusak dan kritis', g:'S2', pol:'zone', col:'#c98a1e'},
+  S2b:{sh:'Kurangi penyedotan (semua)', lbl:'Kurangi penyedotan air tanah di seluruh wilayah', g:'S2', pol:'basin', col:'#c98a1e', dash:true},
+  S3a:{sh:'Kurangi + isi ulang (zona)', lbl:'Kurangi penyedotan dan isi ulang air tanah, hanya di zona rusak dan kritis', g:'S3', pol:'zone', col:'#0d9a8f'},
+  S3b:{sh:'Kurangi + isi ulang (semua)', lbl:'Kurangi penyedotan dan isi ulang air tanah di seluruh wilayah', g:'S3', pol:'basin', col:'#0d9a8f', dash:true},
+  S1:{sh:'Tanggul laut saja', lbl:'Tanggul laut, penyedotan air tanah berlanjut', g:'BAU', pol:null, wall:'S1', col:'#3f55a8'},
+  S4:{sh:'Tanggul + pemulihan air tanah', lbl:'Tanggul laut ditambah pemulihan air tanah di seluruh wilayah', g:'S3', pol:'basin', wall:'S4', col:'#7a5ab0'}
 };
 var ORDER = ['S0','S2a','S2b','S3a','S3b','S1','S4'];
 
@@ -500,7 +500,7 @@ function draw(){
   ];
   deckgl.setProps({layers:Lyr});
   $('rArea').textContent=fmt(d.area,1); $('rBld').textContent=fmt(d.below);
-  $('rAreaLbl').textContent = st.thr==='rl100' ? 'km² daratan di bawah muka air kala ulang 100 tahun' : 'km² daratan di bawah HAT';
+  $('rAreaLbl').textContent = st.thr==='rl100' ? 'km² daratan di bawah air laut 100 tahunan' : 'km² daratan di bawah pasang tertinggi';
   drawChart();
 }
 
@@ -514,12 +514,12 @@ function drawChart(){
   chartKey=key;
   var series=[], ymin=0, ymax=0, title, unit, dec;
   if(!wallMode){
-    title='Daratan di bawah HAT, km² (pertahanan pantai dipertahankan)'; unit=' km²'; dec=1;
+    title='Luas daratan di bawah pasang tertinggi (km²)'; unit=' km²'; dec=1;
     ['S0','S2a','S2b','S3a','S3b'].forEach(function(s){ series.push({k:s, v:d.F.area_series[s]}); });
     series.forEach(function(s){ s.v.forEach(function(v){ ymax=Math.max(ymax,v); }); });
     ymax=Math.ceil(ymax/50)*50;
   } else {
-    title='Tinggi jagaan tanggul di atas HAT + kenaikan muka laut, 5% ruas terendah, m'; unit=' m'; dec=2;
+    title='Batas aman tanggul (m), bagian tanggul paling rendah'; unit=' m'; dec=2;
     ['S1','S4'].forEach(function(s){ series.push({k:s, v:d.F.gsw['C0_3m|never_raised'][s].p05}); });
     ymin=-2.5; ymax=3;
   }
@@ -563,17 +563,17 @@ function legend(){
     h='<div class="ramp">'+RATE.map(function(c){return '<i style="background:'+rgb(c)+'"></i>';}).join('')+'</div><div class="ramplbl"><span>&lt;1</span><span>3</span><span>5</span><span>8</span><span>11+ cm/tahun</span></div>';
   } else {
     h='<div class="ramp">'+BELOW.slice().reverse().map(function(c){return '<i style="background:'+rgb(c)+'"></i>';}).join('')+ABOVE.map(function(c){return '<i style="background:'+rgb(c)+'"></i>';}).join('')+'</div>'+
-      '<div class="ramplbl"><span>2 m di bawah</span><span>muka air</span><span>1,5 m di atas</span></div>';
+      '<div class="ramplbl"><span>2 m di bawah</span><span>permukaan air</span><span>1,5 m di atas</span></div>';
   }
-  h+='<div class="keys"><span><i style="background:'+rgb(SEA)+'"></i>Laut</span><span><i style="background:'+rgb(POND)+'"></i>Tambak terhubung ke laut</span>'+
-    (SCEN[st.scen].wall?'<span><i style="background:'+rgb(WALL)+'"></i>Tanggul laut</span><span><i style="background:'+rgb(LAGOON)+'"></i>Laguna</span>':'')+
-    (st.bld?'<span><i style="background:'+rgb(B_DEEP)+'"></i>Bangunan di bawah muka air</span>':'')+'</div>';
+  h+='<div class="keys"><span><i style="background:'+rgb(SEA)+'"></i>Laut</span><span><i style="background:'+rgb(POND)+'"></i>Tambak yang terhubung ke laut</span>'+
+    (SCEN[st.scen].wall?'<span><i style="background:'+rgb(WALL)+'"></i>Tanggul laut</span><span><i style="background:'+rgb(LAGOON)+'"></i>Kolam (laguna)</span>':'')+
+    (st.bld?'<span><i style="background:'+rgb(B_DEEP)+'"></i>Bangunan di bawah air pasang</span>':'')+'</div>';
   $('legend').innerHTML=h;
 }
 function segs(){
   $('segSite').innerHTML=Object.keys(SITES).map(function(s){return '<button type="button" data-site="'+s+'" aria-pressed="'+(st.site===s)+'">'+SITES[s].name+'</button>';}).join('');
   $('segScen').innerHTML=ORDER.map(function(s){return '<button type="button" data-scen="'+s+'" aria-pressed="'+(st.scen===s)+'" title="'+SCEN[s].lbl+'"><i style="background:'+SCEN[s].col+'"></i><b>'+s+'</b>&nbsp;'+SCEN[s].sh+'</button>';}).join('');
-  $('segThr').innerHTML=[['hat','Pasang tertinggi (HAT)'],['rl100','Badai kala ulang 100 th']].map(function(t){return '<button type="button" data-thr="'+t[0]+'" aria-pressed="'+(st.thr===t[0])+'">'+t[1]+'</button>';}).join('');
+  $('segThr').innerHTML=[['hat','Pasang tertinggi'],['rl100','Badai 100 tahunan']].map(function(t){return '<button type="button" data-thr="'+t[0]+'" aria-pressed="'+(st.thr===t[0])+'">'+t[1]+'</button>';}).join('');
   $('year').value=st.year; $('yearOut').textContent=st.year;
   $('tRate').checked=st.mode==='rate'; $('tZones').checked=st.zones; $('tBld').checked=st.bld; $('tPlane').checked=st.plane;
   legend();
@@ -654,9 +654,9 @@ function fillText(site, F){
     var v=val(F, el.getAttribute('data-v').split(':')[1]); if(v!=null) el.textContent=v;
   });
   if(site!=='SemarangDemak') return;
-  $('tblPolicy').innerHTML='<tr><th>2075, Semarang–Demak</th><th>km² di bawah HAT</th><th>Bangunan</th></tr>'+
+  $('tblPolicy').innerHTML='<tr><th>2075, Semarang–Demak</th><th>km² di bawah pasang</th><th>Bangunan</th></tr>'+
     ['S0','S2a','S2b','S3a','S3b'].map(function(s){return '<tr><td><i style="background:'+SCEN[s].col+'"></i>'+s+' '+SCEN[s].sh+'</td><td>'+fmt(F.area[s]['2075'])+'</td><td>'+fmt(F.bld[s]['2075'])+'</td></tr>';}).join('');
-  $('tblWall').innerHTML='<tr><th>Tanggul +3 m</th><th>Jagaan habis</th><th>Perlu ditinggikan hingga 2075</th></tr>'+
+  $('tblWall').innerHTML='<tr><th>Tanggul +3 m</th><th>Batas aman habis</th><th>Perlu ditinggikan sampai 2075</th></tr>'+
     ['S1','S4'].map(function(s){var x=F.gsw['C0_3m|never_raised'][s]; return '<tr><td><i style="background:'+SCEN[s].col+'"></i>'+s+' '+SCEN[s].sh+'</td><td>'+(x.margin_lost||'setelah 2075')+'</td><td>'+fmt(x.raise_needed_2075,1)+' m</td></tr>';}).join('');
 }
 
@@ -695,8 +695,8 @@ function init(){
       var t=$('tip');
       if(info.layer && info.layer.id==='bld' && info.index>=0){
         var d=S[st.site], i=info.index, lv=level(d), zb=d.bzb[i];
-        t.innerHTML='<b>Bangunan</b> · tinggi '+fmt(d.bh[i],0)+' m<br>Tanah '+st.year+': <b>'+fmt(zb,2)+' m</b> di atas muka laut rata-rata<br>'+(st.thr==='rl100'?'Muka air kala ulang 100 tahun':'HAT')+' '+st.year+': '+fmt(lv,2)+' m<br>'+
-          (zb<lv?'<b style="color:#a3301b">'+fmt(lv-zb,2)+' m di bawah</b>':'<b>'+fmt(zb-lv,2)+' m di atas</b>')+' muka air tersebut';
+        t.innerHTML='<b>Bangunan</b> · tinggi '+fmt(d.bh[i],0)+' m<br>Tanah pada '+st.year+': <b>'+fmt(zb,2)+' m</b> di atas rata-rata permukaan laut<br>'+(st.thr==='rl100'?'Air laut 100 tahunan':'Pasang tertinggi')+' pada '+st.year+': '+fmt(lv,2)+' m<br>'+
+          (zb<lv?'<b style="color:#a3301b">'+fmt(lv-zb,2)+' m lebih rendah</b>':'<b>'+fmt(zb-lv,2)+' m lebih tinggi</b>')+' dari permukaan air';
         t.style.display='block'; t.style.left=(info.x+14)+'px'; t.style.top=(info.y+14+$('map').offsetTop)+'px';
       } else t.style.display='none';
     }

@@ -518,7 +518,7 @@ function chartLand(box){
 
 /* 5 — pantai utara: daratan di bawah pasang tertinggi, tiga skenario */
 function chartSink(box){
-  var D={"S0":[161.8,166.3,170.3,174.1,177.4,180.7,184.2,187.8,191.6,195.2,199.0,202.9,206.9,210.9,214.8,218.8,222.7,226.3,229.7,232.7,235.5,238.4,241.3,244.4,247.7,250.8,253.6,256.2,258.6,261.1,263.6,266.0,268.6,271.2,273.8,276.4,279.0,281.4,283.9,286.2,288.6,290.9,293.1,295.2,297.1,299.1,300.9,302.6,304.3,306.0,307.6],"S2b":[161.8,166.3,170.3,174.1,177.4,180.6,184.1,187.5,191.1,194.5,197.8,201.3,204.7,208.0,211.2,214.3,217.3,220.3,223.1,225.8,228.2,230.4,232.4,234.3,236.1,237.9,239.7,241.5,243.4,245.2,247.2,249.0,250.8,252.5,254.1,255.5,256.9,258.4,259.8,261.2,262.5,263.9,265.2,266.6,268.0,269.4,270.8,272.2,273.6,275.1,276.4],"S3b":[161.8,166.3,170.3,173.7,176.7,179.7,182.7,185.7,188.7,191.5,194.1,196.5,198.8,200.9,202.8,204.6,206.3,207.9,209.4,210.9,212.3,213.7,215.1,216.4,217.6,218.9,220.1,221.3,222.5,223.7,224.8,225.9,227.0,228.0,229.0,230.0,231.0,231.9,232.8,233.7,234.5,235.3,236.2,237.0,237.8,238.7,239.6,240.3,241.2,242.0,242.7]}, Y0=2025, S=[["Tanpa kebijakan","#cf4a2e","S0"],["Kurangi pengambilan","#c98a1e","S2b"],["Kurangi + imbuhan","#0d9a8f","S3b"]];
+  var D={"S0":[161.8,166.3,170.3,174.1,177.4,180.7,184.2,187.8,191.6,195.2,199.0,202.9,206.9,210.9,214.8,218.8,222.7,226.3,229.7,232.7,235.5,238.4,241.3,244.4,247.7,250.8,253.6,256.2,258.6,261.1,263.6,266.0,268.6,271.2,273.8,276.4,279.0,281.4,283.9,286.2,288.6,290.9,293.1,295.2,297.1,299.1,300.9,302.6,304.3,306.0,307.6],"S2b":[161.8,166.3,170.3,174.1,177.4,180.6,184.1,187.5,191.1,194.5,197.8,201.3,204.7,208.0,211.2,214.3,217.3,220.3,223.1,225.8,228.2,230.4,232.4,234.3,236.1,237.9,239.7,241.5,243.4,245.2,247.2,249.0,250.8,252.5,254.1,255.5,256.9,258.4,259.8,261.2,262.5,263.9,265.2,266.6,268.0,269.4,270.8,272.2,273.6,275.1,276.4],"S3b":[161.8,166.3,170.3,173.7,176.7,179.7,182.7,185.7,188.7,191.5,194.1,196.5,198.8,200.9,202.8,204.6,206.3,207.9,209.4,210.9,212.3,213.7,215.1,216.4,217.6,218.9,220.1,221.3,222.5,223.7,224.8,225.9,227.0,228.0,229.0,230.0,231.0,231.9,232.8,233.7,234.5,235.3,236.2,237.0,237.8,238.7,239.6,240.3,241.2,242.0,242.7]}, Y0=2025, S=[["Tanpa kebijakan","#cf4a2e","S0"],["Kurangi penyedotan","#c98a1e","S2b"],["Kurangi + isi ulang","#0d9a8f","S3b"]];
   var W=400,H=210,svg=svgEl(W,H); svg.setAttribute("aria-label","Luas daratan Semarang–Demak di bawah pasang tertinggi 2025–2075 menurut skenario, km²");
   var x0=34,x1=W-118,y0=184,y1=14, lo=100, hi=350;
   var X=function(y){ return x0+(y-Y0)/50*(x1-x0); }, YY=function(v){ return y0-(v-lo)/(hi-lo)*(y0-y1); };
@@ -549,7 +549,7 @@ function chartSink(box){
   });
   hit.addEventListener("mouseleave",function(){ cross.setAttribute("opacity",0); tip.classList.remove("on"); });
   box.appendChild(svg);
-  var cn=document.createElement("div"); cn.className="cn"; cn.textContent="Daratan kering di bawah pasang tertinggi (HAT), Semarang–Demak. Kebijakan diterapkan di seluruh cekungan air tanah; kenaikan muka laut median SSP2-4.5."; box.appendChild(cn);
+  var cn=document.createElement("div"); cn.className="cn"; cn.textContent="Luas daratan kering di Semarang–Demak yang lebih rendah dari pasang tertinggi. Kebijakan diterapkan di seluruh wilayah; kenaikan muka laut memakai proyeksi median SSP2-4.5."; box.appendChild(cn);
   tableToggle(box,["Skenario","2025","2050","2075"],S.map(function(s){var v=D[s[2]];return [s[0],fmt(Math.round(v[0])),fmt(Math.round(v[25])),fmt(Math.round(v[50]))];}));
   box._reveal=function(){ svg.querySelectorAll("path[stroke-dashoffset]").forEach(function(p){ p.setAttribute("stroke-dashoffset","0"); }); };
 }
@@ -649,11 +649,11 @@ var PROJ = [
    text:"Settlements up <b>616k ha</b>, paddy fields down <b>517k ha</b>, forest down <b>662k ha</b> across 119 regencies and cities, plus 10 m Sentinel-2 land cover maps for 2017–2025.",
    tags:["Chart.js","KLHK","Sentinel-2","119 kab/kota"], cta:"Open analysis",
    bbox:[105.0,-8.95,114.7,-5.8], here:[108.3,-7.25], layers:[], chart:chartLand, ct:"Luas tutupan lahan, juta ha", lens:null},
-  {id:"pesisir-utara", href:"pesisir-utara.html", kind:"Storymap 3D", f:["map","jawa"], title:"Tanggul Laut di Atas Tanah yang Ambles", sub:"Giant Sea Wall atau pemulihan akuifer?",
-   loc:"Semarang–Demak · Pekalongan", hint:"Tanah turun sepuluh kali lebih cepat daripada laut naik.",
-   text:"<b>162 km²</b> daratan Semarang–Demak kini berada di bawah pasang tertinggi. Tujuh skenario hingga 2075 menguji tanggul laut dan pengurangan pengambilan air tanah, hingga ke tiap bangunan.",
+  {id:"pesisir-utara", href:"pesisir-utara.html", kind:"Storymap 3D", f:["map","jawa"], title:"Tanggul Laut di Atas Tanah yang Terus Turun", sub:"Giant Sea Wall atau pemulihan air tanah?",
+   loc:"Semarang–Demak · Pekalongan", hint:"Tanah turun sepuluh kali lebih cepat daripada air laut naik.",
+   text:"<b>162 km²</b> daratan Semarang–Demak sudah lebih rendah dari air pasang tertinggi. Tujuh skenario sampai 2075 membandingkan tanggul laut dengan pengurangan penyedotan air tanah, sampai ke tiap bangunan.",
    tags:["deck.gl","InSAR","DeltaDTM","Open Buildings"], cta:"Buka storymap",
-   bbox:[109.0,-7.4,111.2,-6.3], here:[110.45,-6.95], layers:["coast"], chart:chartSink, ct:"Daratan di bawah pasang tertinggi, km²", lens:"pesisir"},
+   bbox:[109.0,-7.4,111.2,-6.3], here:[110.45,-6.95], layers:["coast"], chart:chartSink, ct:"Luas daratan di bawah pasang tertinggi (km²)", lens:"pesisir"},
   {id:"rusunawa", href:"Rusunawa.html", kind:"Peta interaktif", f:["map"], title:"Rusunawa Nasional", sub:"Public rental housing, cost and reach",
    loc:"34 provinsi · 2019–2022", hint:"1.032 proyek rusunawa dan biaya per unitnya.",
    text:"<b>1.032 projects</b> and <b>56.639 units</b>, each marker measured against the national cost per unit (mean Rp 293 juta; median shown below).",

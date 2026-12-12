@@ -39,8 +39,8 @@
       id: "pesisir-utara",
       file: "pesisir-utara.html",
       kind: "Storymap 3D",
-      title: "Tanggul Laut di Atas Tanah yang Ambles",
-      sub: "Giant Sea Wall atau pemulihan akuifer, Semarang–Demak dan Pekalongan"
+      title: "Tanggul Laut di Atas Tanah yang Terus Turun",
+      sub: "Giant Sea Wall atau pemulihan air tanah di Semarang–Demak dan Pekalongan"
     },
     {
       id: "rusunawa",
