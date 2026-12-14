@@ -273,8 +273,35 @@ function pengantarForm_(kota) {
 }
 var JUDUL_ALAMAT = 'Alamat tempat tinggal';
 var BANTU_ALAMAT = 'Tulis nama jalan atau gang, RT/RW, dan kelurahan. Nomor rumah boleh tidak ditulis. Contoh: Jl. Kramat Raya Gg. Mawar, RT 03/RW 05, Kel. Kenari';
-var JUDUL_HP = 'Nomor HP/WhatsApp untuk undian hadiah (opsional)';
-var BANTU_HP = 'Isi bila ingin ikut undian hadiah bagi responden. Nomor ini tidak dipakai dalam analisis. Contoh: 081234567890';
+var JUDUL_HP = 'Nomor HP/WhatsApp untuk hadiah (opsional)';
+var BANTU_HP = 'Silakan mengisi apabila ingin ikut undian hadiah bagi responden. Nomor ini tidak dipakai dalam analisis. Contoh: 081234567890';
+
+/* Pengantar tiap bagian (teks keterangan di bawah judul halaman). */
+var ANONIM_ = ' Seluruh jawaban dibuat anonim dan tidak dibagikan untuk memastikan keamanan data responden.';
+var SKALA_SETUJU_ = 'Berikut adalah pernyataan tentang layanan bus/BRT yang paling sering Anda gunakan. Seberapa setuju Anda dengan setiap pernyataan?\n1 = sangat tidak setuju, 7 = sangat setuju.';
+var BANTU_BAGIAN = {
+  A: 'Bagian ini bertujuan untuk memahami karakteristik sosiodemografi dan kebiasaan perjalanan penumpang bus/BRT.' + ANONIM_,
+  B: 'Bagian ini bermaksud untuk memahami kondisi ekonomi yang berpotensi berpengaruh terhadap kebutuhan perjalanan dan kepuasan menggunakan layanan bus/BRT.' + ANONIM_,
+  C: 'Bagian ini bertujuan untuk memahami keberagaman kebiasaan perjalanan masyarakat sehari-hari.',
+  D: [
+    'Bagian ini bertujuan mengetahui kualitas layanan bus/BRT yang Anda gunakan dari aspek kondisi fisik fasilitas dan pelayanan.',
+    'Bagian ini bertujuan mengetahui kualitas layanan bus/BRT yang Anda gunakan dari aspek keandalan sistem pelayanan.',
+    'Bagian ini bertujuan mengetahui kepekaan petugas dan operator layanan bus/BRT dalam membantu kelancaran perjalanan Anda.',
+    'Bagian ini bertujuan mengetahui kualitas layanan bus/BRT dalam menjamin keamanan, kenyamanan, dan kelancaran perjalanan Anda.',
+    'Bagian ini bertujuan mengetahui kepekaan petugas dan operator layanan bus/BRT untuk memastikan layanan yang diberikan sesuai dengan kebutuhan perjalanan Anda.',
+    'Bagian ini bertujuan mengetahui upaya yang diberikan layanan bus/BRT untuk mewujudkan suasana interaksi antarpenumpang yang kondusif dan nyaman.'
+  ].map(function (t) { return t + '\n\n' + SKALA_SETUJU_; }),
+  E: 'Pikirkan perjalanan dengan bus/BRT yang paling sering Anda lakukan dalam satu bulan terakhir. ' +
+    'Pilih angka yang paling menggambarkan perasaan Anda: −3 berarti sangat condong ke keadaan di sebelah kiri, +3 sangat condong ke keadaan di sebelah kanan, dan 0 netral.',
+  E1: 'Bagian E bermaksud untuk memahami tingkat kepuasan Anda terhadap layanan bus/BRT yang sering digunakan berdasarkan persepsi keamanan, kenyamanan, kemudahan, dan kesenangan yang Anda rasakan. ' +
+    'Silakan mengisi pernyataan yang paling sesuai menggambarkan perasaan Anda.\n\n',
+  F: 'Pernyataan di bawah bertujuan untuk memahami kemudahan Anda melakukan kegiatan sehari-hari selama menggunakan cara bepergian/kebiasaan perjalanan saat ini.\n\n' +
+    'Seberapa setuju Anda dengan pernyataan berikut?\n1 = sangat tidak setuju, 7 = sangat setuju.',
+  G: 'Bagian ini bertujuan untuk memahami penilaian Anda terhadap kualitas hidup Anda secara keseluruhan.\n\n' +
+    'Seberapa setuju Anda dengan pernyataan berikut?\n1 = sangat tidak setuju, 7 = sangat setuju.',
+  Penutup: 'Terima kasih telah mengikuti survei ini sampai akhir. Sebagai apresiasi, kami memberikan hadiah berupa saldo e-money bagi Bapak/Ibu yang telah berkontribusi ' +
+    'sebesar RpXXXX bagi XX responden dan RpXXXX bagi XXX responden.\n\nTerima kasih atas keikutsertaannya membantu pengisian kuesioner penelitian ini.'
+};
 function validasiHp_() {
   return FormApp.createTextValidation().setHelpText('Tulis nomor HP Indonesia yang diawali 08, 62, atau +62, tanpa spasi.')
     .requireTextMatchesPattern('^(\\+62|62|0)8[0-9]{7,12}$').build();
@@ -296,7 +323,7 @@ var SERVPERF = [
     ['RL3', 'Waktu tempuh bus/BRT sampai tujuan wajar.'],
     ['RL4', 'Bus/BRT berhenti untuk menaik-turunkan penumpang di setiap titik halte yang semestinya.'],
     ['RL5', 'Jumlah armada bus/BRT memadai, termasuk pada jam sibuk.']]],
-  ['Responsiveness (daya tanggap/kepekaan) operator bus', [
+  ['Responsiveness (daya tanggap/kepekaan) Operator Bus', [
     ['RS1', 'Petugas cepat menanggapi permintaan atau keluhan penumpang.'],
     ['RS2', 'Petugas bersedia membantu penumpang yang membutuhkan.'],
     ['RS3', 'Petugas bersedia memberi informasi yang saya butuhkan (misalnya halte tujuan).'],
@@ -459,7 +486,7 @@ function buatForm_(k) {
     .setHelpText('Contoh: Koridor 1, 9A, JAK.01, K2. Boleh dikosongkan bila tidak ingat.');
 
   // A. Profil sosial
-  f.addPageBreakItem().setTitle('Bagian A. Profil responden');
+  f.addPageBreakItem().setTitle('Bagian A. Profil responden').setHelpText(BANTU_BAGIAN.A);
   f.addTextItem().setTitle('Usia (tahun)').setValidation(angka_(17, 100)).setRequired(true);
   f.addMultipleChoiceItem().setTitle('Jenis kelamin').setChoiceValues(['Perempuan', 'Laki-laki']).setRequired(true);
   f.addMultipleChoiceItem().setTitle('Status pernikahan').setChoiceValues(['Belum menikah', 'Menikah', 'Cerai hidup/cerai mati']).setRequired(true);
@@ -473,7 +500,7 @@ function buatForm_(k) {
   f.addMultipleChoiceItem().setTitle('Apakah Anda penyandang disabilitas atau pengguna kursi roda?').setChoiceValues(['Ya', 'Tidak']).setRequired(true);
 
   // B. Ekonomi rumah tangga
-  f.addPageBreakItem().setTitle('Bagian B. Ekonomi rumah tangga');
+  f.addPageBreakItem().setTitle('Bagian B. Ekonomi Rumah Tangga').setHelpText(BANTU_BAGIAN.B);
   f.addMultipleChoiceItem().setTitle('Pendapatan rumah tangga per bulan').setChoiceValues([
     'Rp1 Sampai Rp1.000.000', 'Rp1.000.001–Rp2.000.000', 'Rp2.000.001–Rp3.000.000', 'Rp3.000.001–Rp4.000.000', 'Rp4.000.001–Rp5.000.000',
     'Rp5.000.001–Rp6.000.000', 'Rp6.000.001–Rp7.000.000', 'Rp7.000.001–Rp8.000.000', 'Rp8.000.001–Rp9.000.000', 'Rp9.000.001–Rp10.000.000',
@@ -488,7 +515,7 @@ function buatForm_(k) {
     .showOtherOption(true).setRequired(true);
 
   // C. Perilaku perjalanan
-  f.addPageBreakItem().setTitle('Bagian C. Kebiasaan bepergian');
+  f.addPageBreakItem().setTitle('Bagian C. Kebiasaan Bepergian').setHelpText(BANTU_BAGIAN.C);
   f.addMultipleChoiceItem().setTitle('Apa alasan anda menggunakan angkutan umum untuk perjalanan sehari-hari?').setChoiceValues(['Saya tidak memiliki kendaraan pribadi', 'Saya tidak dapat menggunakan kendaraan pribadi (tidak dapat menyetir, rusak, dll)', 'Saya lebih memilih angkutan umum, meskipun memiliki kendaraan pribadi']).showOtherOption(true).setRequired(true);
   f.addMultipleChoiceItem().setTitle('Jumlah mobil yang dimiliki rumah tangga').setChoiceValues(['Tidak punya', '1', '2', '3 atau lebih']).setRequired(true);
   f.addMultipleChoiceItem().setTitle('Jumlah sepeda motor yang dimiliki rumah tangga').setChoiceValues(['Tidak punya', '1', '2', '3', '4 atau lebih']).setRequired(true);
@@ -510,7 +537,7 @@ function buatForm_(k) {
   // D. SERVPERF
   SERVPERF.forEach(function (dim, i) {
     var pb = f.addPageBreakItem().setTitle('Bagian D' + (i + 1) + '. Kualitas layanan: ' + dim[0]);
-    if (i === 0) pb.setHelpText('Berikut pernyataan tentang layanan bus/BRT yang paling sering Anda gunakan. Seberapa setuju Anda dengan setiap pernyataan?\n1 = sangat tidak setuju, 7 = sangat setuju.');
+    pb.setHelpText(BANTU_BAGIAN.D[i]);
     dim[1].forEach(function (it) {
       f.addScaleItem().setTitle(it[1]).setBounds(1, 7).setLabels(SKALA7[0], SKALA7[1]).setRequired(true);
     });
@@ -519,8 +546,7 @@ function buatForm_(k) {
   // E. Perasaan selama perjalanan (STS −3…+3)
   STS.forEach(function (dim, i) {
     var pb = f.addPageBreakItem().setTitle('Bagian E' + (i + 1) + '. Perasaan selama perjalanan: ' + dim[0]);
-    pb.setHelpText('Pikirkan perjalanan dengan bus/BRT yang paling sering Anda lakukan dalam satu bulan terakhir. ' +
-      'Pilih angka yang paling menggambarkan perasaan Anda: −3 berarti sangat condong ke keadaan di sebelah kiri, +3 sangat condong ke keadaan di sebelah kanan, dan 0 netral.');
+    pb.setHelpText((i === 0 ? BANTU_BAGIAN.E1 : '') + BANTU_BAGIAN.E);
     dim[1].forEach(function (it) {
       f.addGridItem().setTitle(it[1]).setHelpText('−3 = ' + it[2] + '   ·   +3 = ' + it[3])
         .setRows([it[2] + '  ⟷  ' + it[3]]).setColumns(KOLOM_STS).setRequired(true);
@@ -529,15 +555,15 @@ function buatForm_(k) {
 
   // F. Aksesibilitas yang dirasakan
   var pa = f.addPageBreakItem().setTitle('Bagian F. Kemudahan menjangkau kegiatan');
-  pa.setHelpText('Seberapa setuju Anda dengan pernyataan berikut? 1 = sangat tidak setuju, 7 = sangat setuju.');
+  pa.setHelpText(BANTU_BAGIAN.F);
   PA.forEach(function (it) { f.addScaleItem().setTitle(it[1]).setBounds(1, 7).setLabels(SKALA7[0], SKALA7[1]).setRequired(true); });
 
   // G. Kualitas hidup
   var ql = f.addPageBreakItem().setTitle('Bagian G. Kualitas hidup');
-  ql.setHelpText('Seberapa setuju Anda dengan pernyataan berikut? 1 = sangat tidak setuju, 7 = sangat setuju.');
+  ql.setHelpText(BANTU_BAGIAN.G);
   QOL.forEach(function (it) { f.addScaleItem().setTitle(it[1]).setBounds(1, 7).setLabels(SKALA7[0], SKALA7[1]).setRequired(true); });
 
-  f.addPageBreakItem().setTitle('Penutup').setHelpText('Terima kasih telah mengikuti survey ini sampai akhir. Kami memberikan hadiah bagi Bapak/Ibu yang telah berkontribusi .....\n...');
+  f.addPageBreakItem().setTitle('Penutup').setHelpText(BANTU_BAGIAN.Penutup);
   f.addTextItem().setTitle(JUDUL_HP).setHelpText(BANTU_HP).setValidation(validasiHp_());
   f.addParagraphTextItem().setTitle('Saran atau masukan untuk layanan bus/BRT di Kota ' + kota + ' (opsional)');
   return f;
@@ -711,5 +737,41 @@ function setelPengantarForm() {
   Object.keys(forms).forEach(function (k) {
     FormApp.openById(forms[k].id).setDescription(pengantarForm_(KOTA[k].nama));
     Logger.log(k + ': pengantar diperbarui');
+  });
+}
+
+
+/* Menyamakan judul dan keterangan halaman di keempat formulir dengan suntingan Jakarta (14 Des 2026).
+   Butir dicari berdasarkan judul (lama atau baru) dan jenisnya, jadi kolom jawaban tetap tersambung.
+   Aman dijalankan ulang. */
+function samakanBagianForm() {
+  var SP = SERVPERF.map(function (d) { return d[0]; });
+  var daftar = [   // [judul lama, judul baru, keterangan]
+    ['Bagian A. Profil responden', 'Bagian A. Profil responden', BANTU_BAGIAN.A],
+    ['Bagian B. Ekonomi rumah tangga', 'Bagian B. Ekonomi Rumah Tangga', BANTU_BAGIAN.B],
+    ['Bagian C. Kebiasaan bepergian', 'Bagian C. Kebiasaan Bepergian', BANTU_BAGIAN.C],
+    ['Bagian E1. Perasaan selama perjalanan: ' + STS[0][0], null, BANTU_BAGIAN.E1 + BANTU_BAGIAN.E],
+    ['Bagian F. Kemudahan menjangkau kegiatan', null, BANTU_BAGIAN.F],
+    ['Bagian G. Kualitas hidup', null, BANTU_BAGIAN.G],
+    ['Penutup', null, BANTU_BAGIAN.Penutup]
+  ];
+  SP.forEach(function (nama, i) {
+    var baru = 'Bagian D' + (i + 1) + '. Kualitas layanan: ' + nama;
+    daftar.push([baru.replace('Operator Bus', 'operator bus'), baru, BANTU_BAGIAN.D[i]]);
+  });
+  var forms = JSON.parse(P.getProperty('FORMS') || '{}');
+  Object.keys(forms).forEach(function (k) {
+    var f = FormApp.openById(forms[k].id), hal = f.getItems(FormApp.ItemType.PAGE_BREAK), n = 0;
+    daftar.forEach(function (d) {
+      var it = hal.filter(function (x) { var t = x.getTitle(); return t === d[0] || t === d[1]; })[0];
+      if (!it) throw new Error(k + ': halaman "' + d[0] + '" tidak ditemukan');
+      var pb = it.asPageBreakItem();
+      if (d[1]) pb.setTitle(d[1]);
+      pb.setHelpText(d[2]); n++;
+    });
+    var hp = f.getItems(FormApp.ItemType.TEXT).filter(function (x) { return /^Nomor HP\/WhatsApp untuk/.test(x.getTitle()); })[0];
+    if (!hp) throw new Error(k + ': butir nomor HP tidak ditemukan');
+    hp.setTitle(JUDUL_HP).setHelpText(BANTU_HP); n++;
+    Logger.log(k + ': ' + n + ' butir disamakan');
   });
 }
