@@ -11,7 +11,7 @@
 <style>
 /* Trayek 4 Kota — styled on the portfolio design system (theme.css tokens). */
 :root{--bg:var(--pf-bg,#eef1f5);--panel:var(--pf-panel,#fff);--card:var(--pf-card,#f7f9fc);--line:var(--pf-line,#e4e9f0);--line2:var(--pf-line2,#cfd8e6);
---ink:var(--pf-ink,#0f172a);--mut:var(--pf-mut,#64748b);--acc:var(--pf-acc,#1d4ed8);--accsoft:var(--pf-accsoft,#e8eefc);--accline:var(--pf-accline,#cfdcfa);
+--ink:var(--pf-ink,#0f172a);--mut:var(--pf-mut,#56627a);--acc:var(--pf-acc,#1d4ed8);--accsoft:var(--pf-accsoft,#e8eefc);--accline:var(--pf-accline,#cfdcfa);
 --band:#64748b;--field:#e9eef6;--coral:#dc2626;--bus:#1d4ed8;--ang:#d97706;--rail:#0d9488;--font:var(--pf-font,'Plus Jakarta Sans',system-ui,sans-serif)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -20,7 +20,7 @@ html{scroll-padding-top:60px}
 .band,.figs,.main{max-width:1240px;margin-left:auto;margin-right:auto}
 .band{padding:clamp(22px,3vw,40px) clamp(16px,2.5vw,26px)}
 .top{padding-top:44px}
-.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc)}
 .top h1{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-1px;max-width:26ch;margin-top:9px}
 .top p{color:var(--mut);max-width:68ch;margin:.8em 0 0;font-weight:500}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -31,7 +31,7 @@ html{scroll-padding-top:60px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:0 clamp(16px,2.5vw,26px) 18px}
 .figs div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .figs b{display:block;font:800 clamp(22px,2.4vw,28px)/1.1 var(--font);letter-spacing:-.7px;font-variant-numeric:tabular-nums}
-.figs span{display:block;color:var(--mut);font-size:11px;font-weight:600;margin-top:3px;line-height:1.35}
+.figs span{display:block;color:var(--mut);font-size:12px;font-weight:600;margin-top:3px;line-height:1.35}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 330px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;width:calc(100% - 2*clamp(16px,2.5vw,26px));max-width:1188px}
 #map{height:min(70vh,660px);min-height:420px;background:var(--card)}
 .side{padding:18px;border-left:1px solid var(--line);overflow:auto;max-height:min(70vh,660px)}
@@ -76,12 +76,12 @@ tbody tr{cursor:pointer}tbody tr:hover,tbody tr.sel{background:var(--accsoft)}
 .leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.35);border-radius:6px;overflow:hidden}
 .leaflet-control-zoom a{display:block;width:40px;height:40px;line-height:38px;text-align:center;text-decoration:none;color:#0f172a;background:#fff;border-bottom:1px solid #e4e9f0;font:700 18px var(--font)}
 .leaflet-control-zoom a.leaflet-disabled{color:#bbb}
-.leaflet-control-attribution{background:rgba(255,255,255,.85);padding:0 6px;font-size:11px;color:#333}.leaflet-control-attribution a{color:#1d4ed8}
+.leaflet-control-attribution{background:rgba(255,255,255,.85);padding:0 6px;font-size:12px;color:#333}.leaflet-control-attribution a{color:#1d4ed8}
 .leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}
 .leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:10px;background:#fff;color:#0f172a;box-shadow:0 10px 30px rgba(15,23,42,.18)}
 .leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}
 .leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;transform:rotate(45deg);background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.3)}
-.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:28px;height:28px;font:18px/28px sans-serif;color:#757575;text-decoration:none;background:transparent}
+.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:28px;height:28px;font:18px/28px sans-serif;color:#6b6b6b;text-decoration:none;background:transparent}
 .leaflet-popup-content .sub{color:#5b6b66}
 .leaflet-fade-anim .leaflet-popup{opacity:0;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}
 .leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}
@@ -117,7 +117,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 .mleg .r svg{flex:none}
 .leaflet-bottom.leaflet-left .mleg{margin-bottom:20px}
 .mleg hr{border:0;border-top:1px solid var(--line);margin:3px 0}
-@media(max-width:600px){.mleg{max-width:190px;font-size:11px}.leaflet-bottom.leaflet-left .mleg{margin-bottom:24px;margin-left:8px}.leaflet-touch .leaflet-bar a{width:34px;height:34px;line-height:34px}#map{height:62vh;min-height:360px}.leaflet-control-attribution{font-size:9px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:600px){.mleg{max-width:190px;font-size:12px}.leaflet-bottom.leaflet-left .mleg{margin-bottom:24px;margin-left:8px}.leaflet-touch .leaflet-bar a{width:34px;height:34px;line-height:34px}#map{height:62vh;min-height:360px}.leaflet-control-attribution{font-size:11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 details.hl summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:4px}details.hl ol{margin:4px 0 6px;padding-left:1.6em;max-height:260px;overflow:auto}details.hl li{margin:0;line-height:1.35}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ─── Analisis jaringan (Des 2026) ─── */
@@ -145,22 +145,22 @@ details.hl summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:4p
 #fp{position:relative;padding-top:44px;overflow-x:auto;overflow-y:hidden}
 #fp .fp{min-width:600px}
 .fp-l{position:absolute;transform:translateY(calc(-100% - 6px));border:0;background:none;padding:0;text-align:left;cursor:pointer;font-family:var(--font);color:var(--ink);white-space:nowrap;line-height:1.2;}
-.fp-l b{display:block;font-size:14px;font-weight:800}.fp-l span{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.fp-l b{display:block;font-size:14px;font-weight:800}.fp-l span{display:block;font-size:12px;font-weight:600;color:var(--mut)}
 .fp-l:not(.on){opacity:.6}.fp-l:hover{opacity:1}
-.fp-sb{position:absolute;right:0;top:26px;border-bottom:2px solid var(--ink);height:8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
-.fp-sb span{position:absolute;right:0;bottom:10px;font-size:11px;font-weight:700;white-space:nowrap}
+.fp-sb{position:absolute;right:0;top:26px;border-bottom:2px solid var(--ink);height:8px;border:1px solid color-mix(in srgb,var(--ink) 38%,transparent);border-right:2px solid var(--ink)}
+.fp-sb span{position:absolute;right:0;bottom:10px;font-size:12px;font-weight:700;white-space:nowrap}
 .cv-r{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 6px;border-radius:9px;cursor:pointer}
 .cv-r:hover,.cv-r.on{background:var(--accsoft)}
-.cv-n{font-weight:800;font-size:13px;line-height:1.2}.cv-n span{display:block;font-weight:600;font-size:11px;color:var(--mut)}
+.cv-n{font-weight:800;font-size:13px;line-height:1.2}.cv-n span{display:block;font-weight:600;font-size:12px;color:var(--mut)}
 .cv-b{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--line);gap:2px}
 .cv-b i{display:flex;align-items:center;justify-content:center;font:800 11.5px var(--font);font-style:normal;font-variant-numeric:tabular-nums;min-width:0}
 .cv-b .b0,.cv-leg .b0{background:#1d4ed8;color:#fff}.cv-b .b1,.cv-leg .b1{background:#93b4f5;color:#0f172a}.cv-b .b2,.cv-leg .b2{background:#e2e8f0;color:#475569}
 .cv-leg{margin-top:10px}.cv-leg .b2{outline:1px solid #cbd5e1}
 .cv-wait{align-items:center;padding-left:10px;font-size:12px;color:var(--mut);background:var(--card)}
-.cv-x{grid-column:2;font-size:11px;color:var(--mut);line-height:1.35}
+.cv-x{grid-column:2;font-size:12px;color:var(--mut);line-height:1.35}
 .co-r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 2.2em;gap:10px;align-items:center;width:100%;border:0;background:none;padding:7px 6px;border-radius:9px;cursor:pointer;font:600 13px var(--font);color:var(--ink);text-align:left}
 .co-r:hover{background:var(--accsoft)}
-.co-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.co-n em{font-style:normal;color:var(--mut);font-size:11.5px}
+.co-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.co-n em{font-style:normal;color:var(--mut);font-size:12px}
 .co-b{height:12px;background:var(--line);border-radius:4px;overflow:hidden}.co-b i{display:block;height:100%;border-radius:0 4px 4px 0}
 .co-v{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
 #corr .note{margin:10px 6px 0}
@@ -173,23 +173,25 @@ details.hl summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:4p
 .sc-d:hover,.sc-d.sel{stroke:#7c3aed;stroke-width:2.5;fill-opacity:1}
 #scNote{margin:8px 0 0}
 .na-tip{position:fixed;z-index:3000;pointer-events:none;max-width:280px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:8px 11px;font:500 12px/1.45 var(--font);color:var(--ink);opacity:0;transition:opacity .1s}
-.na-tip.on{opacity:1}.na-tip .sub{font-size:11px}
+.na-tip.on{opacity:1}.na-tip .sub{font-size:12px}
 #lap label{min-height:34px}
 #lap input{accent-color:var(--acc)}
-.na-mleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;font-weight:600;color:var(--mut);margin-top:8px}
+.na-mleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;font-weight:600;color:var(--mut);margin-top:8px}
 .na-mleg span{display:inline-flex;align-items:center;gap:5px;color:var(--ink)}.na-mleg i{width:11px;height:11px;border-radius:2px;display:inline-block}
 #map.na-dim .leaflet-overlay-pane{opacity:.38}
 .figs .na-fig{background:var(--accsoft);border-color:var(--accline)}
 @media(max-width:900px){.na-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cv-r{grid-template-columns:6.5em minmax(0,1fr)}.na-card{padding:14px}}
 
+
+/* impeccable pass: page kickers read as a meta line under the title, not a label above it */
+.eyebrow,.header-eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;line-height:1.45!important;margin:6px 0 12px!important;display:block}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band top">
-  <div class="eyebrow">Aksesibilitas transportasi · 4 kota</div>
-  <h1 id="title">Trayek angkutan umum aktif di 4 kota</h1>
+  <h1 id="title">Trayek angkutan umum aktif di 4 kota</h1><div class="eyebrow">Aksesibilitas transportasi · 4 kota</div>
   <p id="lede">Hanya trayek yang terverifikasi masih beroperasi per 10 Desember 2026 di Jakarta, Palembang, Surakarta, dan Makassar: halte dan terminal tiap trayek, kelembagaan, skema <i>Buy The Service</i> (BTS) dan alih fungsi pembiayaannya, panjang lintasan pulang-pergi, serta kota/kabupaten dan kecamatan yang dilalui. Trayek yang belum terverifikasi, dihentikan, atau masih rencana tidak dimasukkan.</p>
   <nav class="pills" id="pills" aria-label="Pilih kota"></nav>
 </header>
@@ -197,15 +199,15 @@ details.hl summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:4p
 <section class="main">
   <div id="map" role="img" aria-label="Peta trayek kota terpilih"></div>
   <aside class="side">
-    <h3>Komposisi moda</h3><div class="bar" id="sbar"></div><div class="note" id="slegend" style="margin-top:6px"></div>
+    <h3 role="heading" aria-level="2">Komposisi moda</h3><div class="bar" id="sbar"></div><div class="note" id="slegend" style="margin-top:6px"></div>
     <details class="filt" id="filt" open><summary>Saring trayek</summary>
     <input type="search" id="q" placeholder="Cari kode, halte, terminal, operator, kecamatan…" aria-label="Cari trayek">
-    <h3>Moda</h3><div class="chk" id="fMo"></div>
-    <h3>Layanan</h3><div class="chk" id="fSc"></div>
-    <h3>Skema pembiayaan</h3><div class="chk" id="fBt"></div>
-    <h3>Warna garis</h3><select id="cby" aria-label="Warna garis menurut"><option value="mode">Menurut moda</option><option value="bts">Menurut skema BTS</option></select>
+    <h3 role="heading" aria-level="2">Moda</h3><div class="chk" id="fMo"></div>
+    <h3 role="heading" aria-level="2">Layanan</h3><div class="chk" id="fSc"></div>
+    <h3 role="heading" aria-level="2">Skema pembiayaan</h3><div class="chk" id="fBt"></div>
+    <h3 role="heading" aria-level="2">Warna garis</h3><select id="cby" aria-label="Warna garis menurut"><option value="mode">Menurut moda</option><option value="bts">Menurut skema BTS</option></select>
     </details>
-    <h3 style="margin-top:16px">Lapisan analisis</h3>
+    <h3 role="heading" aria-level="2" style="margin-top:16px">Lapisan analisis</h3>
     <div class="chk" id="lap" role="radiogroup" aria-label="Lapisan analisis">
       <label><input type="radio" name="lap" value="none" checked>Tidak ada</label>
       <label><input type="radio" name="lap" value="cov">Celah jangkauan</label>
@@ -215,8 +217,7 @@ details.hl summary{cursor:pointer;color:var(--acc);font-weight:600;margin-top:4p
   </aside>
 </section>
 <section class="band na" id="naSec" aria-labelledby="naTitle">
-  <div class="eyebrow">Analisis jaringan</div>
-  <h2 id="naTitle" class="na-h">Seberapa dekat warga ke angkutan umum?</h2>
+  <h2 id="naTitle" class="na-h">Seberapa dekat warga ke angkutan umum?</h2><div class="eyebrow">Analisis jaringan</div>
   <p id="naLede" class="na-lede">Menghitung jangkauan jalan kaki tiap kota…</p>
   <div class="na-card"><div class="na-top"><div><div class="na-ct">Sidik jari jaringan</div><div class="na-cs">Keempat jaringan pada skala yang sama, dipotong di kotak batas kota. Jakarta bukan sekadar lebih besar: kerapatan trasenya lain kelas. Klik sebuah kota untuk membukanya di peta.</div></div><div class="na-leg" id="fpLeg"></div></div><div id="fp"></div></div>
   <div class="na-grid">

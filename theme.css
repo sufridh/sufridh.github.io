@@ -9,7 +9,7 @@
    the new look lives in --at-* tokens and in the nav shell.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,500..700&display=swap');
 
 :root{
   /* legacy tokens (used inside dashboards) */
@@ -19,7 +19,7 @@
   --pf-line:#e4e9f0;
   --pf-line2:#cfd8e6;
   --pf-ink:#0f172a;
-  --pf-mut:#64748b;
+  --pf-mut:#56627a;            /* 4.6:1 on --pf-bg */
   --pf-faint:#94a3b8;
   --pf-acc:#1d4ed8;
   --pf-accsoft:#e8eefc;
@@ -62,126 +62,104 @@
   --at-c4:#cf4a2e;            /* vermilion*/
   --at-c5:#7a5ab0;            /* plum     */
   --at-c6:#5f9a3c;            /* sage     */
-  --at-serif:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --at-serif:var(--pf-font);   /* one family across the site: Plus Jakarta Sans */
   --at-sans:var(--pf-font);
 }
 
 /* --------------------------------------------------------------------------
    1. Top navigation, injected on every project page by shell.js
-   A wayfinding sign strip: white panel, navy and yellow base rail, serif wordmark.
+   A quiet white bar: the page's own content leads, the shell stays out of the way.
    -------------------------------------------------------------------------- */
 
 #pfNav{
   position:fixed;top:0;left:0;right:0;height:var(--pf-navh);
   display:flex;align-items:center;gap:12px;
-  padding:0 14px 3px;
+  padding:0 12px 0 10px;
   background:#fff;
-  background-image:linear-gradient(0deg,var(--at-yellow) 0 3px,var(--at-navy) 3px 4px,transparent 4px);
+  border-bottom:1px solid rgba(15,23,42,.10);
   font-family:var(--at-sans);
   color:var(--at-ink);
   z-index:100000;
-  box-shadow:0 1px 0 rgba(29,39,88,.08),0 6px 18px -12px rgba(29,39,88,.35);
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
 }
 #pfNav *{box-sizing:border-box}
 
 #pfNav .pf-home{
-  display:inline-flex;align-items:center;gap:9px;
+  display:inline-flex;align-items:center;gap:8px;
   text-decoration:none;color:var(--at-ink);
-  font-family:var(--at-serif);font-size:15px;font-weight:650;letter-spacing:-.2px;
-  font-variation-settings:"opsz" 36;
-  padding:4px 10px 4px 4px;border-radius:999px;
-  transition:background .15s,color .15s;
+  font-size:14px;font-weight:700;letter-spacing:-.01em;
+  padding:0 10px 0 6px;min-height:34px;border-radius:8px;
+  transition:background-color .15s;
   white-space:nowrap;
 }
-#pfNav .pf-home:hover{background:var(--at-tealsoft)}
-#pfNav .pf-home .pf-compass{
-  width:28px;height:28px;flex:none;border-radius:50%;
-  background:var(--at-navy);display:grid;place-items:center;
-}
+#pfNav .pf-home:hover{background:var(--at-sky)}
+#pfNav .pf-home .pf-compass{width:20px;height:20px;flex:none;display:grid;place-items:center}
 #pfNav .pf-home .pf-compass svg{width:20px;height:20px}
-#pfNav .pf-home > svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
-#pfNav .pf-sep{width:1px;height:20px;background:var(--at-rule2);flex:none}
+#pfNav .pf-sep{width:1px;height:20px;background:var(--at-rule);flex:none}
 
 #pfNav .pf-title{
-  font-size:12.5px;font-weight:600;color:var(--at-mut);
+  font-size:13px;font-weight:500;color:var(--at-mut);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   min-width:0;
 }
 #pfNav .pf-title b{color:var(--at-ink);font-weight:700}
 
-#pfNav .pf-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+#pfNav .pf-right{margin-left:auto;display:flex;align-items:center;gap:4px;flex:none}
 
-#pfNav .pf-link{
+#pfNav .pf-link,#pfNav .pf-switch{
   display:inline-flex;align-items:center;gap:6px;
-  text-decoration:none;
+  text-decoration:none;font-family:inherit;
   background:transparent;color:var(--at-ink);
-  border:1.5px solid var(--at-ink);
-  font-size:11.5px;font-weight:700;
-  padding:5px 12px;border-radius:999px;
-  transition:.15s;white-space:nowrap;
+  border:0;border-radius:8px;
+  font-size:13px;font-weight:600;
+  padding:0 10px;min-height:34px;cursor:pointer;
+  transition:background-color .15s,color .15s;white-space:nowrap;
 }
-#pfNav .pf-link:hover{background:var(--at-ink);color:var(--at-paper)}
-#pfNav .pf-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-#pfNav .pf-switch{
-  display:inline-flex;align-items:center;gap:7px;
-  background:var(--at-blue);color:#fff;border:1.5px solid var(--at-ink);box-shadow:2px 2px 0 var(--at-ink);
-  font-family:inherit;font-size:11.5px;font-weight:700;
-  padding:6px 12px;border-radius:8px;cursor:pointer;transition:.15s;
-  white-space:nowrap;
-}
-#pfNav .pf-switch:hover{background:var(--at-ink)}
-#pfNav .pf-switch svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+#pfNav .pf-link:hover,#pfNav .pf-switch:hover{background:var(--at-sky)}
+#pfNav .pf-link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#pfNav .pf-switch{border:1px solid rgba(15,23,42,.16);font-weight:700;margin-left:4px}
+#pfNav .pf-switch svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+#pfNav .pf-switch[aria-expanded="true"]{background:var(--at-ink);border-color:var(--at-ink);color:#fff}
 #pfNav .pf-switch[aria-expanded="true"] svg{transform:rotate(180deg)}
-#pfNav a:focus-visible,#pfNav button:focus-visible,#pfMenu a:focus-visible{outline:2px solid var(--at-here);outline-offset:2px}
+#pfNav a:focus-visible,#pfNav button:focus-visible,#pfMenu a:focus-visible{outline:2px solid var(--at-ink);outline-offset:2px}
 
-/* Project switcher: a directory board */
+/* Project switcher: a light list anchored under its button */
 #pfMenu{
   position:fixed;top:calc(var(--pf-navh) + 8px);right:12px;
-  width:330px;max-width:calc(100vw - 24px);
-  background:var(--at-card);
-  border:5px solid var(--at-navy);
-  border-radius:16px;
-  box-shadow:0 18px 50px rgba(29,39,88,.28);
+  width:360px;max-width:calc(100vw - 24px);
+  background:#fff;
+  border:1px solid rgba(15,23,42,.14);
+  border-radius:12px;
+  box-shadow:0 2px 4px rgba(0,0,0,.06),0 24px 48px -16px rgba(0,0,0,.30);
   padding:0 0 8px;
   font-family:var(--at-sans);
   z-index:100001;
   display:none;
   max-height:calc(100vh - var(--pf-navh) - 24px);
-  overflow-y:auto;
+  overflow-y:auto;scrollbar-width:thin;
 }
-#pfMenu.open{display:block;animation:pfDrop .18s ease-out}
+#pfMenu.open{display:block;animation:pfDrop .28s cubic-bezier(.16,1,.3,1)}
 @keyframes pfDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-#pfMenu .pf-mhead{
-  display:flex;align-items:center;justify-content:space-between;
-  font-family:var(--at-serif);font-size:17px;font-weight:650;letter-spacing:-.2px;
-  color:#fff;background:var(--at-navy);padding:6px 12px 10px;margin-bottom:6px;border-bottom:4px solid var(--at-yellow);
-}
-#pfMenu .pf-mhead small{font-family:var(--at-sans);font-size:9.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;opacity:.8}
+@media(prefers-reduced-motion:reduce){#pfMenu.open{animation:none}}
+#pfMenu .pf-mhead{font-size:15px;font-weight:800;letter-spacing:-.015em;color:var(--at-ink);padding:14px 16px 10px}
 #pfMenu a{
-  display:grid;grid-template-columns:26px 1fr 14px;gap:10px;align-items:center;
+  display:grid;grid-template-columns:1fr 16px;gap:12px;align-items:center;
   text-decoration:none;color:var(--at-ink);
-  padding:8px 12px;margin:0 6px;border-radius:10px;transition:background .13s;
+  padding:10px 16px;border-top:1px solid var(--at-rule);transition:background-color .13s;
 }
 #pfMenu a:hover{background:var(--at-paper)}
-#pfMenu a .pf-mn{
-  width:26px;height:26px;border-radius:50%;border:1.5px solid var(--at-ink);
-  display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--at-ink);
-}
-#pfMenu a .pf-ma{width:14px;height:14px;stroke:var(--at-faint);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
-#pfMenu a:hover .pf-ma{transform:translateX(2px);stroke:var(--at-blue)}
-#pfMenu a.on{background:var(--at-tealsoft)}
-#pfMenu a.on .pf-mn{background:var(--at-here);border-color:var(--at-ink);color:var(--at-hereink)}
-#pfMenu a.on .pf-mt:after{
-  content:"Anda di sini";margin-left:7px;vertical-align:1px;
-  font-family:var(--at-sans);font-size:8.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
-  background:var(--at-here);color:var(--at-hereink);border-radius:4px;padding:2px 5px;
-}
-#pfMenu .pf-mt{font-size:12.5px;font-weight:700;letter-spacing:-.1px;display:block}
-#pfMenu .pf-ms{font-size:10.5px;color:var(--at-mut);display:block;margin-top:2px;line-height:1.4}
-#pfMenu .pf-mk{font-size:8.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--at-blue);display:block;margin-bottom:1px}
-#pfMenu .pf-mdiv{height:0;border-top:1.5px dashed var(--at-rule2);margin:8px 14px}
+#pfMenu a .pf-ma{width:16px;height:16px;stroke:var(--at-faint);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.16,1,.3,1),stroke .15s}
+#pfMenu a:hover .pf-ma{transform:translateX(2px);stroke:var(--at-ink)}
+#pfMenu a.on{background:var(--at-sky)}
+#pfMenu .pf-mt{font-size:14px;font-weight:700;letter-spacing:-.01em;display:block;line-height:1.3}
+#pfMenu .pf-ms{font-size:12.5px;color:var(--at-mut);display:block;margin-top:2px;line-height:1.4}
+#pfMenu .pf-mk{font-weight:600;color:var(--at-ink2)}
+#pfMenu .pf-here{font-weight:700;color:var(--at-blue)}
+#pfMenu .pf-mx{display:flex;align-items:center;gap:8px}
+#pfMenu .pf-mx svg{width:16px;height:16px;flex:none;stroke:var(--at-ink2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#pfMenu .pf-mdiv{height:8px;border-top:1px solid var(--at-rule)}
+@media(max-width:640px){#pfNav .pf-title,#pfNav .pf-sep{display:none}}
 
 /* Layout compensation. The nav is fixed to the viewport, so the space it
    occupies is reserved with padding on <html>. "app" pages fill the remaining

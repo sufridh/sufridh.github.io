@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#14215a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <script defer src="shell.js" data-base="" data-dir="" data-project="pesisir-utara" data-layout="app"></script>
 <style>
 :root{
   --ink:var(--at-ink,#14215a);--ink2:var(--at-ink2,#2b3a78);--mut:var(--at-mut,#5a6690);--line:var(--at-rule,#dbe3f6);--line2:var(--at-rule2,#b8c5ea);
   --navy:var(--at-navy,#14215a);--blue:var(--at-blue,#2f5ce0);--yellow:var(--at-yellow,#ffc933);--paper:#eaf2fd;
-  --serif:var(--at-serif,'Fraunces',Georgia,serif);--sans:var(--at-sans,'Plus Jakarta Sans',system-ui,sans-serif);
+  --serif:var(--at-serif,Georgia,serif);--sans:var(--at-sans,'Plus Jakarta Sans',system-ui,sans-serif);
   --c-s0:#cf4a2e;
 }
 *{box-sizing:border-box}
@@ -31,10 +31,10 @@ em{font-style:italic}
 
 /* kartu cerita */
 #card{position:absolute;z-index:20;top:calc(var(--pf-navh,0px) + 16px);left:16px;width:384px;max-height:calc(100% - var(--pf-navh,0px) - 32px);display:flex;flex-direction:column;
-  background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--blue);overflow:hidden}
+  background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 32px -14px rgba(0,0,0,.30);overflow:hidden}
 .signhead{background:var(--navy);color:#fff;padding:10px 16px 12px;border-bottom:4px solid var(--yellow)}
-.signrow{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
-#stepLbl{background:var(--yellow);color:var(--navy);border-radius:999px;padding:3px 9px;letter-spacing:.3px;font-size:10.5px}
+.signrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+#stepLbl{background:var(--yellow);color:var(--navy);border-radius:999px;padding:3px 9px;letter-spacing:.3px;font-size:12px}
 #route{position:relative;display:flex;justify-content:space-between;align-items:center;margin:12px 4px 0;height:14px}
 #route:before{content:"";position:absolute;left:4px;right:4px;top:6px;height:2px;background:rgba(255,255,255,.45)}
 #route .fill{position:absolute;left:4px;top:6px;height:2px;background:#fff;transition:width .4s}
@@ -46,41 +46,41 @@ em{font-style:italic}
 .slide{display:none;padding:14px 20px 8px}
 .slide.on{display:block;animation:sIn .45s ease both}
 @keyframes sIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
 .slide h1{font-family:var(--serif);font-size:27px;line-height:1.08;letter-spacing:-.6px;font-weight:650;margin:6px 0 10px}
 .slide h2{font-family:var(--serif);font-size:21px;line-height:1.15;font-weight:650;letter-spacing:-.4px;margin:2px 0 10px}
 .slide p{font-size:13.5px;line-height:1.62;margin:0 0 10px;color:var(--ink2)}
 .slide p b{color:var(--ink)}
-.note{font-size:11.5px!important;color:var(--mut)!important;line-height:1.55!important}
-.hint{background:#fff8e0;border-left:5px solid var(--yellow);border-radius:8px;padding:9px 12px;color:var(--ink)!important;font-weight:600}
-.how3d{display:flex;gap:10px;align-items:flex-start;background:#e3ebff;border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.5;color:var(--navy);font-weight:600;margin:0 0 12px}
+.note{font-size:12px!important;color:var(--mut)!important;line-height:1.55!important}
+.hint{background:#fff8e0;border:1px solid color-mix(in srgb,var(--yellow) 38%,transparent);border-radius:8px;padding:9px 12px;color:var(--ink)!important;font-weight:600}
+.how3d{display:flex;gap:10px;align-items:flex-start;background:#e3ebff;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.5;color:var(--navy);font-weight:600;margin:0 0 12px}
 .how3d svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
-.mini div{background:#fff;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--yellow);border-radius:11px;padding:9px 11px}
+.mini div{background:#fff;border:2.5px solid var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 32px -14px rgba(0,0,0,.30);border-radius:11px;padding:9px 11px}
 .mini b{display:block;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--c-s0);letter-spacing:-.5px;line-height:1.05}
-.mini > div > span{display:block;font-size:11px;color:var(--mut);line-height:1.4;margin-top:4px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:800;background:var(--yellow);color:var(--navy);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:999px;padding:9px 17px;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.mini > div > span{display:block;font-size:12px;color:var(--mut);line-height:1.4;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:800;background:var(--yellow);color:var(--navy);border:2.5px solid var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 32px -14px rgba(0,0,0,.30);border-radius:999px;padding:9px 17px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 32px -14px rgba(0,0,0,.30)}
 .btn svg,.cardnav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 table.cmp{width:100%;border-collapse:collapse;font-size:12px;margin:2px 0 10px;font-variant-numeric:tabular-nums}
 table.cmp th,table.cmp td{text-align:right;padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 table.cmp th:first-child,table.cmp td:first-child{text-align:left}
-table.cmp th{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);font-weight:800}
+table.cmp th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);font-weight:800}
 table.cmp td i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
-.src{font-size:11px;line-height:1.5;color:var(--ink2);padding-left:16px;margin:4px 0 10px}
+.src{font-size:12px;line-height:1.5;color:var(--ink2);padding-left:16px;margin:4px 0 10px}
 .src li{margin-bottom:4px}
 .cardnav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1.5px solid var(--line);background:#fbfcff}
 .cardnav button{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:12px;font-weight:800;border-radius:999px;padding:7px 14px;cursor:pointer;border:2px solid var(--ink);background:#fff;color:var(--ink)}
 .cardnav button.next{background:var(--navy);color:#fff}
 .cardnav button:disabled{opacity:.35;cursor:default}
-.kbd{font-size:10.5px;color:var(--mut)}
+.kbd{font-size:12px;color:var(--mut)}
 
 /* panel kendali */
 #panel{position:absolute;z-index:20;top:calc(var(--pf-navh,0px) + 16px);right:16px;width:300px;max-height:calc(100% - var(--pf-navh,0px) - 32px);overflow-y:auto;
-  background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--yellow);padding:12px 14px;font-size:12px}
-#panel h3{margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+  background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 32px -14px rgba(0,0,0,.30);padding:12px 14px;font-size:12px}
+#panel h3{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
 .seg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
-.seg button{font-family:inherit;font-size:11px;font-weight:700;border:1.5px solid var(--line2);background:#fff;color:var(--ink);border-radius:999px;padding:4px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.seg button{font-family:inherit;font-size:12px;font-weight:700;border:1.5px solid var(--line2);background:#fff;color:var(--ink);border-radius:999px;padding:4px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 #segScen{display:grid;grid-template-columns:1fr;gap:3px}
 #segScen button{justify-content:flex-start;text-align:left;border-radius:8px;line-height:1.2;padding:3px 8px}
 #segScen button b{min-width:26px;display:inline-block}
@@ -95,27 +95,27 @@ table.cmp td i{display:inline-block;width:9px;height:9px;border-radius:2px;margi
 .readout{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 10px}
 .readout div{background:#f4f7ff;border-radius:10px;padding:7px 9px}
 .readout b{display:block;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
-.readout span{font-size:10.5px;color:var(--mut);line-height:1.3;display:block}
+.readout span{font-size:12px;color:var(--mut);line-height:1.3;display:block}
 .toggles{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 10px}
 .toggles label{display:inline-flex;align-items:center;gap:5px;font-weight:600;cursor:pointer}
 .toggles input{accent-color:var(--blue)}
 .legend{display:flex;flex-direction:column;gap:3px;margin:0 0 10px}
 .ramp{display:flex;height:10px;border-radius:3px;overflow:hidden;border:1px solid var(--line2)}
 .ramp i{flex:1}
-.ramplbl{display:flex;justify-content:space-between;font-size:10px;color:var(--mut)}
-.keys{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10.5px;color:var(--ink2)}
+.ramplbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.keys{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px;color:var(--ink2)}
 .keys span{display:inline-flex;align-items:center;gap:4px}
 .keys i{width:10px;height:10px;border-radius:2px;border:1px solid rgba(20,33,90,.25)}
 #chartWrap{position:relative;border-top:1.5px solid var(--line);padding-top:8px}
-#chartTitle{font-size:11px;font-weight:700;margin-bottom:3px;line-height:1.35}
-#chartLegend{display:flex;flex-wrap:wrap;gap:1px 10px;font-size:10.5px;color:var(--ink2);margin-bottom:2px}
+#chartTitle{font-size:12px;font-weight:700;margin-bottom:3px;line-height:1.35}
+#chartLegend{display:flex;flex-wrap:wrap;gap:1px 10px;font-size:12px;color:var(--ink2);margin-bottom:2px}
 #chartLegend span{display:inline-flex;align-items:center;gap:4px}
 #chartLegend svg{width:16px;height:8px;flex:none}
 #chart{width:100%;height:130px;display:block;touch-action:none}
-#chart text{font-family:var(--sans);font-size:9.5px;fill:var(--mut)}
-#ctip{position:absolute;pointer-events:none;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:5px 8px;font-size:10.5px;line-height:1.45;box-shadow:2px 2px 0 var(--yellow);display:none;white-space:nowrap;z-index:5}
+#chart text{font-family:var(--sans);font-size:11px;fill:var(--mut)}
+#ctip{position:absolute;pointer-events:none;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 32px -14px rgba(0,0,0,.30);display:none;white-space:nowrap;z-index:5}
 #ctip b{font-variant-numeric:tabular-nums}
-#tip{position:absolute;z-index:40;pointer-events:none;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:6px 9px;font-size:11px;line-height:1.5;box-shadow:3px 3px 0 var(--yellow);display:none;max-width:250px}
+#tip{position:absolute;z-index:40;pointer-events:none;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 32px -14px rgba(0,0,0,.30);display:none;max-width:250px}
 #panelToggle{display:none}
 @media (max-width:900px){
   #card{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:46%}
@@ -125,6 +125,9 @@ table.cmp td i{display:inline-block;width:9px;height:9px;border-radius:2px;margi
   #panel.open ~ #panelToggle{top:auto;bottom:calc(46% + 16px)}
 }
 @media (prefers-reduced-motion:reduce){.slide.on{animation:none}#route .fill{transition:none}.btn{transition:none}}
+
+/* impeccable pass: page kickers read as a meta line under the title, not a label above it */
+.eyebrow,.header-eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;line-height:1.45!important;margin:6px 0 12px!important;display:block}
 </style>
 </head>
 <body>
@@ -141,8 +144,7 @@ table.cmp td i{display:inline-block;width:9px;height:9px;border-radius:2px;margi
     <div id="slides">
 
       <section class="slide" data-name="Pembuka" data-site="SemarangDemak" data-scen="S0" data-year="2025" data-view="overview">
-        <div class="eyebrow">Pantura Jawa · Semarang–Demak · Pekalongan</div>
-        <h1>Tanggul laut di atas tanah yang terus turun</h1>
+        <h1>Tanggul laut di atas tanah yang terus turun</h1><div class="eyebrow">Pantura Jawa · Semarang–Demak · Pekalongan</div>
         <p>Pemerintah berencana membangun <b>tanggul laut raksasa</b> (<em>Giant Sea Wall</em>) di sepanjang pantai utara Jawa. Masalahnya, di beberapa tempat tanah di belakang tanggul itu turun lebih dari 10 cm setiap tahun, terutama karena air tanah terus disedot dari bawahnya. Di Semarang–Demak sendiri, Tol Tanggul Laut Semarang–Demak sedang dibangun; dalam model, tol ini dihitung sebagai bagian dari tanggul pantai yang sudah ada.</p>
         <p>Storymap ini menghitung tujuh skenario sampai tahun 2075 dengan data satelit penurunan tanah, peta ketinggian pesisir, dan sekitar 876 ribu bangunan di dataran rendah. Pertanyaan utamanya: <b>apakah tanggul bisa menyelesaikan masalah, atau justru ikut tenggelam bersama tanahnya?</b></p>
         <div class="how3d"><svg viewBox="0 0 24 24"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg><span>Ketinggian tanah di peta dilebih-lebihkan 40 kali dan tinggi bangunan 4 kali, supaya beda beberapa meter bisa terlihat. Seret untuk menggeser peta. Untuk memutar atau memiringkan, seret dengan klik kanan atau tahan Ctrl sambil menyeret. Bangunan akan muncul saat peta diperbesar.</span></div>
@@ -167,7 +169,7 @@ table.cmp td i{display:inline-block;width:9px;height:9px;border-radius:2px;margi
 
       <section class="slide" data-name="Zona air tanah" data-site="SemarangDemak" data-scen="S0" data-year="2025" data-view="overview" data-mode="rate" data-zones="1">
         <h2>Aturan air tanah hanya berlaku di sebagian kecil wilayah yang turun</h2>
-        <p>Garis di peta adalah perkiraan batas zona konservasi air tanah dari Dinas ESDM Jawa Tengah (2022): <b style="color:#8a1430">rusak</b>, <b style="color:#d0582c">kritis</b>, <b style="color:#a2760f">rawan</b>, dan <b style="color:#4b7d2f">aman</b>. Izin pengambilan air tanah terutama dibatasi di zona rusak dan kritis.</p>
+        <p>Garis di peta adalah perkiraan batas zona konservasi air tanah dari Dinas ESDM Jawa Tengah (2022): <b style="color:#8a1430">rusak</b>, <b style="color:#b34c26">kritis</b>, <b style="color:#8b650d">rawan</b>, dan <b style="color:#47762c">aman</b>. Izin pengambilan air tanah terutama dibatasi di zona rusak dan kritis.</p>
         <p>Padahal hanya <b><span data-v="SemarangDemak:zoneShare"></span>%</b> dari daratan yang turun lebih dari 4 cm per tahun berada di kedua zona itu. Sebagian besar wilayah yang turun paling cepat, terutama di pesisir Demak, justru berada di luar zona.</p>
         <p>Karena itu, setiap kebijakan diuji dengan dua cara: <b>(a)</b> hanya di zona rusak dan kritis, dan <b>(b)</b> di seluruh dataran rendah.</p>
         <p class="note">Zona didigitasi dari peta ESDM (selisih posisi sekitar 20 m) dan berlaku untuk akuifer tertekan di kedalaman 30–150 m.</p>

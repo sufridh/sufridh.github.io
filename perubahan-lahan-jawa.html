@@ -22,8 +22,8 @@
     --border:    #e4e9f0;
     --border-strong: #cfd8e6;
     --text:      #0f172a;
-    --muted:     #64748b;
-    --faint:     #94a3b8;
+    --muted:     #5e6d82;
+    --faint:     #5a6d87;
     --blue:      #1d4ed8;
     --green:     #16a34a;
     --forest:    #16a34a;
@@ -54,39 +54,39 @@
   .page { max-width: 1120px; margin: 0 auto; }
 
   .header { margin-bottom: 2.25rem; border-bottom: 1px solid var(--border-strong); padding-bottom: 1.5rem; position: relative; }
-  .header-eyebrow { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--forest); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-  .header-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--forest); display: inline-block; box-shadow: 0 0 0 3px rgba(22,163,74,0.15); }
+  .header-eyebrow { font-family: var(--mono); font-size:12px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--forest); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .header-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--forest); display: inline-block; box-shadow:0 0 0 3px rgba(22,163,74,0.15); }
   .header h1 { font-family: var(--serif); font-size: 34px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); margin-bottom: 10px; line-height: 1.12; }
   .header p { color: var(--muted); font-size: 13.5px; max-width: 780px; line-height: 1.6; }
 
   .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.75rem; }
   @media (max-width: 700px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
   .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.05rem 1.15rem; transition: border-color .15s, transform .15s, box-shadow .15s; }
-  .kpi:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(15,23,42,0.18); }
-  .kpi-label { font-size: 11px; color: var(--muted); margin-bottom: 7px; font-weight: 500; }
+  .kpi:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow:0 6px 16px -8px rgba(15,23,42,0.18); }
+  .kpi-label { font-size:12px; color: var(--muted); margin-bottom: 7px; font-weight: 500; }
   .kpi-val { font-family: var(--mono); font-size: 23px; font-weight: 500; line-height: 1; color: var(--text); letter-spacing: -0.01em; margin-bottom: 6px; }
-  .kpi-delta { font-size: 11px; font-weight: 500; }
+  .kpi-delta { font-size:12px; font-weight: 500; }
   .neg { color: var(--red); }
   .pos { color: var(--green); }
   .warn { color: var(--amber); }
 
-  .section-label { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin: 2.75rem 0 0.75rem; display: flex; align-items: center; gap: 10px; }
+  .section-label { font-family: var(--mono); font-size:12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin: 2.75rem 0 0.75rem; display: flex; align-items: center; gap: 10px; }
   .section-label::before { content: ""; width: 18px; height: 1px; background: var(--forest); flex-shrink: 0; }
   .section-label::after { content: ""; flex: 1; height: 1px; background: var(--border-strong); }
-  .section-note { font-size: 11px; color: var(--muted); margin: -0.5rem 0 0.75rem; }
+  .section-note { font-size:12px; color: var(--muted); margin: -0.5rem 0 0.75rem; }
   .kpi-row.esri-kpis { margin-bottom: 1rem; }
-  .cmp-note { font-size: 10.5px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .cmp-note { font-size:12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
   .grid-1 { margin-bottom: 14px; }
   @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
 
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.3rem; transition: border-color .15s, box-shadow .15s; }
-  .card:hover { border-color: var(--border-strong); box-shadow: 0 8px 22px -14px rgba(15,23,42,0.28); }
+  .card:hover { border-color: var(--border-strong); box-shadow:0 8px 22px -14px rgba(15,23,42,0.28); }
   .card-title { font-family: var(--serif); font-size: 15.5px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
-  .card-sub { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+  .card-sub { font-size:12px; color: var(--muted); margin-bottom: 12px; }
 
-  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 11px; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size:12px; color: var(--muted); }
   .legend-item { display: flex; align-items: center; gap: 4px; }
   .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
 
@@ -94,49 +94,49 @@
 
   /* ── Political-period chips ── */
   .era-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .era-chip { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 10px 4px 6px; }
+  .era-chip { display: flex; align-items: center; gap: 6px; font-size:12px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 10px 4px 6px; }
   .era-chip .sw { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
   .era-chip b { font-weight: 600; }
   .era-chip span.range { color: var(--muted); }
 
   /* ── City explorer ── */
   .explorer-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 1rem; }
-  .explorer-bar label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .explorer-bar label { font-size:12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
   .city-select-wrap { position: relative; flex: 1; min-width: 220px; max-width: 360px; }
   .city-select-wrap input { width: 100%; font-size: 14px; font-family: var(--sans); padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); transition: border-color .15s, box-shadow .15s; }
-  .city-select-wrap input:focus { outline: none; border-color: var(--forest); box-shadow: 0 0 0 3px rgba(22,163,74,0.12); }
-  .city-rank-chip { font-size: 11px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 5px 11px; }
+  .city-select-wrap input:focus { outline: none; border-color: var(--forest); box-shadow:0 0 0 3px rgba(22,163,74,0.12); }
+  .city-rank-chip { font-size:12px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 5px 11px; }
   .explorer-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
   @media (max-width: 700px) { .explorer-kpi-row { grid-template-columns: repeat(2, 1fr); } }
   .explorer-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; }
   .explorer-kpi .kpi-label { display: flex; justify-content: space-between; align-items: baseline; }
-  .rank-pill { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: rgba(42,120,214,0.1); color: var(--blue); }
+  .rank-pill { font-size:11px; font-weight: 600; padding: 1px 6px; border-radius: 10px; background: rgba(42,120,214,0.1); color: var(--blue); }
   .rank-pill.warn { background: rgba(227,73,72,0.1); color: var(--red); }
-  .movers-row { display: flex; gap: 10px; font-size: 11px; margin-top: 10px; }
+  .movers-row { display: flex; gap: 10px; font-size:12px; margin-top: 10px; }
   .mover { flex: 1; padding: 8px 10px; border-radius: 8px; background: var(--bg); }
   .mover .label { color: var(--muted); margin-bottom: 2px; }
   .mover .val { font-weight: 600; }
 
-  .gov-note { font-size: 10.5px; color: var(--muted); background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 10px; }
+  .gov-note { font-size:12px; color: var(--muted); background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 10px; }
   .gov-note b { color: var(--text); }
 
   /* ── Political-level switcher ── */
   .level-switch { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
-  .level-btn { border: none; background: transparent; font: inherit; font-size: 11.5px; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: background .12s, color .12s; }
+  .level-btn { border: none; background: transparent; font: inherit; font-size:12px; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: background .12s, color .12s; }
   .level-btn:hover { color: var(--text); }
-  .level-btn.active { background: var(--surface); color: var(--forest); box-shadow: 0 1px 2px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+  .level-btn.active { background: var(--surface); color: var(--forest); box-shadow:0 1px 2px rgba(0,0,0,0.06); border: 1px solid var(--border); }
   .level-btn-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
-  .level-btn-row .level-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .level-btn-row .level-label { font-size:12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
-  .footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border-strong); font-size: 11px; color: var(--faint); }
+  .footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border-strong); font-size:12px; color: var(--faint); }
   .footer p { margin-bottom: 6px; max-width: 900px; }
 
   /* ── Land-cover map ── */
   .map-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
   .map-year-readout { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--blue); min-width: 56px; }
   .map-toolbar { display: flex; align-items: center; gap: 6px; row-gap: 6px; flex-wrap: wrap; max-width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 5px; box-sizing: border-box; }
-  .map-year-select { font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 7px; border: 1px solid transparent; background: var(--surface); color: var(--text); cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-  .map-icon-btn { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; font-size: 12px; border-radius: 7px; border: 1px solid transparent; background: var(--surface); color: var(--text); cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: background .12s, color .12s; }
+  .map-year-select { font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 7px; border: 1px solid transparent; background: var(--surface); color: var(--text); cursor: pointer; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
+  .map-icon-btn { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; font-size: 12px; border-radius: 7px; border: 1px solid transparent; background: var(--surface); color: var(--text); cursor: pointer; box-shadow:0 1px 2px rgba(0,0,0,0.05); transition: background .12s, color .12s; }
   .map-icon-btn:hover { background: var(--border); }
   .map-icon-btn.playing { background: var(--forest); color: #fff; }
   .map-opacity-control { display: flex; align-items: center; gap: 6px; padding: 0 8px 0 4px; color: var(--muted); }
@@ -147,34 +147,34 @@
   .map-opacity-control--ntl:not(.enabled) { opacity: .35; pointer-events: none; }
   #landcoverMap, #landcoverMap3 { height: 480px; border-radius: 8px; border: 1px solid var(--border); background: #eef0ef; position: relative; font-family: var(--sans); }
   #densityMap { height: 520px; border-radius: 8px; border: 1px solid var(--border); background: #eef0ef; position: relative; font-family: var(--sans); }
-  .density-tooltip { font-family: var(--sans) !important; font-size: 11.5px !important; line-height: 1.5 !important; padding: 8px 10px !important; border: none !important; box-shadow: 0 4px 16px -4px rgba(15,23,42,0.35) !important; }
+  .density-tooltip { font-family: var(--sans) !important; font-size:12px !important; line-height: 1.5 !important; padding: 8px 10px !important; border: none !important; box-shadow:0 4px 16px -4px rgba(15,23,42,0.35) !important; }
   .density-tooltip b { font-size: 12.5px; }
   .mode-toggle { display: flex; gap: 2px; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 3px; }
-  .mode-btn { font-family: var(--sans); font-size: 11.5px; font-weight: 600; padding: 7px 12px; border-radius: 6px; border: none; background: transparent; color: var(--muted); cursor: pointer; transition: background .12s, color .12s; white-space: nowrap; }
-  .mode-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+  .mode-btn { font-family: var(--sans); font-size:12px; font-weight: 600; padding: 7px 12px; border-radius: 6px; border: none; background: transparent; color: var(--muted); cursor: pointer; transition: background .12s, color .12s; white-space: nowrap; }
+  .mode-btn.active { background: var(--surface); color: var(--text); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
   .mode-btn:hover:not(.active) { color: var(--text); }
   .mode-btn:disabled { opacity: .4; cursor: not-allowed; }
   .mode-btn:disabled:hover { color: var(--muted); }
   .density-legend { display: flex; align-items: center; gap: 0; margin-top: 12px; flex-wrap: wrap; }
-  .density-legend-swatch { flex: 1; min-width: 44px; height: 22px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 9.5px; color: rgba(0,0,0,0.72); font-weight: 600; }
-  .density-legend-title { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .density-legend-swatch { flex: 1; min-width: 44px; height: 22px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size:11px; color: rgba(0,0,0,0.72); font-weight: 600; }
+  .density-legend-title { font-size:12px; color: var(--muted); margin-bottom: 6px; }
   .density-info-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 12px; min-height: 92px; }
   .density-info-empty { font-size: 12px; color: var(--muted); }
   .density-info-name { font-family: var(--serif); font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
-  .density-info-prov { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+  .density-info-prov { font-size:12px; color: var(--muted); margin-bottom: 10px; }
   .density-info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   @media (max-width: 700px) { .density-info-grid { grid-template-columns: repeat(2, 1fr); } }
-  .density-info-stat-label { font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+  .density-info-stat-label { font-size:11px; color: var(--muted); margin-bottom: 3px; }
   .density-info-stat-val { font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--text); }
-  .density-info-flag { display: inline-block; margin-top: 8px; font-size: 10.5px; color: var(--amber); background: rgba(177,121,31,0.12); border-radius: 5px; padding: 3px 7px; }
+  .density-info-flag { display: inline-block; margin-top: 8px; font-size:12px; color: var(--amber); background: rgba(177,121,31,0.12); border-radius: 5px; padding: 3px 7px; }
   .density-rank-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px; }
-  .density-rank-table th { text-align: left; font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 5px 8px; border-bottom: 1px solid var(--border-strong); }
+  .density-rank-table th { text-align: left; font-size:11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 5px 8px; border-bottom: 1px solid var(--border-strong); }
   .density-rank-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
   .density-rank-table td.num { font-family: var(--mono); text-align: right; }
   .density-rank-table tr:hover td { background: var(--bg); cursor: pointer; }
   .density-rank-bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--amber); vertical-align: middle; margin-right: 6px; }
   .density-search { font-family: var(--sans); font-size: 12px; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; max-width: 190px; }
-  .map-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); background: rgba(255,255,255,0.7); pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 500; }
+  .map-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size:12px; color: var(--muted); background: rgba(255,255,255,0.7); pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 500; }
   .map-loading.show { opacity: 1; }
 
   /* ── Location search (geocoder) on land-cover maps ── */
@@ -190,7 +190,7 @@
     float: none;
     clear: none;
   }
-  .leaflet-control-geocoder { border-radius: 8px !important; border: 1px solid var(--border-strong) !important; box-shadow: 0 4px 14px -6px rgba(15,23,42,0.25) !important; overflow: hidden; background: var(--surface) !important; }
+  .leaflet-control-geocoder { border-radius: 8px !important; border: 1px solid var(--border-strong) !important; box-shadow:0 4px 14px -6px rgba(15,23,42,0.25) !important; overflow: hidden; background: var(--surface) !important; }
   .leaflet-control-geocoder-form input { font-family: var(--sans) !important; font-size: 12.5px !important; color: var(--text) !important; width: 175px !important; }
   .leaflet-control-geocoder-icon { background-color: var(--surface) !important; }
   .leaflet-control-geocoder-alternatives { font-family: var(--sans); font-size: 12px; background: var(--surface); border-top: 1px solid var(--border); }
@@ -203,13 +203,13 @@
     .leaflet-control-geocoder-form input { width: 140px !important; }
     .map-bar { flex-direction: column; align-items: stretch; }
     .map-toolbar { justify-content: flex-start; }
-    .map-year-select { padding: 6px 6px; font-size: 11px; }
+    .map-year-select { padding: 6px 6px; font-size:12px; }
     .map-opacity-control { padding: 0 4px 0 2px; }
     .map-opacity-control input[type="range"] { width: 56px; }
     .map-opacity-control--ntl input[type="range"] { width: 40px; }
   }
-  .map-search-pin { background: var(--forest); color: #fff; font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 20px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
-  .boundary-tooltip { font-family: var(--sans) !important; font-size: 11px !important; font-weight: 600 !important; padding: 3px 8px !important; border: none !important; box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important; }
+  .map-search-pin { background: var(--forest); color: #fff; font-size:12px; font-weight: 600; padding: 3px 8px; border-radius: 20px; white-space: nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.25); }
+  .boundary-tooltip { font-family: var(--sans) !important; font-size:12px !important; font-weight: 600 !important; padding: 3px 8px !important; border: none !important; box-shadow:0 2px 8px rgba(0,0,0,0.2) !important; }
 
   /* ── Dark theme palette ── */
   html { scroll-behavior: smooth; }
@@ -220,7 +220,7 @@
     --border:    #24304a;
     --border-strong: #334155;
     --text:      #e2e8f0;
-    --muted:     #94a3b8;
+    --muted:     #5a6d87;
     --faint:     #64748b;
   }
   body, .kpi, .card, .header, .footer, .era-chip, .gov-note, .city-select-wrap input,
@@ -230,24 +230,24 @@
 
   /* ── Scroll progress bar ── */
   .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 1000;
-    background: linear-gradient(90deg, var(--forest), var(--blue)); box-shadow: 0 0 8px rgba(22,163,74,0.4); }
+    background: linear-gradient(90deg, var(--forest), var(--blue)); box-shadow:none; }
 
   /* ── Floating quick-nav / theme control ── */
   .fab-toggle { position: fixed; bottom: 22px; right: 22px; width: 52px; height: 52px; border-radius: 50%;
     background: var(--forest); color: #fff; border: none; cursor: pointer; z-index: 999;
     display: flex; align-items: center; justify-content: center; font-size: 20px;
-    box-shadow: 0 10px 24px -8px rgba(15,23,42,0.45); transition: transform .18s ease, box-shadow .18s ease; }
-  .fab-toggle:hover { transform: scale(1.07); box-shadow: 0 14px 30px -8px rgba(15,23,42,0.55); }
+    box-shadow:0 10px 24px -8px rgba(15,23,42,0.45); transition: transform .18s ease, box-shadow .18s ease; }
+  .fab-toggle:hover { transform: scale(1.07); box-shadow:0 14px 30px -8px rgba(15,23,42,0.55); }
   .fab-toggle svg { width: 20px; height: 20px; transition: transform .25s ease; }
   .fab-toggle.open svg { transform: rotate(45deg); }
 
   .fab-panel { position: fixed; bottom: 84px; right: 22px; width: 248px; max-width: calc(100vw - 40px);
     max-height: 72vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border);
-    border-radius: 14px; box-shadow: 0 20px 44px -14px rgba(15,23,42,0.4); padding: 10px; z-index: 999;
+    border-radius: 14px; box-shadow:0 20px 44px -14px rgba(15,23,42,0.4); padding: 10px; z-index: 999;
     opacity: 0; transform: translateY(10px) scale(.97); pointer-events: none;
     transition: opacity .16s ease, transform .16s ease; }
   .fab-panel.open { opacity: 1; transform: none; pointer-events: auto; }
-  .fab-panel-label { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .08em;
+  .fab-panel-label { font-family: var(--mono); font-size:11px; font-weight: 500; letter-spacing: .08em;
     text-transform: uppercase; color: var(--muted); padding: 6px 8px 5px; }
   .fab-link { display: block; padding: 7px 9px; border-radius: 8px; font-size: 12.5px; color: var(--text);
     text-decoration: none; transition: background .12s, color .12s; }
@@ -302,7 +302,7 @@
   .rt-b{height:10px;background:var(--bg);border-radius:4px;overflow:hidden}.rt-b i{display:block;height:100%;background:#1d4ed8;opacity:.8;border-radius:0 4px 4px 0}
   .rt-v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
   .rel-tip{position:fixed;z-index:3000;pointer-events:none;max-width:290px;background:var(--surface);border:1px solid var(--border-strong);border-radius:9px;box-shadow:0 10px 28px rgba(15,23,42,.2);padding:8px 11px;font:500 11.5px/1.5 var(--sans);color:var(--text);opacity:0;transition:opacity .1s}
-  .rel-tip.on{opacity:1}.rel-tip .rp-hint{color:var(--muted);font-size:10.5px}
+  .rel-tip.on{opacity:1}.rel-tip .rp-hint{color:var(--muted);font-size:12px}
   #c2Caveat a,.gov-note a{color:var(--blue);font-weight:600}
 </style>
 
@@ -324,7 +324,7 @@ body[data-theme="dark"] #pfNav{
 body[data-theme="dark"] #pfNav .pf-home{color:#e2e8f0}
 body[data-theme="dark"] #pfNav .pf-home:hover{background:#1e293b;color:#93b4fc}
 body[data-theme="dark"] #pfNav .pf-sep{background:#24304a}
-body[data-theme="dark"] #pfNav .pf-title{color:#94a3b8}
+body[data-theme="dark"] #pfNav .pf-title{color:#5e6d82}
 body[data-theme="dark"] #pfNav .pf-title b{color:#e2e8f0}
 body[data-theme="dark"] #pfNav .pf-switch{
   background:#1d4ed8;border-color:#1d4ed8;color:#fff;
@@ -335,6 +335,14 @@ body[data-theme="dark"] #pfMenu a:hover{background:#1e293b}
 body[data-theme="dark"] #pfMenu a.on{background:#1e2b47}
 body[data-theme="dark"] #pfMenu a.on .pf-mt{color:#93b4fc}
 body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
+
+/* impeccable pass: page kickers read as a meta line under the title, not a label above it */
+.eyebrow,.header-eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;line-height:1.45!important;margin:6px 0 12px!important;display:block}
+
+/* impeccable pass: series colours used as text get darker text shades */
+body:not([data-theme="dark"]) .kpi-delta.pos{color:#15803d}
+body:not([data-theme="dark"]) .kpi-delta.warn{color:#b45309}
+body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab-link.active{color:#166534}
 </style>
 <script defer src="shell.js" data-base="" data-dir="" data-project="perubahan-lahan-jawa" data-layout="page"></script>
 </head>
@@ -373,8 +381,7 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
 <div class="page">
 
   <div class="header">
-    <div class="header-eyebrow">Analisis geospasial · 119 kabupaten/kota · Data tutupan lahan KLHK &amp; Esri Sentinel-2</div>
-    <h1>Pulau Jawa — Perubahan Tutupan Lahan</h1>
+    <h1>Pulau Jawa — Perubahan Tutupan Lahan</h1><div class="header-eyebrow">Analisis geospasial · 119 kabupaten/kota · Data tutupan lahan KLHK &amp; Esri Sentinel-2</div>
     <p>Dasbor ini menelusuri urbanisasi, deforestasi, alih fungsi lahan pertanian, dan perluasan kegiatan ekstraktif di Pulau Jawa (13,2 juta hektare) selama lebih dari dua dekade. Analisis utamanya memakai 13 tahun data tutupan lahan KLHK (2000–2022) yang dikaitkan dengan periode pemerintahan, lalu dilengkapi data Esri Sentinel-2 beresolusi 10 m untuk tahun 2017–2025.</p>
   </div>
 
@@ -549,7 +556,7 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
         </div>
         <div style="margin-top:10px;">
           <input type="range" id="yearSlider" min="0" max="12" step="1" value="12" style="width:100%;">
-          <div style="display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);margin-top:2px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px;">
             <span>2000</span><span>2003</span><span>2006</span><span>2009</span><span>2011</span><span>2012</span><span>2013</span><span>2014</span><span>2015</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span>
           </div>
         </div>
@@ -629,7 +636,7 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
   <div class="grid-1">
     <div class="card">
       <div class="card-title">20 kabupaten/kota dengan pertambahan area terbangun terluas (ha)</div>
-      <div class="card-sub">Rata-rata 2024–2025 dikurangi rata-rata 2017–2018. <b style="color:#b7791f">Batang jingga</b> menandai kabupaten di Madura: di sana kenaikan Area Terbangun beriringan dengan penyusutan Padang Rumput/Semak yang jauh lebih besar, sehingga lebih mungkin mencerminkan pergeseran klasifikasi daripada urbanisasi.</div>
+      <div class="card-sub">Rata-rata 2024–2025 dikurangi rata-rata 2017–2018. <b style="color:#946219">Batang jingga</b> menandai kabupaten di Madura: di sana kenaikan Area Terbangun beriringan dengan penyusutan Padang Rumput/Semak yang jauh lebih besar, sehingga lebih mungkin mencerminkan pergeseran klasifikasi daripada urbanisasi.</div>
       <div style="position:relative;height:480px">
         <canvas id="cE3" role="img" aria-label="Grafik batang horizontal pertambahan area terbangun Esri per kabupaten/kota"></canvas>
       </div>
@@ -747,7 +754,7 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
         </div>
         <div style="margin-top:10px;">
           <input type="range" id="esriYearSlider" min="0" max="8" step="1" value="8" style="width:100%;">
-          <div style="display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);margin-top:2px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px;">
             <span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span>
           </div>
         </div>
@@ -814,7 +821,7 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
         <b>Mengapa sebagian data penduduk perlu disesuaikan:</b> batas kabupaten/kota di Indonesia kerap berubah akibat pemekaran wilayah, yaitu ketika satu daerah dipecah menjadi dua atau lebih. Data KLHK sudah memakai batas wilayah terkini untuk semua tahun survei sehingga luas lahan terbangun tidak perlu disesuaikan. Penyesuaian hanya diperlukan pada data penduduk dari sensus lama: jika sensus dilaksanakan <i>sebelum</i> suatu wilayah resmi berdiri sendiri, penduduknya masih tercatat sebagai bagian dari kabupaten/kota induk, sementara peta batas dan luas lahan di sini sudah memisahkannya. Oleh karena itu, angka penduduk gabungan tersebut perlu dipecah terlebih dahulu agar sesuai dengan batas wilayah yang baru.
         <div style="margin:8px 0; padding:9px 11px; background:rgba(127,127,127,0.08); border-radius:6px; border:1px solid rgba(127,127,127,0.18);">
           <b>Rumus umum</b>: penduduk gabungan wilayah induk (A) dan wilayah hasil pemekaran (B) pada sensus lama dipecah berdasarkan proporsi penduduk pada sensus yang lebih baru (sensus acuan), ketika A dan B sudah tercatat terpisah:
-          <div style="margin-top:6px; font-family:monospace; font-size:11.5px; line-height:1.7;">
+          <div style="margin-top:6px; font-variant-numeric:tabular-nums; font-size:12px; line-height:1.7;">
             Persentase penduduk B (sensus acuan) =<br>
             &nbsp;&nbsp;Penduduk B (sensus acuan) ÷ Penduduk (A+B) (sensus acuan)<br><br>
             Perkiraan penduduk B (sensus lama) =<br>
@@ -823,7 +830,7 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
           Metode ini mengasumsikan proporsi penduduk A dan B relatif stabil selama rentang waktu tersebut. Semua angka hasil perkiraan diberi tanda "*".
           <div style="margin-top:8px; padding-top:8px; border-top:1px dashed rgba(127,127,127,0.3);">
             <b>Contoh</b>: memperkirakan penduduk Kota Depok tahun 2000 dengan Sensus 2010 sebagai acuan, saat Kota Depok sudah tercatat terpisah dari Kabupaten Bogor:
-            <div style="margin-top:6px; font-family:monospace; font-size:11.5px; line-height:1.7;">
+            <div style="margin-top:6px; font-variant-numeric:tabular-nums; font-size:12px; line-height:1.7;">
               Persentase penduduk Depok 2010 =<br>
               &nbsp;&nbsp;Penduduk Depok 2010 ÷ Penduduk (Bogor+Depok) 2010<br><br>
               Perkiraan penduduk Depok 2000 =<br>
@@ -832,7 +839,7 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
           </div>
         </div>
         Tabel berikut merangkum seluruh wilayah pemekaran, tahun data yang disesuaikan, dan langkah penyesuaian untuk masing-masing wilayah:
-        <table style="margin:8px 0 0 0; border-collapse:collapse; font-size:11.5px; width:100%;">
+        <table style="margin:8px 0 0 0; border-collapse:collapse; font-size:12px; width:100%;">
           <thead>
             <tr style="border-bottom:1px solid rgba(127,127,127,0.3);">
               <th style="text-align:left; padding:4px 8px 4px 0; font-weight:600;">Wilayah pemekaran</th>
@@ -856,7 +863,7 @@ body[data-theme="dark"] #pfMenu .pf-mdiv{background:#24304a}
             <tr><td style="padding:4px 8px 4px 0; white-space:nowrap;">Malang ⇄ Kota Batu</td><td style="padding:4px 8px 4px 0;">2001</td><td style="padding:4px 8px 4px 0;">2000</td><td style="padding:4px 0;">Dipecah berdasarkan proporsi Sensus 2010</td></tr>
           </tbody>
         </table>
-        <div style="margin-top:6px; font-size:11.5px; color:var(--muted,#888);">Catatan: kolom "tahun data yang disesuaikan" hanya menunjukkan tahun ketika penduduk wilayah tersebut masih tergabung dalam sumber data, bukan berarti wilayahnya belum terbentuk. Kota Batu, Kota Serang, dan Kota Tangerang Selatan, misalnya, sudah berdiri sendiri sebelum Sensus 2010 sehingga data 2010 dan 2020-nya tidak perlu disesuaikan. Penyesuaian hanya dilakukan pada data 2000 karena tabel SP2000 yang digunakan tetap menggabungkannya dengan kabupaten induk demi keterbandingan dengan seri 1980 dan 1990.</div>
+        <div style="margin-top:6px; font-size:12px; color:var(--muted,#888);">Catatan: kolom "tahun data yang disesuaikan" hanya menunjukkan tahun ketika penduduk wilayah tersebut masih tergabung dalam sumber data, bukan berarti wilayahnya belum terbentuk. Kota Batu, Kota Serang, dan Kota Tangerang Selatan, misalnya, sudah berdiri sendiri sebelum Sensus 2010 sehingga data 2010 dan 2020-nya tidak perlu disesuaikan. Penyesuaian hanya dilakukan pada data 2000 karena tabel SP2000 yang digunakan tetap menggabungkannya dengan kabupaten induk demi keterbandingan dengan seri 1980 dan 1990.</div>
       </li>
       <li><b>Pemekaran lainnya tidak memerlukan penyesuaian tambahan:</b> pemekaran seperti Kota Tangerang Selatan (2008), Kota Batu (2001), dan Kota Serang (2007) terjadi sebelum Sensus 2010 sehingga data 2010 dan 2020 sudah sesuai. Penyesuaian di atas hanya berlaku untuk data 2000, serta data 2010 untuk Ciamis/Pangandaran.</li>
       <li><b>Kepulauan Seribu dikecualikan dari Kepadatan Penduduk Perkotaan (ditandai "**"):</b> jumlah penduduknya akurat (21.082 jiwa pada 2010, data BPS khusus Kepulauan Seribu, bukan angka DKI Jakarta secara keseluruhan). Namun, luas kelas "Permukiman" KLHK di wilayah ini sangat kecil pada semua tahun survei (0,012 km² pada 2000 dan 2011), jauh di bawah kelas "Lainnya" (1,24 km² pada tahun yang sama). Hal ini menandakan bahwa area terbangun di pulau-pulau kecil tersebut salah diklasifikasikan oleh KLHK. Jika tetap digunakan, kepadatannya akan melonjak secara semu hingga lebih dari 1,7 juta jiwa/km², sehingga angka ini disembunyikan pada semua tahun. Kepadatan Penduduk (penduduk dibagi luas administratif) tetap ditampilkan karena tidak bergantung pada klasifikasi KLHK.</li>

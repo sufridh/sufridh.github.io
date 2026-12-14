@@ -5,12 +5,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f5;--panel:#fff;--card:#f7f9fc;--line:#e4e9f0;--ink:#0f172a;--mut:#64748b;--acc:#1d4ed8;--accsoft:#e8eefc}
+:root{--bg:#eef1f5;--panel:#fff;--card:#f7f9fc;--line:#e4e9f0;--ink:#0f172a;--mut:#5e6d82;--acc:#1d4ed8;--accsoft:#e8eefc}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
 #top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 #top .in{max-width:1180px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:14px}
-#top .eyebrow{font-size:10px;font-weight:700;letter-spacing:1.3px;color:var(--acc);text-transform:uppercase}
+#top .eyebrow{font-size:11px;font-weight:700;letter-spacing:1.3px;color:var(--acc);text-transform:uppercase}
 #top h1{font-size:16px;font-weight:800;letter-spacing:-.2px}
 .back{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;text-decoration:none;
 font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:9px;transition:.15s;white-space:nowrap}
@@ -18,9 +18,9 @@ font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:9px;transition:.
 .back svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #wrap{max-width:1180px;margin:0 auto;padding:26px 24px 80px;display:grid;grid-template-columns:238px 1fr;gap:34px;align-items:start}
 #toc{position:sticky;top:74px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px 16px}
-#toc b{display:block;font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
-#toc a{display:block;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;padding:5px 0 5px 9px;border-left:2px solid transparent}
-#toc a:hover{color:var(--acc);border-left-color:var(--acc)}
+#toc b{display:block;font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
+#toc a{display:block;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;padding:5px 0 5px 9px;border:1px solid color-mix(in srgb,transparent 38%,transparent)}
+#toc a:hover{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
 #doc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:34px 40px 44px;font-size:14px}
 #doc h1{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
 #doc h2{font-size:20px;font-weight:800;letter-spacing:-.3px;margin:34px 0 12px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:80px}
@@ -31,7 +31,7 @@ font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:9px;transition:.
 #doc code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,Menlo,monospace}
 #doc ol,#doc ul{margin:11px 0 11px 22px;color:#26324a}
 #doc li{margin:5px 0}
-#doc blockquote{background:var(--accsoft);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;font-size:13px}
+#doc blockquote{background:var(--accsoft);border:1px solid color-mix(in srgb,var(--acc) 38%,transparent);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;font-size:13px}
 #doc blockquote p{margin:7px 0}
 .tw{overflow-x:auto;margin:16px 0}
 #doc table{border-collapse:collapse;width:100%;font-size:12.5px}
@@ -41,7 +41,7 @@ font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:9px;transition:.
 #doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
 @media(max-width:880px){#wrap{grid-template-columns:1fr;gap:18px}#toc{position:static}#doc{padding:24px 20px 32px}#top h1{font-size:14px}}
 #doc blockquote h3{margin:0 0 8px;font-size:15px;color:#b91c1c}
-#doc blockquote{background:#fef2f2;border-left-color:#dc2626}
+#doc blockquote{background:#fef2f2;border-color:color-mix(in srgb,#dc2626 55%,transparent)}
 #doc blockquote table th{background:#7f1d1d}
 .back.pdf{margin-left:auto;background:var(--accsoft,#e8eefc);color:var(--acc,#1d4ed8);border:1px solid #cfdcfa}
 .back.pdf:hover{background:var(--acc,#1d4ed8);color:#fff}
@@ -54,11 +54,14 @@ font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:9px;transition:.
 /* ---- portfolio theme overrides ---- */
 #top{top:var(--pf-navh)}
 #top .back{display:none}
+
+/* impeccable pass: page kickers read as a meta line under the title, not a label above it */
+.eyebrow,.header-eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;line-height:1.45!important;margin:6px 0 12px!important;display:block}
 </style>
 <script defer src="shell.js" data-base="" data-dir="" data-project="jakarta-waste-methodology" data-layout="page"></script>
 </head><body>
 <div id="top"><div class="in">
-  <div><div class="eyebrow">DKI Jakarta · Solid Waste</div><h1>Methodology &amp; Data Sources</h1></div>
+  <div><h1>Methodology &amp; Data Sources</h1><div class="eyebrow">DKI Jakarta · Solid Waste</div></div>
   <a class="back pdf" href="jakarta-waste-methodology.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 19h16"/></svg>Download PDF</a>
   <a class="back" href="jakarta-waste.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to dashboard</a>
 </div></div>

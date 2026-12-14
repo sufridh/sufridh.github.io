@@ -87,7 +87,9 @@
   // Main GitHub Pages homepage (change here if the address differs)
   var SITE_HOME = "https://sufridh.github.io/";
   var ICON_COMPASS =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="1.2" opacity=".55"/><path d="M12 3.5l2.6 8.5H9.4z" fill="#ffc933"/><path d="M12 20.5l-2.6-8.5h5.2z" fill="#fff"/></svg>';
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#14215a" stroke-width="1.5"/><path d="M12 4l2.4 8H9.6z" fill="#2f5ce0"/><path d="M12 20l-2.4-8h4.8z" fill="#14215a"/></svg>';
+  var ICON_EXT =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   var ICON_HOME =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>';
   var ICON_BACK =
@@ -153,20 +155,20 @@
     var menu = document.createElement("nav");
     menu.id = "pfMenu";
     menu.setAttribute("aria-label", "All projects");
-    var m = '<div class="pf-mhead">Direktori peta<small>All analyses</small></div>';
+    var m = '<div class="pf-mhead">Semua analisis</div>';
     for (var j = 0; j < PROJECTS.length; j++) {
       var p = PROJECTS[j];
       if (p.id === "jakarta-waste-methodology") m += '<div class="pf-mdiv"></div>';
       m +=
         '<a href="' + base + dir + p.file + '"' +
         (p.id === current ? ' class="on" aria-current="page"' : "") +
-        '><span class="pf-mn">' + (j + 1) + '</span><span><span class="pf-mk">' + esc(p.kind) +
-        '</span><span class="pf-mt">' + esc(p.title) + '</span><span class="pf-ms">' + esc(p.sub) +
+        '><span><span class="pf-mt">' + esc(p.title) + '</span><span class="pf-ms"><span class="pf-mk">' + esc(p.kind) +
+        '</span> · ' + esc(p.sub) + (p.id === current ? ' · <span class="pf-here">halaman ini</span>' : '') +
         "</span></span>" + ICON_ARROW + "</a>";
     }
     m +=
-      '<div class="pf-mdiv"></div><a href="' + base + 'index.html"><span class="pf-mn">⌂</span><span><span class="pf-mt">Portfolio home</span><span class="pf-ms">Atlas of every project</span></span>' + ICON_ARROW + '</a>' +
-      '<a href="' + SITE_HOME + '"><span class="pf-mn">↗</span><span><span class="pf-mt">sufridh.github.io</span><span class="pf-ms">Main homepage</span></span>' + ICON_ARROW + '</a>';
+      '<div class="pf-mdiv"></div><a href="' + base + 'index.html"><span><span class="pf-mt pf-mx">' + ICON_HOME + 'Portfolio home</span><span class="pf-ms">Peta semua proyek</span></span>' + ICON_ARROW + '</a>' +
+      '<a href="' + SITE_HOME + '"><span><span class="pf-mt pf-mx">' + ICON_EXT + 'sufridh.github.io</span><span class="pf-ms">Main homepage</span></span>' + ICON_ARROW + '</a>';
     menu.innerHTML = m;
 
     document.body.insertBefore(nav, document.body.firstChild);

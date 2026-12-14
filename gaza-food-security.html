@@ -20,7 +20,7 @@
   --border2: #d7dfea;
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-muted: #5e6d82;
   --phase5: #640000;
   --phase5-glow: rgba(220,38,38,0.35);
   --phase4: #c80000;
@@ -63,7 +63,7 @@ body {
 
 .header-eyebrow {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size:11px;
   letter-spacing: 0.14em;
   color: var(--accent);
   text-transform: uppercase;
@@ -78,7 +78,7 @@ body {
 }
 
 .header-subtitle {
-  font-size: 10.5px;
+  font-size:12px;
   color: var(--text-muted);
   margin-top: 1px;
 }
@@ -101,7 +101,7 @@ body {
 .hstat-val.danger { color: var(--accent); }
 .hstat-val.warn { color: var(--accent2); }
 .hstat-label {
-  font-size: 9px;
+  font-size:11px;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -130,7 +130,7 @@ body {
   color: var(--text-primary);
   border: 1px solid var(--border2);
   border-radius: 8px;
-  box-shadow: 0 12px 40px rgba(15,23,42,0.16);
+  box-shadow:0 12px 40px rgba(15,23,42,0.16);
   backdrop-filter: blur(12px);
 }
 .leaflet-popup-tip { background: rgba(255,255,255,0.97); }
@@ -138,7 +138,7 @@ body {
 .leaflet-control-attribution {
   background: rgba(255,255,255,0.9) !important;
   color: var(--text-muted) !important;
-  font-size: 9px;
+  font-size:11px;
 }
 .leaflet-control-attribution a { color: var(--text-muted) !important; }
 .leaflet-control-zoom a {
@@ -162,7 +162,7 @@ body {
 }
 .map-period-tag {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size:11px;
   color: var(--accent2);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -180,14 +180,14 @@ body {
   width: 14px; height: 14px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(220,38,38,0.7);
-  animation: famine-pulse 2s infinite;
+  box-shadow:0 0 0 0 rgba(220,38,38,0.7);
+  animation: famine-pulse 2s 3;
   position: relative;
 }
 @keyframes famine-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(220,38,38,0.7); }
-  70%  { box-shadow: 0 0 0 10px rgba(220,38,38,0); }
-  100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+  0%   { box-shadow:0 0 0 0 rgba(220,38,38,0.7); }
+  70%  { box-shadow:0 0 0 10px rgba(220,38,38,0); }
+  100% { box-shadow:0 0 0 0 rgba(220,38,38,0); }
 }
 
 /* ─── SIDEBAR ─────────────────────────────────────── */
@@ -211,7 +211,7 @@ body {
 
 .panel-eyebrow {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size:11px;
   letter-spacing: 0.12em;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -233,7 +233,7 @@ body {
   width: 14px; height: 14px;
   border-radius: 50%;
   background: var(--text-primary);
-  box-shadow: 0 0 8px rgba(220,38,38,0.35);
+  box-shadow:none;
   cursor: pointer;
   transition: transform 0.15s;
 }
@@ -246,7 +246,7 @@ body {
 }
 .period-tick {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size:11px;
   color: var(--text-muted);
   text-align: center;
   cursor: pointer;
@@ -257,14 +257,14 @@ body {
 .period-tick:hover { color: var(--text-secondary); }
 
 .period-current-label {
-  font-size: 11px;
+  font-size:12px;
   font-weight: 600;
   color: var(--text-primary);
   margin-top: 6px;
 }
 .period-current-sub {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size:11px;
   color: var(--accent);
   margin-top: 1px;
 }
@@ -281,7 +281,7 @@ body {
   background: transparent;
   border: none;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size:12px;
   font-family: var(--sans);
   font-weight: 500;
   cursor: pointer;
@@ -336,7 +336,7 @@ body {
   line-height: 1.1;
 }
 .gov-meta {
-  font-size: 10px;
+  font-size:11px;
   color: var(--text-muted);
   margin-top: 3px;
   font-family: var(--mono);
@@ -350,7 +350,7 @@ body {
   gap: 5px;
   padding: 4px 10px 4px 8px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size:12px;
   font-weight: 600;
   margin: 6px 0 12px;
   letter-spacing: 0.01em;
@@ -379,7 +379,7 @@ body {
 .stat-card:hover { border-color: var(--border2); }
 .stat-label {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size:11px;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -393,7 +393,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 .stat-unit {
-  font-size: 9.5px;
+  font-size:11px;
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -416,7 +416,7 @@ body {
 }
 .breakdown-title {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size:11px;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -446,7 +446,7 @@ body {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 9.5px;
+  font-size:11px;
   color: var(--text-muted);
 }
 .sleg-dot {
@@ -477,7 +477,7 @@ body {
 }
 .muac-threshold-badge {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size:11px;
   color: var(--accent);
   background: rgba(220,38,38,0.15);
   border: 1px solid rgba(220,38,38,0.3);
@@ -511,13 +511,13 @@ body {
   top: -15px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 8px;
+  font-size:11px;
   font-family: var(--mono);
   color: rgba(15,23,42,0.34);
   white-space: nowrap;
 }
 .muac-sub {
-  font-size: 10px;
+  font-size:11px;
   color: var(--text-muted);
   margin-top: 5px;
 }
@@ -532,13 +532,13 @@ body {
 
 /* Context note */
 .context-note {
-  font-size: 11px;
+  font-size:12px;
   color: var(--text-secondary);
   line-height: 1.65;
   padding: 10px 12px;
   background: var(--surface2);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--surface3);
+  border:1px solid color-mix(in srgb,var(--surface3) 38%,transparent);
   border-radius: 7px;
   margin-bottom: 10px;
 }
@@ -556,7 +556,7 @@ body {
 }
 .chart-title {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size:11px;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -569,7 +569,7 @@ body {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 9px;
+  font-size:11px;
   color: var(--text-muted);
 }
 .legend-dot {
@@ -587,7 +587,7 @@ body {
 }
 .strip-title {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size:11px;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -596,7 +596,7 @@ body {
 .strip-bars { display: flex; flex-direction: column; gap: 5px; }
 .sbar-row { display: flex; align-items: center; gap: 6px; }
 .sbar-label {
-  font-size: 10px;
+  font-size:11px;
   color: var(--text-secondary);
   width: 80px;
   flex-shrink: 0;
@@ -618,7 +618,7 @@ body {
 }
 .sbar-pct {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size:11px;
   color: var(--text-muted);
   width: 28px;
   text-align: right;
@@ -641,7 +641,7 @@ body {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 9.5px;
+  font-size:11px;
   color: var(--text-muted);
 }
 .leg-swatch {
@@ -666,7 +666,7 @@ body {
   border: 1px solid rgba(22,163,74,0.3);
   border-radius: 4px;
   padding: 2px 6px;
-  font-size: 9px;
+  font-size:11px;
   font-family: var(--mono);
   color: rgba(22,163,74,0.9);
   white-space: nowrap;
@@ -674,7 +674,7 @@ body {
 
 /* Tooltip card for map hover */
 .map-tooltip {
-  font-size: 11.5px;
+  font-size:12px;
   line-height: 1.5;
 }
 .map-tooltip strong { color: var(--text-primary); }
@@ -682,7 +682,7 @@ body {
   display: inline-block;
   padding: 1px 7px;
   border-radius: 3px;
-  font-size: 10px;
+  font-size:11px;
   font-weight: 600;
   margin-top: 3px;
 }
@@ -691,7 +691,7 @@ body {
   gap: 12px;
   margin-top: 5px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size:11px;
   color: var(--text-muted);
 }
 .map-tooltip .tt-stat span { color: var(--text-primary); }
@@ -714,13 +714,13 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10.5px;
+  font-size:12px;
   color: #b91c1c;
   transition: all 0.3s;
 }
 .famine-banner.hidden { display: none; }
 .famine-icon { font-size: 12px; flex-shrink: 0; }
-.famine-banner b { color: #dc2626; }
+.famine-banner b { color: #d12222; }
 
 /* Responsive tweaks */
 @media (max-width: 900px) {
@@ -737,40 +737,40 @@ body {
 /* ─── ADDED: overview, matrix, people chart ─── */
 .tl-row{display:flex;align-items:center;gap:10px}
 .tl-row .period-slider{flex:1}
-.play-btn{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--border2);background:var(--surface);color:var(--text-primary);font-size:10px;cursor:pointer;display:grid;place-items:center}
+.play-btn{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--border2);background:var(--surface);color:var(--text-primary);font-size:11px;cursor:pointer;display:grid;place-items:center}
 .play-btn:hover,.play-btn.on{background:var(--text-primary);color:#fff;border-color:var(--text-primary)}
-.p5-opt{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:10.5px;font-weight:600;color:var(--text-secondary);cursor:pointer}
+.p5-opt{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer}
 .p5-opt input{accent-color:#640000}
 .ov{padding:14px 14px 18px}
-.ov-k{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);font-weight:700}
+.ov-k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);font-weight:700}
 .ov-t{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-top:3px;line-height:1.25}
-.ov-s{font-size:10.5px;color:var(--text-muted);line-height:1.5;margin-top:4px}
+.ov-s{font-size:12px;color:var(--text-muted);line-height:1.5;margin-top:4px}
 .ov-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
 .ov-kpis div{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px 9px}
 .ov-kpis b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em}
-.ov-kpis span{display:block;font-size:9.5px;color:var(--text-muted);line-height:1.35;margin-top:2px}
+.ov-kpis span{display:block;font-size:11px;color:var(--text-muted);line-height:1.35;margin-top:2px}
 .ov-sec{margin-top:18px}
 .ov-st{font-size:12px;font-weight:800;color:var(--text-primary)}
-.ov-sub{font-size:10px;color:var(--text-muted);line-height:1.5;margin:3px 0 8px}
+.ov-sub{font-size:11px;color:var(--text-muted);line-height:1.5;margin:3px 0 8px}
 #matrix svg,#peopleChart svg{display:block;overflow:visible}
-.mx-ax{font-size:8.5px;fill:#94a3b8;font-weight:700;font-family:var(--sans)}
+.mx-ax{font-size:11px;fill:#94a3b8;font-weight:700;font-family:var(--sans)}
 .mx-ax.on{fill:#0f172a}
-.mx-g{font-size:10px;fill:#0f172a;font-weight:700;font-family:var(--sans);dominant-baseline:middle}
-.mx-f{font-size:9px;fill:#640000;font-weight:800;font-family:var(--sans)}
+.mx-g{font-size:11px;fill:#0f172a;font-weight:700;font-family:var(--sans);dominant-baseline:middle}
+.mx-f{font-size:11px;fill:#640000;font-weight:800;font-family:var(--sans)}
 .mx-c{cursor:pointer;outline:none}
 .mx-c:hover rect:first-child,.mx-c:focus-visible rect:first-child{stroke:#0f172a;stroke-width:1.6;stroke-dasharray:0}
-.ov-leg{display:flex;gap:12px;margin-top:6px;font-size:9.5px;font-weight:700;color:var(--text-secondary)}
+.ov-leg{display:flex;gap:12px;margin-top:6px;font-size:11px;font-weight:700;color:var(--text-secondary)}
 .ov-leg span{display:inline-flex;align-items:center;gap:5px}
 .ov-leg i{width:9px;height:9px;border-radius:2px}
-.ov-note{margin-top:14px;font-size:9.5px;line-height:1.55;color:var(--text-muted);border-left:2px solid var(--border2);padding-left:9px}
-.ov-back{border:0;background:none;color:var(--text-muted);font-family:var(--sans);font-size:10.5px;font-weight:700;cursor:pointer;padding:0 0 8px}
+.ov-note{margin-top:14px;font-size:11px;line-height:1.55;color:var(--text-muted);border:1px solid color-mix(in srgb,var(--border2) 38%,transparent);padding-left:9px}
+.ov-back{border:0;background:none;color:var(--text-muted);font-family:var(--sans);font-size:12px;font-weight:700;cursor:pointer;padding:0 0 8px}
 .ov-back:hover{color:var(--text-primary)}
-.ov-cmp{font-size:11px;line-height:1.5;color:var(--text-secondary);margin:8px 0 2px}
+.ov-cmp{font-size:12px;line-height:1.5;color:var(--text-secondary);margin:8px 0 2px}
 .ov-cmp b{color:#640000}
-.ov-tip{position:fixed;z-index:100003;pointer-events:none;max-width:240px;background:#fff;border:1px solid var(--border2);border-radius:9px;box-shadow:0 8px 24px rgba(15,23,42,.18);padding:8px 10px;font-size:10.5px;line-height:1.45;color:var(--text-secondary);opacity:0;transition:opacity .1s}
+.ov-tip{position:fixed;z-index:100003;pointer-events:none;max-width:240px;background:#fff;border:1px solid var(--border2);border-radius:9px;box-shadow:0 8px 24px rgba(15,23,42,.18);padding:8px 10px;font-size:12px;line-height:1.45;color:var(--text-secondary);opacity:0;transition:opacity .1s}
 .ov-tip.on{opacity:1}
 .ov-tip b{color:var(--text-primary)}
-.p5-lab span{display:block;text-align:center;font-size:10px;font-weight:800;color:#640000;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+.p5-lab span{display:block;text-align:center;font-size:11px;font-weight:800;color:#640000;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
 </style>
 
 <link rel="stylesheet" href="theme.css">
@@ -783,6 +783,13 @@ body {
 .leaflet-popup-content-wrapper{backdrop-filter:none}
 .leaflet-control-zoom a{background:#fff!important;color:#0f172a!important}
 .hstat-val,.kpi b,.period-tick{font-variant-numeric:tabular-nums}
+
+/* impeccable pass: page kickers read as a meta line under the title, not a label above it */
+.eyebrow,.header-eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;line-height:1.45!important;margin:6px 0 12px!important;display:block}
+
+/* impeccable pass: accent colours used as text, darkened to pass 4.5:1 */
+.hstat-val.warn,.map-period-tag{color:#b45309!important}
+#famineBanner,#famineBanner b,.famine-banner,.famine-banner b{color:#a11a1a}
 </style>
 <script defer src="shell.js" data-base="" data-dir="" data-project="gaza-food-security" data-layout="app"></script>
 </head>
@@ -791,8 +798,7 @@ body {
 <!-- HEADER -->
 <div class="header">
   <div class="header-left">
-    <span class="header-eyebrow">IPC Acute Food Insecurity · Classified Territory</span>
-    <div class="header-title">Gaza Strip — Food Security &amp; Humanitarian Crisis</div>
+    <div class="header-title">Gaza Strip — Food Security &amp; Humanitarian Crisis</div><span class="header-eyebrow">IPC Acute Food Insecurity · Classified Territory</span>
     <div class="header-subtitle">Nov 2023 – Dec 2025 · Real OCHA boundaries · Sources: IPC, WFP, WHO, FAO, OCHA ReliefWeb</div>
   </div>
   <div class="header-stats">
@@ -809,7 +815,7 @@ body {
       <div class="hstat-label">Phase 3+ (Dec '25)</div>
     </div>
     <div class="hstat">
-      <div class="hstat-val" style="color:#a0c4ff">Jul–Aug '25</div>
+      <div class="hstat-val" style="color:#1d4ed8">Jul–Aug '25</div>
       <div class="hstat-label">Famine declared</div>
     </div>
   </div>
@@ -859,7 +865,7 @@ body {
         <div class="welcome-text">
           Click a region on the map to explore<br>food security data, IPC phase trends,<br>malnutrition rates, and aid indicators.
           <br><br>
-          <span style="font-family:var(--mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em">Scroll timeline above to see how<br>the crisis evolved over time</span>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em">Scroll timeline above to see how<br>the crisis evolved over time</span>
         </div>
       </div>
     </div>
