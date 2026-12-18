@@ -339,7 +339,7 @@ td button{background:none;border:0;padding:0;text-decoration:underline;text-unde
   <div><h3>Data</h3><p>FollowBoard's public archive for VCR STORY 2026: each live streamer's in-game position, about every 12 s, 13–16 Dec. Positions exist only while a streamer was live and archived. Factions are FollowBoard's daily labels.</p></div>
   <div><h3>Meetings</h3><p>Two players within 10 m of each other for 2 minutes or more, on 15 s snapshots, gaps up to 60 s bridged. Closeness is not proof of talk: a blind check of 150 clips against the VODs is under way.</p></div>
   <div><h3>Chance baselines</h3><p>Every "more than chance" claim compares the real data with 1,000 shuffled versions: time-shifted tracks, and people swapped within the same 100 m block and clock hour.</p></div>
-  <div><h3>Status</h3><p>Pilot analysis of Days 1–4, used to set definitions. Day 5 is held back for testing. Not peer reviewed. Map image © Rockstar Games, via FollowBoard; it loads only in your browser.</p></div>
+  <div><h3>Status</h3><p>Pilot analysis of Days 1–4, used to set definitions. Day 5 is held back for testing. Not peer reviewed. Map image © Rockstar Games, via FollowBoard.</p></div>
 </section>
 
 <dialog id="dlg"><h2 style="font-size:24px">Your PNG</h2><p class="note">Right-click the image and choose “Save image as”.</p><img id="dlgimg" alt="Exported map view"><button id="dlgclose">Close</button></dialog>
@@ -542,7 +542,14 @@ for(const id of ['optTail','optMeet','optFollow'])$(id).onchange=req;
 const DB=()=>new Promise((res,rej)=>{const r=indexedDB.open('vcr-explorer',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
 const keep=async b=>{try{const db=await DB();db.transaction('kv','readwrite').objectStore('kv').put(b,'map');}catch(e){}};
 const recall=async()=>{try{const db=await DB();return await new Promise(r=>{const q=db.transaction('kv').objectStore('kv').get('map');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null);});}catch(e){return null;}};
-function useMap(blob,save){if(!blob||!/^image\//.test(blob.type||'image/'))return;const img=new Image();img.onload=()=>{userImg=img;const off=Math.abs(img.width/img.height-D.atlas[0]/D.atlas[1])>0.01;$('status').textContent=off?'This image is not shaped like the 3145 × 4096 atlas, so it will not line up.':'';$('getmap').hidden=true;$('loadlbl').firstChild.textContent='Change map';st.trails=false;if(save&&!off)keep(blob);sync();};img.src=URL.createObjectURL(blob);}
+function useMap(blob,save){return new Promise(done=>{if(!blob||!/^image\//.test(blob.type||'image/'))return done(false);const img=new Image();img.onload=()=>{userImg=img;const off=Math.abs(img.width/img.height-D.atlas[0]/D.atlas[1])>0.01;$('status').textContent=off?'This image is not shaped like the 3145 × 4096 atlas, so it will not line up.':'';$('getmap').hidden=true;$('loadlbl').firstChild.textContent='Change map';st.trails=false;if(save&&!off)keep(blob);sync();done(true);};img.onerror=()=>done(false);img.src=URL.createObjectURL(blob);});}
+// the map loads by itself: the one you chose before, else display-map.webp next to this page, else FollowBoard directly.
+// If none works (offline, blocked), the "Get GTA V map" and "Load map" buttons stay as the manual way.
+async function autoMap(){
+  const b=await recall();if(b&&await useMap(b,false))return;
+  const src=['display-map.webp',$('getmap').href];
+  for(const u of src){try{const r=await fetch(u,{mode:'cors'});if(!r.ok)continue;const bl=await r.blob();if(bl.size>50000&&await useMap(bl.type.startsWith('image/')?bl:bl.slice(0,bl.size,'image/webp'),false))return;}catch(e){}}
+}
 $('mapfile').onchange=e=>useMap(e.target.files[0],true);
 const mw=document.querySelector('.mapwrap');
 mw.addEventListener('dragover',e=>{e.preventDefault();mw.classList.add('drop');});
@@ -604,7 +611,7 @@ async function start(){
     chart('chBroker',brokers,'Top ten players by betweenness; most are business staff.');
     chart('chBA',ba,'Before and after 15 December: crews\' within-faction share rose from 16 to 54 percent and their area fell from 0.86 to 0.66 square km.');
     table();
-    recall().then(b=>b&&useMap(b,false));
+    autoMap();
     window.claude?.use?.('downloads')?.then(x=>{dl=x;}).catch(()=>{});
     await setRDay(2);
   }catch(err){console.error(err&&err.stack||err);$('status').textContent='The map data could not load. Reload the page to try again.';}
