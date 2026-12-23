@@ -34,8 +34,8 @@ header nav a{color:var(--ink);text-underline-offset:4px;text-decoration-color:va
 </style>
 <header>
   <h1>VCR STORY map explorer</h1>
-  <p>How 249 streamers moved, met and split into gangs, 13–22 December 2026</p>
-  <nav aria-label="Sections"><a href="#map">Map</a><a href="#facts">Did you know</a><a href="#findings">Findings</a><a href="#table">Players</a><a href="#methods">Methods</a></nav>
+  <p>Where 249 streamers went, who they met, and how the gangs formed, 13–22 December 2026</p>
+  <nav aria-label="Sections"><a href="#map">Map</a><a href="#facts">Did you know</a><a href="#findings">Findings</a><a href="#turf">Turf</a><a href="#heists">Heists</a><a href="#table">Players</a><a href="#methods">Methods</a></nav>
 </header>
 
 <style>
@@ -112,7 +112,7 @@ select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padd
       <label><input type="checkbox" id="optOnly">Show only the chosen player's faction</label>
       <label><input type="checkbox" id="optAv">Profile pictures on map dots</label>
     </div>
-    <p class="note" style="margin-top:10px">Tap a dot to open that player. A ring flashes where two players start a meeting: within 10 m for 2 minutes or more.</p>
+    <p class="note" style="margin-top:10px">Tap a dot to open that player. A ring flashes when two players start a meeting, meaning they stay within 10 m of each other for 2 minutes or more. Use the Heists and Hype buttons on the map to mark those events in the replay.</p>
   </div>
 
   <p class="note" id="hubnote" hidden>Hubs sit on each group's most-used spot, 15–22 Dec. Tap a hub for details.</p>
@@ -171,6 +171,11 @@ canvas#cv.drag{cursor:grabbing}canvas#cv.hov{cursor:pointer}
 .dpills button[aria-pressed=true]{border-color:var(--accent);color:var(--ink)}
 .diary svg{display:block;width:100%}
 .diary rect.m{cursor:pointer}
+.tctl{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tctl button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px;min-height:40px;font-weight:600}.tctl button.on{border-color:var(--accent);background:rgba(255,107,87,.18)}.tctl select{min-height:40px;padding:4px 8px}
+.tlist{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+.trow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 8px;font-size:14px;min-height:44px}
+.trow[aria-current=true]{background:rgba(255,107,87,.2)}.trow .tt{color:var(--sub);font-variant-numeric:tabular-nums;grid-row:span 2}.trow .tz{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trow .tk{color:var(--sub);font-size:13px}
+.htable{font-size:14px}.htable td,.htable th{white-space:nowrap;padding:6px 8px}.htable button{border:1px solid var(--accent);background:none;border-radius:8px;padding:4px 10px;min-height:36px;font-weight:600;text-decoration:none}
 .legend{position:absolute;left:12px;bottom:12px;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;background:rgba(34,26,41,.92);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--sub);max-width:calc(100% - 80px)}
 .ramp{width:110px;height:10px;border-radius:5px;background:linear-gradient(90deg,#5b1a52,#c2345a,#ff6b57,#ffc46b,#fff6d8)}
 .ramp.b{background:linear-gradient(90deg,#123a5c,#1f6fa8,#3fb2d9,#9fe6f2,#eafcff)}
@@ -192,8 +197,10 @@ dialog button{background:var(--ink);color:var(--bg);border:0;border-radius:10px;
     <a id="getmap" href="https://followboard-api.russell-15-0729.workers.dev/v1/public-preview/minimap/display-map?v=gta5-atlas-3145x4096.webp" target="_blank" rel="noopener" title="Opens the 3145 × 4096 GTA V atlas from FollowBoard. Save it, then use Load map.">1. Get GTA V map</a>
     <label for="mapfile" id="loadlbl" title="Choose the saved atlas, or drop it on the map">2. Load map<input id="mapfile" type="file" accept="image/*"></label>
     <button id="lyHot" aria-pressed="false" title="Getis–Ord Gi* hotspots, 100 m cells">Hotspots</button>
-    <button id="lyTer" aria-pressed="false" title="Gang core areas on the chosen night (15–22 Dec)">Gang turf</button>
+    <button id="lyTer" aria-pressed="false" title="Each gang's core area on the chosen night, 15–22 Dec">Gang turf</button>
     <button id="lyFlow" aria-pressed="false" title="Trips on each road and the busiest zone pairs, 13–22 Dec">Road flows</button>
+    <button id="lyHeist" aria-pressed="false" title="Heist targets, and the heists found on 16–19 Dec">Heists</button>
+    <button id="lyHype" aria-pressed="false" title="Moments when several streamers' chats spiked together, shown in the replay">Hype</button>
     <button id="lyTrails" aria-pressed="true">Trails</button>
     <button id="export">Export PNG</button>
   </div>
@@ -252,8 +259,8 @@ details ul{padding-left:18px;margin:8px 0}
 <main>
 <section class="intro">
   <div>
-    <h2>A city that wakes at 8 pm and peaks at midnight</h2>
-    <p>VCR STORY turned GTA V's Los Santos into a shared roleplay town. FollowBoard recorded where each streamer's character stood every few seconds. Read the way urban analysts read phone or GPS traces, those positions show how a city of streamers works. Start with the fun facts, then the findings. Each finding says what it means in plain words and gives the method and caveats for researchers.</p>
+    <h2>Ten nights of a roleplay city, mapped</h2>
+    <p>VCR STORY is a GTA V roleplay server where streamers play characters in Los Santos. FollowBoard logged each live streamer's position about every 12 seconds. This page treats those positions the way an urban researcher treats GPS traces: where people go, who they meet, and how groups use the city. Use the map above to replay any night, open any player, or watch one player's trips. Below are short facts, then the findings. Each finding has a box with the method and its limits.</p>
   </div>
   <div class="kpis">
     <div><b class="num">1,778,745</b><span>position fixes, 13–22 Dec</span></div>
@@ -265,15 +272,15 @@ details ul{padding-left:18px;margin:8px 0}
 
 <section class="facts" id="facts">
   <h2>Did you know?</h2>
-  <p class="note">Records from ten nights of data. Each one jumps to the moment or the player on the map.</p>
+  <p class="note">Records from the ten nights. Each card opens that moment or player on the map.</p>
   <div class="fgrid" id="fgrid"></div>
 </section>
 
 <section class="finding" id="findings">
   <div>
-    <h2>The town comes alive in the evening and stays busy until 3 am</h2>
-    <p class="lede">On the eight main nights the map reaches 80% of its peak crowd between 19:40 and 21:40 JST and stays there until the recording ends at 03:00. The peak itself falls around midnight.</p>
-    <p class="say">On most nights 174 to 185 players were on the map at once. That long shared plateau is what makes chance encounters possible: a city is only a city when people are in it together. Hover the chart to read any moment; click to watch it.</p>
+    <h2>The town is busiest from about 8 pm until the recording stops at 3 am</h2>
+    <p class="lede">On the eight main nights, the number of players on the map reaches 80% of its peak between 19:40 and 21:40 JST and stays near that level until 03:00. The peak is around midnight.</p>
+    <p class="say">On most nights 174 to 185 players were on the map at the same time. Hover the chart to read any moment, or click it to open that time in the replay.</p>
     <details><summary>For researchers</summary>
       <ul><li>Distinct players with a fix in each 10-minute bin, by day. Peaks: 135 (13 Dec), 183 (14 Dec), 180 (15 Dec), 185 (16 Dec), 177 (17 Dec), 177 (18 Dec), 183 (19 Dec), 174 (20 Dec), 18 (21 Dec), 11 (22 Dec).</li>
       <li>FollowBoard's archive runs from 16:30 (13–15 Dec) or 18:00 (from 16 Dec) to 03:00 JST, so activity after 03:00 is not observed.</li><li>21 and 22 Dec came after the main event: only 23 and 16 streamers were tracked, so they are shown faded.</li>
@@ -290,7 +297,7 @@ details ul{padding-left:18px;margin:8px 0}
     <h2>Half of all time is spent in 23 blocks</h2>
     <p class="lede">Players visited 1,874 blocks of 100 m, but 23 of them hold half of all the time spent in the city.</p>
     <div class="big3"><div><b class="num acc">139</b><span>hotspot blocks, holding 74.1% of time</span></div><div><b class="num">35%</b><span>of time in the 10 busiest blocks</span></div><div><b class="num">0.91</b><span>Gini of time across blocks</span></div></div>
-    <p class="say">These are the police station, the hospital, the mechanic shop and a handful of businesses. Like real downtowns, the roleplay city is a few magnets joined by roads. Drag the slider to see how fast time piles up.</p>
+    <p class="say">They are the police station, the hospital, the mechanic shop and a few businesses. Most of the rest of the map is the roads between them. Drag the slider to see how quickly the share of time adds up.</p>
     <button class="go" data-go="hot">Show the 139 hotspots on the map</button>
     <details><summary>For researchers</summary>
       <ul><li>Player-hours per 100 m cell, all ten nights, from 15 s snapshots; a fix older than 30 s counts as not visible.</li>
@@ -306,9 +313,9 @@ details ul{padding-left:18px;margin:8px 0}
 
 <section class="finding">
   <div>
-    <h2>Groups mix, and place explains most of it</h2>
-    <p class="lede">Players met about twice as often as chance would give, and about a third of meetings were within one group. Shared workplaces explain nearly all of that: on 3 of the eight main nights, place and hour explain it completely.</p>
-    <p class="say">Shuffle who is who among players in the same block in the same hour, and same-group meetings barely change: by at most 3 points. In the group-pair view most pairs sit close to what place and time predict; the clearest exception is Capella and SHENRIR, who met 40% less often than expected (60 meetings). In this town, place is the matchmaker.</p>
+    <h2>Who meets whom depends mostly on where people spend their time</h2>
+    <p class="lede">Players met about twice as often as chance would predict, and about a third of meetings were between members of the same group. Most of that same-group share comes from people working in the same places. Once place and hour are allowed for, it drops by at most 3 points, and on 3 of the 8 main nights it disappears.</p>
+    <p class="say">To test this, the people in the same 100 m block in the same hour were shuffled 1,000 times, and the same-group share hardly changed. In the group-pair view, most pairs met about as often as their places and hours predict. The clearest exception is Capella and SHENRIR, who met 40% less often than expected (60 meetings).</p>
     <button class="go" data-go="fac">Open the faction network</button>
     <details><summary>For researchers</summary>
       <ul><li>Contact: pair-minutes within 10 m vs a circular time-shift null (offset ≥ 30 min, 1,000 runs): 1.70–2.37× chance on the eight main nights, p ≤ 0.001 on every night.</li>
@@ -326,7 +333,7 @@ details ul{padding-left:18px;margin:8px 0}
   <div>
     <h2>Gang members roam twice as far as mechanics</h2>
     <p class="lede">A typical crew member's day spreads over a radius of about 1 km. Mechanics stay within about 500 m of their garage.</p>
-    <p class="say">Radius of gyration is how urban researchers measure how far a person's day reaches from its centre. Police patrol widely too; shop staff stay near their counters. Each dot is one player on one day: hover for the name, click to open.</p>
+    <p class="say">Radius of gyration measures how far a person's positions spread from their average spot over a day. Police also cover a lot of ground, and shop staff stay close to their shops. Each dot is one player on one day. Hover for the name, click to open the player.</p>
     <details><summary>For researchers</summary>
       <ul><li>Radius of gyration per player-day, from 15 s snapshots, player-days with 1+ visible hour (n = 1522).</li>
       <li>Medians: crews 971 m, unlabelled 873 m, police 812 m, businesses 711 m, EMS 632 m, mechanics 459 m. Kruskal–Wallis H = 320, p &lt; 0.001; player-days of one player are not independent, so treat the p-value as descriptive.</li>
@@ -342,7 +349,7 @@ details ul{padding-left:18px;margin:8px 0}
   <div>
     <h2>Meeting someone today predicts meeting them tomorrow</h2>
     <p class="lede">Pairs who met four or more times in a day had a 53–77% chance of meeting the next day. Pairs who never met: 6–13%.</p>
-    <p class="say">Ties build up. The roleplay city has regulars, crews and friendships, and you can see them form in the positions alone.</p>
+    <p class="say">The same pairs keep meeting night after night. Crews, coworkers and friends all show up in the position data without any other information.</p>
     <details><summary>For researchers</summary>
       <ul><li>All pairs present on both days; share meeting on day d+1 by the number of meetings on day d. Nine transitions shown separately; the ranges above use the seven between main nights, since 21–22 Dec have few pairs.</li>
       <li>Descriptive only: no control yet for both players simply being online more. Planned: relational event model or SAOM with exposure offsets.</li></ul>
@@ -353,9 +360,9 @@ details ul{padding-left:18px;margin:8px 0}
 
 <section class="finding">
   <div>
-    <h2>The city's brokers work behind counters</h2>
-    <p class="lede">The players who most often sit between otherwise separate groups are mostly shop and parlour staff: 6 of the top ten, against 3 police and 1 EMS.</p>
-    <p class="say">Business players spend 76% of their meetings with people outside their own group, against 39% for police. Serving customers makes them the town's connectors. Switch the measure or the role to see other leaders.</p>
+    <h2>The players who link separate groups are mostly shop staff</h2>
+    <p class="lede">Of the ten players who most often sit between groups that otherwise rarely meet, six work in shops or the pachislot parlour, three are police and one is EMS.</p>
+    <p class="say">Business players spend 76% of their meetings with people outside their own group, compared with 39% for police, because their customers come from everywhere. Switch the measure or the role to see other players.</p>
     <details><summary>For researchers</summary>
       <ul><li>Meeting network over 13–22 Dec: 249 nodes, 10,467 pairs, density 0.34. Betweenness with distance = 1 / meetings, normalised, shown as %.</li>
       <li>Betweenness rises with hours visible (Spearman ρ = 0.56), so some brokerage is exposure. It is unrelated to activity area (ρ = 0.02).</li>
@@ -370,10 +377,10 @@ details ul{padding-left:18px;margin:8px 0}
 
 <section class="finding" id="trips">
   <div>
-    <h2>Most trips are short hops between a few hubs</h2>
+    <h2>Most trips are short and run between a few busy places</h2>
     <p class="lede">Players made 29,370 trips between stops over ten nights. A typical trip is 0.93 km on the road, and 32% never leave their 500 m zone.</p>
     <div class="big3"><div><b class="num acc">0.93 km</b><span>median trip on the road</span></div><div><b class="num">32%</b><span>of trips stay in one zone</span></div><div><b class="num">47%</b><span>of trips between zones use the 30 busiest zone pairs</span></div></div>
-    <p class="say">The mechanic shop is the city's transport hub: it is one end of 5 of the 6 busiest zone pairs. Mechanics make the shortest trips (median 0.68 km) and 51% of them stay in their own zone; EMS go furthest (median 1.11 km). Open any player to see their own trips drawn on the map.</p>
+    <p class="say">The mechanic shop is at one end of 5 of the 6 busiest zone pairs. Mechanics make the shortest trips (median 0.68 km), and 51% of their trips stay in their own zone. EMS travel the furthest (median 1.11 km). To see one player's routes, open them in Players view and pick a night under Trip replay.</p>
     <button class="go" data-go="flow">Show road flows on the map</button>
     <details><summary>For researchers</summary>
       <ul><li>Trip: 100 m+ of movement between two consecutive stops (within 40 m for 2+ min), 30,335 in all. 965 that contain a jump faster than 80 m/s are left out of the counts here.</li>
@@ -392,10 +399,10 @@ details ul{padding-left:18px;margin:8px 0}
 
 <section class="finding">
   <div>
-    <h2>After the 15 December lottery, the gangs drew inward</h2>
-    <p class="lede">Once gang bosses were drawn and crews re-formed, gang members' meetings within their own gang jumped from 16% to 51%, and their activity areas shrank by about a fifth.</p>
+    <h2>After the 15 December lottery, gang members kept closer together</h2>
+    <p class="lede">After the gang bosses were drawn and the crews re-formed on 15 Dec, the share of gang members' meetings that were with their own gang rose from 16% to 51%, and the area they used shrank by about a fifth.</p>
     <div class="big3"><div><b class="num acc">16% → 51%</b><span>gang meetings within own gang</span></div><div><b class="num">0.86 → 0.67</b><span>km² holding 95% of a gang member's time</span></div></div>
-    <p class="say">Gangs turned from loose groups roaming the city into tighter units with home ground, and the squeeze went on all week: a gang's core area shrank from 0.62 km² on 15 Dec to 0.28 km² on 18 Dec. Police, EMS and mechanics met fewer people per hour as gang work picked up.</p>
+    <p class="say">Over the following nights the typical gang's core area kept shrinking, from 0.62 km² on 15 Dec to 0.28 km² on 18 Dec. The next section shows this night by night. Police, EMS and mechanics also met fewer people per hour once gang activity picked up.</p>
     <button class="go" data-go="ter">Show gang turf on the map</button><button class="go" data-go="lottery">Watch the lottery-night crowd</button>
     <details><summary>For researchers</summary>
       <ul><li>Player-days with 1+ visible hour; 13–14 Dec (pre) against 15–22 Dec (post), Mann–Whitney U. Gangs: same-group share 0.16 → 0.51 (p &lt; 0.001); 95% range 0.86 → 0.67 km² (p &lt; 0.001); meetings per hour 7.9 → 6.4 (p = 0.0069). Police, EMS, mechanics: meetings per hour 9.6 → 7.1 (p &lt; 0.001); 95% range 0.77 → 0.57 km² (p &lt; 0.001).</li>
@@ -404,6 +411,44 @@ details ul{padding-left:18px;margin:8px 0}
     </details>
   </div>
   <div><div class="chart" id="chBA"></div><p class="cap">Before (13–14 Dec, open) and after (15–22 Dec, filled) medians per player-day; same-faction share is a mean. Hover for n and p.</p></div>
+</section>
+<section class="finding" id="turf">
+  <div>
+    <h2>Gang turf shrank over the week, and about a third of it stayed shared</h2>
+    <p class="lede">All five gangs' core areas together covered 1.97 km² on 15 Dec, 1.00 km² on 18 Dec and 1.27 km² on 20 Dec. On every night, 27–33% of that land sat inside two or more gangs' cores.</p>
+    <div class="big3"><div><b class="num acc">1.97 → 1.00</b><span>km² of gang core land, 15 to 18 Dec</span></div><div><b class="num">27–33%</b><span>of core land shared by two or more gangs each night</span></div><div><b class="num">66–89%</b><span>of Snow Rabbit's area kept from the night before, from 18 Dec</span></div></div>
+    <p class="say">Snow Rabbit settled the most and stayed close to its base. Paulownia Crane moved around the most: only 0–27% of its core was within 300 m of its base. SHENRIR's core shrank on almost every night, from 0.52 to 0.23 km². Press play to step through the nights, or drag the slider.</p>
+    <div class="slider"><button class="go" id="turfPlay" style="margin:0">Play the nights</button><input id="turfN" type="range" min="0" max="5" value="0" aria-label="Night"><output id="turfOut" class="num"></output></div>
+    <button class="go" id="turfShow">Show this night on the main map</button>
+    <details><summary>For researchers</summary>
+      <ul><li>Core area: for each gang and night, member positions on 15 s snapshots counted on a 50 m grid, smoothed with a Gaussian kernel (sigma 100 m); the core is the densest set of cells holding 50% of the total. Gangs count on nights with 3 or more members on the map.</li>
+      <li>Base: the 100 m cell where a gang's members were most often, using its most common nightly value over 15–20 Dec. It is drawn in the same place every night.</li>
+      <li>Kept from the night before: cells in the core on both nights divided by cells in the core on either night. Shared land: cells inside two or more gangs' cores on the same night. It means the gangs used the same ground that night, not necessarily at the same time.</li>
+      <li>15 Dec was the first gang night, a test day and the lottery night, so part of the drop after it may be early exploring. 21–22 Dec are left out because only one gang had enough members on the map. Five gangs over six nights is a small sample, so these are descriptions, not tests.</li></ul>
+    </details>
+  </div>
+  <div>
+    <canvas id="turfCv" style="width:100%;aspect-ratio:1180/920;border-radius:12px;display:block;background:var(--panel)" role="img" aria-label="Map of gang core areas on the chosen night"></canvas>
+    <p class="cap" id="turfCap"></p>
+    <div class="ctrl" id="turfM" style="margin-top:14px"><span class="lbl">Chart</span></div>
+    <div class="chart" id="chTurf" style="min-height:0"></div><p class="cap" id="turfChartCap"></p>
+  </div>
+</section>
+
+<section class="finding" id="heists">
+  <div>
+    <h2>More heists failed than succeeded, and hype moments happened where police were</h2>
+    <p class="lede">The positions show 16 heists at the jewellery store and Union Depository between 16 and 19 Dec. 6 succeeded, 8 failed and 2 have no confirmed result.</p>
+    <div class="big3"><div><b class="num acc">16</b><span>heists found from positions, 16–19 Dec</span></div><div><b class="num">6 / 8</b><span>succeeded / failed (2 unconfirmed)</span></div><div><b class="num">22.5%</b><span>chance of a hype moment with 4+ police within 150 m, against 10.3% with none</span></div></div>
+    <p class="say">A crew usually had 6 to 13 members at the target, and at the busiest moment there were 6 to 15 police nearby. Hype moments, when several streamers' chats spike together, were about twice as likely when four or more police were close by, and the chance was highest around the Mission Row police station. Use Watch to see a heist in the replay, or turn on the Heists and Hype buttons on the map.</p>
+    <button class="go" data-go="heist">Show heists on the map</button><button class="go" data-go="hype">Show hype moments in the replay</button>
+    <details><summary>For researchers</summary>
+      <ul><li>Heists: a gang's members gathering at a target while police converge on it, matched to an unofficial heist record kept by @Sanzou3506 for 16–19 Dec. Crew counts the gang's members at the target; police counts the most police near the target at one time. Times are JST.</li>
+      <li>Hype: 338 FollowBoard hype moments on 16–20 Dec, matched to everyone's positions on a 15-second grid at that minute. Chance of being part of a hype moment, by the number of police within 150 m: none 10.3%, 1–3 14.0%, 4 or more 22.5% (odds ratio 2.47 for 4+). With 3 or more gang-mates nearby the odds were lower (0.79).</li>
+      <li>Hype marks chat activity, not what happened in the game. Busy places have more streamers and so more chances to be part of a hype moment.</li></ul>
+    </details>
+  </div>
+  <div><div class="scroll"><table class="htable" id="htbl"></table></div><p class="cap">Heists by night. Crew: members at the target. Police: the most police nearby at one time. Watch opens the heist in the replay.</p></div>
 </section>
 </main>
 
@@ -424,7 +469,7 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 </style>
 <section class="tblwrap" id="table">
   <h2>Every player, sortable</h2>
-  <p class="note">Hours, km and meetings cover 13–22 Dec. Brokerage is betweenness in the meeting network (%). Outside share is the share of meetings with other factions. Click a name to open the player.</p>
+  <p class="note">Hours, km and meetings cover 13–22 Dec. Brokerage is how often a player sits on the shortest path between two others in the meeting network, as a percentage. Outside share is the share of a player's meetings with people from other groups. Click a name to open the player.</p>
   <div class="tbar"><input id="tq" type="search" placeholder="Filter by name or faction" aria-label="Filter players"></div>
   <div class="scroll"><table id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
   <button class="more" id="tmore">Show all</button>
@@ -439,11 +484,12 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 <section class="methods" id="methods">
   <h2>Methods and limits</h2>
   <div><h3>Data</h3><p>FollowBoard's public archive for VCR STORY 2026: each live streamer's in-game position, about every 12 s, 16:30 or 18:00 to 03:00 JST, 13–22 Dec (21–22 Dec, after the main event, tracked few streamers). Positions exist only while a streamer was live and archived. Factions are FollowBoard's daily labels.</p></div>
-  <div><h3>Meetings</h3><p>Two players within 10 m of each other for 2 minutes or more, on 15 s snapshots, gaps up to 60 s bridged. Closeness is not proof of talk: a blind check of 150 clips against the VODs is under way.</p></div>
-  <div><h3>Trips and OD</h3><p>A trip is 100 m+ of movement between two stops (within 40 m for 2+ min). Each step is snapped to FollowBoard's road network with its own rules, and trip ends are counted between 500 m zones. Trips with a teleport are left out; trips across a stream pause keep their ends but miss part of the route.</p></div>
+  <div><h3>Meetings</h3><p>Two players within 10 m of each other for 2 minutes or more, on 15 s snapshots, with gaps of up to 60 s bridged. Being close does not prove that two players talked. A check of 150 clips against the stream recordings has been set up but is not finished.</p></div>
+  <div><h3>Trips</h3><p>A trip is 100 m or more of movement between two stops, where a stop is staying within 40 m for 2 minutes or more. Each step is fitted to FollowBoard's road network using FollowBoard's own rules, and trip ends are counted in 500 m zones. Trips that contain a teleport are left out of the counts. Trips that cross a pause in the stream keep their start and end, but part of the route is missing. The trip replay draws each trip at an even pace and shortens the time spent at stops.</p></div>
+  <div><h3>Heists and hype</h3><p>Heists were found from positions: a gang's members gathering at the jewellery store or Union Depository while police converged on it, 16–19 Dec. Results come from an unofficial fan record kept by @Sanzou3506. Hype moments are FollowBoard's marks for times when several streamers' chats spiked together.</p></div>
   <div><h3>Distance and speed</h3><p>Summed between consecutive fixes up to 60 s apart, dropping jumps faster than 75 m/s (teleports, respawns). Speeds are averages over 8 to 20 s.</p></div>
-  <div><h3>Chance baselines</h3><p>Every "more than chance" claim compares the real data with 1,000 shuffled versions: time-shifted tracks, and people swapped within the same 100 m block and clock hour.</p></div>
-  <div><h3>Status</h3><p>Uses all ten nights in FollowBoard's archive. The pilot on 13–16 Dec set the definitions; no night is held back for testing. Not peer reviewed. Map image © Rockstar Games, redrawn by FollowBoard and used with permission.</p></div>
+  <div><h3>Chance baselines</h3><p>Each "more than chance" result compares the real data with 1,000 shuffled versions: one where each player's track is shifted in time, and one where people are swapped within the same 100 m block and clock hour.</p></div>
+  <div><h3>Status</h3><p>This uses all ten nights in FollowBoard's archive. The definitions were set during a pilot on 13–16 Dec, and no night was held back for testing, so the results are exploratory. The work is not peer reviewed. Map image © Rockstar Games, redrawn by FollowBoard and used with permission.</p></div>
 </section>
 
 <dialog id="dlg"><h2 style="font-size:24px">Your PNG</h2><p class="note">Right-click the image and choose “Save image as”.</p><img id="dlgimg" alt="Exported map view"><button id="dlgclose">Close</button></dialog>
@@ -463,7 +509,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const narrow=matchMedia('(max-width:760px)');
 let OD=null,flowsImg=null,D=null,A=null,trailsImg=null,userImg=null,heatA=null,heatB=null,R=null,pidx=null;
 const DAYS10=[0,1,2,3,4,5,6,7,8,9],THIN=[8,9];
-let st={mode:'replay',sel:null,cmp:null,picking:false,open:[],min:false,dday:null,days:[0,1,2,3,4,5,6,7,8,9],rday:2,q:'',trails:true,hot:false,ter:false,flow:false,top:0,hub:null};
+let st={mode:'replay',sel:null,cmp:null,picking:false,open:[],min:false,dday:null,days:[0,1,2,3,4,5,6,7,8,9],rday:2,q:'',trails:true,hot:false,ter:false,flow:false,heist:false,hype:false,top:0,hub:null};
 let hist=[],hpos=-1;
 let play={on:false,f:0,speed:300,last:0};
 const cv=$('cv'),ctx=cv.getContext('2d');
@@ -525,17 +571,20 @@ function draw(g,opt={}){
   g.translate(r.width/2,r.height/2);g.scale(view.s,view.s);g.translate(-view.cx,-view.cy);
   if(userImg){g.filter='saturate(0.55)';g.drawImage(userImg,0,0,D.atlas[0],D.atlas[1]);g.filter='none';g.fillStyle='rgba(23,18,28,0.5)';g.fillRect(-1e5,-1e5,2e5,2e5);}
   if(st.trails&&trailsImg){g.globalAlpha=userImg?0.5:(st.mode==='replay'?0.6:st.mode==='players'&&heatA?0.4:1);g.drawImage(trailsImg,0,0,trailsImg.width*D.trailScale,trailsImg.height*D.trailScale);g.globalAlpha=1;}
-  if(st.mode==='players'&&heatA){g.imageSmoothingEnabled=true;g.globalAlpha=heatB?0.8:(userImg?0.85:1);g.drawImage(heatA.can,0,0,heatA.can.width*D.cell,heatA.can.height*D.cell);if(heatB){g.globalCompositeOperation='screen';g.drawImage(heatB.can,0,0,heatB.can.width*D.cell,heatB.can.height*D.cell);g.globalCompositeOperation='source-over';}g.globalAlpha=1;}
+  if(st.mode==='players'&&heatA){g.imageSmoothingEnabled=true;g.globalAlpha=(heatB?0.8:(userImg?0.85:1))*(tripOn()?0.3:1);g.drawImage(heatA.can,0,0,heatA.can.width*D.cell,heatA.can.height*D.cell);if(heatB){g.globalCompositeOperation='screen';g.drawImage(heatB.can,0,0,heatB.can.width*D.cell,heatB.can.height*D.cell);g.globalCompositeOperation='source-over';}g.globalAlpha=1;}
   g.lineWidth=2/view.s;
   if(st.ter&&A){const T=A.terr.days[terDay()];for(const [c,v] of Object.entries(T)){const col=CREWC[c]||'#fff';cellOutline(g,v.cells,A.terr.cell,col,col+'40');}}
   if(st.hot&&A){g.setLineDash([6/view.s,4/view.s]);cellOutline(g,A.conc.hot,100,C('hot'),'rgba(255,241,184,0.10)');g.setLineDash([]);}
   if(st.top&&A){cellOutline(g,A.top.slice(0,st.top).map(c=>[c[0],c[1]]),100,C('accent'),'rgba(255,107,87,0.30)');}
   if(OD&&st.flow&&flowsImg&&flowsImg.complete&&flowsImg.naturalWidth){g.globalAlpha=st.mode==='replay'?0.75:0.95;g.drawImage(flowsImg,0,0,flowsImg.width*2,flowsImg.height*2);g.globalAlpha=1;if(!(st.mode==='players'&&st.sel&&OD.players?.[st.sel]))odLines(g,OD.desire.all.slice(0,30),'rgba(159,240,255,0.8)',6);}
-  if(OD&&st.mode==='players'&&st.sel){odLines(g,odPairs(st.sel).list.slice(0,25),'rgba(255,209,102,0.92)',7);}
+  if(OD&&st.mode==='players'&&st.sel&&!tripOn()){odLines(g,odPairs(st.sel).list.slice(0,25),'rgba(255,209,102,0.92)',7);}
+  if(tripOn())drawTripsWorld(g);
   g.restore();
   if(st.ter&&A){const T=A.terr.days[terDay()];g.font='700 15px Barlow,sans-serif';g.textAlign='center';g.textBaseline='middle';for(const [c,v] of Object.entries(T)){const big=v._big||(v._big=largest(v.cells));let sx=0,sy=0;for(const [cx,cy] of big){sx+=cx;sy+=cy;}const n=big.length;const [ax,ay]=W2A((sx/n+.5)*A.terr.cell,(sy/n+.5)*A.terr.cell);const [X,Y]=toS(ax,ay,r);g.lineWidth=4;g.strokeStyle=C('bg');g.strokeText(c,X,Y);g.fillStyle=CREWC[c]||'#fff';g.fillText(c,X,Y);}g.textAlign='left';}
   if(st.mode==='factions')drawNet(g,r,opt);
   if(st.mode==='replay'&&R)drawReplay(g,r);
+  if(tripOn())drawTripsScreen(g,r);
+  if(st.heist)drawHeists(g,r);
   scaleBar(g,r);
 }
 function drawReplay(g,r){
@@ -547,6 +596,7 @@ function drawReplay(g,r){
   let selPos=null;dots=[];
   for(let i=0;i<n;i++){const q=posAt(i,f);if(!q)continue;const p=D.players[i];if(!vis(p))continue;const [X,Y]=toS(q[0],q[1],r);dots.push([X,Y,i]);const col=C(typeOn(p,st.rday)),av=$('optAv').checked&&p.id!==st.sel?avImg(p):null;if(av)drawAv(g,av,X,Y,7*k,col);else{g.fillStyle=col;g.beginPath();g.arc(X,Y,(p.id===st.cmp?5:3.2)*k,0,7);g.fill();}if(p.id===st.sel)selPos=[X,Y,p];if(p.id===st.cmp){g.strokeStyle='#3fb2d9';g.lineWidth=2;g.beginPath();g.arc(X,Y,8*k,0,7);g.stroke();}}
   if(selPos){const [X,Y,p]=selPos;const sa=avImg(p);if(sa)drawAv(g,sa,X,Y,8*k,C(typeOn(p,st.rday)));g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(X,Y,9*k,0,7);g.stroke();g.font='700 15px Barlow,"Noto Sans JP",sans-serif';g.textBaseline='middle';g.lineWidth=4;g.strokeStyle=C('bg');g.strokeText(p.name,X+13*k,Y);g.fillStyle='#fff';g.fillText(p.name,X+13*k,Y);}
+  if(st.hype)drawHype(g,r,f,k);
 }
 function odPairs(id){const e=OD?.players?.[id];const m=new Map();let total=0,intra=0;if(e)for(let i=0;i<e.length;i+=4){if(!st.days.includes(e[i]))continue;const a=e[i+1],b=e[i+2],n=e[i+3];total+=n;if(a===b){intra+=n;continue;}const k=a<b?a+','+b:b+','+a;m.set(k,(m.get(k)||0)+n);}const list=[...m].map(([k,n])=>{const [a,b]=k.split(',').map(Number);return [a,b,n];}).sort((x,y)=>y[2]-x[2]);return {total,intra,list};}
 function odLines(g,list,col,maxw){if(!list.length)return;const mx=list[0][2];g.lineCap='round';for(const [a,b,n] of [...list].reverse()){const A_=OD.zones[a],B_=OD.zones[b];g.strokeStyle='rgba(13,10,16,0.6)';g.lineWidth=(2.5+1.5+maxw*n/mx)/view.s;g.beginPath();g.moveTo(A_[0],A_[1]);g.lineTo(B_[0],B_[1]);g.stroke();g.strokeStyle=col;g.lineWidth=(1.5+maxw*n/mx)/view.s;g.beginPath();g.moveTo(A_[0],A_[1]);g.lineTo(B_[0],B_[1]);g.stroke();}}
@@ -578,7 +628,7 @@ function tick(ts){if(!play.on)return;const dt=play.last?Math.min(0.1,(ts-play.la
 function setPlay(on){play.on=on&&!!R&&st.mode==='replay';play.last=0;$('pp').textContent=play.on?'❚❚':'▶';$('pp').setAttribute('aria-label',play.on?'Pause':'Play');if(play.on)requestAnimationFrame(tick);}
 function follow(){if(!$('optFollow').checked||!st.sel)return;const i=pIndex(st.sel);const q=i>=0&&posAt(i,play.f);if(q){const cw=cardW()/2/view.s;view.cx+=(q[0]-cw-view.cx)*0.15;view.cy+=(q[1]-view.cy)*0.15;}}
 function replayUI(){if(!R)return;const f=Math.floor(play.f);$('clock').firstChild.textContent=clockOf(play.f);$('scrub').value=Math.round(play.f/(R.frames-1)*1000);$('cOn').textContent=R.on[Math.min(f,R.frames-1)];let m=0;for(const e of R.E){if(e[0]>f)break;if(e[0]+e[5]*60/R.step>=f)m++;}$('cMeet').textContent=m;}
-function spark(){const c=$('spark'),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);if(!R)return;const mx=Math.max(...R.on);g.fillStyle='rgba(255,107,87,0.35)';g.beginPath();g.moveTo(0,r.height);for(let f=0;f<R.frames;f+=2){g.lineTo(f/(R.frames-1)*r.width,r.height-R.on[f]/mx*r.height);}g.lineTo(r.width,r.height);g.fill();}
+function spark(){const c=$('spark'),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);if(!R)return;const mx=Math.max(...R.on);g.fillStyle='rgba(255,107,87,0.35)';g.beginPath();g.moveTo(0,r.height);for(let f=0;f<R.frames;f+=2){g.lineTo(f/(R.frames-1)*r.width,r.height-R.on[f]/mx*r.height);}g.lineTo(r.width,r.height);g.fill();sparkMarks(g,r.width,r.height);}
 let firstPlay=true;
 async function setRDay(d,o={}){st.rday=d;const was=play.on;setPlay(false);$('status').textContent='Loading the day…';R=await loadDay(d);$('status').textContent='';
   if(o.min!=null)play.f=Math.max(0,Math.min(R.frames-1,(o.min-R.startMin)*60/R.step-R.f0));else if(o.frame!=null)play.f=Math.max(0,Math.min(R.frames-1,o.frame));else{const pk=R.on.indexOf(Math.max(...R.on));play.f=Math.max(0,pk-120);}
@@ -629,7 +679,7 @@ function card(){
     return;
   }
   const p=st.sel&&P(st.sel);
-  if(!p){el.innerHTML=st.mode==='replay'?'<h2>Replay</h2><p class="note">Press play to watch an evening unfold. Tap any dot, or pick a name on the left, to open a player. Open players stay as tabs here.</p>':'<h2>Pick a player</h2><p class="note">Choose a name on the left, in the table below or from a fact card. Open players stay as tabs, so you can flip between them.</p>';return;}
+  if(!p){el.innerHTML=st.mode==='replay'?'<h2>Replay</h2><p class="note">Press play to watch an evening. Tap a dot, or pick a name on the left, to open a player. Each player you open stays as a tab here.</p>':'<h2>Pick a player</h2><p class="note">Choose a name on the left, in the table below, or from a fact card. Each player you open stays as a tab, so you can switch between them. The card shows where they spent time, who they met, and a replay of their trips.</p>';return;}
   const hrs=st.days.reduce((s,d)=>s+(p.hours[d]||0),0);
   el.innerHTML=`<h2></h2><div class="chips" id="fc"></div><div class="stats"><div><b class="num">${hrs.toFixed(1)}</b><span>hours visible${st.days.length<10&&st.mode==='players'?', '+st.days.map(d=>D.days[d]).join(', '):''}</span></div><div><b class="num">${p.km??'–'}</b><span>km travelled, 13–22 Dec</span></div><div><b class="num">${p.meetings}</b><span>meetings, 13–22 Dec</span></div><div><b class="num">${p.net.deg}</b><span>different people met</span></div><div><b class="num">${p.net.btw}</b><span>brokerage, %</span></div><div><b class="num">${p.net.cross==null?'–':Math.round(p.net.cross*100)+'%'}</b><span>meetings outside own faction</span></div></div><h3>Trips between 500 m zones</h3><div id="odrows"></div><h3><span>Evening timeline</span><span class="dpills" id="dpills"></span></h3><div class="diary" id="diary"><p class="note">Loading…</p></div><h3>Met most often</h3><div id="rows"></div>`;
   el.querySelector('h2').textContent=p.name;
@@ -645,6 +695,8 @@ function card(){
     else{const b=document.createElement('button');b.textContent=st.picking?'Now pick a second player… (cancel)':'Compare with…';b.onclick=()=>{st.picking=!st.picking;card();};cm.append(b);}
     el.append(cm);
   }
+  if(st.mode==='players')tripCard(p,el);
+  else if(st.mode==='replay'&&tripNights(p.id).includes(st.rday)){const b=document.createElement('button');b.className='go';b.style.marginTop='12px';b.textContent="Replay this player's trips tonight";b.onclick=()=>{const d=st.rday;st.mode='players';st.days=[d];sync();openTrips(p.id,d);};el.append(b);}
   const L=document.createElement('div');L.className='links';
   const add=(t,u)=>{if(!/^https:\/\//.test(u))return;const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;L.append(a);};
   if(p.fb)add('FollowBoard page','https://followboard.jp'+p.fb);
@@ -681,6 +733,9 @@ function legend(){
   if(st.hot)h+=`<span class="sw"><i class="sq" style="border:2px dashed var(--hot)"></i>Hotspot (Gi*)</span>`;
   if(st.top)h+=`<span class="sw"><i class="sq" style="background:var(--accent)"></i>${st.top} busiest blocks</span>`;
   if(st.ter&&A)h+=`<span class="sw">Turf ${D.days[+terDay()]}:</span>`+Object.keys(A.terr.days[terDay()]).sort().map(c=>`<span class="sw"><i class="sq" style="background:${CREWC[c]}"></i>${esc(c)}</span>`).join('');
+  if(tripOn())h+=`<span class="sw"><i style="background:#ff5fa2"></i>Driving</span><span class="sw"><i style="background:#ffd166"></i>On foot</span><span class="sw"><i style="border:1.5px solid #fff;background:none"></i>Stop, bigger = longer</span>`;
+  if(st.heist)h+=`<span class="sw"><i class="sq" style="background:#fff1b8;transform:rotate(45deg)"></i>Heist target</span>`;
+  if(st.hype&&st.mode==='replay')h+=`<span class="sw"><i style="border:2px solid #ffd166;background:none"></i>Hype moment</span>`;
   el.innerHTML=h;
 }
 function list(){
@@ -699,13 +754,14 @@ function list(){
   if(!rows.length)el.innerHTML='<p class="note">No player matches that name or faction on these days.</p>';
 }
 function sync(){
+  if(st.mode!=='players'||TRIP.id!==st.sel){TRIP.playing=false;if(TRIP.id!==st.sel)TRIP.on=false;}
   for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',String(b.dataset.m===st.mode));
   $('replaywrap').hidden=st.mode!=='replay';$('hubnote').hidden=st.mode!=='factions';$('searchwrap').hidden=$('list').hidden=st.mode==='factions';$('dayswrap').hidden=st.mode==='factions';
   $('daylab').textContent=st.mode==='replay'?'Evening to replay':'Days shown';
   $('days').innerHTML=(st.mode==='replay'?DAYS10:['all',...DAYS10]).map(v=>{const on=st.mode==='replay'?v===st.rday:(v==='all'?st.days.length===10:st.days.length===1&&st.days[0]===v);return `<button data-v="${v}" aria-pressed="${on}"${THIN.includes(v)?' title="Only a few streamers were tracked this night"':''}>${v==='all'?'All 10 nights':D.days[v]+(THIN.includes(v)?' (few)':'')}</button>`;}).join('');
-  $('lyTrails').setAttribute('aria-pressed',String(st.trails));$('lyFlow').setAttribute('aria-pressed',String(st.flow));$('lyHot').setAttribute('aria-pressed',String(st.hot));$('lyTer').setAttribute('aria-pressed',String(st.ter));
+  $('lyTrails').setAttribute('aria-pressed',String(st.trails));$('lyFlow').setAttribute('aria-pressed',String(st.flow));$('lyHeist').setAttribute('aria-pressed',String(st.heist));$('lyHype').setAttribute('aria-pressed',String(st.hype));$('lyHot').setAttribute('aria-pressed',String(st.hot));$('lyTer').setAttribute('aria-pressed',String(st.ter));
   if(st.mode!=='replay')setPlay(false);
-  buildHeat();legend();if(st.mode!=='factions')list();card();req();
+  buildHeat();legend();if(st.mode!=='factions')list();card();req();requestAnimationFrame(spark);
   cv.setAttribute('aria-label',{replay:'Animated replay of player positions',players:'Heatmap of the selected player',factions:'Faction network on the city map'}[st.mode]);
 }
 $('days').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v===undefined)return;if(st.mode==='replay')setRDay(+v);else{st.days=v==='all'?DAYS10:[+v];sync();}};
@@ -713,6 +769,8 @@ for(const b of document.querySelectorAll('.seg button'))b.onclick=()=>{st.mode=b
 $('q').oninput=e=>{st.q=e.target.value;list();};
 $('q').onkeydown=e=>{if(e.key==='Enter'){const f=$('list').querySelector('button.p');if(f)openPlayer(f.dataset.id);}};
 $('lyTrails').onclick=()=>{st.trails=!st.trails;sync();}; $('lyFlow').onclick=()=>{st.flow=!st.flow;sync();};
+$('lyHeist').onclick=()=>{st.heist=!st.heist;sync();};
+$('lyHype').onclick=()=>{st.hype=!st.hype;if(st.hype&&st.mode!=='replay'){st.mode='replay';if(!R)setRDay(st.rday);}sync();};
 $('lyHot').onclick=()=>{st.hot=!st.hot;sync();};
 $('lyTer').onclick=()=>{st.ter=!st.ter;sync();};
 $('pp').onclick=()=>{if(R&&play.f>=R.frames-1)play.f=0;setPlay(!play.on);};
@@ -726,7 +784,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textar
 const DB=()=>new Promise((res,rej)=>{const r=indexedDB.open('vcr-explorer',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
 const keep=async b=>{try{const db=await DB();db.transaction('kv','readwrite').objectStore('kv').put(b,'map');}catch(e){}};
 const recall=async()=>{try{const db=await DB();return await new Promise(r=>{const q=db.transaction('kv').objectStore('kv').get('map');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null);});}catch(e){return null;}};
-function useMap(blob,save){return new Promise(done=>{if(!blob||!/^image\//.test(blob.type||'image/'))return done(false);const img=new Image();img.onload=()=>{userImg=img;const off=Math.abs(img.width/img.height-D.atlas[0]/D.atlas[1])>0.01;$('status').textContent=off?'This image is not shaped like the 3145 × 4096 atlas, so it will not line up.':'';$('getmap').hidden=true;$('loadlbl').firstChild.textContent='Change map';st.trails=false;if(save&&!off)keep(blob);sync();done(true);};img.onerror=()=>done(false);img.src=URL.createObjectURL(blob);});}
+function useMap(blob,save){return new Promise(done=>{if(!blob||!/^image\//.test(blob.type||'image/'))return done(false);const img=new Image();img.onload=()=>{userImg=img;const off=Math.abs(img.width/img.height-D.atlas[0]/D.atlas[1])>0.01;$('status').textContent=off?'This image is not shaped like the 3145 × 4096 atlas, so it will not line up.':'';$('getmap').hidden=true;$('loadlbl').firstChild.textContent='Change map';st.trails=false;if(save&&!off)keep(blob);sync();drawTurf();done(true);};img.onerror=()=>done(false);img.src=URL.createObjectURL(blob);});}
 // the map loads by itself: the one you chose before, else display-map.webp next to this page, else FollowBoard directly.
 // If none works (offline, blocked), the "Get GTA V map" and "Load map" buttons stay as the manual way.
 async function autoMap(){
@@ -824,7 +882,7 @@ function facts(){const g=$('fgrid');g.innerHTML='';for(const f of A.facts){const
   if(o.mode==='players'){b.textContent=o.cmp?'Compare them on the map':'Open on the map';b.onclick=()=>{st.mode='players';if(o.day!=null)st.days=[o.day];if(o.cmp){if(!st.open.includes(o.cmp))st.open.push(o.cmp);}openPlayer(o.id);if(o.cmp){st.cmp=o.cmp;sync();}$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});};}
   else{b.textContent='Watch it';b.onclick=()=>watch({day:o.day,frame:o.frame-2,x:o.x,y:o.y,id:o.id||null,wide:o.wide,noFollow:!o.id});}
   g.append(c);}}
-function goTo(kind){if(kind==='hot'){st.hot=true;st.ter=false;st.top=0;if(st.mode==='factions')st.mode='players';}if(kind==='ter'){st.ter=true;st.hot=false;st.mode='replay';if(!R)setRDay(st.rday);}if(kind==='fac'){st.mode='factions';}if(kind==='flow'){st.flow=true;st.hot=false;st.ter=false;if(st.mode==='factions')st.mode='players';}if(kind==='lottery'){const f=A.facts.find(x=>x.k==='Biggest crowd');if(f){watch({...f.go,frame:f.go.frame-20,noFollow:true});return;}}sync();$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});}
+function goTo(kind){if(kind==='hot'){st.hot=true;st.ter=false;st.top=0;if(st.mode==='factions')st.mode='players';}if(kind==='ter'){st.ter=true;st.hot=false;st.mode='replay';if(!R)setRDay(st.rday);}if(kind==='fac'){st.mode='factions';}if(kind==='heist'){st.heist=true;st.mode='replay';if(!R)setRDay(st.rday);else if(![3,4,5,6].includes(st.rday))setRDay(4);}if(kind==='hype'){st.hype=true;st.mode='replay';if(!R)setRDay(st.rday);}if(kind==='flow'){st.flow=true;st.hot=false;st.ter=false;if(st.mode==='factions')st.mode='players';}if(kind==='lottery'){const f=A.facts.find(x=>x.k==='Biggest crowd');if(f){watch({...f.go,frame:f.go.frame-20,noFollow:true});return;}}sync();$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goTo(b.dataset.go));
 // table
 const COLS=[['name','Player',p=>p.name],['fac','Main faction',p=>facOf(p,DAYS10)],['hours','Hours visible',p=>+Object.values(p.hours).reduce((a,b)=>a+b,0).toFixed(1)],['km','Km',p=>p.km??0],['range','Area, km²',p=>p.range_km2],['meet','Meetings',p=>p.meetings],['deg','People met',p=>p.net.deg],['btw','Brokerage, %',p=>p.net.btw],['cross','Outside share',p=>p.net.cross==null?-1:Math.round(p.net.cross*100)]];
@@ -834,10 +892,147 @@ $('tbl').tHead.onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)r
 $('tbl').tBodies[0].onclick=e=>{const id=e.target.closest('button')?.dataset.id;if(!id)return;st.mode='players';openPlayer(id);$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});};
 $('tq').oninput=table;$('tmore').onclick=()=>{ts.all=true;table();};
 addEventListener('claude:export',e=>e.detail.setRows('#tbl',(D?.players||[]).map(p=>Object.fromEntries(COLS.map(([k,l,f])=>[l,String(f(p))])))));
+// ---------- trip replay, heists, hype, turf over the nights
+let EX=null;
+const tcache={};
+async function loadTrips(d){if(tcache[d])return tcache[d];const j=await fetch(`trips_d${d}.json`).then(r=>r.json());tcache[d]=j;return j;}
+const TRIP={on:false,id:null,d:null,trips:[],stops:[],k:0,u:0,phase:'pause',playing:false,speed:1,last:0,sel:null,head:null,off:0};
+const MODEC={'on foot':'#ffd166','vehicle':'#ff5fa2'};
+const MODEW={'on foot':'on foot','vehicle':'by vehicle'};
+const zname=i=>(OD&&OD.zones[i]&&OD.zones[i][2])||'an unnamed spot';
+const nightClock=(d,sec)=>hhmm((EX?.start_min?.[d]??1080)+sec/60);
+function decodeLines(lines){return lines.map(a=>{const pts=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];pts.push([x,y]);}return pts;});}
+function prepTrips(j,id){
+  const pl=j.p[id];if(!pl)return {trips:[],stops:[]};
+  const trips=(pl.t||[]).map(t=>{const L=decodeLines(t[8]);let len=0;const cum=L.map(pts=>{const c=[len];for(let i=1;i<pts.length;i++){len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);c.push(len);}return c;});
+    return {tid:t[0],ts:t[1],te:t[2],mode:j.modes[t[3]],flag:t[4],km:t[5]/100,oz:t[6],dz:t[7],L,cum,len};}).filter(t=>t.L.length).sort((a,b)=>a.ts-b.ts);
+  for(const t of trips)t.dur=Math.max(0.9,Math.min(4,0.6+1.5*Math.sqrt(t.km)));
+  return {trips,stops:(pl.s||[]).map(s=>({x:s[0],y:s[1],ts:s[2],te:s[3]}))};
+}
+function tripNights(id){const e=OD?.players?.[id];const s=new Set();if(e)for(let i=0;i<e.length;i+=4)s.add(e[i]);return [...s].sort((a,b)=>a-b);}
+async function openTrips(id,d,o={}){
+  TRIP.on=true;TRIP.id=id;TRIP.d=d;TRIP.playing=false;TRIP.sel=null;TRIP.head=null;
+  if($('tripstat'))$('tripstat').textContent='Loading trips…';
+  const j=await loadTrips(d);if(TRIP.id!==id||TRIP.d!==d)return;
+  const r=prepTrips(j,id);TRIP.trips=r.trips;TRIP.stops=r.stops;TRIP.k=0;TRIP.u=0;TRIP.phase='pause';
+  fitTrips();tripCardFill();legend();req();
+  if(reduce||o.play===false){TRIP.k=TRIP.trips.length;tripUI();req();}else tripPlay(true);
+}
+function fitTrips(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const t of TRIP.trips)for(const pts of t.L)for(const [x,y] of pts){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+  if(x0>x1)return;const r=cv.getBoundingClientRect(),cw=cardW();const s=Math.min((r.width-cw-70)/Math.max(250,x1-x0),(r.height-110)/Math.max(250,y1-y0));view.s=Math.max(0.15,Math.min(2.2,s));view.cx=(x0+x1)/2-cw/2/view.s;view.cy=(y0+y1)/2;}
+function tripTick(ts){if(!TRIP.playing)return;const dt=TRIP.last?Math.min(0.1,(ts-TRIP.last)/1000):0;TRIP.last=ts;let left=dt*TRIP.speed;
+  while(left>0&&TRIP.playing){const t=TRIP.trips[TRIP.k];if(!t){TRIP.playing=false;break;}
+    if(TRIP.phase==='pause'){const need=0.45*(1-TRIP.u);if(left<need){TRIP.u+=left/0.45;left=0;}else{left-=need;TRIP.phase='move';TRIP.u=0;}}
+    else{const need=t.dur*(1-TRIP.u);if(left<need){TRIP.u+=left/t.dur;left=0;}else{left-=need;TRIP.k++;TRIP.u=0;TRIP.phase='pause';if(TRIP.k>=TRIP.trips.length)TRIP.playing=false;}}}
+  tripUI();req();if(TRIP.playing)requestAnimationFrame(tripTick);}
+function tripPlay(on){TRIP.playing=on&&TRIP.trips.length>0&&st.mode==='players';if(TRIP.playing&&TRIP.k>=TRIP.trips.length){TRIP.k=0;TRIP.u=0;TRIP.phase='pause';}TRIP.last=0;tripUI();if(TRIP.playing)requestAnimationFrame(tripTick);}
+function tripNow(){const n=TRIP.trips.length;if(!n)return 0;if(TRIP.k>=n)return TRIP.trips[n-1].te;const t=TRIP.trips[TRIP.k];return TRIP.phase==='move'?t.ts+(t.te-t.ts)*TRIP.u:t.ts;}
+function tripPath(g,t,upto){const lim=upto??t.len;let head=null;g.beginPath();
+  for(let li=0;li<t.L.length;li++){const pts=t.L[li],c=t.cum[li];if(c[0]>lim)break;g.moveTo(pts[0][0],pts[0][1]);head=pts[0];
+    for(let i=1;i<pts.length;i++){if(c[i]<=lim){g.lineTo(pts[i][0],pts[i][1]);head=pts[i];}else{const f=(lim-c[i-1])/Math.max(1e-6,c[i]-c[i-1]);head=[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f];g.lineTo(head[0],head[1]);break;}}}
+  g.stroke();return head;}
+const tripOn=()=>st.mode==='players'&&TRIP.on&&TRIP.id===st.sel;
+function drawTripsWorld(g){g.lineCap='round';g.lineJoin='round';const K=TRIP.k;let head=null;
+  TRIP.trips.forEach((t,i)=>{if(i>K)return;const cur=i===K&&TRIP.phase==='move';if(i===K&&!cur)return;const sel=TRIP.sel===t.tid,up=cur?t.len*TRIP.u:null;
+    g.globalAlpha=1;g.strokeStyle='rgba(13,10,16,0.75)';g.lineWidth=(sel?8:cur?7:5)/view.s;tripPath(g,t,up);
+    g.strokeStyle=MODEC[t.mode]||'#fff';g.globalAlpha=cur||sel?1:0.6;g.lineWidth=(sel?4.5:cur?4:2.4)/view.s;const h=tripPath(g,t,up);g.globalAlpha=1;if(cur)head=h;});
+  TRIP.head=head;}
+function drawTripsScreen(g,r){const now=tripNow(),k=Math.max(0.8,Math.min(1.4,view.s*1.8));
+  for(const s of TRIP.stops){if(s.ts>now)continue;const [X,Y]=toS(s.x,s.y,r);const rad=(3+Math.sqrt((s.te-s.ts)/60)*1.5)*k;g.fillStyle='rgba(255,255,255,0.14)';g.strokeStyle='rgba(255,255,255,0.85)';g.lineWidth=1.2;g.beginPath();g.arc(X,Y,rad,0,7);g.fill();g.stroke();}
+  const n=TRIP.trips.length,t=TRIP.trips[TRIP.k];let hp=TRIP.head;
+  if(!hp&&t&&TRIP.phase==='pause')hp=t.L[0][0];
+  if(!hp&&n&&TRIP.k>=n){const l=TRIP.trips[n-1],L=l.L[l.L.length-1];hp=L[L.length-1];}
+  if(hp){const p=P(TRIP.id);const [X,Y]=toS(hp[0],hp[1],r);const im=p&&avImg(p);if(im)drawAv(g,im,X,Y,11,'#fff');else{g.fillStyle='#fff';g.strokeStyle=C('bg');g.lineWidth=3;g.beginPath();g.arc(X,Y,7,0,7);g.fill();g.stroke();}}
+  if(n){const txt=`${D.days[TRIP.d]} · ${nightClock(TRIP.d,now)} JST`;g.font='700 16px Barlow,sans-serif';const cw=cardW(),x=cw+(r.width-cw)/2;g.textAlign='center';g.lineWidth=5;g.strokeStyle=C('bg');g.lineJoin='round';g.strokeText(txt,x,r.height-64);g.fillStyle='#fff';g.fillText(txt,x,r.height-64);g.textAlign='left';}
+}
+function tripCard(p,el){
+  const nights=tripNights(p.id);const box=document.createElement('div');
+  box.innerHTML='<h3>Trip replay</h3><p class="note" id="tripintro"></p><div class="dpills" id="tnights" style="flex-wrap:wrap"></div><div class="tctl" id="tctl" hidden><button id="tpp">Play</button><button id="tstart">From the start</button><select id="tspd" aria-label="Trip replay speed"><option value="0.5">Slow</option><option value="1">Normal</option><option value="2.5">Fast</option></select></div><p class="note" id="tripstat" aria-live="polite"></p><div class="tlist" id="tlist" hidden></div><div class="tctl" id="twatchw" hidden><button id="twatch">Watch this trip in the replay</button></div>';
+  el.append(box);
+  $('tripintro').textContent=nights.length?'Pick a night to draw this player\'s trips on the map, one after another. Pink is driving, yellow is on foot, circles are stops.':'No trips recorded for this player.';
+  $('tnights').innerHTML=nights.map(d=>`<button data-d="${d}" aria-pressed="${TRIP.on&&TRIP.id===p.id&&TRIP.d===d}">${D.days[d]}</button>`).join('');
+  $('tnights').onclick=e=>{const v=e.target.closest('button')?.dataset.d;if(v==null)return;for(const b of $('tnights').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.d===v));openTrips(p.id,+v);};
+  $('tpp').onclick=()=>tripPlay(!TRIP.playing);
+  $('tstart').onclick=()=>{TRIP.k=0;TRIP.u=0;TRIP.phase='pause';TRIP.sel=null;tripPlay(true);};
+  $('tspd').value=String(TRIP.speed);$('tspd').onchange=e=>{TRIP.speed=+e.target.value;};
+  $('twatch').onclick=()=>watchTrip();
+  if(TRIP.on&&TRIP.id===p.id&&TRIP.trips.length)tripCardFill();
+}
+function tripCardFill(){if(!$('tlist')||TRIP.id!==st.sel)return;$('tctl').hidden=$('tlist').hidden=$('twatchw').hidden=!TRIP.trips.length;
+  $('tlist').innerHTML=TRIP.trips.map((t,i)=>`<button class="trow" data-i="${i}"><span class="tt">${nightClock(TRIP.d,t.ts)}</span><span class="tz">${esc(zname(t.oz))} → ${esc(zname(t.dz))}</span><span class="tk">${t.km.toFixed(1)} km ${MODEW[t.mode]||''}${t.flag===2?', with a jump':''}</span></button>`).join('');
+  $('tlist').onclick=e=>{const b=e.target.closest('.trow');if(!b)return;const i=+b.dataset.i;TRIP.k=i;TRIP.u=0;TRIP.phase='pause';TRIP.sel=TRIP.trips[i].tid;tripPlay(true);};
+  tripUI();}
+function tripUI(){if(!$('tripstat')||TRIP.id!==st.sel)return;const n=TRIP.trips.length;
+  if(!TRIP.on||!n){$('tripstat').textContent=TRIP.on?'No trips with a route on this night.':'';return;}
+  $('tpp').textContent=TRIP.playing?'Pause':(TRIP.k>=n?'Play again':'Play');$('tpp').classList.toggle('on',TRIP.playing);
+  const i=Math.min(TRIP.k,n-1),t=TRIP.trips[i];const km=TRIP.trips.reduce((s,x)=>s+x.km,0);
+  $('tripstat').textContent=TRIP.k>=n?`${n} trips, ${km.toFixed(1)} km on the road this night. Click a trip to replay it.`:`Trip ${i+1} of ${n} · ${nightClock(TRIP.d,t.ts)} · ${zname(t.oz)} to ${zname(t.dz)}, ${t.km.toFixed(1)} km ${MODEW[t.mode]||''}`;
+  for(const b of $('tlist').querySelectorAll('.trow')){const on=+b.dataset.i===i&&TRIP.k<n;if(on!==(b.getAttribute('aria-current')==='true')){b.setAttribute('aria-current',String(on));if(on)b.scrollIntoView({block:'nearest'});}}}
+async function watchTrip(){const n=TRIP.trips.length;if(!n)return;const t=TRIP.trips[Math.min(TRIP.k,n-1)];TRIP.playing=false;const Rd=await loadDay(TRIP.d);const p0=t.L[0][0];watch({day:TRIP.d,frame:(t.ts+(EX?.trip_off?.[TRIP.d]||0))/Rd.step-Rd.f0-1,x:p0[0],y:p0[1],id:TRIP.id});}
+
+// heists
+const TGTN={'Jewellery':'Jewellery store','Union Depository':'Union Depository'};
+const OUTW={succeeded:'succeeded',failed:'failed',unconfirmed:'result not confirmed'};
+function heistActive(){if(st.mode!=='replay'||!R||!EX)return [];return EX.heists.filter(h=>h.day===st.rday&&play.f>=h.f-h.prep*60/R.step&&play.f<=h.f+h.dur*60/R.step);}
+function drawHeists(g,r){if(!EX)return;const by={};for(const h of EX.heists)(by[h.target]??=[]).push(h);const act=heistActive();
+  for(const [tg,L] of Object.entries(by)){const [X,Y]=toS(L[0].px,L[0].py,r);const a=act.find(h=>h.target===tg);
+    if(a){const ph=reduce?0.4:(performance.now()/1100)%1;g.strokeStyle=CREWC[a.gang]||'#fff';g.globalAlpha=1-ph;g.lineWidth=3;g.beginPath();g.arc(X,Y,14+46*ph,0,7);g.stroke();g.globalAlpha=1;}
+    g.save();g.translate(X,Y);g.rotate(Math.PI/4);g.fillStyle=a?(CREWC[a.gang]||'#fff'):'#fff1b8';g.strokeStyle=C('bg');g.lineWidth=2.5;g.fillRect(-7,-7,14,14);g.strokeRect(-7,-7,14,14);g.restore();
+    const nights=st.mode==='replay'?L.filter(h=>h.day===st.rday).length:L.length;
+    const t1=TGTN[tg]||tg,t2=a?`${a.gang} heist · ${a.crew} crew at the target, up to ${a.police} police nearby · ${OUTW[a.out]}`:(st.mode==='replay'?(nights?`${nights} heist${nights>1?'s':''} tonight`:'no heists tonight'):`${L.length} heists, 16–19 Dec`);
+    g.textBaseline='middle';g.lineJoin='round';g.font='700 15px Barlow,sans-serif';g.lineWidth=4;g.strokeStyle=C('bg');g.strokeText(t1,X+14,Y-8);g.fillStyle='#fff';g.fillText(t1,X+14,Y-8);
+    g.font='600 13px Barlow,sans-serif';g.strokeText(t2,X+14,Y+9);g.fillStyle=a?'#fff':C('sub');g.fillText(t2,X+14,Y+9);}
+  if(act.length&&!play.on&&!reduce)req();}
+// hype
+function drawHype(g,r,f,k){const L=EX?.hype?.[st.rday];if(!L)return;let best=null;
+  for(const [mf,ids] of L){const age=f-mf;if(age<-0.5||age>6)continue;const t=Math.max(0,age)/6;
+    for(const i of ids){const q=posAt(i,f);if(!q)continue;const [X,Y]=toS(q[0],q[1],r);g.strokeStyle=`rgba(255,209,102,${(1-t)*0.95})`;g.lineWidth=2.5*k;g.beginPath();g.arc(X,Y,(6+16*t)*k,0,7);g.stroke();}
+    if(!best||ids.length>best[1].length)best=[mf,ids];}
+  if(best){const txt=`Hype moment: ${best[1].length} streamers' chats spiked together`;g.font='700 15px Barlow,sans-serif';const cw=cardW(),x=cw+(r.width-cw)/2;g.textAlign='center';g.textBaseline='middle';g.lineWidth=5;g.strokeStyle=C('bg');g.strokeText(txt,x,r.height-86);g.fillStyle='#ffd166';g.fillText(txt,x,r.height-86);g.textAlign='left';}}
+function sparkMarks(g,w,h){if(!R||!EX)return;
+  if(st.hype)for(const [mf] of EX.hype[st.rday]||[]){g.fillStyle='rgba(255,209,102,0.9)';g.fillRect(mf/(R.frames-1)*w-0.75,0,1.5,7);}
+  if(st.heist)for(const hh of EX.heists){if(hh.day!==st.rday)continue;const x0=(hh.f-hh.prep*60/R.step)/(R.frames-1)*w,x1=(hh.f+hh.dur*60/R.step)/(R.frames-1)*w;g.fillStyle=(CREWC[hh.gang]||'#fff')+'cc';g.fillRect(x0,h-6,Math.max(2,x1-x0),6);}}
+function heistTable(){const el=$('htbl');if(!el||!EX)return;const L=[...EX.heists].sort((a,b)=>a.day-b.day||a.f-b.f);
+  el.innerHTML='<thead><tr><th>Night</th><th>Gang</th><th>Target</th><th>Start, JST</th><th>Crew</th><th>Police</th><th>Result</th><th></th></tr></thead><tbody>'+L.map((h,i)=>`<tr><td>${D.days[h.day]}</td><td><span class="sw"><i class="sq" style="background:${CREWC[h.gang]}"></i>${esc(h.gang)}</span></td><td>${esc(TGTN[h.target]||h.target)}</td><td class="num">${esc(h.jst)}</td><td class="num">${h.crew}</td><td class="num">${h.police}</td><td>${OUTW[h.out]}</td><td><button class="hw" data-i="${EX.heists.indexOf(h)}">Watch</button></td></tr>`).join('')+'</tbody>';
+  el.onclick=e=>{const b=e.target.closest('button.hw');if(!b)return;const h=EX.heists[+b.dataset.i];st.heist=true;watch({day:h.day,frame:h.f-h.prep*60/30*0.5,x:h.px,y:h.py,noFollow:true});};}
+// turf over the nights
+let turfI=0,turfPrev=0,turfFade=1,turfTimer=0,turfMet='km2';
+function drawTurf(){const c=$('turfCv');if(!c||!A||!EX||!D)return;const r=c.getBoundingClientRect();if(!r.width)return;const dpr=devicePixelRatio||1;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);const g=c.getContext('2d');g.scale(dpr,dpr);
+  const X0=700,Y0=2540,W0=1180,s=r.width/W0;g.fillStyle=C('bg');g.fillRect(0,0,r.width,r.height);g.save();g.scale(s,s);g.translate(-X0,-Y0);
+  if(userImg){g.filter='saturate(0.5) brightness(0.6)';g.drawImage(userImg,0,0,D.atlas[0],D.atlas[1]);g.filter='none';}else if(trailsImg){g.globalAlpha=0.7;g.drawImage(trailsImg,0,0,trailsImg.width*D.trailScale,trailsImg.height*D.trailScale);g.globalAlpha=1;}
+  const N=EX.turf.nights;const layer=(i,al)=>{const T=A.terr.days[String(N[i])];if(!T||al<=0)return;g.globalAlpha=al;g.lineWidth=2/s;for(const [cn,v] of Object.entries(T)){const col=CREWC[cn]||'#fff';cellOutline(g,v.cells,A.terr.cell,col,col+'66');}g.globalAlpha=1;};
+  if(turfFade<1)layer(turfPrev,1-turfFade);layer(turfI,turfFade);g.restore();
+  const OFF={'Paulownia Crane':-12,'Foxy Tempest':12};g.textBaseline='middle';g.lineJoin='round';
+  for(const [gn,o] of Object.entries(EX.turf.gangs)){const x=(o.bpx[0]-X0)*s,y=(o.bpx[1]-Y0)*s;g.fillStyle=CREWC[gn];g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(x,y,6,0,7);g.fill();g.stroke();
+    const ty=y+(OFF[gn]||0);g.font='700 13px Barlow,sans-serif';g.lineWidth=4;g.strokeStyle=C('bg');g.strokeText(gn,x+10,ty);g.fillStyle='#fff';g.fillText(gn,x+10,ty);}
+  const txt=D.days[N[turfI]];g.font='700 22px "Barlow Condensed",Barlow,sans-serif';g.lineWidth=5;g.strokeStyle=C('bg');g.strokeText(txt,14,24);g.fillStyle='#fff';g.fillText(txt,14,24);}
+function turfSet(i,anim=true){i=Math.max(0,Math.min(EX.turf.nights.length-1,i));if(i===turfI&&turfFade>=1){turfUI();return;}turfPrev=turfI;turfI=i;
+  if(anim&&!reduce){turfFade=0;const t0=performance.now();const step=ts=>{turfFade=Math.min(1,(ts-t0)/450);drawTurf();if(turfFade<1)requestAnimationFrame(step);};requestAnimationFrame(step);}else{turfFade=1;drawTurf();}turfUI();}
+function turfUI(){const N=EX.turf.nights,i=turfI;$('turfN').value=i;$('turfOut').textContent=D.days[N[i]];
+  $('turfCap').textContent=`${D.days[N[i]]}: all gangs' core areas cover ${EX.turf.core[i].toFixed(2)} km², and ${EX.turf.shared[i].toFixed(2)} km² of that (${Math.round(100*EX.turf.shared[i]/EX.turf.core[i])}%) is in two or more gangs' cores. Dots mark each gang's base.`;redraw('chTurf');}
+function turfPlay(){if(turfTimer){clearInterval(turfTimer);turfTimer=0;$('turfPlay').textContent='Play the nights';return;}$('turfPlay').textContent='Pause';if(turfI>=EX.turf.nights.length-1)turfSet(0,false);
+  turfTimer=setInterval(()=>{if(turfI>=EX.turf.nights.length-1){clearInterval(turfTimer);turfTimer=0;$('turfPlay').textContent='Play again';return;}turfSet(turfI+1);},1500);}
+const TURFM={km2:['Core area','km²'],base:['Within 300 m of base','%'],keep:['Kept from the night before','%'],shared:['Shared by 2+ gangs','km²']};
+function turfChart(w,alt){if(!EX||!D)return '';const T=EX.turf,N=T.nights,m={l:46,r:128,t:10,b:28},h=240,iw=Math.max(120,w-m.l-m.r),ih=h-m.t-m.b;const X=i=>m.l+i/(N.length-1)*iw;
+  let s=svgEl(w,h,alt)+`<rect x="${X(turfI)-15}" y="${m.t}" width="30" height="${ih}" rx="6" fill="rgba(255,255,255,0.07)"/>`;
+  if(turfMet==='shared'){const Y=v=>m.t+ih-v/0.7*ih;for(const v of [0,0.2,0.4,0.6])s+=axisY(m.l,m.l+iw,Y(v),v.toFixed(1));
+    T.shared.forEach((v,i)=>{s+=`<rect x="${X(i)-12}" y="${Y(v)}" width="24" height="${Y(0)-Y(v)}" rx="3" fill="#8c7fa0" data-tip="${esc(`${D.days[N[i]]}: ${v.toFixed(2)} km² shared, ${Math.round(100*v/T.core[i])}% of all core land`)}"/><text x="${X(i)}" y="${Y(v)-6}" text-anchor="middle">${Math.round(100*v/T.core[i])}%</text>`;});}
+  else{const pct=turfMet!=='km2',mx=pct?100:0.8,Y=v=>m.t+ih-v/mx*ih,ticks=pct?[0,25,50,75,100]:[0,0.2,0.4,0.6,0.8];for(const v of ticks)s+=axisY(m.l,m.l+iw,Y(v),pct?v:v.toFixed(1));const ends=[];
+    for(const [gn,o] of Object.entries(T.gangs)){const vals=o[turfMet].map(v=>v==null?null:(pct?v*100:v));let d='';vals.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);});
+      s+=`<path d="${d}" fill="none" stroke="${CREWC[gn]}" stroke-width="2.5"/>`;vals.forEach((v,i)=>{if(v==null)return;s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="${CREWC[gn]}" stroke="${C('bg')}" stroke-width="1.5" data-tip="${esc(`<b>${esc(gn)}</b><br>${D.days[N[i]]}: ${pct?Math.round(v)+'%':v.toFixed(2)+' km²'}`)}"/>`;});
+      const last=[...vals].reverse().find(v=>v!=null);ends.push([gn,Y(last)]);}
+    ends.sort((a,b)=>a[1]-b[1]);for(let i=1;i<ends.length;i++)if(ends[i][1]-ends[i-1][1]<15)ends[i][1]=ends[i-1][1]+15;for(const [gn,y] of ends)s+=`<text x="${m.l+iw+10}" y="${y+4}" class="lab" style="fill:${CREWC[gn]}">${esc(gn)}</text>`;}
+  N.forEach((d,i)=>{s+=`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${D.days[d]}</text>`;});return s+'</svg>';}
+function turfInit(){if(!EX?.turf||!$('turfCv'))return;$('turfN').max=EX.turf.nights.length-1;$('turfN').oninput=e=>{if(turfTimer)turfPlay();turfSet(+e.target.value,false);};$('turfPlay').onclick=turfPlay;
+  pills('turfM',Object.entries(TURFM).map(([k,v])=>[k,v[0]]),turfMet,v=>{turfMet=v;$('turfChartCap').textContent=turfCapText();redraw('chTurf');});
+  chart('chTurf',turfChart,'Gang turf by night, 15 to 20 December: core area, share near base, share kept from the night before, or land shared by two or more gangs.');$('turfChartCap').textContent=turfCapText();
+  new ResizeObserver(drawTurf).observe($('turfCv'));turfSet(0,false);$('turfShow').onclick=()=>{st.ter=true;st.hot=false;st.mode='replay';sync();setRDay(EX.turf.nights[turfI]);$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});};}
+function turfCapText(){return {km2:"Each gang's core area per night: the smallest area that holds half of its members' time on the map.",base:"Share of each gang's core area within 300 m of its base.",keep:"How much of the night before's core area a gang used again: shared area divided by both nights' area combined.",shared:"Land inside two or more gangs' core areas on the same night. Labels: share of all core land."}[turfMet];}
+
 // boot
 async function start(){
   try{
-    const [d,a,av]=await Promise.all([fetch('data.json').then(r=>r.json()),fetch('analysis.json').then(r=>r.json()),fetch('avatars.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);D=d;A=a;OD=await fetch('od.json').then(r=>r.ok?r.json():null).catch(()=>null);flowsImg=new Image();flowsImg.onload=()=>req();flowsImg.src='flows.png';for(const [k,v] of Object.entries(av||{}))if(v)AV.set(k,v);$('optAv').onchange=()=>req();$('optAv').closest('label').hidden=!AV.size;pidx=new Map(D.players.map(p=>[p.id,p]));
+    const [d,a,av]=await Promise.all([fetch('data.json').then(r=>r.json()),fetch('analysis.json').then(r=>r.json()),fetch('avatars.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);D=d;A=a;OD=await fetch('od.json').then(r=>r.ok?r.json():null).catch(()=>null);EX=await fetch('extras.json').then(r=>r.ok?r.json():null).catch(()=>null);flowsImg=new Image();flowsImg.onload=()=>req();flowsImg.src='flows.png';for(const [k,v] of Object.entries(av||{}))if(v)AV.set(k,v);$('optAv').onchange=()=>req();$('optAv').closest('label').hidden=!AV.size;pidx=new Map(D.players.map(p=>[p.id,p]));
     trailsImg=new Image();trailsImg.src='trails.png';await trailsImg.decode();
     $('status').textContent='';
     $('kKm').textContent=Math.round(D.players.reduce((s,p)=>s+(p.km||0),0)).toLocaleString();
@@ -853,7 +1048,7 @@ async function start(){
     chart('chOD',odChart,'Busiest pairs of 500 m zones by number of trips; the mechanic shop is one end of most of the top pairs.');
     chart('chTL',tlChart,'Trip length on the road by role; mechanics make the shortest trips and EMS the longest among labelled roles.');
     chart('chBA',ba,'Before and after 15 December: gangs\' within-gang share rose from 16 to 51 percent and their area fell from 0.86 to 0.67 square km.');
-    table();
+    table();heistTable();turfInit();
     autoMap();
     window.claude?.use?.('downloads')?.then(x=>{dl=x;}).catch(()=>{});
     await setRDay(2);
