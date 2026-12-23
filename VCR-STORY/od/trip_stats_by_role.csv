@@ -1,0 +1,7 @@
+role,trips,road_km_median,road_km_p75,detour_median,vehicle_share,duration_min_median,player_nights,trips_per_hour_median,intrazonal_share
+business,4824,0.833,1.703,1.538,0.642,1.6,466,3.66,0.387
+ems,1165,1.113,1.783,1.631,0.717,1.8,106,3.81,0.248
+gang,3711,0.979,2.132,1.654,0.657,1.98,445,4.12,0.284
+mechanic,920,0.678,1.745,1.466,0.539,1.5,84,3.33,0.509
+police,2523,0.906,1.978,1.696,0.64,1.81,278,4.17,0.269
+unlabelled,1043,1.163,2.308,1.646,0.747,2.0,137,4.15,0.239

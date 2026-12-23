@@ -1,0 +1,7 @@
+raw/
+*.mp4
+*.gif
+*_palette.png
+still*.png
+__pycache__/
+*.zip

@@ -1,0 +1,61 @@
+role,o_zone,d_zone,o_name,d_name,trips
+business,0_-1,-1_-1,Yunohara Shogunate,Mechanics · Mechanic,128
+business,-1_-1,0_-4,Mechanics · Mechanic,Supermarket (event),127
+business,-1_-1,0_-1,Mechanics · Mechanic,Yunohara Shogunate,121
+business,0_-2,-1_-1,Card shop · Legion Square,Mechanics · Mechanic,118
+business,-1_-1,0_-2,Mechanics · Mechanic,Card shop · Legion Square,98
+business,0_-4,-1_-1,Supermarket (event),Mechanics · Mechanic,93
+business,0_-4,1_-3,Supermarket (event),Supermarket,76
+business,0_-3,0_-2,Police · Restaurants,Card shop · Legion Square,72
+business,0_-2,0_-1,Card shop · Legion Square,Yunohara Shogunate,70
+business,0_-4,0_-3,Supermarket (event),Police · Restaurants,69
+ems,-1_-3,-1_-2,EMS · Hospital (EMS),Pachislot parlour,128
+ems,-1_-2,-1_-3,Pachislot parlour,EMS · Hospital (EMS),122
+ems,-1_-2,-1_-1,Pachislot parlour,Mechanics · Mechanic,46
+ems,-1_-3,-1_-1,EMS · Hospital (EMS),Mechanics · Mechanic,44
+ems,-1_-1,-1_-3,Mechanics · Mechanic,EMS · Hospital (EMS),44
+ems,-1_-3,0_-2,EMS · Hospital (EMS),Card shop · Legion Square,43
+ems,-1_-1,-1_-2,Mechanics · Mechanic,Pachislot parlour,42
+ems,0_-2,-1_-3,Card shop · Legion Square,EMS · Hospital (EMS),39
+ems,-1_-3,-2_-3,EMS · Hospital (EMS),Hospital (EMS),36
+ems,-2_-2,-1_-3,熱血てふてカフェ,EMS · Hospital (EMS),35
+gang,-1_-1,-2_-1,Mechanics · Mechanic,Snow Rabbit · Cafe de Cass,147
+gang,-2_-1,-1_-1,Snow Rabbit · Cafe de Cass,Mechanics · Mechanic,127
+gang,-1_-1,-1_-2,Mechanics · Mechanic,Pachislot parlour,97
+gang,-1_-1,-1_0,Mechanics · Mechanic,Capella,84
+gang,-4_-1,-1_-1,Foxy Tempest,Mechanics · Mechanic,76
+gang,0_-4,-1_-1,Supermarket (event),Mechanics · Mechanic,72
+gang,-1_-1,0_-1,Mechanics · Mechanic,Yunohara Shogunate,71
+gang,0_-1,-1_-1,Yunohara Shogunate,Mechanics · Mechanic,68
+gang,-5_-1,-1_-1,Paulownia Crane,Mechanics · Mechanic,67
+gang,-1_-1,0_-4,Mechanics · Mechanic,Supermarket (event),67
+mechanic,-1_-2,-1_-1,Pachislot parlour,Mechanics · Mechanic,59
+mechanic,-1_-1,-1_-2,Mechanics · Mechanic,Pachislot parlour,54
+mechanic,1_-3,-1_-1,Supermarket,Mechanics · Mechanic,48
+mechanic,-1_-1,1_-3,Mechanics · Mechanic,Supermarket,47
+mechanic,-1_-1,0_-1,Mechanics · Mechanic,Yunohara Shogunate,28
+mechanic,0_-1,-1_-1,Yunohara Shogunate,Mechanics · Mechanic,28
+mechanic,-2_-2,-1_-1,熱血てふてカフェ,Mechanics · Mechanic,22
+mechanic,-1_-1,-2_-2,Mechanics · Mechanic,熱血てふてカフェ,22
+mechanic,0_-2,-1_-1,Card shop · Legion Square,Mechanics · Mechanic,19
+mechanic,0_-4,-1_-1,Supermarket (event),Mechanics · Mechanic,19
+police,0_-2,0_-3,Card shop · Legion Square,Police · Restaurants,495
+police,0_-3,0_-2,Police · Restaurants,Card shop · Legion Square,434
+police,0_-3,1_-3,Police · Restaurants,Supermarket,95
+police,1_-3,0_-3,Supermarket,Police · Restaurants,93
+police,-1_-2,0_-2,Pachislot parlour,Card shop · Legion Square,83
+police,0_-3,-1_-1,Police · Restaurants,Mechanics · Mechanic,76
+police,0_-3,-1_-2,Police · Restaurants,Pachislot parlour,75
+police,-1_-2,0_-3,Pachislot parlour,Police · Restaurants,74
+police,-1_-1,0_-3,Mechanics · Mechanic,Police · Restaurants,72
+police,0_-2,-1_-2,Card shop · Legion Square,Pachislot parlour,72
+unlabelled,-1_-1,0_-4,Mechanics · Mechanic,Supermarket (event),68
+unlabelled,0_-4,-1_-1,Supermarket (event),Mechanics · Mechanic,52
+unlabelled,-1_-2,-1_-1,Pachislot parlour,Mechanics · Mechanic,32
+unlabelled,-3_-4,0_-4,ふわ★りぃむ,Supermarket (event),27
+unlabelled,-1_-2,0_-4,Pachislot parlour,Supermarket (event),26
+unlabelled,-1_-1,0_-2,Mechanics · Mechanic,Card shop · Legion Square,26
+unlabelled,0_-4,0_-3,Supermarket (event),Police · Restaurants,25
+unlabelled,0_-1,-1_-1,Yunohara Shogunate,Mechanics · Mechanic,25
+unlabelled,-1_-1,-1_-2,Mechanics · Mechanic,Pachislot parlour,25
+unlabelled,0_-2,-1_-1,Card shop · Legion Square,Mechanics · Mechanic,24

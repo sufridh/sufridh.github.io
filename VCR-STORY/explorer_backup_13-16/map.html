@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCR STORY map explorer</title>
+<meta name="claude:search" content="An interactive night map and urban analysis of a GTA V streamer roleplay server. Replay four evenings of player movement, open players in tabs to see where they spent time, whom they met and their evening timeline, and explore findings on hotspots, daily rhythm, faction mixing, mobility, brokers and gang territory, plus fun facts you can jump to on the map. Like a city dashboard crossed with a match replay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Noto+Sans+JP:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17121c;--panel:#221a29;--line:#3a2f44;--ink:#f6f0f7;--sub:#cbbfd3;--accent:#ff6b57;--hot:#fff1b8;--police:#5aa9ff;--ems:#ff7eb6;--mechanic:#f2a541;--crew:#b69cff;--civilian:#39d0b5;--unlabelled:#9a90a3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Noto Sans JP",sans-serif;line-height:1.05;margin:0;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#0f0b13;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;max-width:280px;opacity:0;transition:opacity .1s}
+#tip.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="tip" role="tooltip"></div>
+<style>
+header{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;padding:12px max(16px,2vw) 10px;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(28px,3vw,40px)}
+header p{margin:0;color:var(--sub)}
+header nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+header nav a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--accent);font-weight:600}
+</style>
+<header>
+  <h1>VCR STORY map explorer</h1>
+  <p>How 242 streamers moved, met and split into factions, 13–16 December 2026</p>
+  <nav aria-label="Sections"><a href="#map">Map</a><a href="#facts">Did you know</a><a href="#findings">Findings</a><a href="#table">Players</a><a href="#methods">Methods</a></nav>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);height:calc(100svh - var(--hh,64px));min-height:600px;border-bottom:1px solid var(--line)}
+aside{display:flex;flex-direction:column;gap:14px;padding:14px max(16px,1.2vw);border-right:1px solid var(--line);min-height:0;background:var(--panel);overflow:auto}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:0;background:none;padding:10px 0;min-height:44px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;min-height:36px}
+.pills button[aria-pressed=true]{border-color:var(--accent);background:rgba(255,107,87,.18)}
+label.k,.k{font-size:14px;color:var(--sub);display:block;margin-bottom:6px}
+input[type=search]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px;min-height:44px}
+#list{flex:1;margin:0 calc(-1*max(16px,1.2vw));padding:0 max(16px,1.2vw);overflow:auto;min-height:120px}
+#list h3{font-size:18px;color:var(--sub);margin:14px 0 6px;position:sticky;top:0;background:var(--panel);padding:4px 0}
+.p{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px;min-height:44px}
+.p:hover{background:rgba(255,255,255,.05)}
+.p[aria-current=true]{background:rgba(255,107,87,.2)}
+.p.cmp{background:rgba(63,178,217,.2)}
+.b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;color:#17121c;flex:none;overflow:hidden}
+.b img{width:100%;height:100%;object-fit:cover;display:block}
+.p .n{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p .f{display:block;font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p .m{font-size:14px;color:var(--sub)}
+.note{font-size:14px;color:var(--sub);margin:0}
+.kbd{font-size:13px;color:var(--sub)}
+.kbd kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font:inherit;background:var(--bg)}
+.play{display:flex;gap:10px;align-items:center}
+.play button.big{width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:#17121c;font-size:20px;font-weight:700;flex:none}
+.play button.sm{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:15px;flex:none}
+.clock{font-family:"Barlow Condensed",sans-serif;font-size:34px;line-height:1}
+.clock small{display:block;font-family:Barlow,sans-serif;font-size:13px;color:var(--sub)}
+.scrub{position:relative;height:46px}
+.scrub canvas{position:absolute;inset:0 0 14px;width:100%;height:32px}
+.scrub input{position:absolute;left:0;right:0;bottom:0;width:100%;margin:0;accent-color:var(--accent)}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.counts div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.counts b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:26px;line-height:1.1}
+.counts span{font-size:13px;color:var(--sub)}
+.checks{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:32px}
+.checks input{width:18px;height:18px;accent-color:var(--accent)}
+select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px}
+</style>
+<div class="app" id="map">
+<aside aria-label="Controls">
+  <div class="seg" role="group" aria-label="View">
+    <button data-m="replay">Replay</button>
+    <button data-m="players">Players</button>
+    <button data-m="factions">Factions</button>
+  </div>
+  <div id="dayswrap">
+    <span class="k" id="daylab">Day</span>
+    <div class="pills" id="days"></div>
+  </div>
+
+  <div id="replaywrap">
+    <div class="play">
+      <button class="big" id="pp" aria-label="Play">▶</button>
+      <button class="sm" id="back" aria-label="Back 5 minutes" title="Back 5 min">−5</button>
+      <button class="sm" id="fwd" aria-label="Forward 5 minutes" title="Forward 5 min">+5</button>
+      <div class="clock num" id="clock">--:--<small>JST</small></div>
+    </div>
+    <div class="scrub" style="margin-top:10px"><canvas id="spark" aria-hidden="true"></canvas><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time of day"></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+      <label class="k" for="speed" style="margin:0">Speed</label>
+      <select id="speed"><option value="120">2 min per second</option><option value="300" selected>5 min per second</option><option value="900">15 min per second</option></select>
+    </div>
+    <div class="counts" style="margin-top:12px"><div><b class="num" id="cOn">0</b><span>players on the map</span></div><div><b class="num" id="cMeet">0</b><span>meetings under way</span></div></div>
+    <div class="checks" style="margin-top:12px">
+      <label><input type="checkbox" id="optTail" checked>Movement tails (last 3 min)</label>
+      <label><input type="checkbox" id="optMeet" checked>Flash new meetings</label>
+      <label><input type="checkbox" id="optFollow">Camera follows the chosen player</label>
+      <label><input type="checkbox" id="optOnly">Show only the chosen player's faction</label>
+      <label><input type="checkbox" id="optAv">Profile pictures on map dots</label>
+    </div>
+    <p class="note" style="margin-top:10px">Tap a dot to open that player. A ring flashes where two players start a meeting: within 10 m for 2 minutes or more.</p>
+  </div>
+
+  <p class="note" id="hubnote" hidden>Hubs sit on each group's most-used spot, 15–16 Dec. Tap a hub for details.</p>
+  <div id="searchwrap">
+    <label class="k" for="q">Find a player</label>
+    <input id="q" type="search" placeholder="Name or faction" autocomplete="off">
+  </div>
+  <div id="list" role="list" aria-label="Players"></div>
+  <p class="kbd" id="keys"><kbd>Esc</kbd> close player · <kbd>[</kbd> <kbd>]</kbd> previous and next player · <kbd>Space</kbd> play</p>
+</aside>
+
+<style>
+.mapwrap{position:relative;min-height:0;overflow:hidden;background:var(--bg)}
+.mapwrap.drop{outline:3px dashed var(--accent);outline-offset:-3px}
+canvas#cv{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas#cv.drag{cursor:grabbing}canvas#cv.hov{cursor:pointer}
+.tools{position:absolute;top:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 380px)}
+.tools>*{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none}
+.tools button[aria-pressed=true]{border-color:var(--accent);background:rgba(255,107,87,.18)}
+.tools input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.zoom{position:absolute;right:12px;bottom:56px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:22px;line-height:1}
+.card{position:absolute;left:12px;top:12px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 90px);display:flex;flex-direction:column;background:rgba(34,26,41,.96);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ctop{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 8px;border-bottom:1px solid var(--line);background:#1d1623}
+.tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:thin}
+.tab{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;flex:none;max-width:150px;background:var(--bg)}
+.tab[aria-current=true]{border-color:var(--accent);background:rgba(255,107,87,.18)}
+.tab button{border:0;background:none;padding:4px 6px;min-height:34px;display:flex;align-items:center;gap:6px;overflow:hidden}
+.tab .tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.tab .td{width:10px;height:10px;border-radius:50%;flex:none}
+.tab .tx{padding:4px 8px 4px 2px;color:var(--sub);font-size:16px}
+.cbtn{border:0;background:none;width:34px;height:34px;border-radius:8px;font-size:17px;color:var(--sub);flex:none}
+.cbtn:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.cbtn:disabled{opacity:.35;cursor:default}
+.cbody{padding:14px 16px 16px;overflow:auto}
+.card h2{font-size:30px;margin-bottom:4px;word-break:break-word}
+.cardhead{display:flex;gap:12px;align-items:center;margin-bottom:4px}.cardhead h2{margin:0}
+.cardav{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--line)}
+.tav{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stats div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.stats b{display:block;font-size:22px;font-family:"Barlow Condensed",sans-serif}
+.stats span{font-size:13px;color:var(--sub);line-height:1.3;display:block}
+.card h3{font-size:16px;margin:12px 0 6px;color:var(--sub);font-family:Barlow,sans-serif;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 90px auto 30px;gap:8px;align-items:center;font-size:15px;padding:2px 0}
+.row button.nm{border:0;background:none;padding:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.row button.vs{border:1px solid var(--line);background:none;border-radius:6px;height:28px;font-size:13px;color:var(--sub)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:14px}
+.links a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--accent)}
+.cmp{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cmp button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px;min-height:40px;font-weight:600}
+.dpills{display:flex;gap:4px}.dpills button{border:1px solid var(--line);background:none;border-radius:999px;padding:1px 8px;font-size:13px;color:var(--sub)}
+.dpills button[aria-pressed=true]{border-color:var(--accent);color:var(--ink)}
+.diary svg{display:block;width:100%}
+.diary rect.m{cursor:pointer}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;background:rgba(34,26,41,.92);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--sub);max-width:calc(100% - 80px)}
+.ramp{width:110px;height:10px;border-radius:5px;background:linear-gradient(90deg,#5b1a52,#c2345a,#ff6b57,#ffc46b,#fff6d8)}
+.ramp.b{background:linear-gradient(90deg,#123a5c,#1f6fa8,#3fb2d9,#9fe6f2,#eafcff)}
+.sw{display:inline-flex;align-items:center;gap:6px}.sw i{width:12px;height:12px;border-radius:50%;display:inline-block}.sw i.sq{border-radius:2px}
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(23,18,28,.9);border:1px solid var(--line);border-radius:10px;padding:10px 14px;pointer-events:none;opacity:0;transition:opacity .2s}
+.hint.on{opacity:1}
+#status{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);pointer-events:none;text-align:center;padding:20px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:min(720px,94vw);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog img{max-width:100%;border-radius:8px;display:block;margin:10px 0}
+dialog button{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}
+@media(max-width:1100px){.tools{max-width:calc(100% - 24px);top:auto;bottom:110px}}
+@media(max-width:760px){.app{display:flex;flex-direction:column;height:auto;min-height:0}.mapwrap{height:70svh;min-height:420px}aside{order:2;border-right:0;border-top:1px solid var(--line);overflow:visible}#list{overflow:auto;flex:none;max-height:55svh}.card{position:static;width:auto;max-height:none;background:var(--bg)}.tools{top:12px;bottom:auto}.tools>*{font-size:14px;padding:6px 10px;min-height:40px}.tools{gap:6px}.zoom{bottom:64px}.legend{max-width:calc(100% - 24px);font-size:13px}#keys{display:none}}
+</style>
+<section class="mapwrap" aria-label="Map of Los Santos">
+  <canvas id="cv" role="img" aria-label="Map"></canvas>
+  <div id="status">Loading positions…</div>
+  <div class="tools">
+    <a id="getmap" href="https://followboard-api.russell-15-0729.workers.dev/v1/public-preview/minimap/display-map?v=gta5-atlas-3145x4096.webp" target="_blank" rel="noopener" title="Opens the 3145 × 4096 GTA V atlas from FollowBoard. Save it, then use Load map.">1. Get GTA V map</a>
+    <label for="mapfile" id="loadlbl" title="Choose the saved atlas, or drop it on the map">2. Load map<input id="mapfile" type="file" accept="image/*"></label>
+    <button id="lyHot" aria-pressed="false" title="Getis–Ord Gi* hotspots, 100 m cells">Hotspots</button>
+    <button id="lyTer" aria-pressed="false" title="Gang crews' core areas, 15 or 16 Dec">Gang turf</button>
+    <button id="lyTrails" aria-pressed="true">Trails</button>
+    <button id="export">Export PNG</button>
+  </div>
+  <div class="card" id="card" aria-live="polite"><div class="ctop" id="ctop"></div><div class="cbody" id="cbody"></div></div>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit the city" style="font-size:15px">Fit</button></div>
+  <div class="legend" id="legend"></div>
+  <div class="hint" id="hint">Click the map first, then scroll to zoom</div>
+</section>
+</div>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 max(16px,2vw) 64px}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding:56px 0 24px;align-items:end}
+.intro h2{font-size:clamp(34px,4.4vw,52px)}
+.intro p{color:var(--sub);margin:12px 0 0;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpis div{background:var(--panel);border-radius:12px;padding:12px 14px}
+.kpis b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:38px;line-height:1}
+.kpis span{color:var(--sub);font-size:14px}
+.facts{padding:24px 0 40px}
+.facts h2,.fhead h2{font-size:clamp(30px,3.4vw,44px)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fact{background:var(--panel);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--accent)}
+.fact .fk{font-size:14px;color:var(--sub);font-weight:600}
+.fact b{font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1}
+.fact p{margin:0;font-size:15px;color:var(--sub);flex:1}
+.fact button{align-self:flex-start;border:1px solid var(--accent);background:none;border-radius:10px;padding:6px 12px;min-height:40px;font-weight:600;margin-top:6px}
+.finding{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 40px;padding:40px 0;border-top:1px solid var(--line);align-items:start}
+.finding h2{font-size:clamp(28px,3.2vw,40px)}
+.finding .lede{font-size:17px;margin:12px 0}
+.finding .say{color:var(--sub);margin:0 0 12px}
+.go{border:1px solid var(--accent);background:none;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600;margin:4px 8px 12px 0}
+.big3{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0}
+.big3 b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1;color:var(--ink)}
+.big3 b.acc{color:var(--accent)}
+.big3 span{font-size:14px;color:var(--sub);display:block;max-width:18ch}
+details{background:var(--panel);border-radius:12px;padding:12px 16px;margin-top:8px}
+details summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+details p,details li{font-size:15px;color:var(--sub)}
+details ul{padding-left:18px;margin:8px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.ctrl button{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 12px;min-height:36px;font-size:14px}
+.ctrl button[aria-pressed=true]{border-color:var(--accent);background:rgba(255,107,87,.18)}
+.ctrl .lbl{font-size:14px;color:var(--sub);margin-right:4px}
+.slider{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+.slider input{flex:1;min-width:160px;accent-color:var(--accent)}
+.slider output{font-family:"Barlow Condensed",sans-serif;font-size:24px}
+.chart{width:100%;min-height:240px;position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--sub);font:13px Barlow,"Noto Sans JP",sans-serif}
+.chart .lab{fill:var(--ink);font-weight:600}
+.chart [data-tip],.chart [data-go]{cursor:pointer}
+.cap{font-size:14px;color:var(--sub);margin:8px 0 0}
+@media(max-width:860px){.intro,.finding{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="intro">
+  <div>
+    <h2>A city that wakes at 8 pm and peaks at midnight</h2>
+    <p>VCR STORY turned GTA V's Los Santos into a shared roleplay town. FollowBoard recorded where each streamer's character stood every few seconds. Read the way urban analysts read phone or GPS traces, those positions show how a city of streamers works. Start with the fun facts, then the findings. Each finding says what it means in plain words and gives the method and caveats for researchers.</p>
+  </div>
+  <div class="kpis">
+    <div><b class="num">882,589</b><span>position fixes, 13–16 Dec</span></div>
+    <div><b class="num">242</b><span>players with a known identity</span></div>
+    <div><b class="num">15,190</b><span>meetings: 10 m apart for 2+ min</span></div>
+    <div><b class="num" id="kKm">–</b><span>km driven, run and flown in total</span></div>
+  </div>
+</section>
+
+<section class="facts" id="facts">
+  <h2>Did you know?</h2>
+  <p class="note">Records from four nights of data. Each one jumps to the moment or the player on the map.</p>
+  <div class="fgrid" id="fgrid"></div>
+</section>
+
+<section class="finding" id="findings">
+  <div>
+    <h2>The town comes alive at 8 pm and stays busy until 3 am</h2>
+    <p class="lede">From about 20:00 JST until the recording ends at 03:00, the map holds at least 80% of its peak crowd. The peak itself falls around midnight.</p>
+    <p class="say">On the busiest nights 180 to 185 players were on the map at once. That long shared plateau is what makes chance encounters possible: a city is only a city when people are in it together. Hover the chart to read any moment; click to watch it.</p>
+    <details><summary>For researchers</summary>
+      <ul><li>Distinct players with a fix in each 10-minute bin, by day. Peaks: 135 (13 Dec, 23:50), 183 (14 Dec, 23:40), 180 (15 Dec, 00:20), 185 (16 Dec, 00:10).</li>
+      <li>FollowBoard's archive runs 16:30 to 03:00 JST (16 Dec from 18:00), so activity after 03:00 is not observed.</li>
+      <li>Visibility depends on whether a streamer was live and archived: this is the rhythm of streams, not of characters.</li></ul>
+    </details>
+  </div>
+  <div>
+    <div class="ctrl" id="rhDays"><span class="lbl">Highlight</span></div>
+    <div class="chart" id="chRhythm"></div><p class="cap">Players on the map per 10 minutes, JST. Click a time to open it in the replay.</p></div>
+</section>
+
+<section class="finding">
+  <div>
+    <h2>Half of all time is spent in 22 blocks</h2>
+    <p class="lede">Players visited 1,585 blocks of 100 m, but 22 of them hold half of all the time spent in the city.</p>
+    <div class="big3"><div><b class="num acc">126</b><span>hotspot blocks, holding 69.7% of time</span></div><div><b class="num">36%</b><span>of time in the 10 busiest blocks</span></div><div><b class="num">0.90</b><span>Gini of time across blocks</span></div></div>
+    <p class="say">These are the police station, the hospital, the mechanic shop and a handful of businesses. Like real downtowns, the roleplay city is a few magnets joined by roads. Drag the slider to see how fast time piles up.</p>
+    <button class="go" data-go="hot">Show the 126 hotspots on the map</button>
+    <details><summary>For researchers</summary>
+      <ul><li>Player-hours per 100 m cell, all four days, from 15 s snapshots; a fix older than 30 s counts as not visible.</li>
+      <li>Hotspots: Getis–Ord Gi* (3×3 neighbourhood including the cell) over the full 66 × 98 grid, one-sided, Benjamini–Hochberg at 5%.</li>
+      <li>Gini 0.896 over visited cells; 246 cells hold 90% of time.</li></ul>
+    </details>
+  </div>
+  <div>
+    <div class="slider"><label for="topN" class="note">Busiest blocks</label><input id="topN" type="range" min="1" max="300" value="22"><output id="topOut" class="num"></output></div>
+    <button class="go" id="topShow">Show these blocks on the map</button>
+    <div class="chart" id="chLorenz"></div><p class="cap">Lorenz curve: blocks sorted from busiest, and the share of all player time they hold. Dashed: time spread evenly.</p></div>
+</section>
+
+<section class="finding">
+  <div>
+    <h2>Factions mix, and place explains most of it</h2>
+    <p class="lede">Players met about twice as often as chance would give, and around half of meetings were within one faction. Shared workplaces explain nearly all of that.</p>
+    <p class="say">Shuffle who is who among players in the same block in the same hour, and same-faction meetings barely drop: by 1 to 3 points. In the faction-pair view, every pair sits close to what place and time predict. In this town, place is the matchmaker.</p>
+    <button class="go" data-go="fac">Open the faction network</button>
+    <details><summary>For researchers</summary>
+      <ul><li>Contact: pair-minutes within 10 m vs a circular time-shift null (offset ≥ 30 min, 1,000 runs): 1.96–2.37× chance, p ≤ 0.001 each day.</li>
+      <li>Same-faction share vs two nulls (1,000 runs each): time-shift, and labels shuffled within 100 m cell × clock hour. Excess over the cell-hour null 0.010–0.031; all p ≤ 0.002.</li>
+      <li>Faction pairs, 15–16 Dec: observed ÷ expected under the cell-hour null, 78 pairs, ratio 0.24–1.46; none significant after Benjamini–Hochberg.</li>
+      <li>Labels are each day's FollowBoard affiliation, which can lag in-game changes.</li></ul>
+    </details>
+  </div>
+  <div>
+    <div class="ctrl" id="mixTabs"><button data-v="day" aria-pressed="true">By day</button><button data-v="mat" aria-pressed="false">Faction pairs</button></div>
+    <div class="chart" id="chMix"></div><p class="cap" id="mixCap"></p></div>
+</section>
+
+<section class="finding">
+  <div>
+    <h2>Gang members roam twice as far as mechanics</h2>
+    <p class="lede">A typical crew member's day spreads over a radius of about 1 km. Mechanics stay within about 500 m of their garage.</p>
+    <p class="say">Radius of gyration is how urban researchers measure how far a person's day reaches from its centre. Police patrol widely too; shop staff stay near their counters. Each dot is one player on one day: hover for the name, click to open.</p>
+    <details><summary>For researchers</summary>
+      <ul><li>Radius of gyration per player-day, from 15 s snapshots, player-days with 1+ visible hour (n = 729).</li>
+      <li>Medians: crews 1,010 m, unlabelled 897 m, police 867 m, EMS 700 m, businesses 691 m, mechanics 525 m. Kruskal–Wallis H = 187, p &lt; 0.001; player-days of one player are not independent, so treat the p-value as descriptive.</li>
+      <li>Short sessions shrink the radius; 16 Dec started later.</li></ul>
+    </details>
+  </div>
+  <div>
+    <div class="ctrl" id="rgDays"><span class="lbl">Day</span></div>
+    <div class="chart" id="chRg"></div><p class="cap">Radius of gyration per player-day, by role. Bar: median.</p></div>
+</section>
+
+<section class="finding">
+  <div>
+    <h2>Meeting someone today predicts meeting them tomorrow</h2>
+    <p class="lede">Pairs who met four or more times in a day had a 58–70% chance of meeting the next day. Pairs who never met: 6–13%.</p>
+    <p class="say">Ties build up. The roleplay city has regulars, crews and friendships, and you can see them form in the positions alone.</p>
+    <details><summary>For researchers</summary>
+      <ul><li>All pairs present on both days; share meeting on day d+1 by the number of meetings on day d. Three transitions shown separately.</li>
+      <li>Descriptive only: no control yet for both players simply being online more. Planned: relational event model or SAOM with exposure offsets.</li></ul>
+    </details>
+  </div>
+  <div><div class="chart" id="chRepeat"></div><p class="cap">Chance of meeting the next day, by meetings today. One bar per pair of days; hover for the number of pairs.</p></div>
+</section>
+
+<section class="finding">
+  <div>
+    <h2>The city's brokers work behind counters</h2>
+    <p class="lede">The players who most often sit between otherwise separate groups are shop and parlour staff, not gang bosses or police chiefs.</p>
+    <p class="say">Business players spend 75% of their meetings with people outside their own group, against 39% for police. Serving customers makes them the town's connectors. Switch the measure or the role to see other leaders.</p>
+    <details><summary>For researchers</summary>
+      <ul><li>Meeting network over 13–16 Dec: 242 nodes, 7,061 pairs, density 0.24. Betweenness with distance = 1 / meetings, normalised, shown as %.</li>
+      <li>Betweenness rises with hours visible (Spearman ρ = 0.63), so some brokerage is exposure. It is unrelated to activity area (ρ = 0.09, p = 0.15).</li>
+      <li>Median share of meetings outside own faction: businesses 0.75, crews 0.64, EMS 0.63, mechanics 0.63, police 0.39.</li></ul>
+    </details>
+  </div>
+  <div>
+    <div class="ctrl" id="brM"><span class="lbl">Measure</span></div>
+    <div class="ctrl" id="brR"><span class="lbl">Role</span></div>
+    <div class="chart" id="chBroker"></div><p class="cap">Top 10 players for the chosen measure, coloured by role. Click a name to open them on the map.</p></div>
+</section>
+
+<section class="finding">
+  <div>
+    <h2>After the 15 December lottery, the gangs drew inward</h2>
+    <p class="lede">Once gang bosses were drawn and crews re-formed, crew members' meetings within their own crew jumped from 16% to 54%, and their activity areas shrank by a quarter.</p>
+    <div class="big3"><div><b class="num acc">16% → 54%</b><span>crew meetings within own crew</span></div><div><b class="num">0.86 → 0.66</b><span>km² holding 95% of a crew member's time</span></div></div>
+    <p class="say">Gangs turned from loose groups roaming the city into tighter units with home ground. Police, EMS and mechanics met fewer people per hour as gang work picked up.</p>
+    <button class="go" data-go="ter">Show gang turf on the map</button><button class="go" data-go="lottery">Watch the lottery-night crowd</button>
+    <details><summary>For researchers</summary>
+      <ul><li>Player-days with 1+ visible hour; 13–14 Dec (pre) against 15–16 Dec (post), Mann–Whitney U. Crews: same-faction share 0.16 → 0.54 (p &lt; 0.001); 95% range 0.86 → 0.66 km² (p &lt; 0.001); meetings per hour 7.9 → 8.7 (p = 0.30). Police, EMS, mechanics: meetings per hour 9.6 → 7.4 (p &lt; 0.001).</li>
+      <li>Big caveat: crew labels were remade on 15 Dec, so part of the same-faction jump is definitional. Only two days on each side; 16 Dec is shorter. This is a pilot, not a test of RQ3.</li>
+      <li>Crew core areas (50% kernel isopleth, 50 m grid, 100 m kernel): median 0.58 km² on 15 Dec, 0.43 km² on 16 Dec. Pairwise range overlap (UDOI) medians 0.82 and 0.88, so turf is shared, not exclusive.</li></ul>
+    </details>
+  </div>
+  <div><div class="chart" id="chBA"></div><p class="cap">Before (13–14 Dec, open) and after (15–16 Dec, filled) medians per player-day; same-faction share is a mean. Hover for n and p.</p></div>
+</section>
+</main>
+
+<style>
+.tblwrap{max-width:1240px;margin:0 auto;padding:40px max(16px,2vw);border-top:1px solid var(--line)}
+.tblwrap h2{font-size:clamp(28px,3.2vw,40px)}
+.tbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.tbar input{max-width:320px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th button{background:none;border:0;padding:4px 0;font-weight:600;color:var(--sub);min-height:32px}
+th button[aria-sort]{color:var(--ink)}
+td button{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);max-width:18ch;overflow:hidden;text-overflow:ellipsis}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.more{margin-top:12px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
+</style>
+<section class="tblwrap" id="table">
+  <h2>Every player, sortable</h2>
+  <p class="note">Hours, km and meetings cover 13–16 Dec. Brokerage is betweenness in the meeting network (%). Outside share is the share of meetings with other factions. Click a name to open the player.</p>
+  <div class="tbar"><input id="tq" type="search" placeholder="Filter by name or faction" aria-label="Filter players"></div>
+  <div class="scroll"><table id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
+  <button class="more" id="tmore">Show all</button>
+</section>
+
+<style>
+.methods{max-width:1240px;margin:0 auto;padding:40px max(16px,2vw) 80px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.methods h2{font-size:32px;grid-column:1/-1}
+.methods h3{font-size:22px;margin-bottom:6px}
+.methods p{color:var(--sub);margin:0;font-size:15px}
+</style>
+<section class="methods" id="methods">
+  <h2>Methods and limits</h2>
+  <div><h3>Data</h3><p>FollowBoard's public archive for VCR STORY 2026: each live streamer's in-game position, about every 12 s, 16:30 to 03:00 JST, 13–16 Dec. Positions exist only while a streamer was live and archived. Factions are FollowBoard's daily labels.</p></div>
+  <div><h3>Meetings</h3><p>Two players within 10 m of each other for 2 minutes or more, on 15 s snapshots, gaps up to 60 s bridged. Closeness is not proof of talk: a blind check of 150 clips against the VODs is under way.</p></div>
+  <div><h3>Distance and speed</h3><p>Summed between consecutive fixes up to 60 s apart, dropping jumps faster than 75 m/s (teleports, respawns). Speeds are averages over 8 to 20 s.</p></div>
+  <div><h3>Chance baselines</h3><p>Every "more than chance" claim compares the real data with 1,000 shuffled versions: time-shifted tracks, and people swapped within the same 100 m block and clock hour.</p></div>
+  <div><h3>Status</h3><p>Pilot analysis of Days 1–4, used to set definitions. Day 5 is held back for testing. Not peer reviewed. Map image © Rockstar Games, via FollowBoard.</p></div>
+</section>
+
+<dialog id="dlg"><h2 style="font-size:24px">Your PNG</h2><p class="note">Right-click the image and choose “Save image as”.</p><img id="dlgimg" alt="Exported map view"><button id="dlgclose">Close</button></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=getComputedStyle(document.documentElement);
+const C=k=>css.getPropertyValue('--'+k).trim();
+const TYPE={police:'Police',ems:'EMS',mechanic:'Mechanics',crew:'Gang crews',civilian:'Businesses',unlabelled:'Unlabelled'};
+const ORDER=['police','ems','mechanic','crew','civilian','unlabelled'];
+const HUBTYPE={police:'police',ems:'ems',mech:'mechanic',crew:'crew',civ:'civilian'};
+const RAMP=[[91,26,82],[194,52,90],[255,107,87],[255,196,107],[255,246,216]];
+const RAMPB=[[18,58,92],[31,111,168],[63,178,217],[159,230,242],[234,252,255]];
+const CREWC={'Crew A':'#c49bff','Crew B':'#ff8fb1','Crew C':'#7fe0c8','Crew D':'#ffd166','Crew E':'#8ec5ff','Crew F':'#ff9f6e','Crew G':'#d0c7d8'};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const narrow=matchMedia('(max-width:760px)');
+let D=null,A=null,trailsImg=null,userImg=null,heatA=null,heatB=null,R=null,pidx=null;
+let st={mode:'replay',sel:null,cmp:null,picking:false,open:[],min:false,dday:null,days:[0,1,2,3],rday:2,q:'',trails:true,hot:false,ter:false,top:0,hub:null};
+let hist=[],hpos=-1;
+let play={on:false,f:0,speed:300,last:0};
+const cv=$('cv'),ctx=cv.getContext('2d');
+let view={s:0.6,cx:1300,cy:2830};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ramp=(t,R0)=>{t=Math.max(0,Math.min(1,t));const p=t*(R0.length-1),i=Math.min(R0.length-2,Math.floor(p)),f=p-i;return R0[i].map((v,k)=>Math.round(v+(R0[i+1][k]-v)*f));};
+const typeOn=(p,d)=>p.type[d]||'unlabelled';
+const typeOf=(p,days)=>{for(const d of [...days].reverse()){if(p.type[d]!==undefined)return p.type[d]||'unlabelled';}const v=Object.values(p.type);return v[v.length-1]||'unlabelled';};
+const facOf=(p,days)=>{for(const d of [...days].reverse()){if(p.fac[d]!==undefined)return p.fac[d];}const v=Object.values(p.fac);return v[v.length-1];};
+const present=(p,days)=>days.some(d=>p.hours[d]!==undefined);
+const W2A=(x,y)=>[D.transform.ax*x+D.transform.bx,D.transform.ay*y+D.transform.by];
+const P=id=>pidx.get(id);
+const byName=nm=>D.players.find(x=>x.name===nm);
+
+// tooltip
+const tip=$('tip');let tipOwner=null;
+function showTip(html,x,y){tip.innerHTML=html;tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,x+14)+'px';tip.style.top=Math.max(8,y-h-10)+'px';}
+function hideTip(){tip.classList.remove('on');tipOwner=null;}
+document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]');if(t){tipOwner=t;showTip(t.dataset.tip,e.clientX,e.clientY);}else if(tipOwner)hideTip();});
+document.addEventListener('scroll',hideTip,{passive:true});
+
+// Profile pictures: avatars.json maps player id -> image URL or local path. Missing entries fall back to the coloured dot or initial.
+const AV=new Map(),avImgs=new Map();
+function avImg(p){const u=AV.get(p.id);if(!u)return null;let e=avImgs.get(p.id);if(!e){e={ok:false,img:new Image()};e.img.crossOrigin='anonymous';e.img.onload=()=>{e.ok=true;if(typeof req==='function')req();};e.img.src=u;avImgs.set(p.id,e);}return e.ok?e.img:null;}
+function drawAv(g,img,X,Y,r,col){g.save();g.beginPath();g.arc(X,Y,r,0,7);g.clip();g.drawImage(img,X-r,Y-r,2*r,2*r);g.restore();g.lineWidth=2;g.strokeStyle=col;g.beginPath();g.arc(X,Y,r,0,7);g.stroke();}
+function badge(bd,p,col){bd.textContent=[...p.name][0]||'?';bd.style.background=col;const u=AV.get(p.id);if(!u)return;const im=new Image();im.alt='';im.onload=()=>{bd.textContent='';bd.append(im);bd.style.boxShadow='0 0 0 2px '+col;};im.src=u;}
+const avTag=p=>AV.has(p.id)?`<img class="tav" src="${esc(AV.get(p.id))}" alt="" loading="lazy" onerror="this.remove()">`:'';
+
+function placeCard(){const c=$('card');if(narrow.matches)document.querySelector('aside').insertBefore(c,$('hubnote'));else document.querySelector('.mapwrap').append(c);}
+function cardW(){return narrow.matches?0:Math.min(372,cv.getBoundingClientRect().width*0.42);}
+function fitCity(){const r=cv.getBoundingClientRect();const cw=cardW();view.s=Math.min((r.width-cw)/1200,r.height/1250);view.cx=1310-cw/2/view.s;view.cy=2830;}
+function centerOn(x,y,s){const cw=cardW();if(s)view.s=s;view.cx=x-cw/2/view.s;view.cy=y;}
+
+// heat grids
+function grid(p){const W=Math.ceil(D.atlas[0]/D.cell),H=Math.ceil(D.atlas[1]/D.cell),v=new Float32Array(W*H);for(const d of st.days){const a=D.heat[p.id]?.[d];if(!a)continue;for(let i=0;i<a.length;i+=2){const c=a[i],r=Math.floor(c/1000),q=c%1000;if(r>=0&&r<H&&q>=0&&q<W)v[r*W+q]+=a[i+1];}}return {W,H,v};}
+function paint(g,R0){let mx=0;for(const x of g.v)if(x>mx)mx=x;const can=document.createElement('canvas');can.width=g.W;can.height=g.H;const c2=can.getContext('2d'),im=c2.createImageData(g.W,g.H),lm=Math.log1p(mx);for(let i=0;i<g.v.length;i++){if(!g.v[i])continue;const t=Math.log1p(g.v[i])/lm,c=ramp(t,R0);im.data.set([c[0],c[1],c[2],Math.round(255*(0.22+0.78*t))],i*4);}c2.putImageData(im,0,0);return {can,max:mx*15/60};}
+function overlapBC(a,b){let sa=0,sb=0;for(let i=0;i<a.v.length;i++){sa+=a.v[i];sb+=b.v[i];}if(!sa||!sb)return null;let bc=0;for(let i=0;i<a.v.length;i++)if(a.v[i]&&b.v[i])bc+=Math.sqrt(a.v[i]/sa*b.v[i]/sb);return bc;}
+let cmpBC=null;
+function buildHeat(){heatA=heatB=null;cmpBC=null;if(st.mode!=='players')return;const p=st.sel&&P(st.sel);if(!p)return;const ga=grid(p);heatA=paint(ga,RAMP);const q=st.cmp&&P(st.cmp);if(q){const gb=grid(q);heatB=paint(gb,RAMPB);cmpBC=overlapBC(ga,gb);}}
+
+// replay data
+const rcache={};
+async function loadDay(d){if(rcache[d])return rcache[d];const [j,b]=await Promise.all([fetch(`replay_d${d}.json`).then(r=>r.json()),fetch(`replay_d${d}.b64.txt`).then(r=>r.text()).then(t=>{const s=atob(t.trim()),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer;})]);const pos=new Uint16Array(b);const n=j.players,F=j.frames;const on=new Uint16Array(F);for(let f=0;f<F;f++){let c=0;for(let i=0;i<n;i++)if(pos[(f*n+i)*2]!==65535)c++;on[f]=c;}const e=j.enc,E=[];for(let k=0;k<e.length;k+=6)E.push(e.slice(k,k+6));j.pos=pos;j.on=on;j.E=E;j.t0=Date.parse(j.startUTC);const st0=new Date(j.t0+9*3600e3);j.startMin=st0.getUTCHours()*60+st0.getUTCMinutes();rcache[d]=j;return j;}
+function posAtIn(Rd,i,f){const n=Rd.players,F=Rd.frames,f0=Math.floor(f),t=f-f0;const a=f0>=0&&f0<F?(f0*n+i)*2:-1,b=f0+1<F&&f0+1>=0?((f0+1)*n+i)*2:-1;const A0=a>=0&&Rd.pos[a]!==65535,B0=b>=0&&Rd.pos[b]!==65535;if(A0&&B0){const dx=Rd.pos[b]-Rd.pos[a],dy=Rd.pos[b+1]-Rd.pos[a+1];if(dx*dx+dy*dy>490000)return t<0.5?[Rd.pos[a],Rd.pos[a+1]]:[Rd.pos[b],Rd.pos[b+1]];return [Rd.pos[a]+dx*t,Rd.pos[a+1]+dy*t];}if(A0)return [Rd.pos[a],Rd.pos[a+1]];return null;}
+const posAt=(i,f)=>posAtIn(R,i,f);
+function clockIn(Rd,f){const t=new Date(Rd.t0+(Rd.f0+f)*Rd.step*1000+9*3600e3);return String(t.getUTCHours()).padStart(2,'0')+':'+String(t.getUTCMinutes()).padStart(2,'0');}
+const clockOf=f=>clockIn(R,f);
+const pIndex=id=>D.players.findIndex(p=>p.id===id);
+
+// drawing
+function toS(x,y,r){return [(x-view.cx)*view.s+r.width/2,(y-view.cy)*view.s+r.height/2];}
+function cellOutline(g,cells,size,col,fill){const set=new Set(cells.map(c=>c[0]+','+c[1]));g.fillStyle=fill;g.strokeStyle=col;for(const [cx,cy] of cells){const [x0,y1]=W2A(cx*size,cy*size),[x1,y0]=W2A((cx+1)*size,(cy+1)*size);g.fillRect(x0,y0,x1-x0,y1-y0);}g.beginPath();for(const [cx,cy] of cells){const [x0,y1]=W2A(cx*size,cy*size),[x1,y0]=W2A((cx+1)*size,(cy+1)*size);if(!set.has((cx-1)+','+cy)){g.moveTo(x0,y0);g.lineTo(x0,y1);}if(!set.has((cx+1)+','+cy)){g.moveTo(x1,y0);g.lineTo(x1,y1);}if(!set.has(cx+','+(cy+1))){g.moveTo(x0,y0);g.lineTo(x1,y0);}if(!set.has(cx+','+(cy-1))){g.moveTo(x0,y1);g.lineTo(x1,y1);}}g.stroke();}
+function largest(cells){const set=new Map(cells.map(c=>[c[0]+','+c[1],c]));const seen=new Set();let best=[];for(const c of cells){const k0=c[0]+','+c[1];if(seen.has(k0))continue;const comp=[],stack=[c];seen.add(k0);while(stack.length){const [x,y]=stack.pop();comp.push([x,y]);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+dx)+','+(y+dy);if(set.has(k)&&!seen.has(k)){seen.add(k);stack.push(set.get(k));}}}if(comp.length>best.length)best=comp;}return best;}
+function terDay(){if(st.mode==='replay')return st.rday>=3?'3':'2';return st.days.length===1&&st.days[0]===3?'3':'2';}
+let dots=[];
+function draw(g,opt={}){
+  const r=opt.rect||cv.getBoundingClientRect();
+  g.save();g.fillStyle=C('bg');g.fillRect(0,0,r.width,r.height);
+  g.translate(r.width/2,r.height/2);g.scale(view.s,view.s);g.translate(-view.cx,-view.cy);
+  if(userImg){g.filter='saturate(0.55)';g.drawImage(userImg,0,0,D.atlas[0],D.atlas[1]);g.filter='none';g.fillStyle='rgba(23,18,28,0.5)';g.fillRect(-1e5,-1e5,2e5,2e5);}
+  if(st.trails&&trailsImg){g.globalAlpha=userImg?0.5:(st.mode==='replay'?0.6:st.mode==='players'&&heatA?0.4:1);g.drawImage(trailsImg,0,0,trailsImg.width*D.trailScale,trailsImg.height*D.trailScale);g.globalAlpha=1;}
+  if(st.mode==='players'&&heatA){g.imageSmoothingEnabled=true;g.globalAlpha=heatB?0.8:(userImg?0.85:1);g.drawImage(heatA.can,0,0,heatA.can.width*D.cell,heatA.can.height*D.cell);if(heatB){g.globalCompositeOperation='screen';g.drawImage(heatB.can,0,0,heatB.can.width*D.cell,heatB.can.height*D.cell);g.globalCompositeOperation='source-over';}g.globalAlpha=1;}
+  g.lineWidth=2/view.s;
+  if(st.ter&&A){const T=A.terr.days[terDay()];for(const [c,v] of Object.entries(T)){const col=CREWC[c]||'#fff';cellOutline(g,v.cells,A.terr.cell,col,col+'40');}}
+  if(st.hot&&A){g.setLineDash([6/view.s,4/view.s]);cellOutline(g,A.conc.hot,100,C('hot'),'rgba(255,241,184,0.10)');g.setLineDash([]);}
+  if(st.top&&A){cellOutline(g,A.top.slice(0,st.top).map(c=>[c[0],c[1]]),100,C('accent'),'rgba(255,107,87,0.30)');}
+  g.restore();
+  if(st.ter&&A){const T=A.terr.days[terDay()];g.font='700 15px Barlow,sans-serif';g.textAlign='center';g.textBaseline='middle';for(const [c,v] of Object.entries(T)){const big=v._big||(v._big=largest(v.cells));let sx=0,sy=0;for(const [cx,cy] of big){sx+=cx;sy+=cy;}const n=big.length;const [ax,ay]=W2A((sx/n+.5)*A.terr.cell,(sy/n+.5)*A.terr.cell);const [X,Y]=toS(ax,ay,r);g.lineWidth=4;g.strokeStyle=C('bg');g.strokeText(c,X,Y);g.fillStyle=CREWC[c]||'#fff';g.fillText(c,X,Y);}g.textAlign='left';}
+  if(st.mode==='factions')drawNet(g,r,opt);
+  if(st.mode==='replay'&&R)drawReplay(g,r);
+  scaleBar(g,r);
+}
+function drawReplay(g,r){
+  const f=play.f,n=R.players,k=Math.max(0.7,Math.min(1.4,view.s*1.8));
+  const sp=st.sel&&P(st.sel),only=$('optOnly').checked&&sp?(sp.fac[st.rday]??null):null;
+  const vis=p=>!only||p.fac[st.rday]===only;
+  if($('optTail').checked){g.lineWidth=1.4*k;g.lineCap='round';for(let i=0;i<n;i++){const p=D.players[i];if(!vis(p))continue;const pts=[];for(let s=6;s>=0;s--){const q=posAt(i,f-s);if(q)pts.push(q);}if(pts.length<2)continue;g.strokeStyle=C(typeOn(p,st.rday));g.globalAlpha=p.id===st.sel?0.9:0.35;g.beginPath();pts.forEach((q,j)=>{const [X,Y]=toS(q[0],q[1],r);const pr=pts[j-1];(j&&(q[0]-pr[0])**2+(q[1]-pr[1])**2<160000)?g.lineTo(X,Y):g.moveTo(X,Y);});g.stroke();}g.globalAlpha=1;}
+  if($('optMeet').checked){for(const e of R.E){const age=f-e[0];if(age<0)break;if(age>8)continue;if(only&&!(D.players[e[3]].fac[st.rday]===only||D.players[e[4]].fac[st.rday]===only))continue;const [X,Y]=toS(e[1],e[2],r);const t=age/8;g.strokeStyle=`rgba(255,241,184,${(1-t)*0.9})`;g.lineWidth=2*k;g.beginPath();g.arc(X,Y,(4+22*t)*k,0,7);g.stroke();}}
+  let selPos=null;dots=[];
+  for(let i=0;i<n;i++){const q=posAt(i,f);if(!q)continue;const p=D.players[i];if(!vis(p))continue;const [X,Y]=toS(q[0],q[1],r);dots.push([X,Y,i]);const col=C(typeOn(p,st.rday)),av=$('optAv').checked&&p.id!==st.sel?avImg(p):null;if(av)drawAv(g,av,X,Y,7*k,col);else{g.fillStyle=col;g.beginPath();g.arc(X,Y,(p.id===st.cmp?5:3.2)*k,0,7);g.fill();}if(p.id===st.sel)selPos=[X,Y,p];if(p.id===st.cmp){g.strokeStyle='#3fb2d9';g.lineWidth=2;g.beginPath();g.arc(X,Y,8*k,0,7);g.stroke();}}
+  if(selPos){const [X,Y,p]=selPos;const sa=avImg(p);if(sa)drawAv(g,sa,X,Y,8*k,C(typeOn(p,st.rday)));g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(X,Y,9*k,0,7);g.stroke();g.font='700 15px Barlow,"Noto Sans JP",sans-serif';g.textBaseline='middle';g.lineWidth=4;g.strokeStyle=C('bg');g.strokeText(p.name,X+13*k,Y);g.fillStyle='#fff';g.fillText(p.name,X+13*k,Y);}
+}
+function drawNet(g,r,opt){
+  const k=opt.k||Math.max(0.55,Math.min(1,view.s*1.6)),H=Object.fromEntries(D.hubs.map(h=>[h.f,h]));const mx=Math.max(...D.edges.map(e=>e[2]));
+  for(const [a,b,n] of [...D.edges].sort((x,y)=>x[2]-y[2])){
+    const [ax,ay]=toS(H[a].x,H[a].y,r),[bx,by]=toS(H[b].x,H[b].y,r);const m=[(ax+bx)/2,(ay+by)/2],dv=[bx-ax,by-ay];const c=[m[0]-0.18*dv[1],m[1]+0.18*dv[0]];
+    const on=!st.hub||st.hub===a||st.hub===b,lw=k*(0.8+7*Math.sqrt(n/mx));g.lineCap='round';
+    g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(c[0],c[1],bx,by);
+    if(on){g.strokeStyle='rgba(23,18,28,0.55)';g.lineWidth=lw+2.5*k;g.stroke();}
+    g.strokeStyle=on?'rgba(255,232,214,0.85)':'rgba(255,232,214,0.10)';g.lineWidth=lw;g.stroke();
+  }
+  for(const h of D.hubs){
+    const P0=toS(h.x,h.y,r);
+    if(h.x!==h.tx||h.y!==h.ty){const T=toS(h.tx,h.ty,r);g.setLineDash([3*k,4*k]);g.strokeStyle=C('sub');g.lineWidth=1.2*k;g.beginPath();g.moveTo(P0[0],P0[1]);g.lineTo(T[0],T[1]);g.stroke();g.setLineDash([]);g.fillStyle=C('sub');g.beginPath();g.arc(T[0],T[1],3*k,0,7);g.fill();}
+    const rad=k*(6+2.6*Math.sqrt(h.n));h._r=rad;h._p=P0;
+    const lit=!st.hub||st.hub===h.f||D.edges.some(e=>(e[0]===st.hub&&e[1]===h.f)||(e[1]===st.hub&&e[0]===h.f));
+    g.globalAlpha=lit?1:0.35;g.fillStyle=C(HUBTYPE[h.type]);g.strokeStyle='#fff';g.lineWidth=2*k;g.beginPath();g.arc(P0[0],P0[1],rad,0,7);g.fill();g.stroke();
+    g.font=`700 ${Math.max(12,Math.round(17*k))}px Barlow,"Noto Sans JP",sans-serif`;g.textBaseline='middle';g.lineJoin='round';
+    g.lineWidth=5*k;g.strokeStyle=C('bg');g.strokeText(h.f,P0[0]+rad+6*k,P0[1]);g.fillStyle=C('ink');g.fillText(h.f,P0[0]+rad+6*k,P0[1]);g.globalAlpha=1;
+  }
+}
+function scaleBar(g,r){const px=1000*Math.abs(D.transform.ax)*view.s;g.fillStyle=C('ink');g.fillRect(r.width-24-px,r.height-26,px,3);g.font='600 14px Barlow,sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle=C('bg');g.lineJoin='round';g.strokeText('1 km',r.width-24-px/2,r.height-36);g.fillText('1 km',r.width-24-px/2,r.height-36);g.textAlign='left';}
+function render(){if(!D)return;const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}ctx.setTransform(dpr,0,0,dpr,0,0);draw(ctx);}
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render();});};
+
+// replay loop
+function tick(ts){if(!play.on)return;const dt=play.last?Math.min(0.1,(ts-play.last)/1000):0;play.last=ts;play.f+=play.speed*dt/R.step;if(play.f>=R.frames-1){play.f=R.frames-1;setPlay(false);}follow();replayUI();render();if(play.on)requestAnimationFrame(tick);}
+function setPlay(on){play.on=on&&!!R&&st.mode==='replay';play.last=0;$('pp').textContent=play.on?'❚❚':'▶';$('pp').setAttribute('aria-label',play.on?'Pause':'Play');if(play.on)requestAnimationFrame(tick);}
+function follow(){if(!$('optFollow').checked||!st.sel)return;const i=pIndex(st.sel);const q=i>=0&&posAt(i,play.f);if(q){const cw=cardW()/2/view.s;view.cx+=(q[0]-cw-view.cx)*0.15;view.cy+=(q[1]-view.cy)*0.15;}}
+function replayUI(){if(!R)return;const f=Math.floor(play.f);$('clock').firstChild.textContent=clockOf(play.f);$('scrub').value=Math.round(play.f/(R.frames-1)*1000);$('cOn').textContent=R.on[Math.min(f,R.frames-1)];let m=0;for(const e of R.E){if(e[0]>f)break;if(e[0]+e[5]*60/R.step>=f)m++;}$('cMeet').textContent=m;}
+function spark(){const c=$('spark'),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);if(!R)return;const mx=Math.max(...R.on);g.fillStyle='rgba(255,107,87,0.35)';g.beginPath();g.moveTo(0,r.height);for(let f=0;f<R.frames;f+=2){g.lineTo(f/(R.frames-1)*r.width,r.height-R.on[f]/mx*r.height);}g.lineTo(r.width,r.height);g.fill();}
+let firstPlay=true;
+async function setRDay(d,o={}){st.rday=d;const was=play.on;setPlay(false);$('status').textContent='Loading the day…';R=await loadDay(d);$('status').textContent='';
+  if(o.min!=null)play.f=Math.max(0,Math.min(R.frames-1,(o.min-R.startMin)*60/R.step-R.f0));else if(o.frame!=null)play.f=Math.max(0,Math.min(R.frames-1,o.frame));else{const pk=R.on.indexOf(Math.max(...R.on));play.f=Math.max(0,pk-120);}
+  sync();spark();replayUI();if(o.play===false)return;if(was||(!reduce&&firstPlay)||o.play){firstPlay=false;setPlay(true);}}
+
+// player navigation
+function openPlayer(id,o={}){
+  if(st.picking&&st.sel&&id!==st.sel){st.cmp=id;st.picking=false;if(st.mode==='factions')st.mode='players';if(!st.open.includes(id))st.open.push(id);sync();return;}
+  if(!st.open.includes(id)){st.open.push(id);if(st.open.length>8)st.open.splice(st.open.findIndex(x=>x!==st.sel&&x!==st.cmp),1);}
+  st.sel=id;if(st.cmp===id)st.cmp=null;st.min=false;st.dday=null;if(st.mode==='factions')st.mode='players';
+  if(!o.noHist){hist=hist.slice(0,hpos+1);if(hist[hist.length-1]!==id)hist.push(id);hpos=hist.length-1;}
+  sync();
+}
+const select=id=>openPlayer(id);
+function closePlayer(id){const i=st.open.indexOf(id);if(i<0)return;st.open.splice(i,1);if(st.cmp===id)st.cmp=null;if(st.sel===id){st.sel=st.open[Math.min(i,st.open.length-1)]||null;st.dday=null;}hist=hist.filter(x=>x!==id);hpos=Math.min(hpos,hist.length-1);sync();}
+function histGo(dlt){const j=hpos+dlt;if(j<0||j>=hist.length)return;hpos=j;openPlayer(hist[j],{noHist:true});}
+function listOrder(){return [...$('list').querySelectorAll('button.p')].map(b=>b.dataset.id);}
+function stepPlayer(dlt){const L=listOrder();if(!L.length)return;const i=L.indexOf(st.sel);openPlayer(L[(i+dlt+L.length)%L.length]);$('list').querySelector(`[data-id="${CSS.escape(st.sel)}"]`)?.scrollIntoView({block:'nearest'});}
+
+function cbtn(txt,label,fn,dis){const b=document.createElement('button');b.className='cbtn';b.textContent=txt;b.setAttribute('aria-label',label);b.title=label;b.onclick=fn;if(dis)b.disabled=true;return b;}
+function chipsFor(p){const fd=[0,1,2,3].filter(d=>p.fac[d]!==undefined);const same=new Set(fd.map(d=>p.fac[d])).size===1;return (same?fd.slice(0,1):fd).map(d=>same?`${p.fac[d]}, ${fd.length===4?'all 4 days':fd.map(x=>D.days[x]).join(', ')}`:`${D.days[d]}: ${p.fac[d]}`);}
+function cardTop(){
+  const t=$('ctop');t.replaceChildren();
+  const showTabs=st.mode!=='factions'&&st.open.length>0;
+  t.hidden=!showTabs&&!(st.mode==='factions'&&st.hub);
+  if(showTabs){
+    const tabs=document.createElement('div');tabs.className='tabs';tabs.setAttribute('role','tablist');
+    for(const id of st.open){const p=P(id);if(!p)continue;const w=document.createElement('div');w.className='tab';w.setAttribute('aria-current',String(id===st.sel));if(id===st.cmp)w.style.borderColor='#3fb2d9';
+      const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML='<span class="td"></span><span class="tn"></span>';b.querySelector('.td').style.background=C(typeOf(p,[0,1,2,3]));b.querySelector('.tn').textContent=p.name;b.onclick=()=>openPlayer(id);b.title=p.name;
+      const x=document.createElement('button');x.className='tx';x.textContent='×';x.setAttribute('aria-label','Close '+p.name);x.onclick=e=>{e.stopPropagation();closePlayer(id);};
+      w.append(b,x);tabs.append(w);}
+    t.append(tabs,cbtn('‹','Previous player viewed',()=>histGo(-1),hpos<=0),cbtn('›','Next player viewed',()=>histGo(1),hpos>=hist.length-1),cbtn(st.min?'▢':'–',st.min?'Expand card':'Minimise card',()=>{st.min=!st.min;card();}),cbtn('✕','Close all players',()=>{st.open=[];st.sel=st.cmp=null;hist=[];hpos=-1;sync();}));
+    requestAnimationFrame(()=>tabs.querySelector('[aria-current=true]')?.scrollIntoView({inline:'nearest',block:'nearest'}));
+  }else if(st.mode==='factions'&&st.hub){const s=document.createElement('div');s.className='tabs';s.innerHTML='<span class="note" style="padding:6px">Faction</span>';t.append(s,cbtn('✕','Close faction',()=>{st.hub=null;card();req();}));}
+}
+function card(){
+  cardTop();
+  const el=$('cbody');el.replaceChildren();el.hidden=st.min&&st.mode!=='factions';
+  if(st.mode==='factions'){
+    const h=st.hub&&D.hubs.find(x=>x.f===st.hub);
+    if(!h){el.innerHTML='<h2>Faction network</h2><p class="note">Hubs sit where each group stopped most. Line width is the number of meetings between members (30+ shown). After allowing for where and when meetings happened, no faction pair met more or less often than chance. Tap a hub.</p>';return;}
+    const ps=D.edges.filter(e=>e[0]===h.f||e[1]===h.f).map(e=>[e[0]===h.f?e[1]:e[0],e[2]]).sort((a,b)=>b[1]-a[1]);
+    const mx=ps[0]?.[1]||1;
+    el.innerHTML=`<h2></h2><div class="chips"><span class="chip"></span></div><div class="stats"><div><b class="num">${h.n}</b><span>members</span></div><div><b class="num">${h.within}</b><span>meetings within, per 100 pairs</span></div><div><b class="num">${ps.reduce((s,x)=>s+x[1],0)}</b><span>meetings with others</span></div></div><h3>Meets most with</h3><div id="rows"></div><h3>Members</h3><div class="chips" id="mem"></div>`;
+    el.querySelector('h2').textContent=h.f;el.querySelector('.chip').textContent=TYPE[HUBTYPE[h.type]];
+    for(const [f,n] of ps.slice(0,6)){const d=document.createElement('div');d.className='row';d.style.gridTemplateColumns='minmax(0,1fr) 110px auto';d.innerHTML='<button class="nm"></button><div class="bar"><i></i></div><span class="num"></span>';d.querySelector('button').textContent=f;d.querySelector('button').onclick=()=>{st.hub=f;card();req();};d.querySelector('i').style.width=(100*n/mx)+'%';d.querySelector('span').textContent=n;el.querySelector('#rows').append(d);}
+    for(const p of D.players.filter(p=>p.fac[2]===h.f||p.fac[3]===h.f).sort((a,b)=>b.meetings-a.meetings)){const b=document.createElement('button');b.className='chip';b.style.background='none';b.textContent=p.name;b.onclick=()=>openPlayer(p.id);el.querySelector('#mem').append(b);}
+    return;
+  }
+  const p=st.sel&&P(st.sel);
+  if(!p){el.innerHTML=st.mode==='replay'?'<h2>Replay</h2><p class="note">Press play to watch an evening unfold. Tap any dot, or pick a name on the left, to open a player. Open players stay as tabs here.</p>':'<h2>Pick a player</h2><p class="note">Choose a name on the left, in the table below or from a fact card. Open players stay as tabs, so you can flip between them.</p>';return;}
+  const hrs=st.days.reduce((s,d)=>s+(p.hours[d]||0),0);
+  el.innerHTML=`<h2></h2><div class="chips" id="fc"></div><div class="stats"><div><b class="num">${hrs.toFixed(1)}</b><span>hours visible${st.days.length<4&&st.mode==='players'?', '+st.days.map(d=>D.days[d]).join(', '):''}</span></div><div><b class="num">${p.km??'–'}</b><span>km travelled, 4 days</span></div><div><b class="num">${p.meetings}</b><span>meetings, 4 days</span></div><div><b class="num">${p.net.deg}</b><span>different people met</span></div><div><b class="num">${p.net.btw}</b><span>brokerage, %</span></div><div><b class="num">${p.net.cross==null?'–':Math.round(p.net.cross*100)+'%'}</b><span>meetings outside own faction</span></div></div><h3><span>Evening timeline</span><span class="dpills" id="dpills"></span></h3><div class="diary" id="diary"><p class="note">Loading…</p></div><h3>Met most often</h3><div id="rows"></div>`;
+  el.querySelector('h2').textContent=p.name;
+  if(AV.has(p.id)){const h2=el.querySelector('h2'),wrap=document.createElement('div');wrap.className='cardhead';const im=new Image();im.className='cardav';im.alt='';im.style.borderColor=C(typeOf(p,st.days));im.onerror=()=>im.remove();im.src=AV.get(p.id);h2.replaceWith(wrap);wrap.append(im,h2);}
+  for(const t of chipsFor(p)){const c=document.createElement('span');c.className='chip';c.textContent=t;el.querySelector('#fc').append(c);}
+  const mx=p.partners[0]?.[1]||1;
+  for(const [nm,n] of p.partners){const q=byName(nm);const d=document.createElement('div');d.className='row';d.innerHTML='<button class="nm"></button><div class="bar"><i></i></div><span class="num"></span><button class="vs" title="Compare on the map">vs</button>';const b=d.querySelector('.nm');b.textContent=nm;if(q){b.onclick=()=>openPlayer(q.id);d.querySelector('.vs').onclick=()=>{st.cmp=q.id;st.mode='players';if(!st.open.includes(q.id))st.open.push(q.id);sync();};d.querySelector('.vs').setAttribute('aria-label','Compare with '+nm);}else d.querySelector('.vs').remove();d.querySelector('i').style.width=(100*n/mx)+'%';d.querySelector('span').textContent=n;el.querySelector('#rows').append(d);}
+  if(!p.partners.length)el.querySelector('#rows').innerHTML='<p class="note">No meetings recorded.</p>';
+  if(st.mode==='players'){
+    const cm=document.createElement('div');cm.className='cmp';const q=st.cmp&&P(st.cmp);
+    if(q){const met=(p.partners.find(x=>x[0]===q.name)||[0,null])[1];const s=document.createElement('p');s.className='note';s.style.width='100%';s.textContent=`Compared with ${q.name} (blue). Space overlap (Bhattacharyya): ${cmpBC==null?'–':cmpBC.toFixed(2)} of 1${met!=null?`. Met ${met} times.`:'.'}`;cm.append(s);const x=document.createElement('button');x.textContent='Stop comparing';x.onclick=()=>{st.cmp=null;sync();};const sw=document.createElement('button');sw.textContent='Swap';sw.onclick=()=>{const a=st.sel;st.sel=st.cmp;st.cmp=a;sync();};cm.append(x,sw);}
+    else{const b=document.createElement('button');b.textContent=st.picking?'Now pick a second player… (cancel)':'Compare with…';b.onclick=()=>{st.picking=!st.picking;card();};cm.append(b);}
+    el.append(cm);
+  }
+  const L=document.createElement('div');L.className='links';
+  const add=(t,u)=>{if(!/^https:\/\//.test(u))return;const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;L.append(a);};
+  if(p.fb)add('FollowBoard page','https://followboard.jp'+p.fb);
+  for(const d of [0,1,2,3])if(p.vod?.[d])add(`${D.days[d]} VOD`,p.vod[d]);
+  if(L.children.length)el.append(L);
+  diary(p);
+}
+async function diary(p){
+  const pd=[0,1,2,3].filter(d=>p.hours[d]!==undefined);if(!pd.length){$('diary').innerHTML='<p class="note">Not on the map these days.</p>';return;}
+  let d=st.dday??(st.mode==='replay'&&pd.includes(st.rday)?st.rday:(pd.filter(x=>st.days.includes(x)).pop()??pd[pd.length-1]));
+  $('dpills').innerHTML=pd.map(x=>`<button data-d="${x}" aria-pressed="${x===d}">${D.days[x].split(' ')[0]}</button>`).join('');
+  $('dpills').onclick=e=>{const v=e.target.closest('button')?.dataset.d;if(v==null)return;st.dday=+v;diary(p);};
+  const Rd=await loadDay(d);if(st.sel!==p.id||!$('diary'))return;
+  const i=pIndex(p.id),n=Rd.players,F=Rd.frames,w=Math.max(240,$('diary').clientWidth||300),h=56,X=f=>f/(F-1)*w;
+  let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Timeline of ${esc(p.name)} on ${D.days[d]}">`;
+  // visibility spans
+  let a=-1;for(let f=0;f<=F;f++){const on=f<F&&Rd.pos[(f*n+i)*2]!==65535;if(on&&a<0)a=f;if(!on&&a>=0){s+=`<rect x="${X(a)}" y="30" width="${Math.max(1,X(f)-X(a))}" height="6" rx="3" fill="${C('line')}"/>`;a=-1;}}
+  // hour ticks
+  const startMin=Rd.startMin+Rd.f0*Rd.step/60;for(let m=Math.ceil(startMin/60)*60;m<=startMin+F*Rd.step/60;m+=120){const f=(m-startMin)*60/Rd.step;s+=`<text x="${Math.max(16,Math.min(w-16,X(f)))}" y="${h-4}" text-anchor="middle" font-size="12" fill="${C('sub')}">${String((m/60)%24).padStart(2,'0')}:00</text>`;}
+  const ms=Rd.E.filter(e=>e[3]===i||e[4]===i);
+  const lanes=[];for(const e of ms){const o=D.players[e[3]===i?e[4]:e[3]];const x0=X(e[0]),x1=X(e[0]+e[5]*60/Rd.step);let ln=lanes.findIndex(v=>v<x0-1);if(ln<0){ln=lanes.length;lanes.push(0);}lanes[ln]=x1;if(ln>3)continue;const y=24-ln*6;s+=`<rect class="m" x="${x0}" y="${y}" width="${Math.max(2,x1-x0)}" height="5" fill="${C(typeOn(o,d))}" data-f="${e[0]}" data-x="${e[1]}" data-y="${e[2]}" data-tip="${esc(`${clockIn(Rd,e[0])} · with ${esc(o.name)} · ${e[5]} min<br><small>click to watch</small>`)}"/>`;}
+  s+='</svg>';
+  $('diary').innerHTML=s+`<p class="note" style="font-size:13px">${ms.length} meetings on ${D.days[d]}. Grey bar: on the map. Ticks: meetings, coloured by partner's role; click one to watch.</p>`;
+  $('diary').onclick=e=>{const r=e.target.closest('rect.m');if(!r)return;hideTip();watch({day:d,frame:+r.dataset.f-2,x:+r.dataset.x,y:+r.dataset.y,id:p.id});};
+}
+// jump to a moment on the map
+async function watch(o){st.mode='replay';play.speed=120;$('speed').value='120';st.picking=false;if(o.id){if(!st.open.includes(o.id))st.open.push(o.id);st.sel=o.id;}$('optFollow').checked=!!o.id&&!o.noFollow;$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});await setRDay(o.day,{frame:o.frame,min:o.min,play:!reduce});if(o.x!=null)centerOn(o.x,o.y,o.wide?0.55:1.1);req();}
+function legend(){
+  const el=$('legend');let h='';
+  if(st.mode==='players'&&heatA){h+=`<span>Time spent</span><span class="ramp" aria-hidden="true"></span>`;if(heatB)h+='<span class="ramp b" aria-hidden="true"></span>';h+=`<span class="num">0 to ${Math.round(heatA.max)} min in a 48 m cell</span>`;}
+  else h+=ORDER.slice(0,5).map(t=>`<span class="sw"><i style="background:var(--${t})"></i>${TYPE[t]}</span>`).join('');
+  if(st.hot)h+=`<span class="sw"><i class="sq" style="border:2px dashed var(--hot)"></i>Hotspot (Gi*)</span>`;
+  if(st.top)h+=`<span class="sw"><i class="sq" style="background:var(--accent)"></i>${st.top} busiest blocks</span>`;
+  if(st.ter&&A)h+=`<span class="sw">Turf ${D.days[+terDay()]}:</span>`+Object.keys(A.terr.days[terDay()]).sort().map(c=>`<span class="sw"><i class="sq" style="background:${CREWC[c]}"></i>${esc(c)}</span>`).join('');
+  el.innerHTML=h;
+}
+function list(){
+  const el=$('list');const q=st.q.trim().toLowerCase();const days=st.mode==='replay'?[st.rday]:st.days;
+  const rows=D.players.filter(p=>present(p,days)&&(!q||p.name.toLowerCase().includes(q)||String(facOf(p,days)).toLowerCase().includes(q)));
+  const g={};for(const p of rows)(g[typeOf(p,days)]??=[]).push(p);
+  el.replaceChildren();
+  for(const t of ORDER){if(!g[t])continue;const h=document.createElement('h3');h.textContent=`${TYPE[t]} · ${g[t].length}`;el.append(h);
+    for(const p of g[t].sort((a,b)=>b.meetings-a.meetings)){
+      const b=document.createElement('button');b.className='p'+(p.id===st.cmp?' cmp':'');b.dataset.id=p.id;b.setAttribute('role','listitem');b.setAttribute('aria-current',String(p.id===st.sel));
+      b.innerHTML='<span class="b" aria-hidden="true"></span><span><span class="n"></span><span class="f"></span></span><span class="m num"></span>';
+      const bd=b.querySelector('.b');badge(bd,p,C(t));
+      b.querySelector('.n').textContent=p.name;b.querySelector('.f').textContent=facOf(p,days);b.querySelector('.m').textContent=p.meetings;b.title=`${p.meetings} meetings over 4 days`;
+      b.onclick=()=>openPlayer(p.id);el.append(b);}
+  }
+  if(!rows.length)el.innerHTML='<p class="note">No player matches that name or faction on these days.</p>';
+}
+function sync(){
+  for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',String(b.dataset.m===st.mode));
+  $('replaywrap').hidden=st.mode!=='replay';$('hubnote').hidden=st.mode!=='factions';$('searchwrap').hidden=$('list').hidden=st.mode==='factions';$('dayswrap').hidden=st.mode==='factions';
+  $('daylab').textContent=st.mode==='replay'?'Evening to replay':'Days shown';
+  $('days').innerHTML=(st.mode==='replay'?[0,1,2,3]:['all',0,1,2,3]).map(v=>{const on=st.mode==='replay'?v===st.rday:(v==='all'?st.days.length===4:st.days.length===1&&st.days[0]===v);return `<button data-v="${v}" aria-pressed="${on}">${v==='all'?'All 4 days':D.days[v]}</button>`;}).join('');
+  $('lyTrails').setAttribute('aria-pressed',String(st.trails));$('lyHot').setAttribute('aria-pressed',String(st.hot));$('lyTer').setAttribute('aria-pressed',String(st.ter));
+  if(st.mode!=='replay')setPlay(false);
+  buildHeat();legend();if(st.mode!=='factions')list();card();req();
+  cv.setAttribute('aria-label',{replay:'Animated replay of player positions',players:'Heatmap of the selected player',factions:'Faction network on the city map'}[st.mode]);
+}
+$('days').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v===undefined)return;if(st.mode==='replay')setRDay(+v);else{st.days=v==='all'?[0,1,2,3]:[+v];sync();}};
+for(const b of document.querySelectorAll('.seg button'))b.onclick=()=>{st.mode=b.dataset.m;st.picking=false;if(st.mode==='replay'&&!R)setRDay(st.rday);sync();requestAnimationFrame(spark);};
+$('q').oninput=e=>{st.q=e.target.value;list();};
+$('q').onkeydown=e=>{if(e.key==='Enter'){const f=$('list').querySelector('button.p');if(f)openPlayer(f.dataset.id);}};
+$('lyTrails').onclick=()=>{st.trails=!st.trails;sync();};
+$('lyHot').onclick=()=>{st.hot=!st.hot;sync();};
+$('lyTer').onclick=()=>{st.ter=!st.ter;sync();};
+$('pp').onclick=()=>{if(R&&play.f>=R.frames-1)play.f=0;setPlay(!play.on);};
+$('back').onclick=()=>{if(!R)return;play.f=Math.max(0,play.f-10);replayUI();req();};
+$('fwd').onclick=()=>{if(!R)return;play.f=Math.min(R.frames-1,play.f+10);replayUI();req();};
+$('scrub').oninput=e=>{if(!R)return;play.f=e.target.value/1000*(R.frames-1);replayUI();req();};
+$('speed').onchange=e=>{play.speed=+e.target.value;};
+for(const id of ['optTail','optMeet','optFollow','optOnly'])$(id).onchange=req;
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='Escape'){if(st.picking){st.picking=false;card();}else if(st.sel)closePlayer(st.sel);else if(st.hub){st.hub=null;card();req();}}else if(e.key===']')stepPlayer(1);else if(e.key==='[')stepPlayer(-1);else if(e.altKey&&e.key==='ArrowLeft')histGo(-1);else if(e.altKey&&e.key==='ArrowRight')histGo(1);});
+// map image
+const DB=()=>new Promise((res,rej)=>{const r=indexedDB.open('vcr-explorer',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+const keep=async b=>{try{const db=await DB();db.transaction('kv','readwrite').objectStore('kv').put(b,'map');}catch(e){}};
+const recall=async()=>{try{const db=await DB();return await new Promise(r=>{const q=db.transaction('kv').objectStore('kv').get('map');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null);});}catch(e){return null;}};
+function useMap(blob,save){return new Promise(done=>{if(!blob||!/^image\//.test(blob.type||'image/'))return done(false);const img=new Image();img.onload=()=>{userImg=img;const off=Math.abs(img.width/img.height-D.atlas[0]/D.atlas[1])>0.01;$('status').textContent=off?'This image is not shaped like the 3145 × 4096 atlas, so it will not line up.':'';$('getmap').hidden=true;$('loadlbl').firstChild.textContent='Change map';st.trails=false;if(save&&!off)keep(blob);sync();done(true);};img.onerror=()=>done(false);img.src=URL.createObjectURL(blob);});}
+// the map loads by itself: the one you chose before, else display-map.webp next to this page, else FollowBoard directly.
+// If none works (offline, blocked), the "Get GTA V map" and "Load map" buttons stay as the manual way.
+async function autoMap(){
+  const b=await recall();if(b&&await useMap(b,false))return;
+  const src=['display-map.webp',$('getmap').href];
+  for(const u of src){try{const r=await fetch(u,{mode:'cors'});if(!r.ok)continue;const bl=await r.blob();if(bl.size>50000&&await useMap(bl.type.startsWith('image/')?bl:bl.slice(0,bl.size,'image/webp'),false))return;}catch(e){}}
+}
+$('mapfile').onchange=e=>useMap(e.target.files[0],true);
+const mw=document.querySelector('.mapwrap');
+mw.addEventListener('dragover',e=>{e.preventDefault();mw.classList.add('drop');});
+mw.addEventListener('dragleave',()=>mw.classList.remove('drop'));
+mw.addEventListener('drop',e=>{e.preventDefault();mw.classList.remove('drop');useMap(e.dataTransfer.files[0],true);});
+// pan, zoom, pinch, pick
+const zoom=(f,px,py)=>{const r=cv.getBoundingClientRect();px??=r.width/2;py??=r.height/2;const wx=(px-r.width/2)/view.s+view.cx,wy=(py-r.height/2)/view.s+view.cy;view.s=Math.max(0.08,Math.min(8,view.s*f));view.cx=wx-(px-r.width/2)/view.s;view.cy=wy-(py-r.height/2)/view.s;req();};
+$('zin').onclick=()=>zoom(1.4);$('zout').onclick=()=>zoom(1/1.4);$('zfit').onclick=()=>{fitCity();req();};
+let hintT=0;
+cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey||document.activeElement===cv)){$('hint').classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>$('hint').classList.remove('on'),1200);return;}e.preventDefault();const r=cv.getBoundingClientRect();zoom(Math.exp(-e.deltaY*0.0015),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+function hitDot(x,y){let best=null,bd=14*14;for(const [X,Y,i] of dots){const d=(X-x)**2+(Y-y)**2;if(d<bd){bd=d;best=i;}}return best;}
+function hitHub(x,y){return D.hubs.find(h=>h._p&&Math.hypot(h._p[0]-x,h._p[1]-y)<=h._r+6);}
+const ptr=new Map();let moved=0,pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.focus({preventScroll:true});ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;cv.setPointerCapture(e.pointerId);cv.classList.add('drag');if(ptr.size===2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);}});
+cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(!o){let html=null;if(st.mode==='replay'){const i=hitDot(x,y);if(i!=null){const p=D.players[i];html=`<b>${esc(p.name)}</b><br>${esc(p.fac[st.rday]??'Unlabelled')} · ${TYPE[typeOn(p,st.rday)]}`;}}else if(st.mode==='factions'){const h=hitHub(x,y);if(h)html=`<b>${esc(h.f)}</b><br>${h.n} members · ${h.within} meetings per 100 pairs`;}
+    cv.classList.toggle('hov',!!html);if(html){showTip(html,e.clientX,e.clientY);tipOwner=cv;}else if(tipOwner===cv)hideTip();return;}
+  const dx=e.clientX-o.x,dy=e.clientY-o.y;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved+=Math.abs(dx)+Math.abs(dy);if(ptr.size===2){const [a,b]=[...ptr.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)zoom(d/pinch,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch=d;return;}if(moved>4)$('optFollow').checked=false;view.cx-=dx/view.s;view.cy-=dy/view.s;req();});
+const up=e=>{const had=ptr.delete(e.pointerId);if(ptr.size<2)pinch=0;if(ptr.size)return;cv.classList.remove('drag');if(!had||moved>4)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(st.mode==='factions'){const h=hitHub(x,y);st.hub=h?h.f:null;card();req();}
+  else if(st.mode==='replay'){const i=hitDot(x,y);if(i!=null)openPlayer(D.players[i].id);}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{if(tipOwner===cv)hideTip();});
+cv.tabIndex=0;cv.addEventListener('keydown',e=>{const m={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(m&&!e.altKey){view.cx+=m[0]/view.s;view.cy+=m[1]/view.s;req();e.preventDefault();}if(e.key==='+'||e.key==='=')zoom(1.25);if(e.key==='-')zoom(0.8);if(e.key===' '&&st.mode==='replay'){e.preventDefault();$('pp').click();}});
+new ResizeObserver(()=>{req();spark();}).observe(cv);
+new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')).observe(document.querySelector('header'));
+narrow.addEventListener('change',()=>{placeCard();fitCity();req();});placeCard();
+// export
+let dl=null;
+async function give(can,name){const blob=await new Promise(res=>can.toBlob(res,'image/png'));if(dl){try{await dl.save({filename:name,data:blob});return;}catch(err){}}
+  let framed=true;try{framed=window.self!==window.top;}catch(e){}
+  if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();return;}
+  $('dlgimg').src=URL.createObjectURL(blob);$('dlg').showModal();}
+$('dlgclose').onclick=()=>$('dlg').close();
+$('export').onclick=()=>{const r=cv.getBoundingClientRect(),k=2,c=document.createElement('canvas');c.width=r.width*k;c.height=r.height*k;const g=c.getContext('2d');g.scale(k,k);draw(g,{rect:r});g.font='600 13px Barlow,sans-serif';g.fillStyle=C('sub');let cap=D.note;if(st.mode==='replay'&&R)cap=`${D.days[st.rday]} ${clockOf(play.f)} JST · `+cap;g.fillText(cap,12,r.height-12);give(c,`vcr-${st.mode}.png`);};
+
+// findings: charts
+function svgEl(w,h,alt){return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(alt)}">`;}
+const charts={};
+function chart(id,fn,alt){const el=$(id);const draw=()=>{const w=el.clientWidth||600;el.innerHTML=fn(w,alt);};charts[id]=draw;new ResizeObserver(draw).observe(el);}
+const redraw=id=>charts[id]?.();
+function axisY(x0,x1,y,lab){return `<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${C('line')}"/><text x="${x0-6}" y="${y+4}" text-anchor="end">${lab}</text>`;}
+function pills(id,items,cur,fn){const el=$(id);const lbl=el.querySelector('.lbl')?.outerHTML||'';el.innerHTML=lbl+items.map(([v,l])=>`<button data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(b.dataset.v);for(const x of el.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));};}
+const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
+// rhythm
+let rhHi=2;
+function rhythm(w,alt){const h=300,m={l:40,r:70,t:14,b:34},iw=w-m.l-m.r,ih=h-m.t-m.b;const all=[0,1,2,3].map(d=>A.rhythm[d]);const b0=Math.min(...all.map(a=>a.b0)),b1=Math.max(...all.map(a=>a.b0+a.vis.length-1));const X=b=>m.l+(b-b0)/(b1-b0)*iw,Y=v=>m.t+ih-v/200*ih;let s=svgEl(w,h,alt);for(const v of [0,50,100,150,200])s+=axisY(m.l,w-m.r,Y(v),v);for(let b=Math.ceil(b0/12)*12;b<=b1;b+=12)s+=`<text x="${X(b)}" y="${h-10}" text-anchor="middle">${hhmm(b*10)}</text>`;const labs=[];for(const d of [0,1,2,3].filter(x=>x!==rhHi).concat([rhHi])){const a=A.rhythm[d];const pts=a.vis.map((v,i)=>`${X(a.b0+i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');const hi=d===rhHi;s+=`<polyline points="${pts}" fill="none" stroke="${hi?C('accent'):'#6f6478'}" stroke-width="${hi?3:1.5}" stroke-linejoin="round"/>`;labs.push({x:X(a.b0+a.vis.length-1)+6,y:Y(a.vis[a.vis.length-1])+4,d,hi});}labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;for(const l of labs)s+=`<text x="${l.x}" y="${l.y}" class="${l.hi?'lab':''}">${D.days[l.d]}</text>`;
+  s+=`<line id="rhX" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="${C('ink')}" stroke-dasharray="3 3" opacity="0"/><rect id="rhHit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" style="cursor:pointer"/>`;
+  rhGeo={b0,b1,m,iw,X};return s+'</svg>';}
+let rhGeo=null;
+function rhAt(e){const svg=$('chRhythm').querySelector('svg');const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)*(svg.viewBox.baseVal.width/r.width);const {b0,b1,m,iw}=rhGeo;return Math.round(b0+(x-m.l)/iw*(b1-b0));}
+$('chRhythm').addEventListener('pointermove',e=>{if(!e.target.closest('#rhHit'))return;const b=rhAt(e);const l=$('rhX');l.setAttribute('x1',rhGeo.X(b));l.setAttribute('x2',rhGeo.X(b));l.setAttribute('opacity',1);const rows=[0,1,2,3].map(d=>{const a=A.rhythm[d],v=a.vis[b-a.b0];return `${d===rhHi?'<b>':''}${D.days[d]}: ${v??'–'}${d===rhHi?'</b>':''}`;}).join('<br>');showTip(`<b>${hhmm(b*10)} JST</b><br>${rows}<br><small>click to watch ${D.days[rhHi]}</small>`,e.clientX,e.clientY);tipOwner=$('chRhythm');});
+$('chRhythm').addEventListener('pointerleave',()=>{$('rhX')?.setAttribute('opacity',0);hideTip();});
+$('chRhythm').addEventListener('click',e=>{if(!e.target.closest('#rhHit'))return;const b=rhAt(e);hideTip();watch({day:rhHi,min:b*10,noFollow:true,wide:true,x:1310,y:2830});});
+// lorenz with slider
+function lorenz(w,alt){const h=Math.min(320,w*0.75),m={l:44,r:16,t:14,b:40},iw=w-m.l-m.r,ih=h-m.t-m.b;const X=v=>m.l+v*iw,Y=v=>m.t+ih-v*ih;let s=svgEl(w,h,alt);for(const v of [0,.25,.5,.75,1])s+=axisY(m.l,w-m.r,Y(v),Math.round(v*100)+'%');s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="#8f8399" stroke-dasharray="4 4"/>`;const pts=A.conc.lorenz.map(([a,b])=>`${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(' ');s+=`<polyline points="${pts}" fill="none" stroke="${C('accent')}" stroke-width="3"/>`;const N=+$('topN').value,sh=A.top.slice(0,N).reduce((a,c)=>a+c[2],0),xv=N/A.conc.cells;s+=`<line x1="${X(xv)}" x2="${X(xv)}" y1="${Y(0)}" y2="${Y(sh)}" stroke="${C('ink')}" stroke-dasharray="3 3"/><line x1="${X(0)}" x2="${X(xv)}" y1="${Y(sh)}" y2="${Y(sh)}" stroke="${C('ink')}" stroke-dasharray="3 3"/><circle cx="${X(xv)}" cy="${Y(sh)}" r="6" fill="${C('accent')}" stroke="${C('ink')}" stroke-width="2"/><text x="${X(xv)+10}" y="${Y(sh)+18}" class="lab">${N} blocks = ${Math.round(sh*100)}% of time</text>`;s+=`<text x="${m.l+iw/2}" y="${h-8}" text-anchor="middle">Share of visited blocks, busiest first</text>`;return s+'</svg>';}
+function topOut(){const N=+$('topN').value,sh=A.top.slice(0,N).reduce((a,c)=>a+c[2],0);$('topOut').textContent=`${N} → ${(sh*100).toFixed(1)}%`;$('topShow').textContent=`Show these ${N} blocks on the map`;}
+$('topN').oninput=()=>{topOut();redraw('chLorenz');if(st.top){st.top=+$('topN').value;sync();}};
+$('topShow').onclick=()=>{st.top=+$('topN').value;st.hot=false;st.mode=st.mode==='factions'?'players':st.mode;if(st.mode==='players')st.sel=st.sel;sync();fitCity();req();$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});};
+// mixing
+let mixV='day';
+function mix(w,alt){if(mixV==='mat')return matrix(w,alt);$('mixCap').textContent='Share of meetings within one faction: observed (dot) against chance when shuffling time (open square) and when shuffling people within the same block and hour (bar).';const h=280,m={l:60,r:16,t:20,b:40},iw=w-m.l-m.r,ih=h-m.t-m.b;const rows=A.h1a;const X=v=>m.l+(v-0.3)/(0.6-0.3)*iw,rh=ih/rows.length;let s=svgEl(w,h,alt);for(const v of [.3,.4,.5,.6]){s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t+ih}" stroke="${C('line')}"/><text x="${X(v)}" y="${h-18}" text-anchor="middle">${Math.round(v*100)}%</text>`;}rows.forEach((r,i)=>{const y=m.t+rh*(i+.5);const tp=`<b>${D.days[i]}</b><br>Observed ${(r.same_faction_obs*100).toFixed(1)}%<br>Time-shift chance ${(r.same_faction_shift_mean*100).toFixed(1)}%<br>Same block and hour chance ${(r.same_faction_cellhour_mean*100).toFixed(1)}%<br>Contact ${r.contact_vs_shift}× chance`;s+=`<g data-tip="${esc(tp)}"><rect x="${m.l-56}" y="${y-rh/2}" width="${iw+56}" height="${rh}" fill="transparent"/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${D.days[i]}</text><rect x="${X(.3)}" y="${y-6}" width="${X(r.same_faction_cellhour_mean)-X(.3)}" height="12" fill="#4a3d55"/><rect x="${X(r.same_faction_shift_mean)-5}" y="${y-5}" width="10" height="10" fill="none" stroke="${C('sub')}" stroke-width="2"/><circle cx="${X(r.same_faction_obs)}" cy="${y}" r="6" fill="${C('accent')}"/></g>`;});s+=`<text x="${m.l+iw/2}" y="${h-2}" text-anchor="middle">Meetings within one faction</text>`;return s+'</svg>';}
+function matrix(w,alt){$('mixCap').textContent='Meetings between faction pairs on 15–16 Dec, divided by what place and hour predict. Coral: more than expected; blue: fewer. Hover a cell for the numbers; none differs significantly once 78 tests are corrected for.';const M=A.matrix,F=M.facs,n=F.length,lab=Math.min(130,w*0.3),cs=Math.max(14,Math.min(34,(w-lab-10)/n)),h=lab*0.9+cs*n+10;const map=new Map();for(const r of M.rows){map.set(r.a+'|'+r.b,r);map.set(r.b+'|'+r.a,r);}const col=v=>{if(v==null)return '#2a2131';const t=Math.max(-1,Math.min(1,Math.log2(v)/1.2));const c=t>0?ramp(t,[[48,38,56],[255,107,87]]):ramp(-t,[[48,38,56],[63,178,217]]);return `rgb(${c})`;};let s=svgEl(w,h,alt);const y0=lab*0.9;F.forEach((f,i)=>{s+=`<text x="${lab-6}" y="${y0+cs*i+cs/2+4}" text-anchor="end">${esc(f)}</text><text transform="translate(${lab+cs*i+cs/2+4},${y0-6}) rotate(-50)">${esc(f)}</text>`;F.forEach((g,j)=>{const r=map.get(f+'|'+g);const tp=r?`<b>${esc(f)} × ${esc(g)}</b><br>${r.meetings} meetings, ${r.expected.toFixed(0)} expected<br>Ratio ${r.ratio.toFixed(2)} · p(high) ${r.p_high}, p(low) ${r.p_low}`:`${esc(f)} × ${esc(g)}: no meetings`;s+=`<rect x="${lab+cs*j}" y="${y0+cs*i}" width="${cs-2}" height="${cs-2}" rx="3" fill="${col(r?.ratio)}" data-tip="${esc(tp)}"/>`;});});return s+'</svg>';}
+pills('mixTabs',[['day','By day'],['mat','Faction pairs']],'day',v=>{mixV=v;redraw('chMix');});
+// radius of gyration
+let rgDay='all';
+function rgChart(w,alt){const roles=['crew','police','unlabelled','ems','civilian','mechanic'];const pts=A.rg.pts.filter(p=>rgDay==='all'||String(p[1])===rgDay);const h=roles.length*44+40,m={l:110,r:16,t:10},iw=w-m.l-m.r;const mx=3500,X=v=>m.l+Math.min(v,mx)/mx*iw;let s=svgEl(w,h,alt);for(const v of [0,1000,2000,3000])s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${h-28}" stroke="${C('line')}"/><text x="${X(v)}" y="${h-10}" text-anchor="middle">${v/1000} km</text>`;
+  roles.forEach((r,ri)=>{const y=m.t+ri*44+20;const g=pts.filter(p=>p[2]===r).sort((a,b)=>a[3]-b[3]);if(!g.length)return;const med=g[Math.floor(g.length/2)][3];s+=`<text x="${m.l-8}" y="${y+4}" text-anchor="end">${TYPE[r]}</text>`;g.forEach((p,k)=>{const pl=D.players[p[0]];const jy=((k*7919)%17-8)*1.4;s+=`<circle cx="${X(p[3])}" cy="${y+jy}" r="3.5" fill="${C(r)}" opacity="0.75" data-pid="${esc(pl.id)}" data-tip="${esc(`<b>${esc(pl.name)}</b><br>${D.days[p[1]]}: ${(p[3]/1000).toFixed(2)} km<br>click to open`)}"/>`;});s+=`<rect x="${X(med)-1.5}" y="${y-16}" width="3" height="32" fill="${C('ink')}"/><text x="${X(med)+6}" y="${y-10}" class="lab">${(med/1000).toFixed(2)}</text>`;});return s+'</svg>';}
+pills('rgDays',[['all','All'],['0','13 Dec'],['1','14 Dec'],['2','15 Dec'],['3','16 Dec']],'all',v=>{rgDay=v;redraw('chRg');});
+$('chRg').addEventListener('click',e=>{const c=e.target.closest('[data-pid]');if(!c)return;hideTip();st.mode='players';openPlayer(c.dataset.pid);$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});});
+// repeat
+function repeat(w,alt){const h=280,m={l:44,r:16,t:14,b:46},iw=w-m.l-m.r,ih=h-m.t-m.b;const cats=['0','1','2-3','4+'],tr=[...new Set(A.repeat.map(r=>r.days))];const Y=v=>m.t+ih-v*ih,gw=iw/cats.length,bw=Math.min(22,gw/(tr.length+1));const cols=['#8f8399','#c2345a',C('accent')];let s=svgEl(w,h,alt);for(const v of [0,.25,.5,.75])s+=axisY(m.l,w-m.r,Y(v),Math.round(v*100)+'%');cats.forEach((c,i)=>{tr.forEach((t,j)=>{const r=A.repeat.find(x=>x.days===t&&String(x.met_day_d)===c);if(!r)return;const x=m.l+gw*i+gw/2+(j-1)*(bw+3)-bw/2;const lab=t.replace(/2026-12-(\d+)->2026-12-(\d+)/,'$1 → $2 Dec');s+=`<rect x="${x}" y="${Y(r.share_meet_next_day)}" width="${bw}" height="${Y(0)-Y(r.share_meet_next_day)}" fill="${cols[j]}" data-tip="<b>${lab}</b><br>Met ${c==='2-3'?'2–3':c} times today: ${(r.share_meet_next_day*100).toFixed(1)}% met tomorrow<br>${r.pairs.toLocaleString()} pairs"/>`;});s+=`<text x="${m.l+gw*i+gw/2}" y="${h-24}" text-anchor="middle">${c==='2-3'?'2–3':c}</text>`;});s+=`<text x="${m.l+iw/2}" y="${h-4}" text-anchor="middle">Meetings with that person today</text>`;tr.forEach((t,j)=>{s+=`<rect x="${m.l+8}" y="${m.t+j*18}" width="10" height="10" fill="${cols[j]}"/><text x="${m.l+24}" y="${m.t+9+j*18}">${t.replace(/2026-12-(\d+)->2026-12-(\d+)/,'$1 → $2 Dec')}</text>`;});return s+'</svg>';}
+// brokers
+let brM='btw',brR='all';
+const BM={btw:['Brokerage',p=>p.net.btw,v=>v.toFixed(1)+'%'],deg:['People met',p=>p.net.deg,v=>v],cross:['Outside share',p=>p.net.cross??-1,v=>Math.round(v*100)+'%'],km:['Km travelled',p=>p.km??0,v=>Math.round(v)+' km'],meet:['Meetings',p=>p.meetings,v=>v]};
+function brokers(w,alt){const [,f,fmt]=BM[brM];const top=D.players.filter(p=>brR==='all'||typeOf(p,[0,1,2,3])===brR).filter(p=>brM!=='cross'||p.meetings>=30).sort((a,b)=>f(b)-f(a)).slice(0,10);if(!top.length)return '<p class="note">No players.</p>';const h=top.length*30+30,m={l:Math.min(170,w*0.38),r:64,t:6},iw=w-m.l-m.r;const mx=f(top[0])||1;let s=svgEl(w,h,alt);top.forEach((p,i)=>{const y=m.t+i*30;const t=typeOf(p,[0,1,2,3]);const v=f(p);s+=`<g data-pid="${esc(p.id)}" data-tip="${esc(`<b>${esc(p.name)}</b><br>${esc(facOf(p,[0,1,2,3]))}<br>click to open`)}" style="cursor:pointer"><rect x="0" y="${y}" width="${w}" height="28" fill="transparent"/><text x="${m.l-8}" y="${y+18}" text-anchor="end" class="lab" style="text-decoration:underline">${esc(p.name)}</text><rect x="${m.l}" y="${y+6}" width="${Math.max(2,v/mx*iw)}" height="16" rx="3" fill="${C(t)}"/><text x="${m.l+Math.max(2,v/mx*iw)+6}" y="${y+19}">${fmt(v)}</text></g>`;});s+=`<text x="${m.l}" y="${h-4}">${BM[brM][0]}${brM==='cross'?' (players with 30+ meetings)':''}. Colour: role</text>`;return s+'</svg>';}
+pills('brM',Object.entries(BM).map(([k,v])=>[k,v[0]]),'btw',v=>{brM=v;redraw('chBroker');});
+pills('brR',[['all','All'],...ORDER.slice(0,5).map(r=>[r,TYPE[r]])],'all',v=>{brR=v;redraw('chBroker');});
+$('chBroker').addEventListener('click',e=>{const g=e.target.closest('[data-pid]');if(!g)return;hideTip();st.mode='players';openPlayer(g.dataset.pid);$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});});
+// before / after
+function ba(w,alt){const G=['Gang crews','Police, EMS, mechanics','Businesses'],M=[['same','Within-faction share',v=>Math.round(v*100)+'%',0,.7],['range95','km² holding 95% of time',v=>v.toFixed(2),0,1],['mph','Meetings per hour',v=>v.toFixed(1),0,12]];const rowh=34,h=M.length*(G.length*rowh+40)+10,m={l:Math.min(170,w*0.4),r:60};const iw=w-m.l-m.r;let s=svgEl(w,h,alt),y=6;for(const [k,lab,fmt,lo,hi] of M){s+=`<text x="0" y="${y+14}" class="lab">${lab}</text>`;y+=26;const X=v=>m.l+(v-lo)/(hi-lo)*iw;for(const g of G){const t=A.baTests[g][k];const sig=t.p<0.01;const tp=`<b>${g}</b><br>${lab}<br>13–14 Dec: ${fmt(t.pre)}${t.npre?` (n = ${t.npre})`:''}<br>15–16 Dec: ${fmt(t.post)}${t.npost?` (n = ${t.npost})`:''}<br>Mann–Whitney p = ${t.p}`;s+=`<g data-tip="${esc(tp)}"><rect x="0" y="${y}" width="${w}" height="${rowh-4}" fill="transparent"/><text x="${m.l-8}" y="${y+16}" text-anchor="end">${g}</text><line x1="${X(lo)}" x2="${X(hi)}" y1="${y+12}" y2="${y+12}" stroke="${C('line')}"/><line x1="${X(t.pre)}" x2="${X(t.post)}" y1="${y+12}" y2="${y+12}" stroke="${sig?C('accent'):'#8f8399'}" stroke-width="3"/><circle cx="${X(t.pre)}" cy="${y+12}" r="6" fill="${C('bg')}" stroke="${C('sub')}" stroke-width="2"/><circle cx="${X(t.post)}" cy="${y+12}" r="6" fill="${sig?C('accent'):C('sub')}"/><text x="${Math.max(X(t.pre),X(t.post))+12}" y="${y+16}">${fmt(t.post)}${sig?'':' (n.s.)'}</text></g>`;y+=rowh;}y+=14;}return s+'</svg>';}
+// facts
+function facts(){const g=$('fgrid');g.innerHTML='';for(const f of A.facts){const c=document.createElement('article');c.className='fact';c.innerHTML='<span class="fk"></span><b class="num"></b><p></p><button></button>';c.querySelector('.fk').textContent=f.k;c.querySelector('b').textContent=f.v;c.querySelector('p').textContent=f.t;const b=c.querySelector('button');const o=f.go;
+  if(o.mode==='players'){b.textContent=o.cmp?'Compare them on the map':'Open on the map';b.onclick=()=>{st.mode='players';if(o.day!=null)st.days=[o.day];if(o.cmp){if(!st.open.includes(o.cmp))st.open.push(o.cmp);}openPlayer(o.id);if(o.cmp){st.cmp=o.cmp;sync();}$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});};}
+  else{b.textContent='Watch it';b.onclick=()=>watch({day:o.day,frame:o.frame-2,x:o.x,y:o.y,id:o.id||null,wide:o.wide,noFollow:!o.id});}
+  g.append(c);}}
+function goTo(kind){if(kind==='hot'){st.hot=true;st.ter=false;st.top=0;if(st.mode==='factions')st.mode='players';}if(kind==='ter'){st.ter=true;st.hot=false;st.mode='replay';if(!R)setRDay(st.rday);}if(kind==='fac'){st.mode='factions';}if(kind==='lottery'){const f=A.facts.find(x=>x.k==='Biggest crowd');if(f){watch({...f.go,frame:f.go.frame-20,noFollow:true});return;}}sync();$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goTo(b.dataset.go));
+// table
+const COLS=[['name','Player',p=>p.name],['fac','Main faction',p=>facOf(p,[0,1,2,3])],['hours','Hours visible',p=>+Object.values(p.hours).reduce((a,b)=>a+b,0).toFixed(1)],['km','Km',p=>p.km??0],['range','Area, km²',p=>p.range_km2],['meet','Meetings',p=>p.meetings],['deg','People met',p=>p.net.deg],['btw','Brokerage, %',p=>p.net.btw],['cross','Outside share',p=>p.net.cross==null?-1:Math.round(p.net.cross*100)]];
+let ts={k:'btw',dir:-1,all:false};
+function table(){const th=$('tbl').tHead.rows[0];th.innerHTML=COLS.map(([k,l])=>`<th><button data-k="${k}" ${ts.k===k?`aria-sort="${ts.dir<0?'descending':'ascending'}"`:''}>${l}${ts.k===k?(ts.dir<0?' ↓':' ↑'):''}</button></th>`).join('');const q=$('tq').value.trim().toLowerCase();const f=COLS.find(c=>c[0]===ts.k)[2];let rows=D.players.filter(p=>!q||p.name.toLowerCase().includes(q)||String(facOf(p,[0,1,2,3])).toLowerCase().includes(q)).sort((a,b)=>{const x=f(a),y=f(b);return (typeof x==='string'?x.localeCompare(y):x-y)*ts.dir;});const n=rows.length;if(!ts.all&&!q)rows=rows.slice(0,25);$('tbl').tBodies[0].innerHTML=rows.map(p=>`<tr><td>${avTag(p)}<button data-id="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(facOf(p,[0,1,2,3]))}</td>${COLS.slice(2).map(c=>{const v=c[2](p);return `<td class="num">${c[0]==='cross'?(v<0?'–':v+'%'):v}</td>`;}).join('')}</tr>`).join('');$('tmore').hidden=ts.all||!!q||n<=25;$('tmore').textContent=`Show all ${n}`;}
+$('tbl').tHead.onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;ts.dir=ts.k===k?-ts.dir:-1;ts.k=k;table();};
+$('tbl').tBodies[0].onclick=e=>{const id=e.target.closest('button')?.dataset.id;if(!id)return;st.mode='players';openPlayer(id);$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});};
+$('tq').oninput=table;$('tmore').onclick=()=>{ts.all=true;table();};
+addEventListener('claude:export',e=>e.detail.setRows('#tbl',(D?.players||[]).map(p=>Object.fromEntries(COLS.map(([k,l,f])=>[l,String(f(p))])))));
+// boot
+async function start(){
+  try{
+    const [d,a,av]=await Promise.all([fetch('data.json').then(r=>r.json()),fetch('analysis.json').then(r=>r.json()),fetch('avatars.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);D=d;A=a;for(const [k,v] of Object.entries(av||{}))if(v)AV.set(k,v);$('optAv').onchange=()=>req();$('optAv').closest('label').hidden=!AV.size;pidx=new Map(D.players.map(p=>[p.id,p]));
+    trailsImg=new Image();trailsImg.src='trails.png';await trailsImg.decode();
+    $('status').textContent='';
+    $('kKm').textContent=Math.round(D.players.reduce((s,p)=>s+(p.km||0),0)).toLocaleString();
+    fitCity();sync();facts();topOut();
+    pills('rhDays',[0,1,2,3].map(d=>[d,D.days[d]]),rhHi,v=>{rhHi=+v;redraw('chRhythm');});
+    chart('chRhythm',rhythm,'Players on the map per 10 minutes for each day; the town stays above 80% of its peak from about 20:00 to 03:00 JST and peaks around midnight at 135 to 185 players.');
+    chart('chLorenz',lorenz,'Lorenz curve of player time across 100 m blocks; 22 of 1,585 blocks hold half of all time.');
+    chart('chMix',mix,'Same-faction meeting share per day against two chance baselines, or a faction-pair matrix of observed over expected meetings.');
+    chart('chRg',rgChart,'Radius of gyration per player-day by role; median about 1.0 km for gang crews and 0.5 km for mechanics.');
+    chart('chRepeat',repeat,'Chance of meeting the next day rises from 6 to 13 percent for pairs that did not meet to 58 to 70 percent for pairs that met four or more times.');
+    chart('chBroker',brokers,'Top ten players for the chosen network measure.');
+    chart('chBA',ba,'Before and after 15 December: crews\' within-faction share rose from 16 to 54 percent and their area fell from 0.86 to 0.66 square km.');
+    table();
+    autoMap();
+    window.claude?.use?.('downloads')?.then(x=>{dl=x;}).catch(()=>{});
+    await setRDay(2);
+  }catch(err){console.error(err&&err.stack||err);$('status').textContent='The map data could not load. Reload the page to try again.';}
+}
+start();
+}
+</script>
+</body>
+</html>

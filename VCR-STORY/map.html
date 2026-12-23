@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VCR STORY map explorer</title>
-<meta name="claude:search" content="An interactive night map and urban analysis of a GTA V streamer roleplay server. Replay four evenings of player movement, open players in tabs to see where they spent time, whom they met and their evening timeline, and explore findings on hotspots, daily rhythm, faction mixing, mobility, brokers and gang territory, plus fun facts you can jump to on the map. Like a city dashboard crossed with a match replay.">
+<meta name="claude:search" content="An interactive night map and urban analysis of a GTA V streamer roleplay server. Replay ten evenings of player movement, open players in tabs to see where they spent time, whom they met and their evening timeline, and explore findings on hotspots, daily rhythm, faction mixing, mobility, brokers and gang territory, plus fun facts you can jump to on the map. Like a city dashboard crossed with a match replay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Noto+Sans+JP:wght@400;600&display=swap">
 <style>
@@ -34,7 +34,7 @@ header nav a{color:var(--ink);text-underline-offset:4px;text-decoration-color:va
 </style>
 <header>
   <h1>VCR STORY map explorer</h1>
-  <p>How 242 streamers moved, met and split into factions, 13–16 December 2026</p>
+  <p>How 249 streamers moved, met and split into gangs, 13–22 December 2026</p>
   <nav aria-label="Sections"><a href="#map">Map</a><a href="#facts">Did you know</a><a href="#findings">Findings</a><a href="#table">Players</a><a href="#methods">Methods</a></nav>
 </header>
 
@@ -115,7 +115,7 @@ select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padd
     <p class="note" style="margin-top:10px">Tap a dot to open that player. A ring flashes where two players start a meeting: within 10 m for 2 minutes or more.</p>
   </div>
 
-  <p class="note" id="hubnote" hidden>Hubs sit on each group's most-used spot, 15–16 Dec. Tap a hub for details.</p>
+  <p class="note" id="hubnote" hidden>Hubs sit on each group's most-used spot, 15–22 Dec. Tap a hub for details.</p>
   <div id="searchwrap">
     <label class="k" for="q">Find a player</label>
     <input id="q" type="search" placeholder="Name or faction" autocomplete="off">
@@ -192,7 +192,8 @@ dialog button{background:var(--ink);color:var(--bg);border:0;border-radius:10px;
     <a id="getmap" href="https://followboard-api.russell-15-0729.workers.dev/v1/public-preview/minimap/display-map?v=gta5-atlas-3145x4096.webp" target="_blank" rel="noopener" title="Opens the 3145 × 4096 GTA V atlas from FollowBoard. Save it, then use Load map.">1. Get GTA V map</a>
     <label for="mapfile" id="loadlbl" title="Choose the saved atlas, or drop it on the map">2. Load map<input id="mapfile" type="file" accept="image/*"></label>
     <button id="lyHot" aria-pressed="false" title="Getis–Ord Gi* hotspots, 100 m cells">Hotspots</button>
-    <button id="lyTer" aria-pressed="false" title="Gang crews' core areas, 15 or 16 Dec">Gang turf</button>
+    <button id="lyTer" aria-pressed="false" title="Gang core areas on the chosen night (15–22 Dec)">Gang turf</button>
+    <button id="lyFlow" aria-pressed="false" title="Trips on each road and the busiest zone pairs, 13–22 Dec">Road flows</button>
     <button id="lyTrails" aria-pressed="true">Trails</button>
     <button id="export">Export PNG</button>
   </div>
@@ -255,27 +256,27 @@ details ul{padding-left:18px;margin:8px 0}
     <p>VCR STORY turned GTA V's Los Santos into a shared roleplay town. FollowBoard recorded where each streamer's character stood every few seconds. Read the way urban analysts read phone or GPS traces, those positions show how a city of streamers works. Start with the fun facts, then the findings. Each finding says what it means in plain words and gives the method and caveats for researchers.</p>
   </div>
   <div class="kpis">
-    <div><b class="num">882,589</b><span>position fixes, 13–16 Dec</span></div>
-    <div><b class="num">242</b><span>players with a known identity</span></div>
-    <div><b class="num">15,190</b><span>meetings: 10 m apart for 2+ min</span></div>
+    <div><b class="num">1,778,745</b><span>position fixes, 13–22 Dec</span></div>
+    <div><b class="num">249</b><span>players with a known identity</span></div>
+    <div><b class="num">30,255</b><span>meetings: 10 m apart for 2+ min</span></div>
     <div><b class="num" id="kKm">–</b><span>km driven, run and flown in total</span></div>
   </div>
 </section>
 
 <section class="facts" id="facts">
   <h2>Did you know?</h2>
-  <p class="note">Records from four nights of data. Each one jumps to the moment or the player on the map.</p>
+  <p class="note">Records from ten nights of data. Each one jumps to the moment or the player on the map.</p>
   <div class="fgrid" id="fgrid"></div>
 </section>
 
 <section class="finding" id="findings">
   <div>
-    <h2>The town comes alive at 8 pm and stays busy until 3 am</h2>
-    <p class="lede">From about 20:00 JST until the recording ends at 03:00, the map holds at least 80% of its peak crowd. The peak itself falls around midnight.</p>
-    <p class="say">On the busiest nights 180 to 185 players were on the map at once. That long shared plateau is what makes chance encounters possible: a city is only a city when people are in it together. Hover the chart to read any moment; click to watch it.</p>
+    <h2>The town comes alive in the evening and stays busy until 3 am</h2>
+    <p class="lede">On the eight main nights the map reaches 80% of its peak crowd between 19:40 and 21:40 JST and stays there until the recording ends at 03:00. The peak itself falls around midnight.</p>
+    <p class="say">On most nights 174 to 185 players were on the map at once. That long shared plateau is what makes chance encounters possible: a city is only a city when people are in it together. Hover the chart to read any moment; click to watch it.</p>
     <details><summary>For researchers</summary>
-      <ul><li>Distinct players with a fix in each 10-minute bin, by day. Peaks: 135 (13 Dec, 23:50), 183 (14 Dec, 23:40), 180 (15 Dec, 00:20), 185 (16 Dec, 00:10).</li>
-      <li>FollowBoard's archive runs 16:30 to 03:00 JST (16 Dec from 18:00), so activity after 03:00 is not observed.</li>
+      <ul><li>Distinct players with a fix in each 10-minute bin, by day. Peaks: 135 (13 Dec), 183 (14 Dec), 180 (15 Dec), 185 (16 Dec), 177 (17 Dec), 177 (18 Dec), 183 (19 Dec), 174 (20 Dec), 18 (21 Dec), 11 (22 Dec).</li>
+      <li>FollowBoard's archive runs from 16:30 (13–15 Dec) or 18:00 (from 16 Dec) to 03:00 JST, so activity after 03:00 is not observed.</li><li>21 and 22 Dec came after the main event: only 23 and 16 streamers were tracked, so they are shown faded.</li>
       <li>Visibility depends on whether a streamer was live and archived: this is the rhythm of streams, not of characters.</li></ul>
     </details>
   </div>
@@ -286,33 +287,33 @@ details ul{padding-left:18px;margin:8px 0}
 
 <section class="finding">
   <div>
-    <h2>Half of all time is spent in 22 blocks</h2>
-    <p class="lede">Players visited 1,585 blocks of 100 m, but 22 of them hold half of all the time spent in the city.</p>
-    <div class="big3"><div><b class="num acc">126</b><span>hotspot blocks, holding 69.7% of time</span></div><div><b class="num">36%</b><span>of time in the 10 busiest blocks</span></div><div><b class="num">0.90</b><span>Gini of time across blocks</span></div></div>
+    <h2>Half of all time is spent in 23 blocks</h2>
+    <p class="lede">Players visited 1,874 blocks of 100 m, but 23 of them hold half of all the time spent in the city.</p>
+    <div class="big3"><div><b class="num acc">139</b><span>hotspot blocks, holding 74.1% of time</span></div><div><b class="num">35%</b><span>of time in the 10 busiest blocks</span></div><div><b class="num">0.91</b><span>Gini of time across blocks</span></div></div>
     <p class="say">These are the police station, the hospital, the mechanic shop and a handful of businesses. Like real downtowns, the roleplay city is a few magnets joined by roads. Drag the slider to see how fast time piles up.</p>
-    <button class="go" data-go="hot">Show the 126 hotspots on the map</button>
+    <button class="go" data-go="hot">Show the 139 hotspots on the map</button>
     <details><summary>For researchers</summary>
-      <ul><li>Player-hours per 100 m cell, all four days, from 15 s snapshots; a fix older than 30 s counts as not visible.</li>
-      <li>Hotspots: Getis–Ord Gi* (3×3 neighbourhood including the cell) over the full 66 × 98 grid, one-sided, Benjamini–Hochberg at 5%.</li>
-      <li>Gini 0.896 over visited cells; 246 cells hold 90% of time.</li></ul>
+      <ul><li>Player-hours per 100 m cell, all ten nights, from 15 s snapshots; a fix older than 30 s counts as not visible.</li>
+      <li>Hotspots: Getis–Ord Gi* (3×3 neighbourhood including the cell) over the full 73 × 99 grid, one-sided, Benjamini–Hochberg at 5%.</li>
+      <li>Gini 0.910 over visited cells; 245 cells hold 90% of time.</li></ul>
     </details>
   </div>
   <div>
-    <div class="slider"><label for="topN" class="note">Busiest blocks</label><input id="topN" type="range" min="1" max="300" value="22"><output id="topOut" class="num"></output></div>
+    <div class="slider"><label for="topN" class="note">Busiest blocks</label><input id="topN" type="range" min="1" max="300" value="23"><output id="topOut" class="num"></output></div>
     <button class="go" id="topShow">Show these blocks on the map</button>
     <div class="chart" id="chLorenz"></div><p class="cap">Lorenz curve: blocks sorted from busiest, and the share of all player time they hold. Dashed: time spread evenly.</p></div>
 </section>
 
 <section class="finding">
   <div>
-    <h2>Factions mix, and place explains most of it</h2>
-    <p class="lede">Players met about twice as often as chance would give, and around half of meetings were within one faction. Shared workplaces explain nearly all of that.</p>
-    <p class="say">Shuffle who is who among players in the same block in the same hour, and same-faction meetings barely drop: by 1 to 3 points. In the faction-pair view, every pair sits close to what place and time predict. In this town, place is the matchmaker.</p>
+    <h2>Groups mix, and place explains most of it</h2>
+    <p class="lede">Players met about twice as often as chance would give, and about a third of meetings were within one group. Shared workplaces explain nearly all of that: on 3 of the eight main nights, place and hour explain it completely.</p>
+    <p class="say">Shuffle who is who among players in the same block in the same hour, and same-group meetings barely change: by at most 3 points. In the group-pair view most pairs sit close to what place and time predict; the clearest exception is Capella and SHENRIR, who met 40% less often than expected (60 meetings). In this town, place is the matchmaker.</p>
     <button class="go" data-go="fac">Open the faction network</button>
     <details><summary>For researchers</summary>
-      <ul><li>Contact: pair-minutes within 10 m vs a circular time-shift null (offset ≥ 30 min, 1,000 runs): 1.96–2.37× chance, p ≤ 0.001 each day.</li>
-      <li>Same-faction share vs two nulls (1,000 runs each): time-shift, and labels shuffled within 100 m cell × clock hour. Excess over the cell-hour null 0.010–0.031; all p ≤ 0.002.</li>
-      <li>Faction pairs, 15–16 Dec: observed ÷ expected under the cell-hour null, 78 pairs, ratio 0.24–1.46; none significant after Benjamini–Hochberg.</li>
+      <ul><li>Contact: pair-minutes within 10 m vs a circular time-shift null (offset ≥ 30 min, 1,000 runs): 1.70–2.37× chance on the eight main nights, p ≤ 0.001 on every night.</li>
+      <li>Same-faction share vs two nulls (1,000 runs each): time-shift, and labels shuffled within 100 m cell × clock hour. Above the cell-hour null (p ≤ 0.01) on 13 Dec, 14 Dec, 15 Dec, 16 Dec, 19 Dec; not on 17 Dec, 18 Dec, 20 Dec. Excess where above: 0.013–0.031.</li>
+      <li>Group pairs, 15–22 Dec: observed ÷ expected under the cell-hour null, 136 cross-group pairs, ratio 0.20–1.60. After Benjamini–Hochberg, 6 above chance (Card shop–Supermarket 1.30, EMS–Mechanics 1.19, Mechanics–Paulownia Crane 1.18, Mechanics–Snow Rabbit 1.17, Capella–Mechanics 1.16, Restaurants–Supermarket 1.15) and 3 below (Capella–ふわ★りぃむ 0.20, Capella–SHENRIR 0.60, Police–Snow Rabbit 0.84).</li>
       <li>Labels are each day's FollowBoard affiliation, which can lag in-game changes.</li></ul>
     </details>
   </div>
@@ -327,9 +328,9 @@ details ul{padding-left:18px;margin:8px 0}
     <p class="lede">A typical crew member's day spreads over a radius of about 1 km. Mechanics stay within about 500 m of their garage.</p>
     <p class="say">Radius of gyration is how urban researchers measure how far a person's day reaches from its centre. Police patrol widely too; shop staff stay near their counters. Each dot is one player on one day: hover for the name, click to open.</p>
     <details><summary>For researchers</summary>
-      <ul><li>Radius of gyration per player-day, from 15 s snapshots, player-days with 1+ visible hour (n = 729).</li>
-      <li>Medians: crews 1,010 m, unlabelled 897 m, police 867 m, EMS 700 m, businesses 691 m, mechanics 525 m. Kruskal–Wallis H = 187, p &lt; 0.001; player-days of one player are not independent, so treat the p-value as descriptive.</li>
-      <li>Short sessions shrink the radius; 16 Dec started later.</li></ul>
+      <ul><li>Radius of gyration per player-day, from 15 s snapshots, player-days with 1+ visible hour (n = 1522).</li>
+      <li>Medians: crews 971 m, unlabelled 873 m, police 812 m, businesses 711 m, EMS 632 m, mechanics 459 m. Kruskal–Wallis H = 320, p &lt; 0.001; player-days of one player are not independent, so treat the p-value as descriptive.</li>
+      <li>Short sessions shrink the radius; 16 Dec started later, and 21–22 Dec have few players.</li></ul>
     </details>
   </div>
   <div>
@@ -340,10 +341,10 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding">
   <div>
     <h2>Meeting someone today predicts meeting them tomorrow</h2>
-    <p class="lede">Pairs who met four or more times in a day had a 58–70% chance of meeting the next day. Pairs who never met: 6–13%.</p>
+    <p class="lede">Pairs who met four or more times in a day had a 53–77% chance of meeting the next day. Pairs who never met: 6–13%.</p>
     <p class="say">Ties build up. The roleplay city has regulars, crews and friendships, and you can see them form in the positions alone.</p>
     <details><summary>For researchers</summary>
-      <ul><li>All pairs present on both days; share meeting on day d+1 by the number of meetings on day d. Three transitions shown separately.</li>
+      <ul><li>All pairs present on both days; share meeting on day d+1 by the number of meetings on day d. Nine transitions shown separately; the ranges above use the seven between main nights, since 21–22 Dec have few pairs.</li>
       <li>Descriptive only: no control yet for both players simply being online more. Planned: relational event model or SAOM with exposure offsets.</li></ul>
     </details>
   </div>
@@ -353,12 +354,12 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding">
   <div>
     <h2>The city's brokers work behind counters</h2>
-    <p class="lede">The players who most often sit between otherwise separate groups are shop and parlour staff, not gang bosses or police chiefs.</p>
-    <p class="say">Business players spend 75% of their meetings with people outside their own group, against 39% for police. Serving customers makes them the town's connectors. Switch the measure or the role to see other leaders.</p>
+    <p class="lede">The players who most often sit between otherwise separate groups are mostly shop and parlour staff: 6 of the top ten, against 3 police and 1 EMS.</p>
+    <p class="say">Business players spend 76% of their meetings with people outside their own group, against 39% for police. Serving customers makes them the town's connectors. Switch the measure or the role to see other leaders.</p>
     <details><summary>For researchers</summary>
-      <ul><li>Meeting network over 13–16 Dec: 242 nodes, 7,061 pairs, density 0.24. Betweenness with distance = 1 / meetings, normalised, shown as %.</li>
-      <li>Betweenness rises with hours visible (Spearman ρ = 0.63), so some brokerage is exposure. It is unrelated to activity area (ρ = 0.09, p = 0.15).</li>
-      <li>Median share of meetings outside own faction: businesses 0.75, crews 0.64, EMS 0.63, mechanics 0.63, police 0.39.</li></ul>
+      <ul><li>Meeting network over 13–22 Dec: 249 nodes, 10,467 pairs, density 0.34. Betweenness with distance = 1 / meetings, normalised, shown as %.</li>
+      <li>Betweenness rises with hours visible (Spearman ρ = 0.56), so some brokerage is exposure. It is unrelated to activity area (ρ = 0.02).</li>
+      <li>Median share of meetings outside own group: businesses 0.76, EMS 0.72, mechanics 0.66, crews 0.59, police 0.39.</li></ul>
     </details>
   </div>
   <div>
@@ -367,20 +368,42 @@ details ul{padding-left:18px;margin:8px 0}
     <div class="chart" id="chBroker"></div><p class="cap">Top 10 players for the chosen measure, coloured by role. Click a name to open them on the map.</p></div>
 </section>
 
+<section class="finding" id="trips">
+  <div>
+    <h2>Most trips are short hops between a few hubs</h2>
+    <p class="lede">Players made 29,370 trips between stops over ten nights. A typical trip is 0.93 km on the road, and 32% never leave their 500 m zone.</p>
+    <div class="big3"><div><b class="num acc">0.93 km</b><span>median trip on the road</span></div><div><b class="num">32%</b><span>of trips stay in one zone</span></div><div><b class="num">47%</b><span>of trips between zones use the 30 busiest zone pairs</span></div></div>
+    <p class="say">The mechanic shop is the city's transport hub: it is one end of 5 of the 6 busiest zone pairs. Mechanics make the shortest trips (median 0.68 km) and 51% of them stay in their own zone; EMS go furthest (median 1.11 km). Open any player to see their own trips drawn on the map.</p>
+    <button class="go" data-go="flow">Show road flows on the map</button>
+    <details><summary>For researchers</summary>
+      <ul><li>Trip: 100 m+ of movement between two consecutive stops (within 40 m for 2+ min), 30,335 in all. 965 that contain a jump faster than 80 m/s are left out of the counts here.</li>
+      <li>Routes: each position step snapped to FollowBoard's road mask with its own rules. Snapped routes are 21% longer than the straight steps, mostly where a step turns a corner. Median detour (road ÷ straight line between the two stops) 1.60.</li>
+      <li>50% of trips contain a pause over 60 s in the record; their ends count, but part of the route is missing. Trip lengths here use only trips with no pause (14,186).</li>
+      <li>Zones: a 500 m grid, 94 zones and 1,458 zone pairs used. A grid line runs through the police station, so many police trips between "Card shop · Legion Square" and "Police · Restaurants" are short moves around it.</li>
+      <li>Median 4.0 trips per visible hour per player-night. Trip table and OD matrices (per player and night, by role, by gang) are in the od folder beside this page.</li></ul>
+    </details>
+  </div>
+  <div>
+    <div class="ctrl" id="odR"><span class="lbl">Who</span></div>
+    <div class="chart" id="chOD"></div><p class="cap">Busiest pairs of 500 m zones, both directions summed, trips within one zone left out. Hover a bar for the number of trips.</p>
+    <div class="chart" id="chTL" style="min-height:0;margin-top:18px"></div><p class="cap">Trip length on the road by role: bar spans the middle half of trips, tick at the median. Trips with no pause.</p>
+  </div>
+</section>
+
 <section class="finding">
   <div>
     <h2>After the 15 December lottery, the gangs drew inward</h2>
-    <p class="lede">Once gang bosses were drawn and crews re-formed, crew members' meetings within their own crew jumped from 16% to 54%, and their activity areas shrank by a quarter.</p>
-    <div class="big3"><div><b class="num acc">16% → 54%</b><span>crew meetings within own crew</span></div><div><b class="num">0.86 → 0.66</b><span>km² holding 95% of a crew member's time</span></div></div>
-    <p class="say">Gangs turned from loose groups roaming the city into tighter units with home ground. Police, EMS and mechanics met fewer people per hour as gang work picked up.</p>
+    <p class="lede">Once gang bosses were drawn and crews re-formed, gang members' meetings within their own gang jumped from 16% to 51%, and their activity areas shrank by about a fifth.</p>
+    <div class="big3"><div><b class="num acc">16% → 51%</b><span>gang meetings within own gang</span></div><div><b class="num">0.86 → 0.67</b><span>km² holding 95% of a gang member's time</span></div></div>
+    <p class="say">Gangs turned from loose groups roaming the city into tighter units with home ground, and the squeeze went on all week: a gang's core area shrank from 0.62 km² on 15 Dec to 0.28 km² on 18 Dec. Police, EMS and mechanics met fewer people per hour as gang work picked up.</p>
     <button class="go" data-go="ter">Show gang turf on the map</button><button class="go" data-go="lottery">Watch the lottery-night crowd</button>
     <details><summary>For researchers</summary>
-      <ul><li>Player-days with 1+ visible hour; 13–14 Dec (pre) against 15–16 Dec (post), Mann–Whitney U. Crews: same-faction share 0.16 → 0.54 (p &lt; 0.001); 95% range 0.86 → 0.66 km² (p &lt; 0.001); meetings per hour 7.9 → 8.7 (p = 0.30). Police, EMS, mechanics: meetings per hour 9.6 → 7.4 (p &lt; 0.001).</li>
-      <li>Big caveat: crew labels were remade on 15 Dec, so part of the same-faction jump is definitional. Only two days on each side; 16 Dec is shorter. This is a pilot, not a test of RQ3.</li>
-      <li>Crew core areas (50% kernel isopleth, 50 m grid, 100 m kernel): median 0.58 km² on 15 Dec, 0.43 km² on 16 Dec. Pairwise range overlap (UDOI) medians 0.82 and 0.88, so turf is shared, not exclusive.</li></ul>
+      <ul><li>Player-days with 1+ visible hour; 13–14 Dec (pre) against 15–22 Dec (post), Mann–Whitney U. Gangs: same-group share 0.16 → 0.51 (p &lt; 0.001); 95% range 0.86 → 0.67 km² (p &lt; 0.001); meetings per hour 7.9 → 6.4 (p = 0.0069). Police, EMS, mechanics: meetings per hour 9.6 → 7.1 (p &lt; 0.001); 95% range 0.77 → 0.57 km² (p &lt; 0.001).</li>
+      <li>Big caveat: gang labels were remade on 15 Dec, so part of the same-group jump is definitional. Only two nights before the lottery; 16 Dec is shorter and 21–22 Dec have few players. Descriptive, not a test of RQ3.</li>
+      <li>Gang core areas (50% kernel isopleth, 50 m grid, 100 m kernel), median across gangs: 15 Dec 0.62 km², 16 Dec 0.43 km², 17 Dec 0.33 km², 18 Dec 0.28 km², 19 Dec 0.28 km², 20 Dec 0.35 km².</li></ul>
     </details>
   </div>
-  <div><div class="chart" id="chBA"></div><p class="cap">Before (13–14 Dec, open) and after (15–16 Dec, filled) medians per player-day; same-faction share is a mean. Hover for n and p.</p></div>
+  <div><div class="chart" id="chBA"></div><p class="cap">Before (13–14 Dec, open) and after (15–22 Dec, filled) medians per player-day; same-faction share is a mean. Hover for n and p.</p></div>
 </section>
 </main>
 
@@ -401,7 +424,7 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 </style>
 <section class="tblwrap" id="table">
   <h2>Every player, sortable</h2>
-  <p class="note">Hours, km and meetings cover 13–16 Dec. Brokerage is betweenness in the meeting network (%). Outside share is the share of meetings with other factions. Click a name to open the player.</p>
+  <p class="note">Hours, km and meetings cover 13–22 Dec. Brokerage is betweenness in the meeting network (%). Outside share is the share of meetings with other factions. Click a name to open the player.</p>
   <div class="tbar"><input id="tq" type="search" placeholder="Filter by name or faction" aria-label="Filter players"></div>
   <div class="scroll"><table id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
   <button class="more" id="tmore">Show all</button>
@@ -415,11 +438,12 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 </style>
 <section class="methods" id="methods">
   <h2>Methods and limits</h2>
-  <div><h3>Data</h3><p>FollowBoard's public archive for VCR STORY 2026: each live streamer's in-game position, about every 12 s, 16:30 to 03:00 JST, 13–16 Dec. Positions exist only while a streamer was live and archived. Factions are FollowBoard's daily labels.</p></div>
+  <div><h3>Data</h3><p>FollowBoard's public archive for VCR STORY 2026: each live streamer's in-game position, about every 12 s, 16:30 or 18:00 to 03:00 JST, 13–22 Dec (21–22 Dec, after the main event, tracked few streamers). Positions exist only while a streamer was live and archived. Factions are FollowBoard's daily labels.</p></div>
   <div><h3>Meetings</h3><p>Two players within 10 m of each other for 2 minutes or more, on 15 s snapshots, gaps up to 60 s bridged. Closeness is not proof of talk: a blind check of 150 clips against the VODs is under way.</p></div>
+  <div><h3>Trips and OD</h3><p>A trip is 100 m+ of movement between two stops (within 40 m for 2+ min). Each step is snapped to FollowBoard's road network with its own rules, and trip ends are counted between 500 m zones. Trips with a teleport are left out; trips across a stream pause keep their ends but miss part of the route.</p></div>
   <div><h3>Distance and speed</h3><p>Summed between consecutive fixes up to 60 s apart, dropping jumps faster than 75 m/s (teleports, respawns). Speeds are averages over 8 to 20 s.</p></div>
   <div><h3>Chance baselines</h3><p>Every "more than chance" claim compares the real data with 1,000 shuffled versions: time-shifted tracks, and people swapped within the same 100 m block and clock hour.</p></div>
-  <div><h3>Status</h3><p>Pilot analysis of Days 1–4, used to set definitions. Day 5 is held back for testing. Not peer reviewed. Map image © Rockstar Games, via FollowBoard.</p></div>
+  <div><h3>Status</h3><p>Uses all ten nights in FollowBoard's archive. The pilot on 13–16 Dec set the definitions; no night is held back for testing. Not peer reviewed. Map image © Rockstar Games, redrawn by FollowBoard and used with permission.</p></div>
 </section>
 
 <dialog id="dlg"><h2 style="font-size:24px">Your PNG</h2><p class="note">Right-click the image and choose “Save image as”.</p><img id="dlgimg" alt="Exported map view"><button id="dlgclose">Close</button></dialog>
@@ -434,11 +458,12 @@ const ORDER=['police','ems','mechanic','crew','civilian','unlabelled'];
 const HUBTYPE={police:'police',ems:'ems',mech:'mechanic',crew:'crew',civ:'civilian'};
 const RAMP=[[91,26,82],[194,52,90],[255,107,87],[255,196,107],[255,246,216]];
 const RAMPB=[[18,58,92],[31,111,168],[63,178,217],[159,230,242],[234,252,255]];
-const CREWC={'Crew A':'#c49bff','Crew B':'#ff8fb1','Crew C':'#7fe0c8','Crew D':'#ffd166','Crew E':'#8ec5ff','Crew F':'#ff9f6e','Crew G':'#d0c7d8'};
+const CREWC={'SHENRIR':'#ff4d5e','Capella':'#4da3ff','Foxy Tempest':'#ff9a3c','Snow Rabbit':'#ff8fd1','Paulownia Crane':'#b48cff'};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const narrow=matchMedia('(max-width:760px)');
-let D=null,A=null,trailsImg=null,userImg=null,heatA=null,heatB=null,R=null,pidx=null;
-let st={mode:'replay',sel:null,cmp:null,picking:false,open:[],min:false,dday:null,days:[0,1,2,3],rday:2,q:'',trails:true,hot:false,ter:false,top:0,hub:null};
+let OD=null,flowsImg=null,D=null,A=null,trailsImg=null,userImg=null,heatA=null,heatB=null,R=null,pidx=null;
+const DAYS10=[0,1,2,3,4,5,6,7,8,9],THIN=[8,9];
+let st={mode:'replay',sel:null,cmp:null,picking:false,open:[],min:false,dday:null,days:[0,1,2,3,4,5,6,7,8,9],rday:2,q:'',trails:true,hot:false,ter:false,flow:false,top:0,hub:null};
 let hist=[],hpos=-1;
 let play={on:false,f:0,speed:300,last:0};
 const cv=$('cv'),ctx=cv.getContext('2d');
@@ -492,7 +517,7 @@ const pIndex=id=>D.players.findIndex(p=>p.id===id);
 function toS(x,y,r){return [(x-view.cx)*view.s+r.width/2,(y-view.cy)*view.s+r.height/2];}
 function cellOutline(g,cells,size,col,fill){const set=new Set(cells.map(c=>c[0]+','+c[1]));g.fillStyle=fill;g.strokeStyle=col;for(const [cx,cy] of cells){const [x0,y1]=W2A(cx*size,cy*size),[x1,y0]=W2A((cx+1)*size,(cy+1)*size);g.fillRect(x0,y0,x1-x0,y1-y0);}g.beginPath();for(const [cx,cy] of cells){const [x0,y1]=W2A(cx*size,cy*size),[x1,y0]=W2A((cx+1)*size,(cy+1)*size);if(!set.has((cx-1)+','+cy)){g.moveTo(x0,y0);g.lineTo(x0,y1);}if(!set.has((cx+1)+','+cy)){g.moveTo(x1,y0);g.lineTo(x1,y1);}if(!set.has(cx+','+(cy+1))){g.moveTo(x0,y0);g.lineTo(x1,y0);}if(!set.has(cx+','+(cy-1))){g.moveTo(x0,y1);g.lineTo(x1,y1);}}g.stroke();}
 function largest(cells){const set=new Map(cells.map(c=>[c[0]+','+c[1],c]));const seen=new Set();let best=[];for(const c of cells){const k0=c[0]+','+c[1];if(seen.has(k0))continue;const comp=[],stack=[c];seen.add(k0);while(stack.length){const [x,y]=stack.pop();comp.push([x,y]);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+dx)+','+(y+dy);if(set.has(k)&&!seen.has(k)){seen.add(k);stack.push(set.get(k));}}}if(comp.length>best.length)best=comp;}return best;}
-function terDay(){if(st.mode==='replay')return st.rday>=3?'3':'2';return st.days.length===1&&st.days[0]===3?'3':'2';}
+function terDay(){const ks=Object.keys(A.terr.days);let d=st.mode==='replay'?st.rday:(st.days.length===1?st.days[0]:2);d=String(Math.min(9,Math.max(2,d)));return ks.includes(d)?d:'2';}
 let dots=[];
 function draw(g,opt={}){
   const r=opt.rect||cv.getBoundingClientRect();
@@ -505,6 +530,8 @@ function draw(g,opt={}){
   if(st.ter&&A){const T=A.terr.days[terDay()];for(const [c,v] of Object.entries(T)){const col=CREWC[c]||'#fff';cellOutline(g,v.cells,A.terr.cell,col,col+'40');}}
   if(st.hot&&A){g.setLineDash([6/view.s,4/view.s]);cellOutline(g,A.conc.hot,100,C('hot'),'rgba(255,241,184,0.10)');g.setLineDash([]);}
   if(st.top&&A){cellOutline(g,A.top.slice(0,st.top).map(c=>[c[0],c[1]]),100,C('accent'),'rgba(255,107,87,0.30)');}
+  if(OD&&st.flow&&flowsImg&&flowsImg.complete&&flowsImg.naturalWidth){g.globalAlpha=st.mode==='replay'?0.75:0.95;g.drawImage(flowsImg,0,0,flowsImg.width*2,flowsImg.height*2);g.globalAlpha=1;if(!(st.mode==='players'&&st.sel&&OD.players?.[st.sel]))odLines(g,OD.desire.all.slice(0,30),'rgba(159,240,255,0.8)',6);}
+  if(OD&&st.mode==='players'&&st.sel){odLines(g,odPairs(st.sel).list.slice(0,25),'rgba(255,209,102,0.92)',7);}
   g.restore();
   if(st.ter&&A){const T=A.terr.days[terDay()];g.font='700 15px Barlow,sans-serif';g.textAlign='center';g.textBaseline='middle';for(const [c,v] of Object.entries(T)){const big=v._big||(v._big=largest(v.cells));let sx=0,sy=0;for(const [cx,cy] of big){sx+=cx;sy+=cy;}const n=big.length;const [ax,ay]=W2A((sx/n+.5)*A.terr.cell,(sy/n+.5)*A.terr.cell);const [X,Y]=toS(ax,ay,r);g.lineWidth=4;g.strokeStyle=C('bg');g.strokeText(c,X,Y);g.fillStyle=CREWC[c]||'#fff';g.fillText(c,X,Y);}g.textAlign='left';}
   if(st.mode==='factions')drawNet(g,r,opt);
@@ -521,6 +548,8 @@ function drawReplay(g,r){
   for(let i=0;i<n;i++){const q=posAt(i,f);if(!q)continue;const p=D.players[i];if(!vis(p))continue;const [X,Y]=toS(q[0],q[1],r);dots.push([X,Y,i]);const col=C(typeOn(p,st.rday)),av=$('optAv').checked&&p.id!==st.sel?avImg(p):null;if(av)drawAv(g,av,X,Y,7*k,col);else{g.fillStyle=col;g.beginPath();g.arc(X,Y,(p.id===st.cmp?5:3.2)*k,0,7);g.fill();}if(p.id===st.sel)selPos=[X,Y,p];if(p.id===st.cmp){g.strokeStyle='#3fb2d9';g.lineWidth=2;g.beginPath();g.arc(X,Y,8*k,0,7);g.stroke();}}
   if(selPos){const [X,Y,p]=selPos;const sa=avImg(p);if(sa)drawAv(g,sa,X,Y,8*k,C(typeOn(p,st.rday)));g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(X,Y,9*k,0,7);g.stroke();g.font='700 15px Barlow,"Noto Sans JP",sans-serif';g.textBaseline='middle';g.lineWidth=4;g.strokeStyle=C('bg');g.strokeText(p.name,X+13*k,Y);g.fillStyle='#fff';g.fillText(p.name,X+13*k,Y);}
 }
+function odPairs(id){const e=OD?.players?.[id];const m=new Map();let total=0,intra=0;if(e)for(let i=0;i<e.length;i+=4){if(!st.days.includes(e[i]))continue;const a=e[i+1],b=e[i+2],n=e[i+3];total+=n;if(a===b){intra+=n;continue;}const k=a<b?a+','+b:b+','+a;m.set(k,(m.get(k)||0)+n);}const list=[...m].map(([k,n])=>{const [a,b]=k.split(',').map(Number);return [a,b,n];}).sort((x,y)=>y[2]-x[2]);return {total,intra,list};}
+function odLines(g,list,col,maxw){if(!list.length)return;const mx=list[0][2];g.lineCap='round';for(const [a,b,n] of [...list].reverse()){const A_=OD.zones[a],B_=OD.zones[b];g.strokeStyle='rgba(13,10,16,0.6)';g.lineWidth=(2.5+1.5+maxw*n/mx)/view.s;g.beginPath();g.moveTo(A_[0],A_[1]);g.lineTo(B_[0],B_[1]);g.stroke();g.strokeStyle=col;g.lineWidth=(1.5+maxw*n/mx)/view.s;g.beginPath();g.moveTo(A_[0],A_[1]);g.lineTo(B_[0],B_[1]);g.stroke();}}
 function drawNet(g,r,opt){
   const k=opt.k||Math.max(0.55,Math.min(1,view.s*1.6)),H=Object.fromEntries(D.hubs.map(h=>[h.f,h]));const mx=Math.max(...D.edges.map(e=>e[2]));
   for(const [a,b,n] of [...D.edges].sort((x,y)=>x[2]-y[2])){
@@ -570,7 +599,7 @@ function listOrder(){return [...$('list').querySelectorAll('button.p')].map(b=>b
 function stepPlayer(dlt){const L=listOrder();if(!L.length)return;const i=L.indexOf(st.sel);openPlayer(L[(i+dlt+L.length)%L.length]);$('list').querySelector(`[data-id="${CSS.escape(st.sel)}"]`)?.scrollIntoView({block:'nearest'});}
 
 function cbtn(txt,label,fn,dis){const b=document.createElement('button');b.className='cbtn';b.textContent=txt;b.setAttribute('aria-label',label);b.title=label;b.onclick=fn;if(dis)b.disabled=true;return b;}
-function chipsFor(p){const fd=[0,1,2,3].filter(d=>p.fac[d]!==undefined);const same=new Set(fd.map(d=>p.fac[d])).size===1;return (same?fd.slice(0,1):fd).map(d=>same?`${p.fac[d]}, ${fd.length===4?'all 4 days':fd.map(x=>D.days[x]).join(', ')}`:`${D.days[d]}: ${p.fac[d]}`);}
+function chipsFor(p){const fd=DAYS10.filter(d=>p.fac[d]!==undefined);const same=new Set(fd.map(d=>p.fac[d])).size===1;return (same?fd.slice(0,1):fd).map(d=>same?`${p.fac[d]}, ${fd.length===10?'all 10 nights':fd.map(x=>D.days[x]).join(', ')}`:`${D.days[d]}: ${p.fac[d]}`);}
 function cardTop(){
   const t=$('ctop');t.replaceChildren();
   const showTabs=st.mode!=='factions'&&st.open.length>0;
@@ -578,7 +607,7 @@ function cardTop(){
   if(showTabs){
     const tabs=document.createElement('div');tabs.className='tabs';tabs.setAttribute('role','tablist');
     for(const id of st.open){const p=P(id);if(!p)continue;const w=document.createElement('div');w.className='tab';w.setAttribute('aria-current',String(id===st.sel));if(id===st.cmp)w.style.borderColor='#3fb2d9';
-      const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML='<span class="td"></span><span class="tn"></span>';b.querySelector('.td').style.background=C(typeOf(p,[0,1,2,3]));b.querySelector('.tn').textContent=p.name;b.onclick=()=>openPlayer(id);b.title=p.name;
+      const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML='<span class="td"></span><span class="tn"></span>';b.querySelector('.td').style.background=C(typeOf(p,DAYS10));b.querySelector('.tn').textContent=p.name;b.onclick=()=>openPlayer(id);b.title=p.name;
       const x=document.createElement('button');x.className='tx';x.textContent='×';x.setAttribute('aria-label','Close '+p.name);x.onclick=e=>{e.stopPropagation();closePlayer(id);};
       w.append(b,x);tabs.append(w);}
     t.append(tabs,cbtn('‹','Previous player viewed',()=>histGo(-1),hpos<=0),cbtn('›','Next player viewed',()=>histGo(1),hpos>=hist.length-1),cbtn(st.min?'▢':'–',st.min?'Expand card':'Minimise card',()=>{st.min=!st.min;card();}),cbtn('✕','Close all players',()=>{st.open=[];st.sel=st.cmp=null;hist=[];hpos=-1;sync();}));
@@ -590,25 +619,26 @@ function card(){
   const el=$('cbody');el.replaceChildren();el.hidden=st.min&&st.mode!=='factions';
   if(st.mode==='factions'){
     const h=st.hub&&D.hubs.find(x=>x.f===st.hub);
-    if(!h){el.innerHTML='<h2>Faction network</h2><p class="note">Hubs sit where each group stopped most. Line width is the number of meetings between members (30+ shown). After allowing for where and when meetings happened, no faction pair met more or less often than chance. Tap a hub.</p>';return;}
+    if(!h){el.innerHTML='<h2>Faction network</h2><p class="note">Hubs sit where each group stopped most. Line width is the number of meetings between members (30+ shown). Network: 15–22 Dec. After allowing for where and when meetings happened, 6 group pairs met more often than chance and 3 less often. Tap a hub.</p>';return;}
     const ps=D.edges.filter(e=>e[0]===h.f||e[1]===h.f).map(e=>[e[0]===h.f?e[1]:e[0],e[2]]).sort((a,b)=>b[1]-a[1]);
     const mx=ps[0]?.[1]||1;
     el.innerHTML=`<h2></h2><div class="chips"><span class="chip"></span></div><div class="stats"><div><b class="num">${h.n}</b><span>members</span></div><div><b class="num">${h.within}</b><span>meetings within, per 100 pairs</span></div><div><b class="num">${ps.reduce((s,x)=>s+x[1],0)}</b><span>meetings with others</span></div></div><h3>Meets most with</h3><div id="rows"></div><h3>Members</h3><div class="chips" id="mem"></div>`;
     el.querySelector('h2').textContent=h.f;el.querySelector('.chip').textContent=TYPE[HUBTYPE[h.type]];
     for(const [f,n] of ps.slice(0,6)){const d=document.createElement('div');d.className='row';d.style.gridTemplateColumns='minmax(0,1fr) 110px auto';d.innerHTML='<button class="nm"></button><div class="bar"><i></i></div><span class="num"></span>';d.querySelector('button').textContent=f;d.querySelector('button').onclick=()=>{st.hub=f;card();req();};d.querySelector('i').style.width=(100*n/mx)+'%';d.querySelector('span').textContent=n;el.querySelector('#rows').append(d);}
-    for(const p of D.players.filter(p=>p.fac[2]===h.f||p.fac[3]===h.f).sort((a,b)=>b.meetings-a.meetings)){const b=document.createElement('button');b.className='chip';b.style.background='none';b.textContent=p.name;b.onclick=()=>openPlayer(p.id);el.querySelector('#mem').append(b);}
+    for(const p of D.players.filter(p=>Object.entries(p.fac).some(([d,f])=>+d>=2&&f===h.f)).sort((a,b)=>b.meetings-a.meetings)){const b=document.createElement('button');b.className='chip';b.style.background='none';b.textContent=p.name;b.onclick=()=>openPlayer(p.id);el.querySelector('#mem').append(b);}
     return;
   }
   const p=st.sel&&P(st.sel);
   if(!p){el.innerHTML=st.mode==='replay'?'<h2>Replay</h2><p class="note">Press play to watch an evening unfold. Tap any dot, or pick a name on the left, to open a player. Open players stay as tabs here.</p>':'<h2>Pick a player</h2><p class="note">Choose a name on the left, in the table below or from a fact card. Open players stay as tabs, so you can flip between them.</p>';return;}
   const hrs=st.days.reduce((s,d)=>s+(p.hours[d]||0),0);
-  el.innerHTML=`<h2></h2><div class="chips" id="fc"></div><div class="stats"><div><b class="num">${hrs.toFixed(1)}</b><span>hours visible${st.days.length<4&&st.mode==='players'?', '+st.days.map(d=>D.days[d]).join(', '):''}</span></div><div><b class="num">${p.km??'–'}</b><span>km travelled, 4 days</span></div><div><b class="num">${p.meetings}</b><span>meetings, 4 days</span></div><div><b class="num">${p.net.deg}</b><span>different people met</span></div><div><b class="num">${p.net.btw}</b><span>brokerage, %</span></div><div><b class="num">${p.net.cross==null?'–':Math.round(p.net.cross*100)+'%'}</b><span>meetings outside own faction</span></div></div><h3><span>Evening timeline</span><span class="dpills" id="dpills"></span></h3><div class="diary" id="diary"><p class="note">Loading…</p></div><h3>Met most often</h3><div id="rows"></div>`;
+  el.innerHTML=`<h2></h2><div class="chips" id="fc"></div><div class="stats"><div><b class="num">${hrs.toFixed(1)}</b><span>hours visible${st.days.length<10&&st.mode==='players'?', '+st.days.map(d=>D.days[d]).join(', '):''}</span></div><div><b class="num">${p.km??'–'}</b><span>km travelled, 13–22 Dec</span></div><div><b class="num">${p.meetings}</b><span>meetings, 13–22 Dec</span></div><div><b class="num">${p.net.deg}</b><span>different people met</span></div><div><b class="num">${p.net.btw}</b><span>brokerage, %</span></div><div><b class="num">${p.net.cross==null?'–':Math.round(p.net.cross*100)+'%'}</b><span>meetings outside own faction</span></div></div><h3>Trips between 500 m zones</h3><div id="odrows"></div><h3><span>Evening timeline</span><span class="dpills" id="dpills"></span></h3><div class="diary" id="diary"><p class="note">Loading…</p></div><h3>Met most often</h3><div id="rows"></div>`;
   el.querySelector('h2').textContent=p.name;
   if(AV.has(p.id)){const h2=el.querySelector('h2'),wrap=document.createElement('div');wrap.className='cardhead';const im=new Image();im.className='cardav';im.alt='';im.style.borderColor=C(typeOf(p,st.days));im.onerror=()=>im.remove();im.src=AV.get(p.id);h2.replaceWith(wrap);wrap.append(im,h2);}
   for(const t of chipsFor(p)){const c=document.createElement('span');c.className='chip';c.textContent=t;el.querySelector('#fc').append(c);}
   const mx=p.partners[0]?.[1]||1;
   for(const [nm,n] of p.partners){const q=byName(nm);const d=document.createElement('div');d.className='row';d.innerHTML='<button class="nm"></button><div class="bar"><i></i></div><span class="num"></span><button class="vs" title="Compare on the map">vs</button>';const b=d.querySelector('.nm');b.textContent=nm;if(q){b.onclick=()=>openPlayer(q.id);d.querySelector('.vs').onclick=()=>{st.cmp=q.id;st.mode='players';if(!st.open.includes(q.id))st.open.push(q.id);sync();};d.querySelector('.vs').setAttribute('aria-label','Compare with '+nm);}else d.querySelector('.vs').remove();d.querySelector('i').style.width=(100*n/mx)+'%';d.querySelector('span').textContent=n;el.querySelector('#rows').append(d);}
   if(!p.partners.length)el.querySelector('#rows').innerHTML='<p class="note">No meetings recorded.</p>';
+  {const box=el.querySelector('#odrows');const pr=odPairs(p.id);const ps=OD?.pstat?.[p.id];if(!OD||!ps){box.innerHTML='<p class="note">No trips recorded.</p>';}else{const n=pr.total;box.innerHTML=`<p class="note">${n} trip${n===1?'':'s'}${st.days.length<10?' on the nights shown':''}, ${pr.intra} within one zone${ps[1]!=null?` · median ${ps[1]} km on the road (13–22 Dec)`:''}. Lines on the map show the trips between zones.</p>`;const mx=pr.list[0]?.[2]||1;for(const [a,b,c] of pr.list.slice(0,5)){const d=document.createElement('div');d.className='row';d.style.gridTemplateColumns='minmax(0,1fr) 70px auto';d.innerHTML='<span class="nm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><div class="bar"><i></i></div><span class="num"></span>';d.querySelector('.nm').textContent=`${OD.zones[a][2]||'zone '+a} ↔ ${OD.zones[b][2]||'zone '+b}`;d.querySelector('i').style.width=(100*c/mx)+'%';d.querySelector('.num').textContent=c;box.append(d);}}}
   if(st.mode==='players'){
     const cm=document.createElement('div');cm.className='cmp';const q=st.cmp&&P(st.cmp);
     if(q){const met=(p.partners.find(x=>x[0]===q.name)||[0,null])[1];const s=document.createElement('p');s.className='note';s.style.width='100%';s.textContent=`Compared with ${q.name} (blue). Space overlap (Bhattacharyya): ${cmpBC==null?'–':cmpBC.toFixed(2)} of 1${met!=null?`. Met ${met} times.`:'.'}`;cm.append(s);const x=document.createElement('button');x.textContent='Stop comparing';x.onclick=()=>{st.cmp=null;sync();};const sw=document.createElement('button');sw.textContent='Swap';sw.onclick=()=>{const a=st.sel;st.sel=st.cmp;st.cmp=a;sync();};cm.append(x,sw);}
@@ -618,12 +648,12 @@ function card(){
   const L=document.createElement('div');L.className='links';
   const add=(t,u)=>{if(!/^https:\/\//.test(u))return;const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;L.append(a);};
   if(p.fb)add('FollowBoard page','https://followboard.jp'+p.fb);
-  for(const d of [0,1,2,3])if(p.vod?.[d])add(`${D.days[d]} VOD`,p.vod[d]);
+  for(const d of DAYS10)if(p.vod?.[d])add(`${D.days[d]} VOD`,p.vod[d]);
   if(L.children.length)el.append(L);
   diary(p);
 }
 async function diary(p){
-  const pd=[0,1,2,3].filter(d=>p.hours[d]!==undefined);if(!pd.length){$('diary').innerHTML='<p class="note">Not on the map these days.</p>';return;}
+  const pd=DAYS10.filter(d=>p.hours[d]!==undefined);if(!pd.length){$('diary').innerHTML='<p class="note">Not on the map these days.</p>';return;}
   let d=st.dday??(st.mode==='replay'&&pd.includes(st.rday)?st.rday:(pd.filter(x=>st.days.includes(x)).pop()??pd[pd.length-1]));
   $('dpills').innerHTML=pd.map(x=>`<button data-d="${x}" aria-pressed="${x===d}">${D.days[x].split(' ')[0]}</button>`).join('');
   $('dpills').onclick=e=>{const v=e.target.closest('button')?.dataset.d;if(v==null)return;st.dday=+v;diary(p);};
@@ -646,6 +676,8 @@ function legend(){
   const el=$('legend');let h='';
   if(st.mode==='players'&&heatA){h+=`<span>Time spent</span><span class="ramp" aria-hidden="true"></span>`;if(heatB)h+='<span class="ramp b" aria-hidden="true"></span>';h+=`<span class="num">0 to ${Math.round(heatA.max)} min in a 48 m cell</span>`;}
   else h+=ORDER.slice(0,5).map(t=>`<span class="sw"><i style="background:var(--${t})"></i>${TYPE[t]}</span>`).join('');
+  if(st.flow&&OD)h+=`<span class="sw"><i class="sq" style="background:linear-gradient(90deg,#5b2c6f,#e5556c,#ffe9a8)"></i>Trips on each road, 10 to 1,600+</span><span class="sw"><i style="background:#9ff0ff"></i>30 busiest zone pairs</span>`;
+  if(st.mode==='players'&&st.sel&&OD?.players?.[st.sel])h+=`<span class="sw"><i style="background:#ffd166"></i>This player's trips between zones</span>`;
   if(st.hot)h+=`<span class="sw"><i class="sq" style="border:2px dashed var(--hot)"></i>Hotspot (Gi*)</span>`;
   if(st.top)h+=`<span class="sw"><i class="sq" style="background:var(--accent)"></i>${st.top} busiest blocks</span>`;
   if(st.ter&&A)h+=`<span class="sw">Turf ${D.days[+terDay()]}:</span>`+Object.keys(A.terr.days[terDay()]).sort().map(c=>`<span class="sw"><i class="sq" style="background:${CREWC[c]}"></i>${esc(c)}</span>`).join('');
@@ -661,7 +693,7 @@ function list(){
       const b=document.createElement('button');b.className='p'+(p.id===st.cmp?' cmp':'');b.dataset.id=p.id;b.setAttribute('role','listitem');b.setAttribute('aria-current',String(p.id===st.sel));
       b.innerHTML='<span class="b" aria-hidden="true"></span><span><span class="n"></span><span class="f"></span></span><span class="m num"></span>';
       const bd=b.querySelector('.b');badge(bd,p,C(t));
-      b.querySelector('.n').textContent=p.name;b.querySelector('.f').textContent=facOf(p,days);b.querySelector('.m').textContent=p.meetings;b.title=`${p.meetings} meetings over 4 days`;
+      b.querySelector('.n').textContent=p.name;b.querySelector('.f').textContent=facOf(p,days);b.querySelector('.m').textContent=p.meetings;b.title=`${p.meetings} meetings over 10 nights`;
       b.onclick=()=>openPlayer(p.id);el.append(b);}
   }
   if(!rows.length)el.innerHTML='<p class="note">No player matches that name or faction on these days.</p>';
@@ -670,17 +702,17 @@ function sync(){
   for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',String(b.dataset.m===st.mode));
   $('replaywrap').hidden=st.mode!=='replay';$('hubnote').hidden=st.mode!=='factions';$('searchwrap').hidden=$('list').hidden=st.mode==='factions';$('dayswrap').hidden=st.mode==='factions';
   $('daylab').textContent=st.mode==='replay'?'Evening to replay':'Days shown';
-  $('days').innerHTML=(st.mode==='replay'?[0,1,2,3]:['all',0,1,2,3]).map(v=>{const on=st.mode==='replay'?v===st.rday:(v==='all'?st.days.length===4:st.days.length===1&&st.days[0]===v);return `<button data-v="${v}" aria-pressed="${on}">${v==='all'?'All 4 days':D.days[v]}</button>`;}).join('');
-  $('lyTrails').setAttribute('aria-pressed',String(st.trails));$('lyHot').setAttribute('aria-pressed',String(st.hot));$('lyTer').setAttribute('aria-pressed',String(st.ter));
+  $('days').innerHTML=(st.mode==='replay'?DAYS10:['all',...DAYS10]).map(v=>{const on=st.mode==='replay'?v===st.rday:(v==='all'?st.days.length===10:st.days.length===1&&st.days[0]===v);return `<button data-v="${v}" aria-pressed="${on}"${THIN.includes(v)?' title="Only a few streamers were tracked this night"':''}>${v==='all'?'All 10 nights':D.days[v]+(THIN.includes(v)?' (few)':'')}</button>`;}).join('');
+  $('lyTrails').setAttribute('aria-pressed',String(st.trails));$('lyFlow').setAttribute('aria-pressed',String(st.flow));$('lyHot').setAttribute('aria-pressed',String(st.hot));$('lyTer').setAttribute('aria-pressed',String(st.ter));
   if(st.mode!=='replay')setPlay(false);
   buildHeat();legend();if(st.mode!=='factions')list();card();req();
   cv.setAttribute('aria-label',{replay:'Animated replay of player positions',players:'Heatmap of the selected player',factions:'Faction network on the city map'}[st.mode]);
 }
-$('days').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v===undefined)return;if(st.mode==='replay')setRDay(+v);else{st.days=v==='all'?[0,1,2,3]:[+v];sync();}};
+$('days').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v===undefined)return;if(st.mode==='replay')setRDay(+v);else{st.days=v==='all'?DAYS10:[+v];sync();}};
 for(const b of document.querySelectorAll('.seg button'))b.onclick=()=>{st.mode=b.dataset.m;st.picking=false;if(st.mode==='replay'&&!R)setRDay(st.rday);sync();requestAnimationFrame(spark);};
 $('q').oninput=e=>{st.q=e.target.value;list();};
 $('q').onkeydown=e=>{if(e.key==='Enter'){const f=$('list').querySelector('button.p');if(f)openPlayer(f.dataset.id);}};
-$('lyTrails').onclick=()=>{st.trails=!st.trails;sync();};
+$('lyTrails').onclick=()=>{st.trails=!st.trails;sync();}; $('lyFlow').onclick=()=>{st.flow=!st.flow;sync();};
 $('lyHot').onclick=()=>{st.hot=!st.hot;sync();};
 $('lyTer').onclick=()=>{st.ter=!st.ter;sync();};
 $('pp').onclick=()=>{if(R&&play.f>=R.frames-1)play.f=0;setPlay(!play.on);};
@@ -747,12 +779,12 @@ function pills(id,items,cur,fn){const el=$(id);const lbl=el.querySelector('.lbl'
 const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
 // rhythm
 let rhHi=2;
-function rhythm(w,alt){const h=300,m={l:40,r:70,t:14,b:34},iw=w-m.l-m.r,ih=h-m.t-m.b;const all=[0,1,2,3].map(d=>A.rhythm[d]);const b0=Math.min(...all.map(a=>a.b0)),b1=Math.max(...all.map(a=>a.b0+a.vis.length-1));const X=b=>m.l+(b-b0)/(b1-b0)*iw,Y=v=>m.t+ih-v/200*ih;let s=svgEl(w,h,alt);for(const v of [0,50,100,150,200])s+=axisY(m.l,w-m.r,Y(v),v);for(let b=Math.ceil(b0/12)*12;b<=b1;b+=12)s+=`<text x="${X(b)}" y="${h-10}" text-anchor="middle">${hhmm(b*10)}</text>`;const labs=[];for(const d of [0,1,2,3].filter(x=>x!==rhHi).concat([rhHi])){const a=A.rhythm[d];const pts=a.vis.map((v,i)=>`${X(a.b0+i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');const hi=d===rhHi;s+=`<polyline points="${pts}" fill="none" stroke="${hi?C('accent'):'#6f6478'}" stroke-width="${hi?3:1.5}" stroke-linejoin="round"/>`;labs.push({x:X(a.b0+a.vis.length-1)+6,y:Y(a.vis[a.vis.length-1])+4,d,hi});}labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;for(const l of labs)s+=`<text x="${l.x}" y="${l.y}" class="${l.hi?'lab':''}">${D.days[l.d]}</text>`;
+function rhythm(w,alt){const h=300,m={l:40,r:70,t:14,b:34},iw=w-m.l-m.r,ih=h-m.t-m.b;const all=DAYS10.map(d=>A.rhythm[d]);const b0=Math.min(...all.map(a=>a.b0)),b1=Math.max(...all.map(a=>a.b0+a.vis.length-1));const X=b=>m.l+(b-b0)/(b1-b0)*iw,Y=v=>m.t+ih-v/200*ih;let s=svgEl(w,h,alt);for(const v of [0,50,100,150,200])s+=axisY(m.l,w-m.r,Y(v),v);for(let b=Math.ceil(b0/12)*12;b<=b1;b+=12)s+=`<text x="${X(b)}" y="${h-10}" text-anchor="middle">${hhmm(b*10)}</text>`;const labs=[];for(const d of DAYS10.filter(x=>x!==rhHi).concat([rhHi])){const a=A.rhythm[d];const pts=a.vis.map((v,i)=>`${X(a.b0+i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');const hi=d===rhHi;s+=`<polyline points="${pts}" fill="none" stroke="${hi?C('accent'):'#6f6478'}" stroke-width="${hi?3:1.2}" opacity="${hi?1:THIN.includes(d)?0.45:0.8}" stroke-linejoin="round"/>`;labs.push({x:X(a.b0+a.vis.length-1)+6,y:Y(a.vis[a.vis.length-1])+4,d,hi});}labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;for(const l of labs.filter(l=>l.hi))s+=`<text x="${l.x}" y="${l.y}" class="${l.hi?'lab':''}">${D.days[l.d]}</text>`;
   s+=`<line id="rhX" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="${C('ink')}" stroke-dasharray="3 3" opacity="0"/><rect id="rhHit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" style="cursor:pointer"/>`;
   rhGeo={b0,b1,m,iw,X};return s+'</svg>';}
 let rhGeo=null;
 function rhAt(e){const svg=$('chRhythm').querySelector('svg');const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)*(svg.viewBox.baseVal.width/r.width);const {b0,b1,m,iw}=rhGeo;return Math.round(b0+(x-m.l)/iw*(b1-b0));}
-$('chRhythm').addEventListener('pointermove',e=>{if(!e.target.closest('#rhHit'))return;const b=rhAt(e);const l=$('rhX');l.setAttribute('x1',rhGeo.X(b));l.setAttribute('x2',rhGeo.X(b));l.setAttribute('opacity',1);const rows=[0,1,2,3].map(d=>{const a=A.rhythm[d],v=a.vis[b-a.b0];return `${d===rhHi?'<b>':''}${D.days[d]}: ${v??'–'}${d===rhHi?'</b>':''}`;}).join('<br>');showTip(`<b>${hhmm(b*10)} JST</b><br>${rows}<br><small>click to watch ${D.days[rhHi]}</small>`,e.clientX,e.clientY);tipOwner=$('chRhythm');});
+$('chRhythm').addEventListener('pointermove',e=>{if(!e.target.closest('#rhHit'))return;const b=rhAt(e);const l=$('rhX');l.setAttribute('x1',rhGeo.X(b));l.setAttribute('x2',rhGeo.X(b));l.setAttribute('opacity',1);const rows=DAYS10.map(d=>{const a=A.rhythm[d],v=a.vis[b-a.b0];return `${d===rhHi?'<b>':''}${D.days[d]}: ${v??'–'}${d===rhHi?'</b>':''}`;}).join('<br>');showTip(`<b>${hhmm(b*10)} JST</b><br>${rows}<br><small>click to watch ${D.days[rhHi]}</small>`,e.clientX,e.clientY);tipOwner=$('chRhythm');});
 $('chRhythm').addEventListener('pointerleave',()=>{$('rhX')?.setAttribute('opacity',0);hideTip();});
 $('chRhythm').addEventListener('click',e=>{if(!e.target.closest('#rhHit'))return;const b=rhAt(e);hideTip();watch({day:rhHi,min:b*10,noFollow:true,wide:true,x:1310,y:2830});});
 // lorenz with slider
@@ -762,37 +794,42 @@ $('topN').oninput=()=>{topOut();redraw('chLorenz');if(st.top){st.top=+$('topN').
 $('topShow').onclick=()=>{st.top=+$('topN').value;st.hot=false;st.mode=st.mode==='factions'?'players':st.mode;if(st.mode==='players')st.sel=st.sel;sync();fitCity();req();$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});};
 // mixing
 let mixV='day';
-function mix(w,alt){if(mixV==='mat')return matrix(w,alt);$('mixCap').textContent='Share of meetings within one faction: observed (dot) against chance when shuffling time (open square) and when shuffling people within the same block and hour (bar).';const h=280,m={l:60,r:16,t:20,b:40},iw=w-m.l-m.r,ih=h-m.t-m.b;const rows=A.h1a;const X=v=>m.l+(v-0.3)/(0.6-0.3)*iw,rh=ih/rows.length;let s=svgEl(w,h,alt);for(const v of [.3,.4,.5,.6]){s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t+ih}" stroke="${C('line')}"/><text x="${X(v)}" y="${h-18}" text-anchor="middle">${Math.round(v*100)}%</text>`;}rows.forEach((r,i)=>{const y=m.t+rh*(i+.5);const tp=`<b>${D.days[i]}</b><br>Observed ${(r.same_faction_obs*100).toFixed(1)}%<br>Time-shift chance ${(r.same_faction_shift_mean*100).toFixed(1)}%<br>Same block and hour chance ${(r.same_faction_cellhour_mean*100).toFixed(1)}%<br>Contact ${r.contact_vs_shift}× chance`;s+=`<g data-tip="${esc(tp)}"><rect x="${m.l-56}" y="${y-rh/2}" width="${iw+56}" height="${rh}" fill="transparent"/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${D.days[i]}</text><rect x="${X(.3)}" y="${y-6}" width="${X(r.same_faction_cellhour_mean)-X(.3)}" height="12" fill="#4a3d55"/><rect x="${X(r.same_faction_shift_mean)-5}" y="${y-5}" width="10" height="10" fill="none" stroke="${C('sub')}" stroke-width="2"/><circle cx="${X(r.same_faction_obs)}" cy="${y}" r="6" fill="${C('accent')}"/></g>`;});s+=`<text x="${m.l+iw/2}" y="${h-2}" text-anchor="middle">Meetings within one faction</text>`;return s+'</svg>';}
-function matrix(w,alt){$('mixCap').textContent='Meetings between faction pairs on 15–16 Dec, divided by what place and hour predict. Coral: more than expected; blue: fewer. Hover a cell for the numbers; none differs significantly once 78 tests are corrected for.';const M=A.matrix,F=M.facs,n=F.length,lab=Math.min(130,w*0.3),cs=Math.max(14,Math.min(34,(w-lab-10)/n)),h=lab*0.9+cs*n+10;const map=new Map();for(const r of M.rows){map.set(r.a+'|'+r.b,r);map.set(r.b+'|'+r.a,r);}const col=v=>{if(v==null)return '#2a2131';const t=Math.max(-1,Math.min(1,Math.log2(v)/1.2));const c=t>0?ramp(t,[[48,38,56],[255,107,87]]):ramp(-t,[[48,38,56],[63,178,217]]);return `rgb(${c})`;};let s=svgEl(w,h,alt);const y0=lab*0.9;F.forEach((f,i)=>{s+=`<text x="${lab-6}" y="${y0+cs*i+cs/2+4}" text-anchor="end">${esc(f)}</text><text transform="translate(${lab+cs*i+cs/2+4},${y0-6}) rotate(-50)">${esc(f)}</text>`;F.forEach((g,j)=>{const r=map.get(f+'|'+g);const tp=r?`<b>${esc(f)} × ${esc(g)}</b><br>${r.meetings} meetings, ${r.expected.toFixed(0)} expected<br>Ratio ${r.ratio.toFixed(2)} · p(high) ${r.p_high}, p(low) ${r.p_low}`:`${esc(f)} × ${esc(g)}: no meetings`;s+=`<rect x="${lab+cs*j}" y="${y0+cs*i}" width="${cs-2}" height="${cs-2}" rx="3" fill="${col(r?.ratio)}" data-tip="${esc(tp)}"/>`;});});return s+'</svg>';}
+function mix(w,alt){if(mixV==='mat')return matrix(w,alt);$('mixCap').textContent='Share of meetings within one faction: observed (dot) against chance when shuffling time (open square) and when shuffling people within the same block and hour (bar).';const h=360,m={l:60,r:16,t:20,b:40},iw=w-m.l-m.r,ih=h-m.t-m.b;const rows=A.h1a;const vals=rows.flatMap(r=>[r.same_faction_obs,r.same_faction_shift_mean,r.same_faction_cellhour_mean]).filter(v=>v!=null);const LO=Math.floor(Math.min(...vals)*10)/10,HI=Math.ceil(Math.max(...vals)*10)/10;const X=v=>m.l+(v-LO)/(HI-LO)*iw,rh=ih/rows.length;let s=svgEl(w,h,alt);for(let v=LO;v<=HI+1e-9;v+=0.1){s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t+ih}" stroke="${C('line')}"/><text x="${X(v)}" y="${h-18}" text-anchor="middle">${Math.round(v*100)}%</text>`;}rows.forEach((r,i)=>{const y=m.t+rh*(i+.5);const tp=`<b>${D.days[i]}</b><br>Observed ${(r.same_faction_obs*100).toFixed(1)}%<br>Time-shift chance ${(r.same_faction_shift_mean*100).toFixed(1)}%<br>Same block and hour chance ${(r.same_faction_cellhour_mean*100).toFixed(1)}%<br>Contact ${r.contact_vs_shift}× chance`;s+=`<g data-tip="${esc(tp)}"><rect x="${m.l-56}" y="${y-rh/2}" width="${iw+56}" height="${rh}" fill="transparent"/><text x="${m.l-8}" y="${y+4}" text-anchor="end" opacity="${THIN.includes(i)?0.6:1}">${D.days[i]}</text><rect x="${X(LO)}" y="${y-6}" width="${X(r.same_faction_cellhour_mean)-X(LO)}" height="12" fill="#4a3d55"/><rect x="${X(r.same_faction_shift_mean)-5}" y="${y-5}" width="10" height="10" fill="none" stroke="${C('sub')}" stroke-width="2"/><circle cx="${X(r.same_faction_obs)}" cy="${y}" r="6" fill="${C('accent')}"/></g>`;});s+=`<text x="${m.l+iw/2}" y="${h-2}" text-anchor="middle">Meetings within one faction</text>`;return s+'</svg>';}
+function matrix(w,alt){const M=A.matrix;{const ns=M.rows.filter(r=>r.a!==r.b&&(r.q_high<0.05||r.q_low<0.05)).length,nc=M.rows.filter(r=>r.a!==r.b).length;$('mixCap').textContent=`Meetings between group pairs on 15–22 Dec, divided by what place and hour predict. Coral: more than expected; blue: fewer. Hover a cell for the numbers; ${ns} of ${nc} cross-group pairs differ from chance after Benjamini–Hochberg correction.`;}const _M=A.matrix,F=M.facs,n=F.length,lab=Math.min(130,w*0.3),cs=Math.max(14,Math.min(34,(w-lab-10)/n)),h=lab*0.9+cs*n+10;const map=new Map();for(const r of M.rows){map.set(r.a+'|'+r.b,r);map.set(r.b+'|'+r.a,r);}const col=v=>{if(v==null)return '#2a2131';const t=Math.max(-1,Math.min(1,Math.log2(v)/1.2));const c=t>0?ramp(t,[[48,38,56],[255,107,87]]):ramp(-t,[[48,38,56],[63,178,217]]);return `rgb(${c})`;};let s=svgEl(w,h,alt);const y0=lab*0.9;F.forEach((f,i)=>{s+=`<text x="${lab-6}" y="${y0+cs*i+cs/2+4}" text-anchor="end">${esc(f)}</text><text transform="translate(${lab+cs*i+cs/2+4},${y0-6}) rotate(-50)">${esc(f)}</text>`;F.forEach((g,j)=>{const r=map.get(f+'|'+g);const tp=r?`<b>${esc(f)} × ${esc(g)}</b><br>${r.meetings} meetings, ${r.expected.toFixed(0)} expected<br>Ratio ${r.ratio.toFixed(2)} · q(high) ${r.q_high.toFixed(3)}, q(low) ${r.q_low.toFixed(3)}`:`${esc(f)} × ${esc(g)}: no meetings`;s+=`<rect x="${lab+cs*j}" y="${y0+cs*i}" width="${cs-2}" height="${cs-2}" rx="3" fill="${col(r?.ratio)}" data-tip="${esc(tp)}"/>`;});});return s+'</svg>';}
 pills('mixTabs',[['day','By day'],['mat','Faction pairs']],'day',v=>{mixV=v;redraw('chMix');});
 // radius of gyration
 let rgDay='all';
 function rgChart(w,alt){const roles=['crew','police','unlabelled','ems','civilian','mechanic'];const pts=A.rg.pts.filter(p=>rgDay==='all'||String(p[1])===rgDay);const h=roles.length*44+40,m={l:110,r:16,t:10},iw=w-m.l-m.r;const mx=3500,X=v=>m.l+Math.min(v,mx)/mx*iw;let s=svgEl(w,h,alt);for(const v of [0,1000,2000,3000])s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${h-28}" stroke="${C('line')}"/><text x="${X(v)}" y="${h-10}" text-anchor="middle">${v/1000} km</text>`;
   roles.forEach((r,ri)=>{const y=m.t+ri*44+20;const g=pts.filter(p=>p[2]===r).sort((a,b)=>a[3]-b[3]);if(!g.length)return;const med=g[Math.floor(g.length/2)][3];s+=`<text x="${m.l-8}" y="${y+4}" text-anchor="end">${TYPE[r]}</text>`;g.forEach((p,k)=>{const pl=D.players[p[0]];const jy=((k*7919)%17-8)*1.4;s+=`<circle cx="${X(p[3])}" cy="${y+jy}" r="3.5" fill="${C(r)}" opacity="0.75" data-pid="${esc(pl.id)}" data-tip="${esc(`<b>${esc(pl.name)}</b><br>${D.days[p[1]]}: ${(p[3]/1000).toFixed(2)} km<br>click to open`)}"/>`;});s+=`<rect x="${X(med)-1.5}" y="${y-16}" width="3" height="32" fill="${C('ink')}"/><text x="${X(med)+6}" y="${y-10}" class="lab">${(med/1000).toFixed(2)}</text>`;});return s+'</svg>';}
-pills('rgDays',[['all','All'],['0','13 Dec'],['1','14 Dec'],['2','15 Dec'],['3','16 Dec']],'all',v=>{rgDay=v;redraw('chRg');});
+pills('rgDays',[['all','All'],...['13','14','15','16','17','18','19','20','21','22'].map((d,i)=>[String(i),d+' Dec'])],'all',v=>{rgDay=v;redraw('chRg');});
 $('chRg').addEventListener('click',e=>{const c=e.target.closest('[data-pid]');if(!c)return;hideTip();st.mode='players';openPlayer(c.dataset.pid);$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});});
 // repeat
-function repeat(w,alt){const h=280,m={l:44,r:16,t:14,b:46},iw=w-m.l-m.r,ih=h-m.t-m.b;const cats=['0','1','2-3','4+'],tr=[...new Set(A.repeat.map(r=>r.days))];const Y=v=>m.t+ih-v*ih,gw=iw/cats.length,bw=Math.min(22,gw/(tr.length+1));const cols=['#8f8399','#c2345a',C('accent')];let s=svgEl(w,h,alt);for(const v of [0,.25,.5,.75])s+=axisY(m.l,w-m.r,Y(v),Math.round(v*100)+'%');cats.forEach((c,i)=>{tr.forEach((t,j)=>{const r=A.repeat.find(x=>x.days===t&&String(x.met_day_d)===c);if(!r)return;const x=m.l+gw*i+gw/2+(j-1)*(bw+3)-bw/2;const lab=t.replace(/2026-12-(\d+)->2026-12-(\d+)/,'$1 → $2 Dec');s+=`<rect x="${x}" y="${Y(r.share_meet_next_day)}" width="${bw}" height="${Y(0)-Y(r.share_meet_next_day)}" fill="${cols[j]}" data-tip="<b>${lab}</b><br>Met ${c==='2-3'?'2–3':c} times today: ${(r.share_meet_next_day*100).toFixed(1)}% met tomorrow<br>${r.pairs.toLocaleString()} pairs"/>`;});s+=`<text x="${m.l+gw*i+gw/2}" y="${h-24}" text-anchor="middle">${c==='2-3'?'2–3':c}</text>`;});s+=`<text x="${m.l+iw/2}" y="${h-4}" text-anchor="middle">Meetings with that person today</text>`;tr.forEach((t,j)=>{s+=`<rect x="${m.l+8}" y="${m.t+j*18}" width="10" height="10" fill="${cols[j]}"/><text x="${m.l+24}" y="${m.t+9+j*18}">${t.replace(/2026-12-(\d+)->2026-12-(\d+)/,'$1 → $2 Dec')}</text>`;});return s+'</svg>';}
+function repeat(w,alt){const h=280,m={l:44,r:16,t:14,b:46},iw=w-m.l-m.r,ih=h-m.t-m.b;const cats=['0','1','2-3','4+'],tr=[...new Set(A.repeat.map(r=>r.days))];const Y=v=>m.t+ih-v*ih,gw=iw/cats.length,bw=Math.max(3,Math.min(22,(gw-12)/tr.length-3));const cols=tr.map((t,j)=>/->2026-12-2[12]/.test(t)?'#4a3d55':`rgb(${ramp(j/Math.max(1,tr.length-3),[[143,131,153],[255,107,87]])})`);let s=svgEl(w,h,alt);for(const v of [0,.25,.5,.75])s+=axisY(m.l,w-m.r,Y(v),Math.round(v*100)+'%');cats.forEach((c,i)=>{tr.forEach((t,j)=>{const r=A.repeat.find(x=>x.days===t&&String(x.met_day_d)===c);if(!r)return;const x=m.l+gw*i+gw/2+(j-(tr.length-1)/2)*(bw+3)-bw/2;const lab=t.replace(/2026-12-(\d+)->2026-12-(\d+)/,'$1 → $2 Dec');s+=`<rect x="${x}" y="${Y(r.share_meet_next_day)}" width="${bw}" height="${Y(0)-Y(r.share_meet_next_day)}" fill="${cols[j]}" data-tip="<b>${lab}</b><br>Met ${c==='2-3'?'2–3':c} times today: ${(r.share_meet_next_day*100).toFixed(1)}% met tomorrow<br>${r.pairs.toLocaleString()} pairs"/>`;});s+=`<text x="${m.l+gw*i+gw/2}" y="${h-24}" text-anchor="middle">${c==='2-3'?'2–3':c}</text>`;});s+=`<text x="${m.l+iw/2}" y="${h-4}" text-anchor="middle">Meetings with that person today</text>`;tr.forEach((t,j)=>{s+=`<rect x="${m.l+8}" y="${m.t+j*15}" width="10" height="10" fill="${cols[j]}"/><text x="${m.l+24}" y="${m.t+9+j*15}" style="font-size:12px">${t.replace(/2026-12-(\d+)->2026-12-(\d+)/,'$1 → $2 Dec')}${/->2026-12-2[12]/.test(t)?' (few streamers)':''}</text>`;});return s+'</svg>';}
 // brokers
 let brM='btw',brR='all';
 const BM={btw:['Brokerage',p=>p.net.btw,v=>v.toFixed(1)+'%'],deg:['People met',p=>p.net.deg,v=>v],cross:['Outside share',p=>p.net.cross??-1,v=>Math.round(v*100)+'%'],km:['Km travelled',p=>p.km??0,v=>Math.round(v)+' km'],meet:['Meetings',p=>p.meetings,v=>v]};
-function brokers(w,alt){const [,f,fmt]=BM[brM];const top=D.players.filter(p=>brR==='all'||typeOf(p,[0,1,2,3])===brR).filter(p=>brM!=='cross'||p.meetings>=30).sort((a,b)=>f(b)-f(a)).slice(0,10);if(!top.length)return '<p class="note">No players.</p>';const h=top.length*30+30,m={l:Math.min(170,w*0.38),r:64,t:6},iw=w-m.l-m.r;const mx=f(top[0])||1;let s=svgEl(w,h,alt);top.forEach((p,i)=>{const y=m.t+i*30;const t=typeOf(p,[0,1,2,3]);const v=f(p);s+=`<g data-pid="${esc(p.id)}" data-tip="${esc(`<b>${esc(p.name)}</b><br>${esc(facOf(p,[0,1,2,3]))}<br>click to open`)}" style="cursor:pointer"><rect x="0" y="${y}" width="${w}" height="28" fill="transparent"/><text x="${m.l-8}" y="${y+18}" text-anchor="end" class="lab" style="text-decoration:underline">${esc(p.name)}</text><rect x="${m.l}" y="${y+6}" width="${Math.max(2,v/mx*iw)}" height="16" rx="3" fill="${C(t)}"/><text x="${m.l+Math.max(2,v/mx*iw)+6}" y="${y+19}">${fmt(v)}</text></g>`;});s+=`<text x="${m.l}" y="${h-4}">${BM[brM][0]}${brM==='cross'?' (players with 30+ meetings)':''}. Colour: role</text>`;return s+'</svg>';}
+function brokers(w,alt){const [,f,fmt]=BM[brM];const top=D.players.filter(p=>brR==='all'||typeOf(p,DAYS10)===brR).filter(p=>brM!=='cross'||p.meetings>=30).sort((a,b)=>f(b)-f(a)).slice(0,10);if(!top.length)return '<p class="note">No players.</p>';const h=top.length*30+30,m={l:Math.min(170,w*0.38),r:64,t:6},iw=w-m.l-m.r;const mx=f(top[0])||1;let s=svgEl(w,h,alt);top.forEach((p,i)=>{const y=m.t+i*30;const t=typeOf(p,DAYS10);const v=f(p);s+=`<g data-pid="${esc(p.id)}" data-tip="${esc(`<b>${esc(p.name)}</b><br>${esc(facOf(p,DAYS10))}<br>click to open`)}" style="cursor:pointer"><rect x="0" y="${y}" width="${w}" height="28" fill="transparent"/><text x="${m.l-8}" y="${y+18}" text-anchor="end" class="lab" style="text-decoration:underline">${esc(p.name)}</text><rect x="${m.l}" y="${y+6}" width="${Math.max(2,v/mx*iw)}" height="16" rx="3" fill="${C(t)}"/><text x="${m.l+Math.max(2,v/mx*iw)+6}" y="${y+19}">${fmt(v)}</text></g>`;});s+=`<text x="${m.l}" y="${h-4}">${BM[brM][0]}${brM==='cross'?' (players with 30+ meetings)':''}. Colour: role</text>`;return s+'</svg>';}
 pills('brM',Object.entries(BM).map(([k,v])=>[k,v[0]]),'btw',v=>{brM=v;redraw('chBroker');});
 pills('brR',[['all','All'],...ORDER.slice(0,5).map(r=>[r,TYPE[r]])],'all',v=>{brR=v;redraw('chBroker');});
 $('chBroker').addEventListener('click',e=>{const g=e.target.closest('[data-pid]');if(!g)return;hideTip();st.mode='players';openPlayer(g.dataset.pid);$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});});
 // before / after
-function ba(w,alt){const G=['Gang crews','Police, EMS, mechanics','Businesses'],M=[['same','Within-faction share',v=>Math.round(v*100)+'%',0,.7],['range95','km² holding 95% of time',v=>v.toFixed(2),0,1],['mph','Meetings per hour',v=>v.toFixed(1),0,12]];const rowh=34,h=M.length*(G.length*rowh+40)+10,m={l:Math.min(170,w*0.4),r:60};const iw=w-m.l-m.r;let s=svgEl(w,h,alt),y=6;for(const [k,lab,fmt,lo,hi] of M){s+=`<text x="0" y="${y+14}" class="lab">${lab}</text>`;y+=26;const X=v=>m.l+(v-lo)/(hi-lo)*iw;for(const g of G){const t=A.baTests[g][k];const sig=t.p<0.01;const tp=`<b>${g}</b><br>${lab}<br>13–14 Dec: ${fmt(t.pre)}${t.npre?` (n = ${t.npre})`:''}<br>15–16 Dec: ${fmt(t.post)}${t.npost?` (n = ${t.npost})`:''}<br>Mann–Whitney p = ${t.p}`;s+=`<g data-tip="${esc(tp)}"><rect x="0" y="${y}" width="${w}" height="${rowh-4}" fill="transparent"/><text x="${m.l-8}" y="${y+16}" text-anchor="end">${g}</text><line x1="${X(lo)}" x2="${X(hi)}" y1="${y+12}" y2="${y+12}" stroke="${C('line')}"/><line x1="${X(t.pre)}" x2="${X(t.post)}" y1="${y+12}" y2="${y+12}" stroke="${sig?C('accent'):'#8f8399'}" stroke-width="3"/><circle cx="${X(t.pre)}" cy="${y+12}" r="6" fill="${C('bg')}" stroke="${C('sub')}" stroke-width="2"/><circle cx="${X(t.post)}" cy="${y+12}" r="6" fill="${sig?C('accent'):C('sub')}"/><text x="${Math.max(X(t.pre),X(t.post))+12}" y="${y+16}">${fmt(t.post)}${sig?'':' (n.s.)'}</text></g>`;y+=rowh;}y+=14;}return s+'</svg>';}
+function ba(w,alt){const G=['Gang crews','Police, EMS, mechanics','Businesses'],M=[['same','Within-faction share',v=>Math.round(v*100)+'%',0,.7],['range95','km² holding 95% of time',v=>v.toFixed(2),0,1],['mph','Meetings per hour',v=>v.toFixed(1),0,12]];const rowh=34,h=M.length*(G.length*rowh+40)+10,m={l:Math.min(170,w*0.4),r:60};const iw=w-m.l-m.r;let s=svgEl(w,h,alt),y=6;for(const [k,lab,fmt,lo,hi] of M){s+=`<text x="0" y="${y+14}" class="lab">${lab}</text>`;y+=26;const X=v=>m.l+(v-lo)/(hi-lo)*iw;for(const g of G){const t=A.baTests[g][k];const sig=t.p<0.01;const tp=`<b>${g}</b><br>${lab}<br>13–14 Dec: ${fmt(t.pre)}${t.npre?` (n = ${t.npre})`:''}<br>15–22 Dec: ${fmt(t.post)}${t.npost?` (n = ${t.npost})`:''}<br>Mann–Whitney p = ${t.p}`;s+=`<g data-tip="${esc(tp)}"><rect x="0" y="${y}" width="${w}" height="${rowh-4}" fill="transparent"/><text x="${m.l-8}" y="${y+16}" text-anchor="end">${g}</text><line x1="${X(lo)}" x2="${X(hi)}" y1="${y+12}" y2="${y+12}" stroke="${C('line')}"/><line x1="${X(t.pre)}" x2="${X(t.post)}" y1="${y+12}" y2="${y+12}" stroke="${sig?C('accent'):'#8f8399'}" stroke-width="3"/><circle cx="${X(t.pre)}" cy="${y+12}" r="6" fill="${C('bg')}" stroke="${C('sub')}" stroke-width="2"/><circle cx="${X(t.post)}" cy="${y+12}" r="6" fill="${sig?C('accent'):C('sub')}"/><text x="${Math.max(X(t.pre),X(t.post))+12}" y="${y+16}">${fmt(t.post)}${sig?'':' (n.s.)'}</text></g>`;y+=rowh;}y+=14;}return s+'</svg>';}
+
+// trips and OD
+let odWho='all';
+function odChart(w,alt){if(!OD)return '';const L=(OD.desire[odWho]||[]).slice(0,10);const rowh=26,m={l:Math.min(300,w*0.55),r:50,t:6},h=L.length*rowh+m.t+6,iw=w-m.l-m.r;const mx=L[0]?.[2]||1;let s=svgEl(w,h,alt);L.forEach(([a,b,n],i)=>{const y=m.t+i*rowh;const lab=`${OD.zones[a][2]||'zone'} ↔ ${OD.zones[b][2]||'zone'}`;s+=`<g data-tip="${esc(`<b>${esc(lab)}</b><br>${n.toLocaleString()} trips`)}"><rect x="0" y="${y}" width="${w}" height="${rowh-2}" fill="transparent"/><text x="${m.l-8}" y="${y+16}" text-anchor="end">${esc(lab.length>44?lab.slice(0,43)+'…':lab)}</text><rect x="${m.l}" y="${y+5}" width="${Math.max(2,iw*n/mx)}" height="${rowh-12}" rx="3" fill="${odWho==='all'?'#9ff0ff':C(odWho==='gang'?'crew':odWho==='business'?'civilian':odWho)}"/><text x="${m.l+iw*n/mx+6}" y="${y+16}">${n.toLocaleString()}</text></g>`;});return s+'</svg>';}
+function tlChart(w,alt){if(!OD)return '';const R0=['mechanic','business','police','gang','ems','unlabelled'];const NM={mechanic:'Mechanics',business:'Businesses',police:'Police',gang:'Gang members',ems:'EMS',unlabelled:'Unlabelled'};const rowh=30,m={l:120,r:70,t:6,b:26},h=R0.length*rowh+m.t+m.b,iw=w-m.l-m.r,X=v=>m.l+Math.min(v,3)/3*iw;let s=svgEl(w,h,alt);for(const v of [0,1,2,3])s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${h-m.b}" stroke="${C('line')}"/><text x="${X(v)}" y="${h-8}" text-anchor="middle">${v} km</text>`;R0.forEach((r,i)=>{const q=OD.byRole[r].q,y=m.t+i*rowh+rowh/2;s+=`<g data-tip="${esc(`<b>${NM[r]}</b><br>median ${q[1]} km · middle half ${q[0]}–${q[2]} km<br>${OD.byRole[r].n.toLocaleString()} trips · ${Math.round(OD.byRole[r].intra*100)}% within one zone`)}"><rect x="0" y="${y-rowh/2}" width="${w}" height="${rowh}" fill="transparent"/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${NM[r]}</text><rect x="${X(q[0])}" y="${y-6}" width="${X(q[2])-X(q[0])}" height="12" rx="3" fill="${C(r==='gang'?'crew':r==='business'?'civilian':r)}" opacity="0.6"/><rect x="${X(q[1])-1.5}" y="${y-11}" width="3" height="22" fill="${C('ink')}"/><text x="${X(q[2])+8}" y="${y+4}">${q[1].toFixed(2)} km</text></g>`;});return s+'</svg>';}
 // facts
 function facts(){const g=$('fgrid');g.innerHTML='';for(const f of A.facts){const c=document.createElement('article');c.className='fact';c.innerHTML='<span class="fk"></span><b class="num"></b><p></p><button></button>';c.querySelector('.fk').textContent=f.k;c.querySelector('b').textContent=f.v;c.querySelector('p').textContent=f.t;const b=c.querySelector('button');const o=f.go;
   if(o.mode==='players'){b.textContent=o.cmp?'Compare them on the map':'Open on the map';b.onclick=()=>{st.mode='players';if(o.day!=null)st.days=[o.day];if(o.cmp){if(!st.open.includes(o.cmp))st.open.push(o.cmp);}openPlayer(o.id);if(o.cmp){st.cmp=o.cmp;sync();}$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});};}
   else{b.textContent='Watch it';b.onclick=()=>watch({day:o.day,frame:o.frame-2,x:o.x,y:o.y,id:o.id||null,wide:o.wide,noFollow:!o.id});}
   g.append(c);}}
-function goTo(kind){if(kind==='hot'){st.hot=true;st.ter=false;st.top=0;if(st.mode==='factions')st.mode='players';}if(kind==='ter'){st.ter=true;st.hot=false;st.mode='replay';if(!R)setRDay(st.rday);}if(kind==='fac'){st.mode='factions';}if(kind==='lottery'){const f=A.facts.find(x=>x.k==='Biggest crowd');if(f){watch({...f.go,frame:f.go.frame-20,noFollow:true});return;}}sync();$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});}
+function goTo(kind){if(kind==='hot'){st.hot=true;st.ter=false;st.top=0;if(st.mode==='factions')st.mode='players';}if(kind==='ter'){st.ter=true;st.hot=false;st.mode='replay';if(!R)setRDay(st.rday);}if(kind==='fac'){st.mode='factions';}if(kind==='flow'){st.flow=true;st.hot=false;st.ter=false;if(st.mode==='factions')st.mode='players';}if(kind==='lottery'){const f=A.facts.find(x=>x.k==='Biggest crowd');if(f){watch({...f.go,frame:f.go.frame-20,noFollow:true});return;}}sync();$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goTo(b.dataset.go));
 // table
-const COLS=[['name','Player',p=>p.name],['fac','Main faction',p=>facOf(p,[0,1,2,3])],['hours','Hours visible',p=>+Object.values(p.hours).reduce((a,b)=>a+b,0).toFixed(1)],['km','Km',p=>p.km??0],['range','Area, km²',p=>p.range_km2],['meet','Meetings',p=>p.meetings],['deg','People met',p=>p.net.deg],['btw','Brokerage, %',p=>p.net.btw],['cross','Outside share',p=>p.net.cross==null?-1:Math.round(p.net.cross*100)]];
+const COLS=[['name','Player',p=>p.name],['fac','Main faction',p=>facOf(p,DAYS10)],['hours','Hours visible',p=>+Object.values(p.hours).reduce((a,b)=>a+b,0).toFixed(1)],['km','Km',p=>p.km??0],['range','Area, km²',p=>p.range_km2],['meet','Meetings',p=>p.meetings],['deg','People met',p=>p.net.deg],['btw','Brokerage, %',p=>p.net.btw],['cross','Outside share',p=>p.net.cross==null?-1:Math.round(p.net.cross*100)]];
 let ts={k:'btw',dir:-1,all:false};
-function table(){const th=$('tbl').tHead.rows[0];th.innerHTML=COLS.map(([k,l])=>`<th><button data-k="${k}" ${ts.k===k?`aria-sort="${ts.dir<0?'descending':'ascending'}"`:''}>${l}${ts.k===k?(ts.dir<0?' ↓':' ↑'):''}</button></th>`).join('');const q=$('tq').value.trim().toLowerCase();const f=COLS.find(c=>c[0]===ts.k)[2];let rows=D.players.filter(p=>!q||p.name.toLowerCase().includes(q)||String(facOf(p,[0,1,2,3])).toLowerCase().includes(q)).sort((a,b)=>{const x=f(a),y=f(b);return (typeof x==='string'?x.localeCompare(y):x-y)*ts.dir;});const n=rows.length;if(!ts.all&&!q)rows=rows.slice(0,25);$('tbl').tBodies[0].innerHTML=rows.map(p=>`<tr><td>${avTag(p)}<button data-id="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(facOf(p,[0,1,2,3]))}</td>${COLS.slice(2).map(c=>{const v=c[2](p);return `<td class="num">${c[0]==='cross'?(v<0?'–':v+'%'):v}</td>`;}).join('')}</tr>`).join('');$('tmore').hidden=ts.all||!!q||n<=25;$('tmore').textContent=`Show all ${n}`;}
+function table(){const th=$('tbl').tHead.rows[0];th.innerHTML=COLS.map(([k,l])=>`<th><button data-k="${k}" ${ts.k===k?`aria-sort="${ts.dir<0?'descending':'ascending'}"`:''}>${l}${ts.k===k?(ts.dir<0?' ↓':' ↑'):''}</button></th>`).join('');const q=$('tq').value.trim().toLowerCase();const f=COLS.find(c=>c[0]===ts.k)[2];let rows=D.players.filter(p=>!q||p.name.toLowerCase().includes(q)||String(facOf(p,DAYS10)).toLowerCase().includes(q)).sort((a,b)=>{const x=f(a),y=f(b);return (typeof x==='string'?x.localeCompare(y):x-y)*ts.dir;});const n=rows.length;if(!ts.all&&!q)rows=rows.slice(0,25);$('tbl').tBodies[0].innerHTML=rows.map(p=>`<tr><td>${avTag(p)}<button data-id="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(facOf(p,DAYS10))}</td>${COLS.slice(2).map(c=>{const v=c[2](p);return `<td class="num">${c[0]==='cross'?(v<0?'–':v+'%'):v}</td>`;}).join('')}</tr>`).join('');$('tmore').hidden=ts.all||!!q||n<=25;$('tmore').textContent=`Show all ${n}`;}
 $('tbl').tHead.onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;ts.dir=ts.k===k?-ts.dir:-1;ts.k=k;table();};
 $('tbl').tBodies[0].onclick=e=>{const id=e.target.closest('button')?.dataset.id;if(!id)return;st.mode='players';openPlayer(id);$('map').scrollIntoView({behavior:reduce?'auto':'smooth'});};
 $('tq').oninput=table;$('tmore').onclick=()=>{ts.all=true;table();};
@@ -800,19 +837,22 @@ addEventListener('claude:export',e=>e.detail.setRows('#tbl',(D?.players||[]).map
 // boot
 async function start(){
   try{
-    const [d,a,av]=await Promise.all([fetch('data.json').then(r=>r.json()),fetch('analysis.json').then(r=>r.json()),fetch('avatars.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);D=d;A=a;for(const [k,v] of Object.entries(av||{}))if(v)AV.set(k,v);$('optAv').onchange=()=>req();$('optAv').closest('label').hidden=!AV.size;pidx=new Map(D.players.map(p=>[p.id,p]));
+    const [d,a,av]=await Promise.all([fetch('data.json').then(r=>r.json()),fetch('analysis.json').then(r=>r.json()),fetch('avatars.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);D=d;A=a;OD=await fetch('od.json').then(r=>r.ok?r.json():null).catch(()=>null);flowsImg=new Image();flowsImg.onload=()=>req();flowsImg.src='flows.png';for(const [k,v] of Object.entries(av||{}))if(v)AV.set(k,v);$('optAv').onchange=()=>req();$('optAv').closest('label').hidden=!AV.size;pidx=new Map(D.players.map(p=>[p.id,p]));
     trailsImg=new Image();trailsImg.src='trails.png';await trailsImg.decode();
     $('status').textContent='';
     $('kKm').textContent=Math.round(D.players.reduce((s,p)=>s+(p.km||0),0)).toLocaleString();
     fitCity();sync();facts();topOut();
-    pills('rhDays',[0,1,2,3].map(d=>[d,D.days[d]]),rhHi,v=>{rhHi=+v;redraw('chRhythm');});
-    chart('chRhythm',rhythm,'Players on the map per 10 minutes for each day; the town stays above 80% of its peak from about 20:00 to 03:00 JST and peaks around midnight at 135 to 185 players.');
-    chart('chLorenz',lorenz,'Lorenz curve of player time across 100 m blocks; 22 of 1,585 blocks hold half of all time.');
-    chart('chMix',mix,'Same-faction meeting share per day against two chance baselines, or a faction-pair matrix of observed over expected meetings.');
-    chart('chRg',rgChart,'Radius of gyration per player-day by role; median about 1.0 km for gang crews and 0.5 km for mechanics.');
-    chart('chRepeat',repeat,'Chance of meeting the next day rises from 6 to 13 percent for pairs that did not meet to 58 to 70 percent for pairs that met four or more times.');
+    pills('rhDays',DAYS10.map(d=>[d,D.days[d]]),rhHi,v=>{rhHi=+v;redraw('chRhythm');});
+    chart('chRhythm',rhythm,'Players on the map per 10 minutes for each night; on the main nights the town stays above 80% of its peak from the evening to 03:00 JST and peaks around midnight at 135 to 185 players.');
+    chart('chLorenz',lorenz,'Lorenz curve of player time across 100 m blocks; 23 of 1,874 blocks hold half of all time.');
+    chart('chMix',mix,'Same-group meeting share per night against two chance baselines, or a group-pair matrix of observed over expected meetings.');
+    chart('chRg',rgChart,'Radius of gyration per player-day by role; median 0.97 km for gang members and 0.46 km for mechanics.');
+    chart('chRepeat',repeat,'Chance of meeting the next day rises from 6 to 13 percent for pairs that did not meet to 53 to 77 percent for pairs that met four or more times.');
     chart('chBroker',brokers,'Top ten players for the chosen network measure.');
-    chart('chBA',ba,'Before and after 15 December: crews\' within-faction share rose from 16 to 54 percent and their area fell from 0.86 to 0.66 square km.');
+    pills('odR',[['all','Everyone'],['police','Police'],['ems','EMS'],['mechanic','Mechanics'],['gang','Gang members'],['business','Businesses']],'all',v=>{odWho=v;redraw('chOD');});
+    chart('chOD',odChart,'Busiest pairs of 500 m zones by number of trips; the mechanic shop is one end of most of the top pairs.');
+    chart('chTL',tlChart,'Trip length on the road by role; mechanics make the shortest trips and EMS the longest among labelled roles.');
+    chart('chBA',ba,'Before and after 15 December: gangs\' within-gang share rose from 16 to 51 percent and their area fell from 0.86 to 0.67 square km.');
     table();
     autoMap();
     window.claude?.use?.('downloads')?.then(x=>{dl=x;}).catch(()=>{});
