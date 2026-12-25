@@ -1,0 +1,520 @@
+#453
+id: Kru geng
+#454
+id: Tempat usaha
+#455
+id: Tanpa label
+#457
+id: Memuat data hari itu…
+#458
+id: selama 12 malam
+#459
+id: Pemain yang dibuka sebelumnya
+#460
+id: Pemain yang dibuka berikutnya
+#461
+id: Perbesar kartu
+#462
+id: Perkecil kartu
+#463
+id: Tutup semua pemain
+#465
+id: Tutup faksi
+#467
+id: Hub diletakkan di titik yang paling sering disinggahi tiap kelompok. Tebal garis menunjukkan jumlah pertemuan antaranggota (hanya 30+ yang ditampilkan). Jaringan: 15–24 Des. Setelah memperhitungkan tempat dan waktu pertemuan, ada 6 pasangan kelompok yang bertemu lebih sering dari perkiraan dan 3 yang lebih jarang. Ketuk sebuah hub.
+#469
+id: pertemuan internal per 100 pasangan
+#470
+id: pertemuan dengan kelompok lain
+#471
+id: Paling sering bertemu dengan
+#473
+id: Tekan putar untuk menonton satu malam penuh. Ketuk sebuah titik atau pilih nama di sebelah kiri untuk membuka profil pemain. Setiap pemain yang Anda buka akan tetap ada sebagai tab di sini.
+#475
+id: Pilih nama di sebelah kiri, di tabel bawah, atau dari kartu fakta. Setiap pemain yang dibuka tetap tersimpan sebagai tab, jadi Anda bisa berpindah-pindah di antaranya. Kartu profil menampilkan tempat-tempat yang paling sering didatangi, siapa saja yang ditemui, dan putar ulang perjalanannya.
+#476
+id: jam terlihat⟦1⟧
+#477
+id: km ditempuh, 13–24 Des
+#478
+id: pertemuan, 13–24 Des
+#479
+id: orang berbeda yang ditemui
+#480
+id: brokerage, %
+#481
+id: pertemuan di luar faksi sendiri
+#482
+id: Perjalanan antarzona 500 m
+#483
+id: Linimasa malam itu
+#485
+id: Paling sering bertemu
+#487
+id: Bandingkan dengan
+#488
+id: Belum ada pertemuan yang tercatat.
+#489
+id: Belum ada perjalanan yang tercatat.
+#490
+id: ⟦0⟧ perjalanan⟦2⟧, ⟦3⟧ di antaranya di dalam satu zona⟦4⟧. Garis di peta menunjukkan perjalanan antarzona.
+#491
+id: pada malam yang ditampilkan
+#492
+id: · median ⟦0⟧ km di jalan (13–24 Des)
+#493
+id: Dibandingkan dengan ⟦0⟧ (biru). Kemiripan ruang gerak (Bhattacharyya): ⟦1⟧ dari 1⟦2⟧
+#494
+id: Selesai membandingkan
+#495
+id: Tukar
+#496
+id: Sekarang pilih pemain kedua… (batal)
+#497
+id: Bandingkan dengan…
+#498
+id: Putar ulang perjalanan pemain ini malam ini
+#500
+id: Halaman FollowBoard
+#501
+id: VOD ⟦0⟧
+#502
+id: Tidak muncul di peta pada hari-hari ini.
+#503
+id: ⟦0⟧ · bersama ⟦1⟧ · ⟦2⟧ menit
+#504
+id: klik untuk menonton
+#505
+id: Lama waktu di lokasi
+#506
+id: Jumlah perjalanan per ruas, 10 sampai 1,900+
+#507
+id: Perjalanan antarzona pemain ini
+#509
+id: ⟦0⟧ blok teramai
+#510
+id: Wilayah ⟦0⟧:
+#511
+id: Berkendara
+#512
+id: Jalan kaki
+#513
+id: Titik singgah (makin besar = makin lama)
+#514
+id: Sasaran perampokan
+#515
+id: Momen hype
+#516
+id: ⟦0⟧ pertemuan selama 12 malam
+#517
+id: Tidak ada pemain dengan nama atau faksi itu pada hari-hari ini.
+#518
+id: Pilih malam
+#519
+id: Hari yang ditampilkan
+#520
+id: Semua (12 malam)
+#521
+id: Animasi putar ulang posisi pemain
+#522
+id: Peta sebaran waktu pemain yang dipilih
+#523
+id: Jaringan faksi di atas peta kota
+#524
+id: Ukuran gambar ini tidak sama dengan atlas 3145 × 4096, jadi posisinya tidak akan pas.
+#526
+id: ⟦1⟧ anggota · ⟦2⟧ pertemuan per 100 pasangan
+#530
+id: klik untuk menonton ⟦2⟧
+#531
+id: ⟦16⟧ blok = ⟦17⟧% waktu
+#532
+id: Porsi blok yang dikunjungi, diurutkan dari yang teramai
+#533
+id: Tampilkan ⟦0⟧ blok ini di peta
+#534
+id: Porsi pertemuan di dalam satu faksi: nilai teramati (titik) dibandingkan dengan nilai acak saat waktu digeser (kotak kosong) dan saat pemain diacak di blok dan jam yang sama (batang).
+#535
+id: Teramati ⟦1⟧%
+#536
+id: Acak (geser waktu) ⟦2⟧%
+#537
+id: Acak (blok dan jam sama) ⟦3⟧%
+#538
+id: Kontak ⟦4⟧× dari kondisi acak
+#539
+id: Pertemuan di dalam satu faksi
+#540
+id: ⟦2⟧ pertemuan, perkiraan ⟦3⟧
+#541
+id: Rasio ⟦4⟧ · q(atas) ⟦5⟧, q(bawah) ⟦6⟧
+#542
+id: ⟦0⟧ × ⟦1⟧: tidak pernah bertemu
+#545
+id: klik untuk membuka
+#548
+id: Bertemu ⟦6⟧ kali hari ini: ⟦7⟧% bertemu lagi besok
+#549
+id: Jumlah pertemuan dengan orang itu hari ini
+#550
+id: Brokerage
+#551
+id: Jumlah orang ditemui
+#552
+id: Porsi luar kelompok
+#553
+id: Km ditempuh
+#554
+id: Pertemuan
+#555
+id: Tidak ada pemain.
+#556
+id: ⟦2⟧⟦3⟧. Warna: peran
+#558
+id: Porsi sesama faksi
+#559
+id: km² yang menampung 95% waktu
+#560
+id: Pertemuan per jam
+#562
+id: ⟦1⟧ perjalanan
+#565
+id: median ⟦1⟧ km · separuh tengah ⟦2⟧–⟦3⟧ km
+#566
+id: ⟦4⟧ perjalanan · ⟦5⟧% tidak keluar zona
+#567
+id: Bandingkan keduanya di peta
+#568
+id: Buka di peta
+#569
+id: Tonton
+#570
+id: Kerumunan terbesar
+#572
+id: Faksi utama
+#573
+id: Jam terlihat
+#575
+id: Luas, km²
+#576
+id: Brokerage, %
+#577
+id: Tampilkan semua (⟦0⟧)
+#578
+id: jalan kaki
+#579
+id: berkendara
+#580
+id: lokasi tanpa nama
+#581
+id: Memuat data perjalanan…
+#583
+id: Putar ulang perjalanan
+#584
+id: Dari awal
+#585
+id: Pelan
+#586
+id: Normal
+#587
+id: Cepat
+#588
+id: Tonton perjalanan ini di putar ulang
+#589
+id: Pilih satu malam untuk menampilkan perjalanan pemain ini di peta satu per satu. Warna merah muda berarti berkendara, kuning berarti jalan kaki, dan lingkaran adalah titik singgah.
+#590
+id: Belum ada perjalanan yang tercatat untuk pemain ini.
+#592
+id: , ada lompatan
+#593
+id: Tidak ada perjalanan dengan rute pada malam ini.
+#594
+id: Putar lagi
+#595
+id: ⟦0⟧ perjalanan, total ⟦1⟧ km di jalan malam ini. Klik salah satu perjalanan untuk memutarnya.
+#596
+id: Perjalanan ⟦0⟧ dari ⟦1⟧ · ⟦2⟧ · ⟦3⟧ → ⟦4⟧, ⟦5⟧ km ⟦6⟧
+#597
+id: Toko perhiasan
+#599
+id: berhasil
+#600
+id: gagal
+#601
+id: hasil belum jelas
+#602
+id: Perampokan oleh ⟦0⟧ · ⟦1⟧ anggota di lokasi, hingga ⟦2⟧ polisi di sekitar · ⟦3⟧
+#603
+id: ⟦0⟧ perampokan malam ini
+#604
+id: tidak ada perampokan malam ini
+#605
+id: ⟦0⟧ perampokan, 16–19 Des
+#606
+id: Momen hype: chat ⟦0⟧ streamer melonjak bersamaan
+#608
+id: Sasaran
+#609
+id: Mulai (JST)
+#611
+id: Hasil
+#613
+id: ⟦0⟧: total area inti semua geng ⟦1⟧ km², dan ⟦2⟧ km² di antaranya (⟦3⟧%) masuk ke area inti dua geng atau lebih. Titik menandai markas tiap geng.
+#615
+id: Dalam radius 300 m dari markas
+#616
+id: Sama dengan malam sebelumnya
+#617
+id: Dipakai bersama 2+ geng
+#618
+id: ⟦0⟧: ⟦1⟧ km² dipakai bersama, ⟦2⟧% dari seluruh area inti
+#619
+id: Wilayah geng per malam, 15 sampai 20 Desember: luas area inti, porsi yang dekat markas, porsi yang sama dengan malam sebelumnya, atau lahan yang dipakai bersama oleh dua geng atau lebih.
+#620
+id: Area inti tiap geng per malam: area terkecil yang menampung separuh waktu anggotanya di peta.
+#621
+id: Porsi area inti tiap geng yang berada dalam radius 300 m dari markasnya.
+#622
+id: Seberapa banyak area inti malam sebelumnya yang dipakai lagi oleh geng: luas yang sama di kedua malam dibagi gabungan luas kedua malam.
+#623
+id: Lahan yang masuk ke area inti dua geng atau lebih pada malam yang sama. Label menunjukkan porsinya dari seluruh area inti.
+#624
+id: Porsi pertemuan sesama kelompok per malam dibandingkan dengan dua baseline acak, atau matriks pasangan kelompok berisi rasio pertemuan teramati terhadap perkiraan.
+#625
+id: Peluang bertemu lagi keesokan harinya naik dari 6–13 persen untuk pasangan yang tidak bertemu menjadi 53–77 persen untuk pasangan yang bertemu empat kali atau lebih.
+#626
+id: Sepuluh pemain teratas untuk ukuran jaringan yang dipilih.
+#627
+id: Semua
+#628
+id: Sebelum dan sesudah 15 Desember: porsi pertemuan sesama geng naik dari 16 menjadi 51 persen, sementara luas area geng turun dari 0.86 menjadi 0.67 km persegi.
+#629
+id: Data peta gagal dimuat. Silakan muat ulang halaman ini.
+#630
+id: Tutupan lahan hasil penelusuran peta, dengan bentuk bangunan yang sudah dirapikan. Arahkan kursor untuk melihat kelas dan luasnya.
+#631
+id: Blok yang dibatasi jaringan jalan, rel, dan garis pantai, diwarnai menurut fungsi rancangan yang mendominasi luas lantai bangunannya (LBCS).
+#632
+id: Semua 1,717 bangunan diwarnai menurut fungsi lahannya (LBCS). Arahkan kursor untuk melihat fungsi, sumber data, dan tingkat keyakinannya.
+#633
+id: Bangunan yang dipakai pemain VCR, diwarnai menurut fungsinya di VCR. Bangunan abu-abu belum memiliki fungsi VCR yang terverifikasi.
+#634
+id: Ruas jalan diwarnai menurut jumlah perjalanan VCR selama 12 malam (13–24 Des), skala logaritmik.
+#635
+id: Peta © Rockstar Games · ditelusuri dari FollowBoard
+#636
+id: Luas petak ini
+#641
+id: Jumlah bangunan
+#642
+id: Tutupan bangunan
+#644
+id: Fungsi di VCR
+#645
+id: Kelompok VCR
+#646
+id: Fungsi lahan
+#647
+id: Kategori LBCS
+#648
+id: Nama di dalam game
+#649
+id: Sumber fungsi
+#650
+id: Tingkat keyakinan
+#651
+id: Luas tapak
+#652
+id: Jam singgah VCR
+#653
+id: ID bangunan
+#654
+id: dekat
+#655
+id: Perjalanan VCR, 12 malam
+#656
+id: Per malam
+#658
+id: ID ruas
+#659
+id: Klik area kosong di peta untuk melepas sematan
+#660
+id: Arahkan kursor atau ketuk sebuah objek untuk melihat atributnya.
+#661
+id: Jalan
+#662
+id: Jalan tol
+#663
+id: Jalan tanah
+#664
+id: Lahan kosong
+#665
+id: Fungsi VCR belum terverifikasi
+#666
+id: Tidak ada perjalanan VCR
+#667
+id: Memuat lapisan tata guna lahan (sekitar 0.5 MB)…
+#669
+id: Lapisan gagal dimuat (
+#670
+id: ). Buka halaman ini dari situs web atau server lokal.
+#683
+id: Arsip FollowBoard 13–24 Des 2026. Pertemuan = berada dalam jarak 10 m selama 2+ menit. Jaringan: 15–24 Des.
+#686
+id: Toko kartu
+#688
+id: Pachinko
+#690
+id: Properti
+#691
+id: Restoran
+#698
+id: Raja jalanan
+#700
+id: Civ:A menempuh 229 km dalam satu malam (24 Des), terjauh dibanding siapa pun. Secara keseluruhan, warga kota menempuh 101,631 km selama dua belas malam.
+#701
+id: Kecepatan tertinggi
+#703
+id: 夢野あかり melaju sekitar 270 km/jam selama 12 detik pada pukul 01.55, 18 Des, rekor tercepat yang tercatat bersih di arsip.
+#704
+id: Ngobrol paling lama
+#706
+id: Rainbrain dan 明雷 らいと berada dalam jarak 10 m satu sama lain selama 129 menit, mulai pukul 21.37 pada 18 Des.
+#707
+id: Tak terpisahkan
+#708
+id: 日向まる dan まるたけ menghabiskan 17.9 jam berdampingan selama 9 malam dalam 111 pertemuan: ikatan terkuat di seluruh arsip.
+#710
+id: Pada pukul 20.02, 15 Des, ada 55 pemain berkumpul di satu blok 100 m, 310 m dari titik Yunohara Shogunate. Sebanyak 25 di antaranya anggota geng.
+#711
+id: Paling gaul
+#713
+id: わきを mencatat 236 pertemuan dengan 52 orang berbeda pada 17 Des, malam tersibuk untuk satu orang.
+#714
+id: Jam sibuk ngobrol
+#715
+id: 439 sekaligus
+#716
+id: Pada pukul 20.59, 18 Des, ada 439 pasangan yang sedang bertemu bersamaan, menit paling ramai selama dua belas malam.
+#717
+id: Si kalong
+#718
+id: 叶 termasuk yang paling akhir masih ada di peta, yaitu pukul 03.00 JST di akhir sesi 13 Des.
+#721
+id: Pachislot
+#722
+id: Supermarket (acara)
+#728
+id: Pelataran diperkeras / lahan terbangun
+#729
+id: Jalan (beraspal)
+#730
+id: Jalan tol / jalan raya
+#733
+id: Padang rumput / vegetasi dataran rendah
+#738
+id: Perdagangan atau jasa umum
+#739
+id: Manufaktur dan grosir
+#740
+id: Transportasi, komunikasi, dan utilitas
+#741
+id: Seni, hiburan, dan rekreasi
+#742
+id: Pendidikan, pemerintahan, kesehatan, dan lembaga lainnya
+#743
+id: Konstruksi
+#745
+id: Pertanian, kehutanan, perikanan (atau lahan kosong)
+#749
+id: Bengkel mekanik
+#750
+id: Toko lainnya
+#751
+id: Lokasi kejadian (polisi)
+#754
+id: Lahan kosong (tanpa bangunan)
+#755
+id: utuh
+#757
+id: Transportasi, komunikasi, informasi, dan utilitas
+#758
+id: bagian terbangun
+#759
+id: bagian kosong
+#760
+id: Pendidikan, pemerintahan, kesehatan, dan lembaga lainnya
+#763
+id: nama lokasi
+#765
+id: layanan dalam game
+#768
+id: bentuk bangunan
+#771
+id: Rumah tinggal
+#772
+id: Jasa transportasi (parkir)
+#773
+id: Perlengkapan olahraga (toko senjata)
+#774
+id: Penjualan atau servis mobil
+#776
+id: Hiburan, olahraga, atau rekreasi
+#779
+id: SPBU
+#780
+id: Barang konsumsi lainnya
+#781
+id: Jasa makanan dan minuman
+#782
+id: Pakaian, perhiasan, dan sepatu
+#785
+id: Bahan makanan dan minuman
+#787
+id: Minimarket
+#788
+id: Restoran (kelompok Restaurants)
+#789
+id: Jasa perorangan
+#790
+id: Keamanan publik
+#792
+id: Perlengkapan olahraga (toko selam)
+#796
+id: Bahan makanan dan minuman (toko minuman keras)
+#797
+id: Pemerintahan
+#798
+id: Perlengkapan olahraga, mainan, dan hobi
+#800
+id: Perkumpulan / markas (markas geng atau kru)
+#804
+id: Perdagangan atau jasa umum (jenis tidak diketahui)
+#806
+id: Pakaian, perhiasan, tas, dan sepatu
+#811
+id: Fungsi pemerintahan lainnya (militer)
+#812
+id: Keamanan publik (penjara)
+#813
+id: Toko bangunan dan perkakas
+#816
+id: 1. Unduh peta GTA V
+#817
+id: Peta Interaktif
+#818
+id: Ko-presensi
+#822
+id: Kuasa
+#824
+id: Rancangan vs Realitas
+#827
+id: Daftar pemain
+#829
+id: Metode dan keterbatasan
+#834
+id: (sedikit streamer)
+#836
+id: (pemain dengan 30+ pertemuan)
+#837
+id: Malam ini hanya sedikit streamer yang terlacak

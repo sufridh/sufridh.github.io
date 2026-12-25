@@ -10,11 +10,11 @@ let L=null,base=null,loading=false,layer='cover',showBase=false,hover=null,pinne
 const view={s:0.2,cx:1500,cy:2300};let W=0,H=0,dpr=1;
 const ATLAS=[3145,4096];
 const LAYERS={
-  cover:{label:'Tutupan lahan',pick:'cover',text:'Tutupan lahan yang ditelusuri dari peta, dengan setiap bangunan dibuat persegi. Arahkan kursor untuk melihat kelas dan luasnya.'},
-  zoning:{label:'Blok zonasi',pick:'blocks',text:'Blok yang dibatasi jaringan jalan, rel dan garis pantai, diwarnai menurut guna rancangan dengan luas lantai bangunan terbesar (LBCS).'},
-  buildings:{label:'Guna bangunan',pick:'buildings',text:'Masing-masing dari 1,717 bangunan diwarnai menurut guna lahan LBCS-nya. Arahkan kursor untuk melihat guna, sumber dan tingkat keyakinannya.'},
-  vcr:{label:'Bangunan VCR',pick:'buildings',text:'Bangunan yang dipakai pemain VCR, diwarnai menurut fungsinya di VCR. Bangunan abu-abu tidak punya guna VCR yang sudah diperiksa.'},
-  roads:{label:'Penggunaan jalan oleh VCR',pick:'roads',text:'Ruas jalan diwarnai menurut perjalanan VCR selama 12 malam (13–24 Des), dalam skala log.'}
+  cover:{label:'Tutupan lahan',pick:'cover',text:'Tutupan lahan hasil penelusuran peta, dengan bentuk bangunan yang sudah dirapikan. Arahkan kursor untuk melihat kelas dan luasnya.'},
+  zoning:{label:'Blok zonasi',pick:'blocks',text:'Blok yang dibatasi jaringan jalan, rel, dan garis pantai, diwarnai menurut fungsi rancangan yang mendominasi luas lantai bangunannya (LBCS).'},
+  buildings:{label:'Fungsi bangunan',pick:'buildings',text:'Semua 1,717 bangunan diwarnai menurut fungsi lahannya (LBCS). Arahkan kursor untuk melihat fungsi, sumber data, dan tingkat keyakinannya.'},
+  vcr:{label:'Bangunan VCR',pick:'buildings',text:'Bangunan yang dipakai pemain VCR, diwarnai menurut fungsinya di VCR. Bangunan abu-abu belum memiliki fungsi VCR yang terverifikasi.'},
+  roads:{label:'Penggunaan jalan di VCR',pick:'roads',text:'Ruas jalan diwarnai menurut jumlah perjalanan VCR selama 12 malam (13–24 Des), skala logaritmik.'}
 };
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+'k':String(n);
@@ -128,25 +128,25 @@ const row=(k,v)=>v===null||v===undefined||v===''?'':`<tr><th>${esc(k)}</th><td>$
 function describe(sel){if(!sel)return '';const f=sel.f;let t='',rows='';
   if(sel.kind==='cover'){t=L.coverNames[f.c];rows=row('Luas petak ini',f.ha>=1?f.ha+' ha':Math.round(f.ha*1e4)+' m²');}
   else if(sel.kind==='blocks'){t=`Blok ${f.block_id}: ${f.zone_name}`;
-    rows=row('Kode LBCS',f.lbcs_top_code)+row('Bagian',f.block_part)+row('Luas',f.area_ha+' ha')+row('Bangunan',f.n_buildings)+row('Tutupan bangunan',Math.round(f.building_cover_share*100)+'%');}
+    rows=row('Kode LBCS',f.lbcs_top_code)+row('Bagian',f.block_part)+row('Luas',f.area_ha+' ha')+row('Jumlah bangunan',f.n_buildings)+row('Tutupan bangunan',Math.round(f.building_cover_share*100)+'%');}
   else if(sel.kind==='buildings'){t=f.vcr_category&&layer==='vcr'?`${f.vcr_label||f.vcr_category}`:(f.ingame_name||`Bangunan ${f.building_id}`);
-    rows=(f.vcr_category?row('Di VCR',f.vcr_category)+row('Kelompok VCR',f.vcr_group):'')+row('Guna lahan',f.lbcs_function)+row('LBCS teratas',L.top[f.lbcs_top_code])
-      +row('Nama dalam game',f.ingame_name)+row('Sumber guna',f.use_source)+row('Keyakinan',f.use_confidence)+row('Tapak',fmt(f.footprint_m2)+' m²')
-      +(f.vcr_stop_hours?row('Jam singgah VCR',f.vcr_stop_hours):'')+row('Id bangunan',f.building_id);}
+    rows=(f.vcr_category?row('Fungsi di VCR',f.vcr_category)+row('Kelompok VCR',f.vcr_group):'')+row('Fungsi lahan',f.lbcs_function)+row('Kategori LBCS',L.top[f.lbcs_top_code])
+      +row('Nama di dalam game',f.ingame_name)+row('Sumber fungsi',f.use_source)+row('Tingkat keyakinan',f.use_confidence)+row('Luas tapak',fmt(f.footprint_m2)+' m²')
+      +(f.vcr_stop_hours?row('Jam singgah VCR',f.vcr_stop_hours):'')+row('ID bangunan',f.building_id);}
   else if(sel.kind==='roads'){t=`${f.network_class[0].toUpperCase()+f.network_class.slice(1)}${f.nearest_place?' dekat '+f.nearest_place:''}`;
-    rows=row('Perjalanan VCR, 12 malam',fmt(f.vcr_trips))+row('Per malam',(f.vcr_trips/12).toFixed(1))+row('Panjang',f.length_m+' m')+row('Id ruas',f.segment_id);}
-  return `<b>${esc(t)}</b>${rows?`<table>${rows}</table>`:''}${pinned?'<span class="lu-hint">Klik bagian peta yang kosong untuk melepas sematan</span>':''}`;}
-function showInfo(){const sel=pinned||hover;info.innerHTML=sel?describe(sel):'<span class="lu-hint">Arahkan kursor atau ketuk objek untuk melihat atributnya.</span>';}
+    rows=row('Perjalanan VCR, 12 malam',fmt(f.vcr_trips))+row('Per malam',(f.vcr_trips/12).toFixed(1))+row('Panjang',f.length_m+' m')+row('ID ruas',f.segment_id);}
+  return `<b>${esc(t)}</b>${rows?`<table>${rows}</table>`:''}${pinned?'<span class="lu-hint">Klik area kosong di peta untuk melepas sematan</span>':''}`;}
+function showInfo(){const sel=pinned||hover;info.innerHTML=sel?describe(sel):'<span class="lu-hint">Arahkan kursor atau ketuk sebuah objek untuk melihat atributnya.</span>';}
 
 function buildLegend(){if(!L){legend.innerHTML='';return;}let items=[];
   const sw=(c,t,line)=>`<span class="lu-k"><i style="background:${c}${line?';height:4px;border-radius:2px':''}"></i>${esc(t)}</span>`;
   if(layer==='cover'){for(const c of [1,2,7,8,9,6,5])items.push(sw(L.coverCol[c],L.coverNames[c]));
-    items.push(sw('#ffffff','Jalan',1),sw('#f0b93a','Jalan bebas hambatan',1),sw('#a8754a','Jalan tanah',1));}
+    items.push(sw('#ffffff','Jalan',1),sw('#f0b93a','Jalan tol',1),sw('#a8754a','Jalan tanah',1));}
   else if(layer==='zoning'){const seen=[...new Set(L.blocks.map(b=>b.lbcs_top_code))].sort();
-    for(const c of seen)items.push(sw(c===9000?L.undevCol:L.topCol[c],c===9000?'Belum dikembangkan':L.top[c]));}
+    for(const c of seen)items.push(sw(c===9000?L.undevCol:L.topCol[c],c===9000?'Lahan kosong':L.top[c]));}
   else if(layer==='buildings'){const seen=[...new Set(L.buildings.map(b=>b.lbcs_top_code))].sort();for(const c of seen)items.push(sw(L.topCol[c],`${c} ${L.top[c]}`));}
   else if(layer==='vcr'){const n={};for(const b of L.buildings)if(b.vcr_category)n[b.vcr_category]=(n[b.vcr_category]||0)+1;
-    for(const [k,v] of Object.entries(n).sort((a,b)=>b[1]-a[1]))items.push(sw(L.vcrCol[k],`${k} (${v})`));items.push(sw('rgba(200,195,205,.55)','Tidak ada guna VCR yang sudah diperiksa'));}
+    for(const [k,v] of Object.entries(n).sort((a,b)=>b[1]-a[1]))items.push(sw(L.vcrCol[k],`${k} (${v})`));items.push(sw('rgba(200,195,205,.55)','Fungsi VCR belum terverifikasi'));}
   else if(layer==='roads'){legend.innerHTML=`<div class="lu-ramp"><span>0</span><i style="background:linear-gradient(90deg,${ramp.join(',')})"></i><span>${fmt(L.maxTrips)} perjalanan</span></div><span class="lu-k"><i style="background:rgba(140,130,150,.6);height:4px"></i>Tidak ada perjalanan VCR</span>`;return;}
   legend.innerHTML=items.join('');}
 function setLayer(k){layer=k;pinned=hover=null;for(const b of root.querySelectorAll('[data-lu]'))b.setAttribute('aria-pressed',b.dataset.lu===k);
@@ -179,7 +179,7 @@ function loadBase(){const srcs=['display-map.webp',document.getElementById('getm
   const tryNext=()=>{if(i>=srcs.length)return;const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{base=im;req();};im.onerror=()=>{i++;tryNext();};im.src=srcs[i];};tryNext();}
 function load(){if(loading)return;loading=true;info.innerHTML='<span class="lu-hint">Memuat lapisan tata guna lahan (sekitar 0.5 MB)…</span>';loadBase();
   fetch('landuse/layers.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(raw=>{L=prepare(window.TXD?TXD.layers(raw):raw);setLayer(layer);})
-  .catch(err=>{info.innerHTML='<span class="lu-hint">Lapisan tidak bisa dimuat ('+esc(err.message)+'). Buka halaman ini dari situs web atau server lokal.</span>';});}
+  .catch(err=>{info.innerHTML='<span class="lu-hint">Lapisan gagal dimuat ('+esc(err.message)+'). Buka halaman ini dari situs web atau server lokal.</span>';});}
 let fitted=false;
 new ResizeObserver(()=>{if(size()){if(!fitted){fit();fitted=true;}if(!loading)load();req();}}).observe(box);
 note.textContent=LAYERS[layer].text;

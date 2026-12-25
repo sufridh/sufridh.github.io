@@ -1,0 +1,260 @@
+#141
+id: Tampilkan wilayah geng di peta
+#142
+id: Lihat kerumunan pada malam undian
+#143
+id: Satuan analisis: pemain per hari dengan minimal 1 jam terlihat; 13–14 Des (sebelum) dibandingkan dengan 15–24 Des (sesudah) memakai uji Mann–Whitney U. Geng: porsi pertemuan sesama kelompok 0.16 → 0.53 (p &lt; 0.001); jangkauan 95% 0.86 → 0.69 km² (p &lt; 0.001); pertemuan per jam 7.9 → 5.7 (p &lt; 0.001). Polisi, EMS, mekanik: pertemuan per jam 9.6 → 6.9 (p &lt; 0.001); jangkauan 95% 0.77 → 0.57 km² (p &lt; 0.001).
+#144
+id: Catatan penting: label geng disusun ulang pada 15 Des, jadi sebagian lonjakan porsi sesama kelompok terjadi karena perubahan definisi. Data sebelum undian pun hanya dua malam; siaran 16 Des lebih pendek, dan 21–22 Des hanya sedikit pemain yang terekam. Hasil ini bersifat deskriptif, belum menjadi uji untuk RQ3.
+#145
+id: Area inti geng (isopleth kernel 50%, grid 50 m, kernel 100 m), median dari semua geng: 15 Des 0.62 km², 16 Des 0.43 km², 17 Des 0.33 km², 18 Des 0.28 km², 19 Des 0.28 km², 20 Des 0.35 km², 23 Des 0.35 km², 24 Des 0.41 km².
+#146
+id: Median per pemain per hari, sebelum (13–14 Des, lingkaran kosong) dan sesudah (15–24 Des, lingkaran penuh); khusus porsi sesama faksi memakai rata-rata. Arahkan kursor untuk melihat nilai n dan p.
+#147
+id: Wilayah geng menyusut sepanjang pekan, dan sekitar sepertiganya tetap dipakai bersama
+#148
+id: Jika digabungkan, area inti kelima geng mencakup 1.97 km² pada 15 Des, 1.00 km² pada 18 Des, dan 1.27 km² pada 20 Des, lalu 1.27 dan 1.37 km² pada 23 dan 24 Des. Setiap malamnya, 23–34% lahan tersebut masuk ke dalam area inti dua geng atau lebih.
+#149
+id: ⟨1⟩1.97 → 1.00⟨/1⟩⟨2⟩km² area inti geng, 15 ke 18 Des⟨/2⟩
+#150
+id: ⟨1⟩23–34%⟨/1⟩⟨2⟩area inti dipakai bersama oleh dua geng atau lebih setiap malam⟨/2⟩
+#151
+id: ⟨1⟩66–89%⟨/1⟩⟨2⟩area Snow Rabbit yang sama dengan malam sebelumnya, 18–20 Des⟨/2⟩
+#152
+id: Snow Rabbit paling cepat "menetap" dan tidak jauh-jauh dari markasnya. Sebaliknya, Paulownia Crane paling sering berpindah: hanya 0–27% area intinya yang berada dalam radius 300 m dari markas. Area inti SHENRIR menyusut hampir setiap malam, dari 0.52 km² pada 15 Des menjadi 0.23 km² pada 20 Des, lalu sekitar 0.33 km² pada 23–24 Des. Tekan tombol putar untuk melihatnya malam demi malam, atau geser slider-nya.
+#153
+id: Putar per malam
+#154
+id: Tampilkan malam ini di peta utama
+#155
+id: Area inti: untuk setiap geng dan setiap malam, posisi anggota dari potret tiap 15 detik dihitung pada grid 50 m, lalu dihaluskan dengan kernel Gaussian (sigma 100 m). Area inti adalah kumpulan sel terpadat yang menampung 50% dari total. Geng hanya dihitung pada malam ketika minimal 3 anggotanya ada di peta.
+#156
+id: Markas: sel 100 m tempat anggota geng paling sering berada, ditentukan dari nilai yang paling sering muncul selama 15–20 Des. Posisinya digambar sama di setiap malam.
+#157
+id: Kesamaan dengan malam sebelumnya: jumlah sel yang menjadi area inti di kedua malam dibagi jumlah sel yang menjadi area inti di salah satu malam. Lahan bersama: sel yang masuk area inti dua geng atau lebih pada malam yang sama. Artinya, geng-geng itu memakai lahan yang sama pada malam itu, meskipun belum tentu pada jam yang sama.
+#158
+id: Tanggal 15 Des adalah malam pertama geng terbentuk, sekaligus hari uji coba dan malam undian, sehingga sebagian penurunan sesudahnya mungkin hanya karena fase penjajakan awal. Tanggal 21–22 Des tidak disertakan karena hanya satu geng yang anggotanya cukup banyak di peta; akibatnya, 23 Des tidak punya nilai kesamaan dengan malam sebelumnya. Lima geng selama delapan malam adalah sampel yang kecil, jadi angka-angka ini bersifat deskriptif, bukan hasil uji statistik.
+#159
+id: ⟨1⟩Grafik⟨/1⟩
+#160
+id: Perampokan lebih sering gagal daripada berhasil, dan momen hype muncul di tempat yang banyak polisinya
+#161
+id: Dari data posisi, terdeteksi 16 perampokan di toko perhiasan dan Union Depository antara 16 dan 19 Des: 6 berhasil, 8 gagal, dan 2 belum jelas hasilnya.
+#162
+id: ⟨1⟩16⟨/1⟩⟨2⟩perampokan terdeteksi dari data posisi, 16–19 Des⟨/2⟩
+#163
+id: ⟨1⟩6 / 8⟨/1⟩⟨2⟩berhasil / gagal (2 belum jelas)⟨/2⟩
+#164
+id: ⟨1⟩21.3%⟨/1⟩⟨2⟩peluang terjadi momen hype jika ada 4+ polisi dalam radius 150 m, dibanding 10.7% jika tidak ada polisi⟨/2⟩
+#165
+id: Satu kru biasanya beranggotakan 6 sampai 13 orang di lokasi sasaran, dan pada saat paling ramai ada 6 sampai 15 polisi di sekitarnya. Momen hype, yaitu saat chat beberapa streamer melonjak bersamaan, kira-kira dua kali lebih mungkin terjadi kalau ada empat polisi atau lebih di dekatnya, dan peluangnya paling tinggi di sekitar kantor polisi Mission Row. Klik Tonton untuk melihat perampokannya di putar ulang, atau aktifkan tombol Perampokan dan Hype di peta.
+#166
+id: Tampilkan perampokan di peta
+#167
+id: Tampilkan momen hype di putar ulang
+#168
+id: Perampokan: anggota geng berkumpul di suatu sasaran ketika polisi berdatangan, lalu dicocokkan dengan catatan perampokan tidak resmi yang disusun @Sanzou3506 untuk 16–19 Des. Kru = jumlah anggota geng di lokasi sasaran; polisi = jumlah polisi terbanyak di sekitar sasaran pada satu waktu. Waktu dalam JST.
+#169
+id: Hype: 482 momen hype dari FollowBoard pada 16–20 dan 23–24 Des, dicocokkan dengan posisi semua pemain pada grid 15 detik di menit tersebut. Peluang seorang anggota geng terlibat dalam momen hype menurut jumlah polisi dalam radius 150 m: tanpa polisi 10.7%, 1–3 polisi 14.5%, 4 polisi atau lebih 21.3% (rasio odds pada momen yang sama untuk 4+ = 2.27, interval 95% 1.85–2.78). Khusus 23–24 Des, rasio odds-nya 1.87 (1.32–2.56), sedangkan pada 16–20 Des 2.47. Jika ada 3 rekan geng atau lebih di dekatnya, peluangnya justru lebih rendah (0.83, 0.69–0.98), meskipun pada 23–24 Des saja polanya kurang jelas (0.92).
+#170
+id: Hype mencerminkan aktivitas chat, bukan kejadian di dalam game. Tempat yang ramai tentu punya lebih banyak streamer, sehingga peluang ikut terhitung dalam momen hype juga lebih besar.
+#171
+id: Perampokan per malam. Kru: jumlah anggota di lokasi sasaran. Polisi: jumlah polisi terbanyak di sekitar pada satu waktu. Tombol Tonton membuka perampokan itu di putar ulang.
+#172
+id: Jelajahi lapisan tata guna lahan
+#173
+id: Peta hasil penelusuran dalam bentuk data: setiap petak tutupan lahan, blok perencanaan, bangunan, dan ruas jalan lengkap dengan atributnya. Arahkan kursor atau ketuk sebuah objek untuk membaca atributnya; seret dan gulir untuk menjelajah.
+#174
+id: Tutupan lahan
+#175
+id: Blok zonasi
+#176
+id: Fungsi bangunan
+#177
+id: Bangunan VCR
+#178
+id: Penggunaan jalan di VCR
+#179
+id: ⟨1/⟩ Tampilkan peta game di bawahnya
+#180
+id: Kota
+#181
+id: Semua
+#182
+id: Unduh datanya: ⟨1⟩GeoPackage tata guna lahan⟨/1⟩ (tutupan lahan, bangunan, blok, landmark; 14 MB) · ⟨2⟩GeoPackage jaringan jalan⟨/2⟩ (4 MB). Koordinat dalam satuan meter dunia GTA V. Peta © Rockstar Games, ditelusuri dari peta FollowBoard.
+#183
+id: Kota yang dipetakan ulang sebagai peta tata guna lahan
+#184
+id: Semua bangunan, jalan, lahan parkir, taman, dan bidang tanah di peta FollowBoard ditelusuri menjadi sepuluh kelas tutupan lahan, dan setiap bangunan (total 1,717) diberi fungsi. Bangunan yang dijadikan pemain VCR sebagai markas geng, toko, pos polisi, atau tempat acara diwarnai sesuai fungsinya di VCR.
+#185
+id: ⟨1⟩1,717⟨/1⟩⟨2⟩bangunan, masing-masing dengan fungsi lahannya⟨/2⟩
+#186
+id: ⟨1⟩64⟨/1⟩⟨2⟩bangunan yang fungsinya di VCR sudah diverifikasi⟨/2⟩
+#187
+id: ⟨1⟩94.5%⟨/1⟩⟨2⟩akurasi penelusuran dari 400 titik uji⟨/2⟩
+#188
+id: Dari 64 bangunan VCR, 13 merupakan markas geng dan 9 lainnya tempat geng berkumpul, seperti toko perhiasan dan bank Pacific Standard. Lalu 13 bangunan adalah restoran atau kafe yang dikelola pemain, 6 kantor polisi, dan 7 lokasi yang sering didatangi polisi karena ada insiden.
+#189
+id: Tutupan lahan: setiap piksel peta diberi warna legenda yang paling mirip (dalam ruang warna CIELAB), dirapikan dengan aturan kontekstual, diperbesar, lalu ditelusuri menjadi poligon yang tegas. Kelas dan fungsi bangunan mengikuti kode LBCS dari American Planning Association.
+#190
+id: Peta di halaman ini menampilkan setiap kelas tutupan yang sudah dihaluskan 3 m dan disederhanakan, dengan bangunan dirapikan menjadi bentuk siku (lapisan GeoPackage ⟨1⟩land_cover_tidy⟨/1⟩); hasil penelusuran asli yang belum dihaluskan tetap tersimpan di ⟨2⟩land_cover⟨/2⟩.
+#191
+id: Fungsi bangunan diambil dari sumber pertama yang tersedia, berurutan: fungsi menurut kelompok VCR (singgah 2+ menit, 13–20 Des), layanan dalam game dari konfigurasi FiveM publik, nama lokasi, lalu bentuk dan lingkungan bangunan (tingkat keyakinan rendah).
+#192
+id: Bangunan VCR dicek terhadap titik yang paling sering dipakai setiap kelompok: markas geng berada dalam radius 60 m dari titik itu (atau 200 m jika menampung separuh waktu singgah); bangunan geng lainnya digolongkan sebagai lokasi aktivitas geng.
+#193
+id: Di peta, bangunan yang menempel digambar sebagai satu blok, sehingga tapaknya mewakili kelompok bangunan, dan tidak ada data ketinggian.
+#194
+id: Tutupan lahan, dengan bangunan VCR diwarnai sesuai fungsinya di VCR. Klik untuk melihat ukuran penuh.
+#195
+id: Pusat kota Los Santos: fungsi setiap bangunan VCR. Klik untuk melihat ukuran penuh.
+#196
+id: Blok zonasi: fungsi kota sesuai rencana
+#197
+id: Jaringan jalan, rel, dan garis pantai membentuk 1,149 blok. Seperti pada peta zonasi, setiap blok diberi fungsi yang mendominasi luas lantai bangunannya; blok yang besar dipecah menjadi bagian terbangun dan lahan yang belum terbangun (total 1,406 bagian).
+#198
+id: Pusat kota dan koridor di sepanjang jalan utama berfungsi komersial, perbukitan dan pinggiran kota untuk perumahan, sedangkan pelabuhan dan bandara untuk industri dan transportasi. Inilah kota sebagaimana dirancang oleh game, sebelum para pemain datang dan menghidupinya.
+#199
+id: Blok: bidang yang dibatasi oleh garis sumbu jalan (yang sudah dirapikan), jalur rel, dan garis pantai, dipotong sebatas daratan. Blok yang lebih dari 10 ha dipecah menjadi bagian terbangun (dalam radius 35 m dari bangunan) dan sisanya yang belum terbangun.
+#200
+id: Fungsi blok: kategori utama LBCS dengan total tapak bangunan terbesar di blok itu, berdasarkan fungsi rancangan setiap bangunan. Blok tanpa bangunan dianggap lahan kosong, atau taman jika pada penelusuran sebelumnya blok itu memang taman. Lapisan GeoPackage: ⟨1⟩zoning_blocks⟨/1⟩; blok hasil penelusuran piksel sebelumnya tetap tersimpan di ⟨2⟩planning_blocks⟨/2⟩.
+#201
+id: Blok perencanaan diwarnai menurut fungsi utama sesuai rancangan. Klik untuk melihat ukuran penuh.
+#202
+id: Pergerakan pemain sebagian besar mengikuti rancangan kota, kecuali di sekitar markas geng
+#203
+id: Model yang hanya tahu jarak dan tata guna lahan bawaan game mampu memprediksi 73% tujuan perjalanan pada malam-malam yang belum pernah "dilihatnya", dibandingkan 50% jika hanya memakai jarak. Pada 23–24 Des, dua malam yang ditambahkan setelah model dibuat, angkanya 66% berbanding 46%. Tempat yang menarik jauh lebih banyak perjalanan daripada prediksi rancangan kebanyakan adalah markas geng.
+#204
+id: ⟨1⟩73%⟨/1⟩⟨2⟩tujuan perjalanan pada malam baru bisa diprediksi dari rancangan kota⟨/2⟩
+#205
+id: ⟨1⟩12⟨/1⟩⟨2⟩zona menarik perjalanan jauh melebihi rancangannya⟨/2⟩
+#206
+id: ⟨1⟩38%⟨/1⟩⟨2⟩kedatangan tertuju ke zona-zona itu, padahal perkiraannya 17%⟨/2⟩
+#207
+id: Kelima markas geng berada di zona yang melampaui rancangan: Paulownia Crane 9.8 kali lipat dari prediksi, Foxy Tempest 7.7, SHENRIR 4.1, Capella 1.8, dan Snow Rabbit 1.4. Sementara itu, toko-toko seperti toko kartu berada di lokasi yang memang sudah ramai menurut rancangan kota.
+#208
+id: Model gravitasi Poisson untuk 24,186 perjalanan di antara 106 zona berukuran 500 m, dengan efek tetap untuk zona asal dan logaritma jarak, 13–24 Des (perjalanan teleportasi dan data tipis 21–22 Des tidak disertakan). Model diestimasi dengan data 13–16 Des, lalu diuji pada 17–20 Des dan 23–24 Des; porsi yang dijelaskan = 1 − deviance ÷ deviance model yang hanya memuat zona asal. Jika bangunan yang dikelola pemain VCR ikut dimasukkan, porsinya naik menjadi 75% (67% pada 23–24 Des).
+#209
+id: Kelebihan (excess): jumlah kedatangan di setiap zona dibagi jumlah kedatangan yang diprediksi dari rancangan, dengan interval 95% dari 200 kali resampling data per pemain per malam; "jauh melebihi" berarti batas bawah intervalnya di atas 1.25.
+#210
+id: Bangunan yang dikelola pemain VCR masih didefinisikan dari data singgah 13–20 Des. Koefisien tata guna lahan bisa berubah tergantung sistem zona yang dipakai; dalam uji sistem zona (13–20 Des), kelebihan di sekitar markas geng tetap muncul pada zona 250 m, 500 m, maupun blok, tetapi melemah pada zona 1 km.
+#211
+id: Jumlah kedatangan dibagi kedatangan yang diprediksi dari tata guna lahan rancangan, 13–24 Des. Zona bergaris tepi melampaui rancangan secara signifikan. Klik untuk melihat ukuran penuh.
+#212
+id: Daftar semua pemain (bisa diurutkan)
+#213
+id: Jam, km, dan jumlah pertemuan mencakup 13–24 Des. Brokerage menunjukkan seberapa sering seorang pemain berada di jalur terpendek antara dua orang lain dalam jaringan pertemuan, dalam persen. Porsi luar adalah porsi pertemuan seorang pemain dengan orang dari kelompok lain. Klik nama untuk membuka profil pemain.
+#214
+id: Tampilkan semua
+#215
+id: Metode, literatur, dan keterbatasan
+#216
+id: Bagaimana penelitian ini disusun, penelitian terdahulu apa saja yang menjadi pijakannya, bagaimana setiap hasil di situs ini dihitung, hipotesis mana saja yang sudah diuji, dan hal-hal yang tidak bisa dijawab oleh data ini.
+#217
+id: ⟨1⟩1. Pertanyaan dan hipotesis⟨/1⟩ ⟨2⟩2. Tinjauan pustaka⟨/2⟩ ⟨3⟩3. Data⟨/3⟩ ⟨4⟩4. Metode⟨/4⟩ ⟨5⟩5. Validasi dan uji ketahanan⟨/5⟩ ⟨6⟩6. Keterbatasan⟨/6⟩ ⟨7⟩7. Etika dan penggunaan data⟨/7⟩ ⟨8⟩8. Daftar pustaka⟨/8⟩
+#218
+id: ⟨1⟩Status.⟨/1⟩ Ini adalah penelitian pribadi yang bersifat eksploratif dan belum melalui telaah sejawat (peer review). Definisi-definisi ditetapkan pada tahap uji coba (13–16 Des), lalu hasil di bawah ini memakai seluruh dua belas malam dalam arsip FollowBoard (13–24 Des). Tidak ada malam yang disisihkan sejak awal sebagai data uji, kecuali pada model yang diestimasi dengan sebagian malam lalu diuji pada malam-malam berikutnya (bagian 4.7). Jadi, hasil-hasil ini sebaiknya dibaca sebagai pola yang masih perlu diuji lebih lanjut, bukan temuan yang sudah pasti.
+#219
+id: 1. Pertanyaan penelitian dan hipotesis
+#220
+id: Penelitian ini membaca para streamer VCR STORY layaknya peneliti perkotaan membaca jejak GPS penduduk sebuah kota. Ada tiga pertanyaan yang diajukan.
+#221
+id: ⟨1⟩RQ1.⟨/1⟩ Bagaimana ruang aktivitas pemain membentuk pola siapa bertemu siapa, baik di dalam maupun antarfaksi?
+#222
+id: ⟨1⟩RQ2.⟨/1⟩ Apakah pemain yang sering menjadi tuan rumah pertemuan, atau yang posisinya menjembatani kelompok-kelompok dalam jaringan pertemuan, memiliki kuasa yang lebih besar?
+#223
+id: ⟨1⟩RQ3.⟨/1⟩ Apakah pola pergerakan dan pertemuan berubah setelah undian pemimpin geng pada 15 Desember?
+#224
+id: Sebuah hipotesis dinyatakan tidak didukung jika arah estimasinya berlawanan atau interval 95%-nya mencakup nilai tanpa efek. Tabel berikut merangkum setiap hipotesis beserta statusnya saat ini.
+#225
+id: Hipotesis
+#226
+id: Prediksi
+#227
+id: Status
+#228
+id: Hasil sementara
+#229
+id: Ikatan di dalam satu faksi lebih kuat daripada yang semata-mata terbentuk dari kapan dan di mana anggotanya beraktivitas.
+#230
+id: ⟨1⟩Sebagian teruji⟨/1⟩
+#231
+id: Di setiap malam, pemain berada berdekatan 1.57–2.37 kali lebih sering daripada baseline pergeseran waktu. Namun, porsi pertemuan sesama faksi hanya melampaui baseline tempat-dan-jam paling banyak 3 poin, dan pada 5 dari 10 malam utama tidak melampauinya sama sekali. Artinya, kontak sesama faksi lebih banyak terjadi karena mereka berbagi tempat kerja dan markas.
+#232
+id: Pertemuan antarfaksi lebih sering terjadi di wilayah yang diperebutkan daripada di area inti sebuah faksi, dengan syarat kedua pihak sama-sama hadir.
+#233
+id: ⟨1⟩Belum diuji⟨/1⟩
+#234
+id: Peta wilayah dan data lahan bersama sudah tersedia (bagian 4.8), tetapi model perjumpaan per sel per jam belum diestimasi. Ada satu pola yang berkaitan: Capella dan SHENRIR bertemu 40% lebih jarang daripada yang diperkirakan dari tempat dan jam aktivitas mereka.
+#235
+id: Tumpang tindih ruang aktivitas dua pemain pada suatu hari memprediksi terbentuknya ikatan baru keesokan harinya, di luar pengaruh faksi dan ikatan sebelumnya.
+#236
+id: Ruang aktivitas sudah dihitung, tetapi model pada tingkat pasangan (diadik) belum diestimasi.
+#237
+id: Pasangan yang sudah punya ikatan bertemu lebih cepat dan lebih sering; bagi yang belum saling kenal, setiap pertemuan memperbesar peluang untuk bertemu lagi.
+#238
+id: Selama dua belas malam, pasangan yang bertemu empat kali atau lebih kembali bertemu keesokan harinya pada 53–77% kasus, sedangkan pasangan yang tidak bertemu hanya 6–13%. Faksi dan tempat kerja belum dikontrol, dan model peristiwa relasional belum diestimasi.
+#239
+id: Betweenness dan porsi menjadi tuan rumah pada suatu hari berkaitan dengan kuasa berbasis hasil yang lebih besar keesokan harinya, setelah memperhitungkan peran, jumlah penonton, dan tingkat keterlihatan.
+#240
+id: Betweenness sudah dihitung untuk seluruh 259 pemain, tetapi nilainya ikut naik seiring lamanya pemain terlihat (ρ = 0.56). Kuasa berbasis hasil belum dikodekan.
+#241
+id: Disimpan dulu: baru akan dirumuskan jika selama acara terjadi pergeseran kuasa yang jelas.
+#242
+id: ⟨1⟩Disimpan⟨/1⟩
+#243
+id: Undian 15 Des baru dideskripsikan, belum diuji: porsi pertemuan anggota geng dengan sesama kelompoknya naik dari 0.16 menjadi 0.53. Karena label geng disusun ulang malam itu, sebagian lonjakan tersebut berasal dari definisi yang baru.
+#244
+id: Beberapa analisis di situs ini berada di luar kerangka awal: analisis perjalanan dan jalan, peta tata guna lahan hasil penelusuran, model seberapa jauh perjalanan mengikuti rancangan kota, wilayah geng per malam, serta kaitan antara kehadiran polisi dan momen hype. Analisis-analisis ini ditambahkan di tengah pengerjaan dan diposisikan sebagai analisis eksploratif.
+#245
+id: 2. Tinjauan pustaka
+#246
+id: Catatan cara membaca: artikel yang diberi tanda "(tidak dibaca utuh)" dikutip dari abstrak, catatan basis data, atau ringkasan singkatnya, sehingga temuannya belum diperiksa secara rinci. Artikel lainnya dibaca lewat ringkasan teks lengkap (metode dan hasil) yang dihasilkan alat pengambil dokumen, bukan dari teks aslinya langsung. Karena itu, angka spesifik dari artikel-artikel tersebut sebaiknya dicek ulang ke sumber aslinya sebelum dikutip.
+#247
+id: 2.1 Dunia virtual sebagai ruang untuk mempelajari kehidupan sosial
+#248
+id: Sejak lama para peneliti berpendapat bahwa dunia daring dapat menjadi laboratorium bagi ilmu sosial, karena setiap tindakan di dalamnya meninggalkan jejak (⟨1⟩Bainbridge 2007⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩). Kehati-hatian utama datang dari apa yang disebut "prinsip pemetaan" (mapping principle): pola yang terlihat di dunia virtual baru bisa dikatakan mencerminkan kehidupan luring jika perilaku di satu ruang memang terpetakan ke ruang lainnya, dan hal itu harus dibuktikan, bukan diasumsikan (⟨3⟩Williams 2010⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩). Aturan main setiap game juga mengarahkan perilaku pemain dan bisa mengaburkan hasil, ditambah lagi pemain bukanlah sampel acak dari masyarakat (⟨5⟩Ducheneaut 2009⟨/5⟩ ⟨6⟩(tidak dibaca utuh)⟨/6⟩). Meski begitu, masyarakat virtual berskala besar terbukti mampu memunculkan kembali pola-pola ekonomi dan sosial yang kita kenal, misalnya perilaku makroekonomi (⟨7⟩Castronova et al. 2009⟨/7⟩ ⟨8⟩(tidak dibaca utuh)⟨/8⟩) serta jaringan pertemanan, perdagangan, dan permusuhan yang masing-masing punya strukturnya sendiri (⟨9⟩Szell, Lambiotte &amp; Thurner 2010⟨/9⟩ ⟨10⟩(tidak dibaca utuh)⟨/10⟩). Game daring juga bisa berperan sebagai "ruang ketiga" (third place) untuk bersosialisasi secara santai (⟨11⟩Steinkuehler &amp; Williams 2006⟨/11⟩ ⟨12⟩(tidak dibaca utuh)⟨/12⟩), walaupun banyak pemain sebenarnya hanya bermain di dekat orang lain, bukan bersama mereka (⟨13⟩Ducheneaut et al. 2006⟨/13⟩ ⟨14⟩(tidak dibaca utuh)⟨/14⟩).
+#249
+id: Kajian yang paling dekat dengan penelitian ini adalah studi tentang pergerakan di dalam dunia virtual. Di game luar angkasa Pardus, pemain berpindah antarsektor dengan lompatan-lompatan pendek, terus kembali ke segelintir tempat yang sama, dan pergerakannya tidak hanya dipengaruhi jarak, tetapi juga oleh area-area sosial dan ekonomi (⟨1⟩Szell et al. 2012⟨/1⟩). Di Second Life, log dari 84,208 avatar yang direkam setiap 10 detik menunjukkan bahwa avatar cenderung berkumpul di beberapa hotspot, dan kontak di tempat-tempat itu bisa berlangsung lama (⟨2⟩Liang et al. 2009⟨/2⟩; yang dibaca adalah versi pracetaknya). Studi tentang World of Warcraft menemukan bahwa pemain menghabiskan sebagian besar waktunya di segelintir zona dan hotspot (⟨3⟩Pittman &amp; GauthierDickey 2007⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩; ⟨5⟩Miller &amp; Crowcroft 2009⟨/5⟩ ⟨6⟩(tidak dibaca utuh)⟨/6⟩), dan bahwa pola kontak lebih ditentukan oleh fungsi suatu tempat daripada oleh dunia virtual tempat ia berada (⟨7⟩Machado et al. 2010⟨/7⟩ ⟨8⟩(tidak dibaca utuh)⟨/8⟩).
+#250
+id: Dunia-dunia tersebut memberi pemain tujuan lewat mekanik game: misi, pertempuran, dan perdagangan. Server roleplay berbeda. Game hanya menyediakan kotanya, nyaris tanpa apa-apa lagi; tatanan sosial, pekerjaan, dan konflik justru lahir dari aturan yang dibuat dan ditegakkan sendiri oleh para pemain. Karena itu, server roleplay lebih mirip sebuah kota yang warganya membangun lembaga-lembaganya sendiri, dan dari sudut pandang inilah penelitian ini berangkat.
+#251
+id: 2.2 Siaran langsung dan roleplay GTA
+#252
+id: Siaran Twitch digambarkan sebagai ruang ketiga virtual, tempat komunitas tumbuh di sekitar seorang streamer dan kolom chat-nya (⟨1⟩Hamilton, Garretson &amp; Kerne 2014⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩; ⟨3⟩Taylor 2018⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩). Penelitian yang secara khusus membahas roleplay GTA masih sedikit dan kebanyakan bersifat kualitatif. Sebuah studi tentang server Cidade Alta di Brasil, berdasarkan siaran Twitch, liputan media, dan kanal berita di dalam server, menggambarkan dunia yang penuh pekerjaan pemain, aturan yang ketat, dan proses whitelist yang selektif. Studi itu berargumen bahwa daya tarik utama acara-acaranya adalah kebersamaan dengan pemain lain, dan bahwa server tersebut menjadikan para streamer-nya selebritas (⟨5⟩Moritzen &amp; Ferreira 2022⟨/5⟩). Sebuah bab berbahasa Jerman membahas roleplay yang disiarkan sebagai bentuk teater yang termediasi (⟨6⟩Krell &amp; Herold 2025⟨/6⟩ ⟨7⟩(tidak dibaca utuh)⟨/7⟩), sedangkan sebuah artikel terbaru menempatkan server roleplay sebagai bentuk paling terlembaga dari upaya pemain GTA Online membangun tatanan sosialnya sendiri (⟨8⟩Burbach 2026⟨/8⟩ ⟨9⟩(tidak dibaca utuh)⟨/9⟩). Penelitian yang mendeteksi momen-momen seru dalam siaran langsung dari perilaku chat kolektif penonton (⟨10⟩Song, Park &amp; Cha 2021⟨/10⟩ ⟨11⟩(tidak dibaca utuh)⟨/11⟩) mirip dengan cara kerja penanda hype di FollowBoard.
+#253
+id: ⟨1⟩Celah penelitian.⟨/1⟩ Dari penelusuran di OpenAlex, Consensus, dan SciSpace, belum ada studi yang mengukur di mana sebenarnya para pemain roleplay berada, siapa yang mereka temui, atau bagaimana ruang di kota roleplay digunakan. Penelitian ini mengisi celah tersebut dengan data posisi.
+#254
+id: 2.3 Berada di tempat yang sama dan ikatan sosial
+#255
+id: Geografi waktu (time geography) berpandangan bahwa lintasan seseorang dalam ruang dan waktu membatasi siapa saja yang bisa ia temui (⟨1⟩Hägerstrand 1970⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩). Sejak itu, data ko-presensi banyak dipakai untuk menebak ikatan sosial. Dalam studi Reality Mining, ponsel 94 orang merekam perangkat Bluetooth di sekitarnya (sekitar 5 m) setiap 5 menit selama sembilan bulan. Kedekatan di luar jam kerja dan di luar kampus berhasil mengenali 95% pertemanan timbal balik, sedangkan kedekatan di tempat kerja tidak; orang juga ternyata keliru mengingat berapa lama mereka berada di dekat orang lain (⟨3⟩Eagle, Pentland &amp; Lazer 2009⟨/3⟩). Dalam data foto Flickr, peluang dua orang berteman meningkat tajam seiring bertambahnya jumlah tempat dan hari berbeda saat keduanya memotret, dan efek ini hilang ketika datanya diacak (⟨4⟩Crandall et al. 2010⟨/4⟩). Sensor yang dikenakan di badan bahkan sudah bisa mengukur kontak tatap muka secara langsung pada jarak 1–2 m (⟨5⟩Cattuto et al. 2010⟨/5⟩ ⟨6⟩(tidak dibaca utuh)⟨/6⟩).
+#256
+id: Ada dua pelajaran yang relevan di sini. Pertama, ko-presensi yang berulang merupakan sinyal yang kuat; itulah sebabnya pertemuan berulang diuji (H1d). Kedua, banyak ko-presensi muncul karena orang berbagi tempat kerja, bukan karena ikatan yang dipilih; itulah sebabnya setiap hasil dibandingkan dengan baseline yang mempertahankan tempat dan jam (bagian 4.3). Temuan bahwa kontak sesama faksi di sini sebagian besar dijelaskan oleh tempat sejalan dengan perbedaan yang ditemukan Eagle dkk. antara kedekatan di tempat kerja dan di luar jam kerja. Ikatan lemah antarkelompok penting bagi menyebarnya informasi dan peluang (⟨1⟩Granovetter 1973⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩).
+#257
+id: 2.4 Mobilitas dan ruang aktivitas
+#258
+id: Data ponsel berskala besar menunjukkan bahwa jangkauan gerak tiap orang, yang diukur dengan radius girasi, sangat bervariasi antarindividu, dan bahwa orang cenderung kembali ke segelintir tempat yang sama dalam siklus harian (⟨1⟩González, Hidalgo &amp; Barabási 2008⟨/1⟩). Kajian-kajian berikutnya menemukan bahwa mobilitas manusia memiliki skala yang berlapis (⟨2⟩Alessandretti, Aslak &amp; Lehmann 2020⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩; lihat tinjauan ⟨4⟩Barbosa et al. 2018⟨/4⟩ ⟨5⟩(tidak dibaca utuh)⟨/5⟩). Dengan siapa seseorang berinteraksi ditentukan oleh ke mana ia pergi, bukan hanya di mana ia tinggal: di kota-kota besar Amerika Serikat, segregasi pendapatan yang diukur di tempat-tempat yang dikunjungi orang ternyata berkaitan dengan kebiasaan mobilitas mereka (⟨6⟩Moro et al. 2021⟨/6⟩). Ruang aktivitas dalam penelitian ini memakai pendekatan daerah jelajah kernel dari ekologi satwa (⟨7⟩Worton 1989⟨/7⟩ ⟨8⟩(tidak dibaca utuh)⟨/8⟩), tumpang tindihnya diukur dengan indeks UDOI (⟨9⟩Fieberg &amp; Kochanny 2005⟨/9⟩ ⟨10⟩(tidak dibaca utuh)⟨/10⟩), dan titik singgah mengikuti konsep stay point dari ⟨11⟩Li et al. 2008⟨/11⟩ ⟨12⟩(tidak dibaca utuh)⟨/12⟩. Setiap hasil yang bergantung pada pembagian wilayah bisa berubah tergantung grid atau zona yang dipilih (⟨13⟩Fotheringham &amp; Wong 1991⟨/13⟩ ⟨14⟩(tidak dibaca utuh)⟨/14⟩), juga tergantung konteks mana yang diasumsikan memengaruhi seseorang (⟨15⟩Kwan 2012⟨/15⟩ ⟨16⟩(tidak dibaca utuh)⟨/16⟩).
+#259
+id: 2.5 Teritori, geng, dan kuasa
+#260
+id: Wilayah geng pernah dimodelkan seperti teritori hewan. Di kawasan Hollenbeck, Los Angeles, sebuah model kompetisi yang dibangun dari pusat-pusat aktivitas geng berhasil memperkirakan batas-batas antargeng, dan kekerasan ternyata mengumpul di dekat batas-batas tersebut (⟨1⟩Brantingham et al. 2012⟨/1⟩). Di Chicago, pembunuhan antargeng membentuk jaringan yang sering kali berupa aksi balas-membalas, dan geng yang wilayahnya bertetangga lebih mungkin saling membunuh (⟨2⟩Papachristos 2009⟨/2⟩). Kajian berikutnya menyandingkan jaringan rivalitas dengan teritori (⟨3⟩Radil, Flint &amp; Tita 2010⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩; ⟨5⟩Tita &amp; Radil 2011⟨/5⟩ ⟨6⟩(tidak dibaca utuh)⟨/6⟩) serta membandingkan pengaruh geografi dan jaringan (⟨7⟩Papachristos, Hureau &amp; Braga 2013⟨/7⟩ ⟨8⟩(tidak dibaca utuh)⟨/8⟩). Konflik diduga cenderung meningkat ketika posisi atau status antarkelompok tidak jelas (⟨9⟩Gould 2003⟨/9⟩ ⟨10⟩(tidak dibaca utuh)⟨/10⟩), sedangkan kuasa dalam jaringan sering dikaitkan dengan peran sebagai perantara (brokerage), yaitu menghubungkan kelompok-kelompok yang biasanya terpisah (⟨11⟩Burt 2004⟨/11⟩ ⟨12⟩(tidak dibaca utuh)⟨/12⟩); peran ini diukur dengan betweenness (⟨13⟩Freeman 1977⟨/13⟩ ⟨14⟩(tidak dibaca utuh)⟨/14⟩). Gagasan dalam judul penelitian ini, bahwa ruang diproduksi oleh praktik sosial, berasal dari buku Lefebvre ⟨15⟩The Production of Space⟨/15⟩ (1991) ⟨16⟩(tidak dibaca utuh)⟨/16⟩.
+#261
+id: Geng-geng di VCR adalah peran yang dimainkan: para streamer memerankannya di depan penonton, di bawah aturan server. Model-model teritori di atas bisa menjadi pembanding, misalnya soal batas wilayah bersama, lahan sengketa, dan markas. Namun, kalaupun polanya cocok, itu tidak berarti penyebabnya sama.
+#262
+id: 2.6 Arus, model gravitasi, dan tata guna lahan rancangan
+#263
+id: Jumlah perjalanan antarzona biasanya dimodelkan dengan model gravitasi, yang bisa diturunkan dari prinsip maksimisasi entropi (⟨1⟩Wilson 1967⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩) dan diestimasi sebagai regresi Poisson (⟨3⟩Flowerdew &amp; Aitkin 1982⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩). Model radiasi menawarkan alternatif tanpa parameter jarak yang perlu diestimasi (⟨5⟩Simini et al. 2012⟨/5⟩ ⟨6⟩(tidak dibaca utuh)⟨/6⟩), tetapi belum dicoba di sini. Pemusatan waktu di segelintir blok ditunjukkan dengan kurva Lorenz (⟨7⟩Lorenz 1905⟨/7⟩ ⟨8⟩(tidak dibaca utuh)⟨/8⟩). Tata guna lahan dikodekan dengan Land-Based Classification Standards (LBCS) dari American Planning Association.
+#264
+id: 3. Data
+#265
+id: ⟨1⟩Posisi.⟨/1⟩ Arsip publik FollowBoard untuk VCR STORY 2026 merekam posisi setiap streamer yang sedang live di dalam game kurang lebih setiap 12 detik, mulai pukul 16.30 atau 18.00 sampai 03.00 JST. Selama 13–24 Des, terkumpul 2,286,637 titik posisi dari 259 pemain. Pada 21–22 Des, FollowBoard hanya melacak sedikit streamer, sehingga datanya tipis dan tidak dipakai dalam model perjalanan.
+#266
+id: ⟨1⟩Siapa yang terlihat.⟨/1⟩ Posisi hanya terekam selama streamer sedang live dan siarannya diarsipkan. Pada tahap uji coba, median waktu terlihat selama jam ramai adalah 68–74% untuk polisi, 65–83% untuk EMS, dan 44–61% untuk kru.
+#267
+id: ⟨1⟩Kelompok.⟨/1⟩ Faksi mengikuti label harian dari FollowBoard, yang dicatat saat arsip harian dibuat, sehingga bisa terlambat mengikuti perubahan di dalam game. Label geng disusun ulang pada 15 Des.
+#268
+id: ⟨1⟩Momen hype.⟨/1⟩ FollowBoard menandai saat-saat ketika chat beberapa streamer melonjak bersamaan: 482 momen pada 16–20 dan 23–24 Des.
+#269
+id: ⟨1⟩Perampokan.⟨/1⟩ Hasil 16 perampokan pada 16–19 Des diambil dari catatan tidak resmi buatan penggemar, yang disusun oleh @Sanzou3506.
+#270
+id: ⟨1⟩Peta.⟨/1⟩ Peta tampilan FollowBoard (3,145 × 4,096 px, sekitar 3 m per piksel), dipakai atas izin FollowBoard. Gambar peta © Rockstar Games. Lokasi bangunan dan layanan diambil dari berkas konfigurasi FiveM yang tersedia publik. Tidak ada berkas game Rockstar yang diekstrak.

@@ -1,0 +1,240 @@
+#271
+id: 4. Metode
+#272
+id: 4.1 Posisi, jarak, dan kecepatan
+#273
+id: Untuk analisis pertemuan dan wilayah, posisi diseragamkan ke grid waktu 15 detik. Jarak dihitung dengan menjumlahkan jarak antarposisi berurutan yang selangnya paling lama 60 detik. Lompatan yang lebih cepat dari 75 m/s dianggap sebagai teleportasi atau respawn, lalu dibuang. Kecepatan dihitung sebagai rata-rata dalam rentang 8 sampai 20 detik.
+#274
+id: 4.2 Pertemuan
+#275
+id: Pertemuan didefinisikan sebagai dua pemain yang berada dalam jarak 10 m satu sama lain selama minimal 2 menit, dengan jeda data sampai 60 detik tetap dianggap bersambung. Selama dua belas malam tercatat 36,415 pertemuan. Berdekatan tentu belum membuktikan bahwa dua pemain benar-benar berbicara; karena itu, validasi lewat video sudah disiapkan (bagian 5).
+#276
+id: 4.3 Baseline acak
+#277
+id: Setiap hasil yang disebut "lebih dari kebetulan" dibandingkan dengan 1,000 versi data yang sudah diacak.
+#278
+id: ⟨1⟩Pergeseran waktu.⟨/1⟩ Seluruh lintasan setiap pemain digeser waktunya minimal 30 menit secara melingkar di sepanjang malam. Dengan begitu, setiap orang tetap punya tempat dan ritme yang sama, tetapi keserentakan antarpemain dihilangkan. Cara ini menguji apakah orang lebih sering berada bersama pada saat yang sama daripada yang dihasilkan oleh rutinitas mereka masing-masing.
+#279
+id: ⟨1⟩Tempat dan jam.⟨/1⟩ Identitas pemain ditukar di antara mereka yang berada di blok 100 m yang sama pada jam yang sama. Cara ini mempertahankan di mana dan kapan setiap orang berada, lalu menguji apakah pola siapa bertemu siapa melampaui faktor tersebut.
+#280
+id: Dengan 1,000 kali pengacakan, nilai p terkecil yang mungkin adalah 0.001.
+#281
+id: 4.4 Jaringan pertemuan dan brokerage
+#282
+id: Pemain menjadi simpul dan pertemuan menjadi ikatan, dengan bobot sesuai jumlah pertemuan. Betweenness dihitung dengan jarak = 1 / jumlah pertemuan, dinormalisasi, dan ditampilkan dalam persen (⟨1⟩Brandes 2001⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩). Jaringan 13–24 Des terdiri atas 259 simpul, 11,723 pasangan, dengan kerapatan 0.35. Porsi luar adalah porsi pertemuan seorang pemain dengan orang dari kelompok lain. Pertemuan berulang dihitung sebagai peluang bertemu lagi keesokan harinya, berdasarkan berapa kali pasangan itu bertemu pada hari sebelumnya.
+#283
+id: 4.5 Ruang aktivitas dan jangkauan gerak
+#284
+id: Radius girasi menggambarkan sebaran posisi seorang pemain di sekitar posisi rata-ratanya dalam sehari. Nilai mediannya: kru 1,025 m, polisi 853 m, usaha 701 m, EMS 648 m, dan mekanik 472 m. Ruang aktivitas kernel (jangkauan 95% dan area inti 50%) dihitung pada grid 50 m. Hotspot ditentukan dengan statistik Gi* pada sel 100 m (⟨1⟩Getis &amp; Ord 1992⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩).
+#285
+id: 4.6 Perjalanan dan jaringan jalan
+#286
+id: Titik singgah adalah kondisi ketika pemain berdiam dalam radius 40 m selama minimal 2 menit, sedangkan perjalanan adalah pergerakan minimal 100 m di antara dua titik singgah. Kerangka awal sebenarnya merencanakan 50 m dan 5 menit, mengikuti ⟨1⟩Li et al. 2008⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩; ambang yang lebih singkat dipakai karena banyak adegan roleplay berlangsung cepat. Terdapat 38,279 perjalanan, dan 1,614 di antaranya mengandung teleportasi sehingga tidak dihitung. Median panjang perjalanan 0.89 km, dan 34% perjalanan berawal dan berakhir di zona 500 m yang sama. Ujung-ujung perjalanan dihitung per zona 500 m. Setiap perjalanan dicocokkan dengan jaringan jalan hasil penelusuran peta (4,558 ruas dan 3,208 persimpangan), dan 38,088 perjalanan berhasil dicocokkan. Intensitas penggunaan jalan dibandingkan dengan posisi setiap ruas dalam jaringan menggunakan korelasi peringkat. Perjalanan yang melewati jeda siaran tetap memiliki titik awal dan akhir, tetapi sebagian rutenya hilang.
+#287
+id: 4.7 Tata guna lahan dan model rancangan
+#288
+id: Tutupan lahan diklasifikasikan berdasarkan warna legenda peta, lalu ditelusuri menjadi poligon. Uji pada 400 titik (40 titik per kelas) menunjukkan kesesuaian 94.5%. Setiap bangunan (total 1,717) diberi fungsi LBCS dari sumber pertama yang tersedia: kelompok VCR yang mengelolanya (64 bangunan, berdasarkan lokasi singgah kelompok), layanan dalam game di dekatnya, nama lokasi, atau bentuk bangunan. Blok perencanaan adalah area yang dibatasi jalan, rel, dan perairan.
+#289
+id: Model rancangan mencoba menjawab seberapa besar tujuan perjalanan pemain mengikuti kota sebagaimana dirancang. Model yang dipakai adalah model gravitasi Poisson untuk 24,186 perjalanan di antara 106 zona berukuran 500 m, dengan efek tetap untuk setiap zona asal, logaritma jarak, dan daya tarik tujuan yang hanya diambil dari tata guna lahan rancangan (layanan dalam game, nama lokasi, dan bentuk bangunan, tanpa fungsi VCR). Model diestimasi dengan data 13–16 Des, lalu diuji pada 17–20 Des dan 23–24 Des. Porsi yang dijelaskan dihitung sebagai 1 − deviance ÷ deviance model yang hanya memuat zona asal. Pada malam-malam baru, tata guna lahan rancangan mampu menjelaskan 73% dan 66%, dibandingkan 50% dan 46% jika hanya memakai jarak; dengan menambahkan bangunan yang dikelola pemain VCR, angkanya naik menjadi 75% dan 67%. Kelebihan (excess) setiap zona adalah jumlah kedatangan dibagi kedatangan yang diprediksi dari rancangan, dengan interval 95% dari 200 kali resampling data per pemain per malam; sebuah zona dianggap melampaui rancangan jika batas bawah intervalnya di atas 1.25. Ada dua belas zona yang melampaui rancangan, dan zona-zona ini menyerap 38% kedatangan, padahal perkiraannya hanya 17%. Kelima markas geng ada di antara zona-zona tersebut.
+#290
+id: 4.8 Wilayah geng
+#291
+id: Untuk setiap geng dan setiap malam, posisi anggota dari potret tiap 15 detik dihitung pada grid 50 m, lalu dihaluskan dengan kernel Gaussian (sigma 100 m). Area inti adalah kumpulan sel terpadat yang menampung 50% dari total. Geng hanya dihitung pada malam ketika minimal 3 anggotanya ada di peta. Markas geng adalah sel 100 m tempat anggotanya paling sering berada selama 15–20 Des. Total area inti geng turun dari 1.97 km² pada 15 Des menjadi 1.00 km² pada 18 Des, lalu menjadi 1.27 dan 1.37 km² pada 23 dan 24 Des. Setiap malam, 23–34% dari area tersebut masuk ke dalam area inti dua geng atau lebih.
+#292
+id: 4.9 Malam undian
+#293
+id: Data per pemain per hari dengan minimal satu jam terlihat pada 13–14 Des dibandingkan dengan 15–24 Des menggunakan uji Mann–Whitney U. Analisis ini bersifat deskriptif, karena hanya ada dua malam sebelum undian dan label geng berubah pada malam itu.
+#294
+id: 4.10 Perampokan dan hype
+#295
+id: Perampokan dideteksi dari data posisi, yaitu ketika anggota sebuah geng berkumpul di toko perhiasan atau Union Depository sementara polisi berdatangan ke lokasi yang sama (16–19 Des). Setiap momen hype dicocokkan dengan posisi semua pemain pada grid 15 detik di menit tersebut. Untuk anggota geng, peluang terlibat dalam momen hype dibandingkan menurut jumlah polisi dalam radius 150 m, memakai rasio odds antaranggota pada momen yang sama. Jika ada empat polisi atau lebih di sekitarnya, rasio odds-nya 2.27 (interval 95% 1.85–2.78); untuk 23–24 Des saja nilainya 1.87 (1.32–2.56). Jika ada tiga rekan geng atau lebih di dekatnya, rasio odds-nya 0.83 (0.69–0.98).
+#296
+id: 5. Validasi dan uji ketahanan
+#297
+id: Pemeriksaan
+#298
+id: Rencana
+#299
+id: Pertemuan dicocokkan dengan video
+#300
+id: Sebanyak 150 klip dikode secara buta: 100 pertemuan dan 50 kasus nyaris bertemu. Targetnya: minimal 70% pertemuan memperlihatkan interaksi, kurang dari 30% kasus nyaris bertemu yang memperlihatkannya, dan kesepakatan antarpengode κ ≥ 0.70 (⟨1⟩Cohen 1960⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩).
+#301
+id: ⟨1⟩Sudah disiapkan, belum dikode⟨/1⟩
+#302
+id: Galat posisi
+#303
+id: Posisi dari FollowBoard tidak lebih dari 25 m dari posisi yang terlihat di siaran.
+#304
+id: ⟨1⟩Belum dilakukan⟨/1⟩
+#305
+id: Penelusuran tutupan lahan
+#306
+id: 400 titik uji, 40 titik per kelas.
+#307
+id: ⟨1⟩Selesai: 94.5%⟨/1⟩
+#308
+id: Model rancangan pada malam baru
+#309
+id: Diestimasi pada 13–16 Des, diuji pada 17–20 dan 23–24 Des.
+#310
+id: ⟨1⟩Selesai⟨/1⟩
+#311
+id: Ukuran zona
+#312
+id: Kelebihan terhadap rancangan diuji dengan zona 250 m, 500 m, dan 1 km, serta dengan blok perencanaan. Kelebihan di sekitar markas geng tetap muncul pada zona 250 m, 500 m, dan blok, tetapi melemah pada zona 1 km.
+#313
+id: Ambang pertemuan
+#314
+id: 5, 10, dan 25 m; 1, 2, dan 5 menit.
+#315
+id: Ukuran grid, markas, keterlihatan
+#316
+id: Grid 50, 100, dan 200 m; sel markas dikeluarkan; hanya pemain yang sering terlihat; 10% streamer teratas dikeluarkan.
+#317
+id: Uji berganda
+#318
+id: Pengendalian false discovery rate untuk seluruh hipotesis (⟨1⟩Benjamini &amp; Hochberg 1995⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩).
+#319
+id: ⟨1⟩Belum diterapkan⟨/1⟩
+#320
+id: Model yang direncanakan
+#321
+id: Model binomial negatif per sel per jam (H1b); model berorientasi aktor stokastik atau SAOM (⟨1⟩Snijders et al. 2010⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩) dan model peristiwa relasional (⟨3⟩Butts 2008⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩) untuk H1c–H1d; model campuran untuk H2; serta uji Moran's I pada residual.
+#322
+id: 6. Keterbatasan dan ancaman terhadap validitas
+#323
+id: ⟨1⟩Hanya streamer yang terlihat.⟨/1⟩ Pemain yang tidak melakukan siaran, maupun streamer yang sedang offline, tidak tercatat. Akibatnya, pertemuan dengan mereka tidak terhitung, dan kelompok yang streamer-nya sedikit akan tampak lebih kecil dan kurang bersosialisasi.
+#324
+id: ⟨1⟩Keterlihatan berbeda antarperan.⟨/1⟩ Polisi dan EMS lebih lama terlihat dibandingkan kru. Nilai brokerage ikut naik seiring lamanya pemain terlihat (ρ = 0.56), sehingga sebagian di antaranya hanyalah efek keterpaparan. Efek ini belum dikoreksi.
+#325
+id: ⟨1⟩Berdekatan belum tentu berinteraksi.⟨/1⟩ Sampai validasi video selesai, "pertemuan" di sini hanya berarti berada dalam jarak 10 m selama 2 menit.
+#326
+id: ⟨1⟩Tidak ada data uji yang ditetapkan sejak awal.⟨/1⟩ Definisi-definisi diambil dari tahap uji coba, lalu seluruh malam dipakai, sehingga sebagian besar hasil masih bersifat eksploratif. Pengecualiannya adalah model rancangan, yang diestimasi dan diuji pada malam-malam yang berbeda.
+#327
+id: ⟨1⟩Label dan undian.⟨/1⟩ Label faksi bisa terlambat mengikuti perubahan di dalam game, dan label geng berubah pada 15 Des. Perbandingan sebelum-sesudah undian hanya punya dua malam sebelum undian.
+#328
+id: ⟨1⟩Malam yang datanya tipis dan tidak merata.⟨/1⟩ Siaran 16 Des lebih pendek, dan pada 21–22 Des hanya sedikit pemain yang terlacak.
+#329
+id: ⟨1⟩Sirkularitas.⟨/1⟩ Bangunan yang dikelola pemain VCR didefinisikan dari data singgah yang sama dengan yang membentuk perjalanan. Model yang hanya memakai rancangan menghindari masalah ini, tetapi variabel-variabel VCR tetap harus dibaca secara deskriptif.
+#330
+id: ⟨1⟩Penelusuran peta.⟨/1⟩ Bangunan yang menempel digambar sebagai satu blok, tidak ada data ketinggian, dan fungsi yang ditebak dari bentuk bangunan (yang berlaku untuk sebagian besar bangunan) hanyalah perkiraan.
+#331
+id: ⟨1⟩Hype dan perampokan.⟨/1⟩ Hype mencerminkan aktivitas chat, bukan kejadian di dalam game, dan tempat yang ramai punya lebih banyak streamer sehingga peluang muncul momen hype juga lebih besar. Hasil perampokan diambil dari catatan buatan penggemar.
+#332
+id: ⟨1⟩Skala dan konteks.⟨/1⟩ Hasil yang bergantung pada grid atau zona bisa berubah sesuai ukurannya, dan sejauh ini baru uji ukuran zona yang sudah dijalankan.
+#333
+id: ⟨1⟩Kota yang dipentaskan.⟨/1⟩ VCR adalah teater improvisasi di depan penonton yang dimainkan dengan aturan server. Berdasarkan prinsip pemetaan, pola-pola di sini tidak bisa begitu saja dibaca sebagai pola kota sungguhan tanpa bukti bahwa keduanya memang sepadan. Pola-pola ini menggambarkan bagaimana sebuah komunitas roleplay memanfaatkan kota virtual yang mereka huni bersama.
+#334
+id: 7. Etika dan penggunaan data
+#335
+id: Data yang dipakai adalah siaran publik yang diarsipkan oleh FollowBoard, dan FollowBoard sudah memberikan izin penggunaan data maupun petanya. Pemain ditampilkan dengan nama streamer atau nama karakternya, sesuai yang tertera di FollowBoard.
+#336
+id: Hasil penelitian ini berbicara tentang karakter dan kelompok di dalam game, bukan tentang orang-orang yang memerankannya.
+#337
+id: Tidak ada rekaman siaran yang diunduh. Validasi video hanya menautkan ke rekaman publik pada menit tertentu. Tidak dilakukan scraping terhadap X (Twitter).
+#338
+id: Kunci jawaban yang menunjukkan klip video mana yang merupakan pertemuan disimpan di luar repositori publik dan tidak dibuka sampai proses pengodean selesai.
+#339
+id: Gambar peta © Rockstar Games, digambar ulang oleh FollowBoard dan digunakan atas izin. Tidak ada berkas game Rockstar yang diekstrak.
+#340
+id: 8. Daftar pustaka
+#341
+id: Tanda "(tidak dibaca utuh)" menunjukkan karya yang dikutip dari abstrak, catatan basis data, atau ringkasan singkatnya.
+#393
+id: Sumber data: FollowBoard, peta dan daftar faksi VCR STORY 2026 (followboard.jp/events/vcr-story-2026); cf-room.com/vcr-story; American Planning Association, Land-Based Classification Standards. Literatur dicari melalui OpenAlex, Consensus, dan SciSpace pada 25 Des 2026; seluruh DOI di atas sudah dicocokkan dengan OpenAlex.
+#394
+id: ⟨1⟩Ko-presensi⟨/1⟩⟨2⟩Wilayah⟨/2⟩⟨3⟩Kuasa⟨/3⟩⟨4⟩Mobilitas⟨/4⟩⟨5⟩Rancangan vs Realitas⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+#395
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Wilayah⟨/2⟩⟨3⟩Kuasa⟨/3⟩⟨4⟩Mobilitas⟨/4⟩⟨5⟩Rancangan vs Realitas⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+#396
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Ko-presensi⟨/2⟩⟨3⟩Kuasa⟨/3⟩⟨4⟩Mobilitas⟨/4⟩⟨5⟩Rancangan vs Realitas⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+#397
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Ko-presensi⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Mobilitas⟨/4⟩⟨5⟩Rancangan vs Realitas⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+#398
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Ko-presensi⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Kuasa⟨/4⟩⟨5⟩Rancangan vs Realitas⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+#399
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Ko-presensi⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Kuasa⟨/4⟩⟨5⟩Mobilitas⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+#400
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Ko-presensi⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Kuasa⟨/4⟩⟨5⟩Mobilitas⟨/5⟩⟨6⟩Rancangan vs Realitas⟨/6⟩⟨7⟩Metode⟨/7⟩
+#401
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Ko-presensi⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Kuasa⟨/4⟩⟨5⟩Mobilitas⟨/5⟩⟨6⟩Rancangan vs Realitas⟨/6⟩⟨7⟩Pemain⟨/7⟩
+#402
+id: PNG Anda
+#403
+id: Klik kanan pada gambar, lalu pilih “Simpan gambar sebagai”.
+#405
+id: Bagian
+#406
+id: Kontrol
+#407
+id: Tampilan
+#409
+id: Mundur 5 menit
+#410
+id: Mundur 5 menit
+#411
+id: Maju 5 menit
+#412
+id: Maju 5 menit
+#413
+id: Jam
+#414
+id: Nama atau faksi
+#415
+id: Peta Los Santos
+#417
+id: Membuka atlas GTA V berukuran 3145 × 4096 dari FollowBoard. Simpan dulu, lalu gunakan tombol Muat peta.
+#418
+id: Pilih atlas yang sudah disimpan, atau seret langsung ke peta
+#419
+id: Hotspot Getis–Ord Gi*, sel 100 m
+#420
+id: Area inti setiap geng pada malam yang dipilih, 15–24 Des
+#421
+id: Jumlah perjalanan di setiap ruas jalan dan pasangan zona teramai, 13–24 Des
+#422
+id: Lokasi sasaran perampokan dan perampokan yang terdeteksi pada 16–19 Des
+#423
+id: Saat-saat ketika chat beberapa streamer melonjak bersamaan, ditampilkan di putar ulang
+#426
+id: Tampilkan seluruh kota
+#427
+id: Peta jalan di Los Santos bagian selatan, diwarnai menurut jumlah perjalanan VCR di setiap ruas
+#428
+id: Peta seluruh jaringan jalan, diwarnai menurut kelas jalan
+#430
+id: Peta area inti geng pada malam yang dipilih
+#432
+id: Peta interaktif tata guna lahan
+#434
+id: Peta tutupan lahan untuk seluruh peta GTA V, dengan bangunan VCR diwarnai menurut kategorinya
+#435
+id: Pusat kota Los Santos dengan label bangunan VCR
+#436
+id: Peta blok perencanaan, diwarnai menurut fungsi lahan utamanya
+#437
+id: Peta zona 500 m yang diwarnai menurut rasio perjalanan aktual terhadap prediksi rancangan, dilengkapi diagram batang kecocokan model
+#438
+id: Cari berdasarkan nama atau faksi
+#439
+id: Cari pemain
+#440
+id: Isi halaman
+#441
+id: Halaman lain
+#442
+id: Tampilan peta yang diunduh
+#443
+id: Ko-presensi: siapa bertemu siapa · VCR STORY 2026
+#444
+id: Wilayah: teritori geng · VCR STORY 2026
+#445
+id: Kuasa: polisi dan konflik · VCR STORY 2026
+#446
+id: Mobilitas dan pergerakan · VCR STORY 2026
+#447
+id: Ruang yang dirancang vs ruang yang dihidupi · VCR STORY 2026
+#448
+id: Daftar pemain · VCR STORY 2026
+#449
+id: Metode dan keterbatasan · VCR STORY 2026

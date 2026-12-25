@@ -1,0 +1,276 @@
+#1
+id: Peta Interaktif · VCR STORY 2026
+#2
+id: Peta Interaktif VCR STORY
+#3
+id: Ko-presensi Spasial dan Produksi Kuasa di Kota Roleplay Para Streamer: VCR STORY 2026
+#4
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Ko-presensi⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Kuasa⟨/4⟩⟨5⟩Mobilitas⟨/5⟩⟨6⟩Rancangan vs Realitas⟨/6⟩⟨7⟩Pemain⟨/7⟩⟨8⟩Metode⟨/8⟩
+#5
+id: Putar ulang
+#6
+id: Pemain
+#7
+id: Faksi
+#9
+id: Kecepatan
+#10
+id: 1 detik = 2 menit
+#11
+id: 1 detik = 5 menit
+#12
+id: 1 detik = 15 menit
+#13
+id: ⟨1⟩0⟨/1⟩⟨2⟩pemain sedang di peta⟨/2⟩
+#14
+id: ⟨1⟩0⟨/1⟩⟨2⟩pertemuan sedang berlangsung⟨/2⟩
+#15
+id: ⟨1/⟩Tampilkan jejak gerak (3 menit terakhir)
+#16
+id: ⟨1/⟩Beri kedipan saat ada pertemuan baru
+#17
+id: ⟨1/⟩Kamera mengikuti pemain yang dipilih
+#18
+id: ⟨1/⟩Tampilkan faksi pemain yang dipilih saja
+#19
+id: ⟨1/⟩Pakai foto profil sebagai titik di peta
+#20
+id: Ketuk sebuah titik untuk membuka profil pemain. Cincin akan berkedip setiap kali dua pemain mulai "bertemu", yaitu berada dalam jarak 10 m satu sama lain selama minimal 2 menit. Tombol Perampokan dan Hype di peta bisa dipakai untuk menandai kedua peristiwa itu selama putar ulang.
+#21
+id: Setiap hub diletakkan di titik yang paling sering dipakai oleh kelompoknya (15–24 Des). Ketuk hub untuk melihat detailnya.
+#22
+id: Cari pemain
+#23
+id: ⟨1⟩Esc⟨/1⟩ tutup profil · ⟨2⟩[⟨/2⟩ ⟨3⟩]⟨/3⟩ pemain sebelum/berikutnya · ⟨4⟩Spasi⟨/4⟩ putar
+#24
+id: Memuat data posisi…
+#25
+id: 2. Muat peta⟨1/⟩
+#26
+id: Hotspot
+#27
+id: Wilayah geng
+#28
+id: Arus lalu lintas
+#29
+id: Perampokan
+#31
+id: Jejak
+#32
+id: Unduh PNG
+#33
+id: Lihat semua
+#34
+id: Klik peta dulu, lalu gulir untuk memperbesar atau memperkecil
+#35
+id: Ko-presensi: siapa bertemu siapa
+#36
+id: Bagian 1. Kapan dan di mana para pemain berada di tempat yang sama, apakah mereka bertemu lebih sering daripada yang bisa dijelaskan oleh kebetulan, apakah pertemuan itu berulang (H1a–H1d), dan siapa saja yang menjembatani antarkelompok.
+#37
+id: Wilayah: teritori geng
+#38
+id: Bagian 2. Bagaimana kelima geng terbentuk setelah undian 15 Desember, serta bagaimana area inti mereka menyusut dan saling tumpang tindih.
+#39
+id: Kuasa: polisi dan konflik
+#40
+id: Bagian 3. Perampokan, titik-titik tempat polisi berkumpul, dan momen-momen yang memancing reaksi penonton.
+#41
+id: Mobilitas dan pergerakan
+#42
+id: Bagian 4. Seberapa jauh setiap peran bergerak, ke mana saja perjalanan mereka, dan ruas jalan mana yang paling banyak dilalui.
+#43
+id: Ruang yang dirancang vs ruang yang dihidupi
+#44
+id: Bagian 5. Peta game ditelusuri ulang menjadi peta tutupan lahan, fungsi bangunan, dan blok zonasi, lalu dibandingkan dengan seberapa jauh pemain VCR menyimpang dari rancangan kotanya.
+#45
+id: Dua belas malam di sebuah kota roleplay, dalam peta
+#46
+id: VCR STORY adalah server roleplay GTA V tempat para streamer memerankan karakter di kota Los Santos. FollowBoard merekam posisi setiap streamer yang sedang live kurang lebih setiap 12 detik. Di halaman ini, data posisi tersebut diperlakukan seperti jejak GPS dalam studi perkotaan: ke mana orang pergi, siapa yang mereka temui, dan bagaimana kelompok-kelompok memanfaatkan ruang kota. Lewat peta di atas, Anda bisa memutar ulang malam mana pun, membuka profil pemain, atau menelusuri perjalanan seorang pemain. Di bawahnya ada beberapa fakta singkat, lalu temuan-temuan utama. Setiap temuan dilengkapi kotak berisi metode dan keterbatasannya.
+#47
+id: ⟨1⟩2,286,637⟨/1⟩⟨2⟩titik posisi terekam, 13–24 Des⟨/2⟩
+#48
+id: ⟨1⟩259⟨/1⟩⟨2⟩pemain yang identitasnya diketahui⟨/2⟩
+#49
+id: ⟨1⟩36,415⟨/1⟩⟨2⟩pertemuan (berjarak ≤10 m selama 2+ menit)⟨/2⟩
+#50
+id: ⟨1⟩–⟨/1⟩⟨2⟩km total, baik berkendara, berlari, maupun terbang⟨/2⟩
+#51
+id: Tahukah Anda?
+#52
+id: Catatan menarik dari dua belas malam. Klik kartunya untuk membuka momen atau pemain itu di peta.
+#53
+id: Kota mulai ramai sekitar pukul 20.00 dan tetap ramai sampai rekaman berhenti pukul 03.00
+#54
+id: Pada sepuluh malam utama, jumlah pemain di peta sudah mencapai 80% dari titik puncaknya antara pukul 19.40 dan 21.40 JST, lalu bertahan di kisaran itu sampai pukul 03.00. Puncaknya sendiri terjadi sekitar tengah malam.
+#55
+id: Di sebagian besar malam, ada 174 sampai 185 pemain di peta pada waktu yang bersamaan. Arahkan kursor ke grafik untuk melihat angka di jam tertentu, atau klik untuk membuka jam tersebut di putar ulang.
+#56
+id: Catatan untuk peneliti
+#57
+id: Jumlah pemain unik yang posisinya terekam dalam setiap rentang 10 menit, per hari. Puncak harian: 135 (13 Des), 183 (14 Des), 180 (15 Des), 185 (16 Des), 177 (17 Des), 177 (18 Des), 183 (19 Des), 174 (20 Des), 18 (21 Des), 11 (22 Des), 183 (23 Des), 182 (24 Des).
+#58
+id: Arsip FollowBoard mencakup pukul 16.30 (13–15 Des) atau 18.00 (mulai 16 Des) sampai 03.00 JST, sehingga aktivitas setelah pukul 03.00 tidak teramati.
+#59
+id: Data tanggal 21 dan 22 Des tipis: hanya 23 dan 16 streamer yang terlacak, jadi kedua malam ini ditampilkan lebih pudar. Data kembali lengkap pada 23 dan 24 Des.
+#60
+id: Pemain hanya "terlihat" kalau streamer-nya sedang live dan siarannya diarsipkan. Jadi, yang terekam di sini adalah ritme siaran, bukan ritme hidup karakternya.
+#61
+id: ⟨1⟩Sorot⟨/1⟩
+#62
+id: Jumlah pemain di peta per 10 menit (JST). Klik salah satu waktu untuk membukanya di putar ulang.
+#63
+id: Separuh waktu bermain dihabiskan di 23 blok saja
+#64
+id: Pemain mendatangi 2,129 blok berukuran 100 m, tetapi separuh dari seluruh waktu yang mereka habiskan di kota terkumpul di 23 blok saja.
+#65
+id: ⟨1⟩145⟨/1⟩⟨2⟩blok hotspot, menyerap 75.2% waktu⟨/2⟩
+#66
+id: ⟨1⟩35%⟨/1⟩⟨2⟩waktu tersedot ke 10 blok teramai⟨/2⟩
+#67
+id: ⟨1⟩0.92⟨/1⟩⟨2⟩indeks Gini sebaran waktu antarblok⟨/2⟩
+#68
+id: Blok-blok itu adalah kantor polisi, rumah sakit, bengkel mekanik, dan beberapa tempat usaha. Selebihnya, sebagian besar peta hanyalah jalan yang menghubungkan tempat-tempat tersebut. Geser slider untuk melihat seberapa cepat porsi waktu itu terkumpul.
+#69
+id: Tampilkan 145 hotspot di peta
+#70
+id: Jam-pemain per sel 100 m untuk seluruh dua belas malam, dihitung dari potret posisi tiap 15 detik; posisi yang usianya lebih dari 30 detik dianggap tidak terlihat.
+#71
+id: Hotspot dihitung dengan Getis–Ord Gi* (ketetanggaan 3×3, termasuk sel itu sendiri) pada seluruh grid 75 × 100, uji satu arah, dengan koreksi Benjamini–Hochberg pada taraf 5%.
+#72
+id: Indeks Gini 0.917 untuk sel yang pernah dikunjungi; 90% waktu terkumpul di 254 sel.
+#73
+id: Blok teramai
+#74
+id: Tampilkan blok-blok ini di peta
+#75
+id: Kurva Lorenz: blok diurutkan dari yang paling ramai, lalu dihitung porsi kumulatif waktu pemain di dalamnya. Garis putus-putus menunjukkan kondisi jika waktu tersebar merata.
+#76
+id: Siapa bertemu siapa terutama ditentukan oleh di mana orang menghabiskan waktunya
+#77
+id: Para pemain bertemu kira-kira dua kali lebih sering daripada yang diperkirakan secara acak, dan sekitar sepertiga pertemuan terjadi di antara anggota kelompok yang sama. Namun, porsi sesama kelompok ini sebagian besar muncul karena mereka bekerja di tempat yang sama. Setelah faktor tempat dan jam diperhitungkan, porsi itu hanya turun paling banyak 3 poin, dan pada 5 dari 10 malam utama efeknya hilang sama sekali.
+#78
+id: Untuk mengujinya, pemain yang berada di blok 100 m dan jam yang sama diacak posisinya sebanyak 1,000 kali, dan porsi pertemuan sesama kelompok nyaris tidak berubah. Kalau dilihat per pasangan kelompok, kebanyakan pasangan bertemu sesuai dengan yang bisa diperkirakan dari tempat dan jam aktivitas mereka. Pengecualian paling mencolok adalah Capella dan SHENRIR, yang bertemu 40% lebih jarang dari perkiraan (63 pertemuan).
+#79
+id: Buka jaringan faksi
+#80
+id: Kontak: jumlah menit-pasangan dalam jarak 10 m dibandingkan dengan model nol berupa pergeseran waktu melingkar (geser ≥ 30 menit, 1,000 kali): 1.57–2.37 kali lipat dari kondisi acak pada sepuluh malam utama, p ≤ 0.001 di setiap malam.
+#81
+id: Porsi pertemuan sesama faksi dibandingkan dengan dua model nol (masing-masing 1,000 kali): pergeseran waktu, dan pengacakan label di dalam sel 100 m × jam yang sama. Porsinya melampaui model nol sel-jam (p ≤ 0.01) pada 13, 14, 15, 16, dan 19 Des, tetapi tidak pada 17, 18, 20, 23, dan 24 Des. Selisih pada malam yang melampaui: 0.013–0.031.
+#82
+id: Pasangan kelompok, 15–24 Des: rasio pertemuan teramati terhadap yang diharapkan dalam model nol sel-jam, untuk 136 pasangan lintas kelompok, berkisar 0.24–1.78. Setelah koreksi Benjamini–Hochberg, ada 6 pasangan yang bertemu lebih sering dari perkiraan (Card shop–Supermarket 1.23, EMS–Mechanics 1.18, Restaurants–Supermarket 1.16, Mechanics–Paulownia Crane 1.16, Mechanics–Snow Rabbit 1.16, Capella–Mechanics 1.15) dan 4 yang lebih jarang (Capella–ふわ★りぃむ 0.24, Capella–SHENRIR 0.60, Capella–Police 0.83, Police–Snow Rabbit 0.84).
+#83
+id: Label kelompok memakai afiliasi harian versi FollowBoard, yang bisa saja terlambat mengikuti perubahan di dalam game.
+#84
+id: Per malam
+#85
+id: Antarfaksi
+#86
+id: Anggota geng bergerak dua kali lebih jauh daripada mekanik
+#87
+id: Dalam sehari, seorang anggota kru biasanya bergerak dalam radius sekitar 1 km, sedangkan mekanik jarang beranjak lebih dari 500 m dari bengkelnya.
+#88
+id: Radius girasi (radius of gyration) mengukur seberapa jauh posisi seseorang menyebar dari titik rata-ratanya dalam sehari. Polisi juga menjelajah cukup luas, sementara karyawan toko cenderung bertahan di dekat tokonya. Setiap titik mewakili satu pemain pada satu hari. Arahkan kursor untuk melihat namanya, atau klik untuk membuka profilnya.
+#89
+id: Radius girasi per pemain per hari, dihitung dari potret posisi tiap 15 detik, khusus untuk hari ketika pemain terlihat minimal 1 jam (n = 1925).
+#90
+id: Nilai median: kru 1,025 m, tanpa label 873 m, polisi 853 m, usaha 701 m, EMS 648 m, mekanik 472 m. Kruskal–Wallis H = 441, p &lt; 0.001. Karena data harian dari pemain yang sama tidak saling independen, nilai p ini sebaiknya dibaca sebagai gambaran deskriptif saja.
+#91
+id: Sesi yang pendek membuat radiusnya mengecil; siaran 16 Des dimulai lebih lambat, dan pada 21–22 Des hanya sedikit pemain yang terekam.
+#92
+id: ⟨1⟩Hari⟨/1⟩
+#93
+id: Radius girasi per pemain per hari, menurut peran. Garis tebal menunjukkan median.
+#94
+id: Bertemu seseorang hari ini membuat Anda kemungkinan besar bertemu lagi besok
+#95
+id: Pasangan yang bertemu empat kali atau lebih dalam sehari punya peluang 53–77% untuk bertemu lagi keesokan harinya. Untuk pasangan yang sama sekali tidak bertemu, peluangnya hanya 6–13%.
+#96
+id: Pasangan yang sama terus bertemu dari malam ke malam. Kru, rekan kerja, maupun teman dekat sudah bisa terbaca hanya dari data posisi, tanpa informasi tambahan apa pun.
+#97
+id: Mencakup semua pasangan yang hadir di kedua hari; dihitung porsi yang bertemu pada hari d+1 berdasarkan jumlah pertemuan pada hari d. Sebelas pergantian hari ditampilkan terpisah; rentang angka di atas memakai delapan pergantian antar-malam utama yang berurutan, karena 21–22 Des hanya punya sedikit pasangan.
+#98
+id: Sejauh ini masih deskriptif: belum ada kontrol untuk kemungkinan kedua pemain memang lebih sering online. Rencananya akan dipakai model peristiwa relasional (relational event model) atau SAOM dengan offset keterpaparan.
+#99
+id: Peluang bertemu lagi keesokan harinya, berdasarkan jumlah pertemuan hari ini. Satu batang untuk tiap pasangan hari; arahkan kursor untuk melihat jumlah pasangannya.
+#100
+id: Pemain yang menjembatani kelompok-kelompok yang terpisah kebanyakan adalah karyawan toko
+#101
+id: Dari sepuluh pemain yang paling sering menjadi "jembatan" antara kelompok-kelompok yang jarang bertemu, lima bekerja di toko atau tempat pachislot, empat adalah polisi, dan satu dari EMS.
+#102
+id: Pemain dari tempat usaha menghabiskan 75% pertemuannya dengan orang di luar kelompoknya sendiri, sementara polisi hanya 40%. Wajar saja, karena pelanggan mereka datang dari mana-mana. Ganti ukuran atau peran untuk melihat pemain lainnya.
+#103
+id: Jaringan pertemuan 13–24 Des: 259 simpul, 11,723 pasangan, kerapatan 0.35. Betweenness dihitung dengan jarak = 1 / jumlah pertemuan, dinormalisasi, dan ditampilkan dalam persen.
+#104
+id: Betweenness ikut naik seiring lamanya pemain terlihat (Spearman ρ = 0.56), artinya sebagian peran sebagai perantara hanyalah efek keterpaparan. Nilainya tidak berkaitan dengan luas area aktivitas (ρ = 0.05).
+#105
+id: Median porsi pertemuan dengan orang di luar kelompok sendiri: usaha 0.75, EMS 0.74, mekanik 0.65, kru 0.56, polisi 0.40.
+#106
+id: ⟨1⟩Ukuran⟨/1⟩
+#107
+id: ⟨1⟩Peran⟨/1⟩
+#108
+id: 10 pemain teratas untuk ukuran yang dipilih, diberi warna sesuai perannya. Klik nama pemain untuk membukanya di peta.
+#109
+id: Kebanyakan perjalanan pendek dan hanya bolak-balik di antara beberapa tempat ramai
+#110
+id: Selama dua belas malam, pemain melakukan 36,665 perjalanan antartitik singgah. Panjang perjalanan yang umum adalah 0.89 km di jalan, dan 34% perjalanan bahkan tidak keluar dari zona 500 m asalnya.
+#111
+id: ⟨1⟩0.89 km⟨/1⟩⟨2⟩median panjang perjalanan di jalan⟨/2⟩
+#112
+id: ⟨1⟩34%⟨/1⟩⟨2⟩perjalanan tidak keluar dari satu zona⟨/2⟩
+#113
+id: ⟨1⟩47%⟨/1⟩⟨2⟩perjalanan antarzona terkumpul di 30 pasangan zona teramai⟨/2⟩
+#114
+id: Bengkel mekanik menjadi salah satu ujung pada 5 dari 6 pasangan zona teramai. Perjalanan mekanik paling pendek (median 0.61 km), dan 54% di antaranya tidak keluar dari zona mereka sendiri. Di antara peran yang berlabel, EMS yang menempuh perjalanan paling jauh (median 1.11 km). Untuk melihat rute seorang pemain, buka profilnya di tampilan Pemain, lalu pilih malamnya di bagian Putar ulang perjalanan.
+#115
+id: Tampilkan arus lalu lintas di peta
+#116
+id: Perjalanan didefinisikan sebagai pergerakan minimal 100 m di antara dua titik singgah berurutan (berdiam dalam radius 40 m selama 2+ menit); totalnya 38,279. Sebanyak 1,614 perjalanan yang mengandung lompatan lebih cepat dari 80 m/s tidak ikut dihitung di sini.
+#117
+id: Rute: setiap langkah posisi dicocokkan (snap) ke masker jalan FollowBoard dengan aturan dari FollowBoard sendiri. Rute hasil pencocokan rata-rata 21% lebih panjang daripada garis lurusnya, kebanyakan karena langkah yang berbelok di tikungan. Median rasio jalan memutar (jarak di jalan ÷ jarak lurus antardua titik singgah) adalah 1.63.
+#118
+id: Sebanyak 48% perjalanan terputus lebih dari 60 detik dalam rekaman; titik awal dan akhirnya tetap dihitung, tetapi sebagian rutenya hilang. Karena itu, panjang perjalanan di sini hanya memakai perjalanan yang tidak terputus (18,229).
+#119
+id: Zona: grid 500 m, dengan 106 zona dan 1,643 pasangan zona yang terpakai. Salah satu garis grid kebetulan melintasi kantor polisi, sehingga banyak perjalanan polisi antara "Card shop · Legion Square" dan "Police · Restaurants" sebenarnya hanya gerakan pendek di sekitar kantor itu.
+#120
+id: Median 3.9 perjalanan per jam terlihat, per pemain per malam. Tabel perjalanan dan matriks asal-tujuan (OD) per pemain dan malam, per peran, serta per geng tersedia di folder od di samping halaman ini.
+#121
+id: ⟨1⟩Siapa⟨/1⟩
+#122
+id: Pasangan zona 500 m teramai (kedua arah dijumlahkan, perjalanan di dalam satu zona tidak dihitung). Arahkan kursor ke batang untuk melihat jumlah perjalanannya.
+#123
+id: Panjang perjalanan di jalan menurut peran: batang menunjukkan separuh perjalanan yang berada di tengah, garis kecil menunjukkan median. Hanya perjalanan yang tidak terputus.
+#124
+id: Segelintir jalan arteri menanggung sebagian besar lalu lintas
+#125
+id: Jaringan jalan hasil penelusuran peta terdiri atas 4,558 ruas jalan dan 3,208 persimpangan. Setelah dicocokkan dengan 38,088 perjalanan, ruas arteri rata-rata (median) dilewati 271 kali selama dua belas malam, sementara jalan tol hanya 36 kali dan jalan lingkungan 37 kali.
+#126
+id: ⟨1⟩271⟨/1⟩⟨2⟩perjalanan di ruas arteri (median)⟨/2⟩
+#127
+id: ⟨1⟩36⟨/1⟩⟨2⟩perjalanan di ruas jalan tol (median)⟨/2⟩
+#128
+id: ⟨1⟩0.26⟨/1⟩⟨2⟩korelasi peringkat antara intensitas penggunaan dan posisi ruas dalam jaringan⟨/2⟩
+#129
+id: Jalan-jalan tersibuk melintas di depan kantor polisi dan rumah sakit Pillbox. Rute yang dipilih streamer hanya sebagian mengikuti bentuk jaringan jalan: banyak jalan yang letaknya strategis justru jarang dilewati, sementara beberapa jalan kecil ramai karena ada markas atau toko di sana.
+#130
+id: Jaringan: garis sumbu jalan ditelusuri per kelas jalan dari peta tampilan FollowBoard, dan jalan tol disambungkan terus meski tertimpa gambar jalan lain di atasnya. Persilangan jalan tol dengan jalan lain dianggap berbeda level (49 persilangan, tanpa simpul persimpangan), sedangkan 16 persilangan jalan biasa dijadikan persimpangan.
+#131
+id: Penggunaan: setiap jalur perjalanan dipadatkan titiknya setiap 10 m, lalu dicocokkan ke ruas terdekat dalam radius 20 m; satu perjalanan hanya dihitung sekali per ruas. Posisi dalam jaringan diukur dengan betweenness berbobot panjang pada jaringan utama (sampel 1,500 titik asal).
+#132
+id: Pencocokan dalam radius 20 m bisa saja memasukkan perjalanan ke jalan yang berada di bawah atau di samping jalan tol, jadi angka untuk jalan tol kemungkinan lebih rendah dari kenyataannya.
+#133
+id: Data jaringan jalan lengkap dengan atributnya tersedia dalam format GeoPackage di berkas penelitian (tidak diunggah ke situs ini).
+#134
+id: Jumlah perjalanan VCR di setiap ruas jalan, 13–24 Des, skala logaritmik. Klik untuk melihat ukuran penuh.
+#135
+id: Jaringan jalan hasil penelusuran menurut kelasnya: jalan tol, arteri, jalan lingkungan, jalan tanah, dan rel. Klik untuk melihat ukuran penuh.
+#136
+id: Setelah undian 15 Desember, anggota geng makin sering berkumpul dengan gengnya sendiri
+#137
+id: Setelah bos-bos geng diundi dan kru-kru dibentuk ulang pada 15 Des, porsi pertemuan anggota geng dengan sesama anggota gengnya naik dari 16% menjadi 53%, sementara area yang mereka pakai menyusut sekitar seperlima.
+#138
+id: ⟨1⟩16% → 53%⟨/1⟩⟨2⟩pertemuan anggota geng dengan geng sendiri⟨/2⟩
+#139
+id: ⟨1⟩0.86 → 0.69⟨/1⟩⟨2⟩km² wilayah yang menampung 95% waktu anggota geng⟨/2⟩
+#140
+id: Pada malam-malam berikutnya, area inti geng terus menyusut, dari 0.62 km² pada 15 Des menjadi 0.28 km² pada 18 Des. Perubahannya dari malam ke malam bisa dilihat di bagian berikutnya. Seiring meningkatnya aktivitas geng, polisi, EMS, dan mekanik juga bertemu lebih sedikit orang per jam.
