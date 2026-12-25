@@ -1,0 +1,390 @@
+#141
+id: Tampilkan wilayah geng di peta
+ja: ギャングの縄張りをマップに表示
+#142
+id: Tonton keramaian malam undian
+ja: 抽選の夜の人だかりを見る
+#143
+id: Hari-pemain dengan 1+ jam terlihat; 13–14 Des (sebelum) dibandingkan 15–24 Des (sesudah), Mann–Whitney U. Geng: porsi sesama kelompok 0.16 → 0.53 (p &lt; 0.001); jangkauan 95% 0.86 → 0.69 km² (p &lt; 0.001); pertemuan per jam 7.9 → 5.7 (p &lt; 0.001). Polisi, EMS, mekanik: pertemuan per jam 9.6 → 6.9 (p &lt; 0.001); jangkauan 95% 0.77 → 0.57 km² (p &lt; 0.001).
+ja: 見える時間が1時間以上のプレイヤー日。12月13日〜14日（前）と15日〜24日（後）をMann–WhitneyのU検定で比較。ギャング：同グループ割合0.16 → 0.53（p &lt; 0.001）、95%範囲0.86 → 0.69 km²（p &lt; 0.001）、1時間あたりの出会い7.9 → 5.7（p &lt; 0.001）。警察・EMS・メカニック：1時間あたりの出会い9.6 → 6.9（p &lt; 0.001）、95%範囲0.77 → 0.57 km²（p &lt; 0.001）。
+#144
+id: Catatan penting: label geng dibuat ulang pada 15 Des, jadi sebagian lonjakan porsi sesama kelompok berasal dari definisi. Hanya ada dua malam sebelum undian; 16 Des lebih pendek dan 21–22 Des hanya punya sedikit pemain. Deskriptif, bukan uji RQ3.
+ja: 大きな注意点：ギャングのラベルは12月15日に作り直されたため、同グループ割合の跳ね上がりの一部は定義によるものである。抽選前は2夜しかなく、16日は短く、21日〜22日はプレイヤーが少ない。記述であって、RQ3の検定ではない。
+#145
+id: Area inti geng (isopleth kernel 50%, grid 50 m, kernel 100 m), median antargeng: 15 Des 0.62 km², 16 Des 0.43 km², 17 Des 0.33 km², 18 Des 0.28 km², 19 Des 0.28 km², 20 Des 0.35 km², 23 Des 0.35 km², 24 Des 0.41 km².
+ja: ギャングの中核域（カーネル50%等値線、50 mグリッド、カーネル100 m）のギャング間中央値：12月15日0.62 km²、16日0.43 km²、17日0.33 km²、18日0.28 km²、19日0.28 km²、20日0.35 km²、23日0.35 km²、24日0.41 km²。
+#146
+id: Median per hari-pemain sebelum (13–14 Des, kosong) dan sesudah (15–24 Des, terisi); porsi sesama faksi adalah rata-rata. Arahkan kursor untuk melihat n dan p.
+ja: プレイヤー日ごとの中央値。前（12月13日〜14日、白抜き）と後（15日〜24日、塗りつぶし）。同勢力割合は平均値。カーソルを合わせるとnとpが分かる。
+#147
+id: Wilayah geng menyusut sepanjang minggu, dan sekitar sepertiganya tetap dipakai bersama
+ja: ギャングの縄張りは1週間で縮み、その約3分の1は共有されたままだった
+#148
+id: Area inti kelima geng bersama-sama mencakup 1.97 km² pada 15 Des, 1.00 km² pada 18 Des dan 1.27 km² pada 20 Des, lalu 1.27 dan 1.37 km² pada 23 dan 24 Des. Setiap malam, 23–34% lahan itu berada di dalam inti dua geng atau lebih.
+ja: 5つのギャングの中核域の合計は、12月15日に1.97 km²、18日に1.00 km²、20日に1.27 km²、そして23日と24日に1.27 km²と1.37 km²だった。毎晩、その土地の23〜34%が2つ以上のギャングの中核域に入っていた。
+#149
+id: ⟨1⟩1.97 → 1.00⟨/1⟩⟨2⟩km² lahan inti geng, 15 sampai 18 Des⟨/2⟩
+ja: ⟨1⟩1.97 → 1.00⟨/1⟩⟨2⟩km²：ギャングの中核域（12月15日〜18日）⟨/2⟩
+#150
+id: ⟨1⟩23–34%⟨/1⟩⟨2⟩lahan inti dipakai bersama oleh dua geng atau lebih setiap malam⟨/2⟩
+ja: ⟨1⟩23–34%⟨/1⟩⟨2⟩の中核域を毎晩2つ以上のギャングが共有⟨/2⟩
+#151
+id: ⟨1⟩66–89%⟨/1⟩⟨2⟩area Snow Rabbit yang dipertahankan dari malam sebelumnya, 18–20 Des⟨/2⟩
+ja: ⟨1⟩66–89%⟨/1⟩⟨2⟩：Snow Rabbitが前夜から引き継いだ範囲（12月18日〜20日）⟨/2⟩
+#152
+id: Snow Rabbit paling menetap dan tetap dekat dengan markasnya. Paulownia Crane paling banyak berpindah: hanya 0–27% intinya berada dalam 300 m dari markasnya. Inti SHENRIR menyusut hampir setiap malam dari 0.52 km² pada 15 Des menjadi 0.23 km² pada 20 Des, dan sekitar 0.33 km² pada 23–24 Des. Tekan putar untuk melangkah dari malam ke malam, atau geser penggesernya.
+ja: Snow Rabbitが最も落ち着いており、拠点の近くにとどまった。Paulownia Craneは最もよく動き回り、中核域のうち拠点から300 m以内にあったのは0〜27%だけだった。SHENRIRの中核域はほぼ毎晩縮み、12月15日の0.52 km²から20日の0.23 km²になり、23日〜24日は約0.33 km²だった。再生ボタンで夜を順に進めるか、スライダーを動かしてほしい。
+#153
+id: Putar malam-malam
+ja: 夜を順に再生
+#154
+id: Tampilkan malam ini di peta utama
+ja: この夜をメインマップに表示
+#155
+id: Area inti: untuk setiap geng dan malam, posisi anggota pada cuplikan 15 detik dihitung pada grid 50 m, dihaluskan dengan kernel Gauss (sigma 100 m); inti adalah himpunan sel terpadat yang menampung 50% dari total. Geng dihitung pada malam dengan 3 anggota atau lebih di peta.
+ja: 中核域：ギャングと夜ごとに、15秒ごとのスナップショットのメンバー位置を50 mグリッドで数え、ガウスカーネル（シグマ100 m）で平滑化した。中核域は、合計の50%を含む最も密度の高いセルの集合である。マップ上にメンバーが3人以上いた夜だけを数える。
+#156
+id: Markas: sel 100 m tempat anggota geng paling sering berada, memakai nilai malam yang paling umum selama 15–20 Des. Markas digambar di tempat yang sama setiap malam.
+ja: 拠点：ギャングのメンバーが最も多くいた100 mセル。12月15日〜20日の夜ごとの値のうち最も多いものを使い、毎晩同じ場所に描いている。
+#157
+id: Dipertahankan dari malam sebelumnya: sel yang menjadi inti pada kedua malam dibagi sel yang menjadi inti pada salah satu malam. Lahan bersama: sel di dalam inti dua geng atau lebih pada malam yang sama. Artinya geng-geng itu memakai lahan yang sama malam itu, belum tentu pada waktu yang sama.
+ja: 前夜からの引き継ぎ：両方の夜で中核域だったセル数を、どちらかの夜で中核域だったセル数で割ったもの。共有地：同じ夜に2つ以上のギャングの中核域に入るセル。その夜に同じ土地を使ったという意味で、同時に使ったとは限らない。
+#158
+id: 15 Des adalah malam geng pertama, hari uji coba sekaligus malam undian, jadi sebagian penurunan sesudahnya mungkin akibat eksplorasi awal. 21–22 Des tidak disertakan karena hanya satu geng yang punya cukup anggota di peta, sehingga 23 Des tidak punya nilai 'dipertahankan dari malam sebelumnya'. Lima geng selama delapan malam adalah sampel kecil, jadi ini deskripsi, bukan uji.
+ja: 12月15日はギャングの最初の夜で、テストの日であり抽選の夜でもあったため、その後の減少の一部は初期の探索によるかもしれない。21日〜22日はマップ上に十分なメンバーがいたギャングが1つだけだったので除いた。そのため23日には「前夜からの引き継ぎ」の値がない。5つのギャング、8夜は小さな標本なので、これらは記述であって検定ではない。
+#159
+id: ⟨1⟩Grafik⟨/1⟩
+ja: ⟨1⟩グラフ⟨/1⟩
+#160
+id: Lebih banyak perampokan gagal daripada berhasil, dan momen hype terjadi di tempat polisi berada
+ja: 強盗は成功より失敗が多く、ハイプの瞬間は警察のいる場所で起きた
+#161
+id: Posisi menunjukkan 16 perampokan di toko perhiasan dan Union Depository antara 16 dan 19 Des. 6 berhasil, 8 gagal dan 2 tidak punya hasil yang terkonfirmasi.
+ja: 位置データからは、12月16日〜19日に宝石店とUnion Depositoryで16件の強盗が見つかった。成功6件、失敗8件、結果未確認2件である。
+#162
+id: ⟨1⟩16⟨/1⟩⟨2⟩perampokan yang ditemukan dari posisi, 16–19 Des⟨/2⟩
+ja: ⟨1⟩16⟨/1⟩⟨2⟩件の強盗を位置データから検出（12月16日〜19日）⟨/2⟩
+#163
+id: ⟨1⟩6 / 8⟨/1⟩⟨2⟩berhasil / gagal (2 belum terkonfirmasi)⟨/2⟩
+ja: ⟨1⟩6 / 8⟨/1⟩⟨2⟩成功／失敗（2件は未確認）⟨/2⟩
+#164
+id: ⟨1⟩21.3%⟨/1⟩⟨2⟩peluang momen hype dengan 4+ polisi dalam 150 m, dibandingkan 10.7% tanpa polisi⟨/2⟩
+ja: ⟨1⟩21.3%⟨/1⟩⟨2⟩：150 m以内に警察が4人以上いるときのハイプの確率（いないときは10.7%）⟨/2⟩
+#165
+id: Sebuah kru biasanya punya 6 sampai 13 anggota di lokasi sasaran, dan pada saat tersibuk ada 6 sampai 15 polisi di dekatnya. Momen hype, ketika obrolan beberapa streamer melonjak bersamaan, kira-kira dua kali lebih mungkin terjadi saat empat polisi atau lebih berada di dekatnya, dan peluangnya tertinggi di sekitar kantor polisi Mission Row. Gunakan Tonton untuk melihat perampokan di putar ulang, atau nyalakan tombol Perampokan dan Hype di peta.
+ja: 標的にいるクルーは通常6〜13人で、最も混んだ時点では近くに警察が6〜15人いた。複数のストリーマーのチャットが同時に盛り上がるハイプの瞬間は、警察が4人以上近くにいるとき約2倍起こりやすく、確率はMission Row警察署のまわりで最も高かった。「見る」でリプレイの強盗を見るか、マップの「強盗」と「ハイプ」ボタンをオンにしてほしい。
+#166
+id: Tampilkan perampokan di peta
+ja: 強盗をマップに表示
+#167
+id: Tampilkan momen hype di putar ulang
+ja: ハイプの瞬間をリプレイに表示
+#168
+id: Perampokan: anggota geng berkumpul di suatu sasaran sementara polisi mendekat, dicocokkan dengan catatan perampokan tidak resmi yang disusun @Sanzou3506 untuk 16–19 Des. Kru menghitung anggota geng di sasaran; polisi menghitung jumlah polisi terbanyak di dekat sasaran pada satu waktu. Waktu dalam JST.
+ja: 強盗：警察が集まる中でギャングのメンバーが標的に集まった場面を、@Sanzou3506による12月16日〜19日の非公式な強盗記録と照合した。クルーは標的にいたギャングのメンバー数、警察は標的近くに同時にいた警察の最大数。時刻はJST。
+#169
+id: Hype: 482 momen hype FollowBoard pada 16–20 dan 23–24 Des, dicocokkan dengan posisi semua orang pada grid 15 detik di menit itu. Peluang seorang anggota geng menjadi bagian dari momen hype, menurut jumlah polisi dalam 150 m: tidak ada 10.7%, 1–3 14.5%, 4 atau lebih 21.3% (rasio odds momen yang sama 2.27 untuk 4+, interval 95% 1.85–2.78). Pada 23–24 Des saja rasio odds-nya 1.87 (1.32–2.56), dibandingkan 2.47 pada 16–20 Des. Dengan 3 rekan geng atau lebih di dekatnya, odds-nya lebih rendah (0.83, 0.69–0.98), meski tidak jelas pada 23–24 Des saja (0.92).
+ja: ハイプ：12月16日〜20日と23日〜24日のFollowBoardのハイプ482件を、その分の15秒グリッドで全員の位置と照合した。ギャングのメンバーがハイプの瞬間に含まれる確率を、150 m以内の警察の人数別に見ると、0人10.7%、1〜3人14.5%、4人以上21.3%（同じ瞬間内のオッズ比は4人以上で2.27、95%区間1.85〜2.78）。23日〜24日だけではオッズ比1.87（1.32〜2.56）、16日〜20日では2.47。近くに仲間のギャングが3人以上いるとオッズは低かった（0.83、0.69〜0.98）が、23日〜24日だけでははっきりしない（0.92）。
+#170
+id: Hype menandai aktivitas obrolan, bukan apa yang terjadi di dalam game. Tempat ramai punya lebih banyak streamer sehingga lebih banyak peluang menjadi bagian dari momen hype.
+ja: ハイプが示すのはチャットの活動であって、ゲーム内で起きたことではない。にぎやかな場所ほどストリーマーが多く、ハイプに含まれる機会も多い。
+#171
+id: Perampokan per malam. Kru: anggota di sasaran. Polisi: jumlah polisi terbanyak di dekatnya pada satu waktu. Tonton membuka perampokan di putar ulang.
+ja: 夜ごとの強盗。クルー：標的にいたメンバー数。警察：近くに同時にいた警察の最大数。「見る」でリプレイの強盗が開く。
+#172
+id: Jelajahi lapisan tata guna lahan
+ja: 土地利用レイヤーを探索する
+#173
+id: Peta hasil penelusuran sebagai data: setiap petak tutupan lahan, blok perencanaan, bangunan dan ruas jalan, beserta atributnya. Arahkan kursor atau ketuk suatu objek untuk membacanya; seret dan gulir untuk bergerak.
+ja: トレースしたマップをデータとして：土地被覆の区画、計画街区、建物、道路区間のすべてと、その属性。地物にカーソルを合わせるかタップすると内容が読め、ドラッグとスクロールで移動できる。
+#174
+id: Tutupan lahan
+ja: 土地被覆
+#175
+id: Blok zonasi
+ja: ゾーニング街区
+#176
+id: Guna bangunan
+ja: 建物用途
+#177
+id: Bangunan VCR
+ja: VCRの建物
+#178
+id: Penggunaan jalan oleh VCR
+ja: VCRによる道路利用
+#179
+id: ⟨1/⟩ Peta game di bawahnya
+ja: ⟨1/⟩ 下にゲームのマップ
+#180
+id: Kota
+ja: 市街
+#181
+id: Semua
+ja: 全体
+#182
+id: Unduh datanya: ⟨1⟩GeoPackage tata guna lahan⟨/1⟩ (tutupan lahan, bangunan, blok, landmark; 14 MB) · ⟨2⟩GeoPackage jaringan jalan⟨/2⟩ (4 MB). Koordinat dalam meter dunia GTA V. Peta © Rockstar Games, ditelusuri dari peta FollowBoard.
+ja: データのダウンロード：⟨1⟩土地利用のGeoPackage⟨/1⟩（土地被覆、建物、街区、ランドマーク、14 MB）· ⟨2⟩道路網のGeoPackage⟨/2⟩（4 MB）。座標はGTA Vのワールド座標（メートル）。マップ © Rockstar Games、FollowBoardのマップからトレース。
+#183
+id: Kota digambar sebagai peta tata guna lahan
+ja: 土地利用図として描いた街
+#184
+id: Setiap bangunan, jalan, lahan parkir, taman dan petak tanah pada peta FollowBoard ditelusuri menjadi sepuluh kelas tutupan lahan, dan masing-masing dari 1,717 bangunan diberi guna. Bangunan yang dijadikan pemain VCR sebagai markas geng, toko, pos polisi dan tempat acara diwarnai menurut fungsinya di VCR.
+ja: FollowBoardのマップ上の建物、道路、敷地、公園、土地をすべて10種類の土地被覆にトレースし、1,717棟の建物それぞれに用途を与えた。VCRのプレイヤーがギャングの拠点、店、警察の拠点、イベント会場にした建物は、VCRでの用途で色分けしている。
+#185
+id: ⟨1⟩1,717⟨/1⟩⟨2⟩bangunan, masing-masing dengan guna lahan⟨/2⟩
+ja: ⟨1⟩1,717⟨/1⟩⟨2⟩棟の建物すべてに土地利用⟨/2⟩
+#186
+id: ⟨1⟩64⟨/1⟩⟨2⟩bangunan dengan guna VCR yang sudah diperiksa⟨/2⟩
+ja: ⟨1⟩64⟨/1⟩⟨2⟩棟はVCRでの用途を確認済み⟨/2⟩
+#187
+id: ⟨1⟩94.5%⟨/1⟩⟨2⟩akurasi penelusuran pada 400 titik uji⟨/2⟩
+ja: ⟨1⟩94.5%⟨/1⟩⟨2⟩：400の検証点でのトレース精度⟨/2⟩
+#188
+id: Dari 64 bangunan VCR, 13 adalah markas geng dan 9 lagi tempat geng berkumpul, seperti toko perhiasan dan bank Pacific Standard. 13 adalah restoran atau kafe yang dijalankan pemain, 6 kantor polisi dan 7 tempat yang sering didatangi polisi karena insiden.
+ja: VCRの建物64棟のうち、13棟はギャングの拠点で、さらに9棟は宝石店やPacific Standard銀行のようなギャングが集まった場所である。13棟はプレイヤーが営むレストランやカフェ、6棟は警察署、7棟は警察がよく事件に駆けつけた場所である。
+#189
+id: Tutupan lahan: setiap piksel peta diberi warna legenda terdekat (CIELAB), dibersihkan dengan aturan konteks, diperbesar dan ditelusuri menjadi poligon yang tajam. Kelas dan guna bangunan mengikuti kode LBCS dari American Planning Association.
+ja: 土地被覆：マップの各ピクセルに最も近い凡例の色（CIELAB）を割り当て、文脈ルールで整え、拡大してくっきりしたポリゴンにトレースした。分類と建物用途は米国計画協会（APA）のLBCSコードに従う。
+#190
+id: Peta di sini menampilkan setiap kelas tutupan yang dihaluskan 3 m dan disederhanakan, dengan bangunan dibuat persegi (lapisan GeoPackage ⟨1⟩land_cover_tidy⟨/1⟩); penelusuran yang belum dihaluskan tetap ada di ⟨2⟩land_cover⟨/2⟩.
+ja: ここのマップは、被覆の各分類を3 m平滑化して単純化し、建物を直角に整えたものである（GeoPackageのレイヤー⟨1⟩land_cover_tidy⟨/1⟩）。平滑化前のトレースは⟨2⟩land_cover⟨/2⟩に残している。
+#191
+id: Guna bangunan, sumber pertama yang berlaku: guna kelompok VCR (persinggahan 2+ menit, 13–20 Des), layanan dalam game dari konfigurasi FiveM publik, situs bernama, lalu bentuk dan lingkungan bangunan (keyakinan rendah).
+ja: 建物用途は最初に当てはまる情報源から決める：VCRのグループの用途（2分以上の滞在、12月13日〜20日）、公開されたFiveM設定のゲーム内サービス、名前のある施設、そして建物の形と周辺（確信度低）。
+#192
+id: Bangunan VCR diperiksa terhadap titik yang paling sering dipakai tiap kelompok: markas geng berada dalam 60 m darinya (atau 200 m dengan separuh waktu persinggahan); bangunan geng lainnya adalah lokasi aktivitas geng.
+ja: VCRの建物は各グループが最もよく使った地点と照らし合わせた。ギャングの拠点はそこから60 m以内（滞在時間の半分を占めるなら200 m以内）にある。それ以外のギャングの建物はギャングの活動場所とした。
+#193
+id: Peta menggambar bangunan yang bersambung sebagai satu blok, jadi tapaknya adalah kelompok bangunan, dan tidak ada data ketinggian.
+ja: マップはつながった建物を1つのかたまりとして描くので、建物の輪郭は建物群であり、高さの情報はない。
+#194
+id: Tutupan lahan, dengan bangunan VCR diwarnai menurut fungsinya di VCR. Klik untuk membuka ukuran penuh.
+ja: 土地被覆。VCRの建物はVCRでの用途で色分け。クリックすると原寸で開く。
+#195
+id: Pusat Los Santos: fungsi setiap bangunan VCR. Klik untuk membuka ukuran penuh.
+ja: ロス・サントス中心部：VCRの各建物の用途。クリックすると原寸で開く。
+#196
+id: Blok zonasi: guna kota yang direncanakan
+ja: ゾーニング街区：都市の計画上の用途
+#197
+id: Jaringan jalan, rel dan garis pantai membatasi 1,149 blok. Setiap blok mengambil guna yang mencakup sebagian besar luas lantai bangunannya, seperti peta zonasi; blok besar dipecah menjadi bagian terbangun dan lahan belum terbangun (1,406 bagian).
+ja: 道路網、鉄道、海岸線が1,149の街区を囲む。各街区には、建物の床面積の大部分を占める用途を与えた。ゾーニング図と同じ考え方である。大きな街区は市街化部分と未開発地に分けた（1,406区画）。
+#198
+id: Pusat kota dan koridor di sepanjang jalan utama adalah komersial, perbukitan dan pinggiran adalah perumahan, sedangkan pelabuhan dan bandara adalah industri dan transportasi. Inilah kota seperti yang dirancang game, sebelum para pemain datang.
+ja: 中心街と幹線道路沿いは商業、丘陵と周縁部は住宅、港と空港は工業と交通である。これはプレイヤーが住み着く前の、ゲームが設計したままの都市である。
+#199
+id: Blok: bidang yang dibatasi garis tengah jalan yang sudah dibersihkan, jalur rel dan garis pantai, dipotong ke daratan. Blok di atas 10 ha dipecah menjadi bagian terbangun (dalam 35 m dari bangunan) dan sisanya yang belum terbangun.
+ja: 街区：整えた道路中心線、鉄道線、海岸線に囲まれた面を陸地で切り取ったもの。10 haを超える街区は、市街化部分（建物から35 m以内）と残りの未開発部分に分けた。
+#200
+id: Guna blok: guna tingkat teratas LBCS dengan tapak bangunan terbesar di blok itu, memakai guna rancangan setiap bangunan; blok tak terbangun berstatus belum dikembangkan, atau taman bila blok hasil penelusuran sebelumnya berisi taman. Lapisan GeoPackage ⟨1⟩zoning_blocks⟨/1⟩; blok hasil penelusuran piksel sebelumnya tetap ada di ⟨2⟩planning_blocks⟨/2⟩.
+ja: 街区の用途：各建物の設計上の用途を使い、街区内で建物の輪郭面積が最大となるLBCSの最上位用途とした。建物のない街区は未開発、または以前のトレースで公園だった場合は公園とした。GeoPackageのレイヤー⟨1⟩zoning_blocks⟨/1⟩。以前のピクセルからトレースした街区は⟨2⟩planning_blocks⟨/2⟩に残している。
+#201
+id: Blok perencanaan diwarnai menurut guna rancangan utamanya. Klik untuk membuka ukuran penuh.
+ja: 計画街区を主な設計上の用途で色分け。クリックすると原寸で開く。
+#202
+id: Pemain sebagian besar mengikuti rancangan kota, kecuali di sekitar markas geng
+ja: プレイヤーはおおむね都市の設計どおりに動くが、ギャングの拠点のまわりは例外
+#203
+id: Sebuah model yang hanya mengenal jarak dan tata guna lahan rancangan game memprediksi 73% tujuan perjalanan pada malam-malam yang belum pernah dilihatnya, dibandingkan 50% untuk jarak saja, dan 66% dibandingkan 46% pada 23–24 Des, dua malam yang ditambahkan setelah model pertama kali dibuat. Tempat-tempat yang menarik jauh lebih banyak perjalanan daripada prediksi rancangan sebagian besar adalah markas geng.
+ja: 距離とゲームが設計した土地利用だけを知るモデルは、見ていない夜の移動の行き先の73%を予測した。距離だけでは50%である。モデルを作った後に加えた12月23日〜24日の2夜では66%対46%だった。設計の予測よりはるかに多くの移動を集める場所は、主にギャングの拠点である。
+#204
+id: ⟨1⟩73%⟨/1⟩⟨2⟩tujuan perjalanan diprediksi dari rancangan pada malam baru⟨/2⟩
+ja: ⟨1⟩73%⟨/1⟩⟨2⟩：新しい夜の移動の行き先を設計から予測⟨/2⟩
+#205
+id: ⟨1⟩12⟨/1⟩⟨2⟩zona yang menarik jauh lebih banyak perjalanan daripada rancangannya⟨/2⟩
+ja: ⟨1⟩12⟨/1⟩⟨2⟩のゾーンが設計よりはるかに多くの移動を集める⟨/2⟩
+#206
+id: ⟨1⟩38%⟨/1⟩⟨2⟩kedatangan menuju zona-zona itu, dibandingkan 17% yang diharapkan⟨/2⟩
+ja: ⟨1⟩38%⟨/1⟩⟨2⟩の到着がそれらのゾーンへ（期待値は17%）⟨/2⟩
+#207
+id: Kelima markas geng berada di zona di atas rancangan: Paulownia Crane 9.8 kali prediksi rancangan, Foxy Tempest 7.7, SHENRIR 4.1, Capella 1.8 dan Snow Rabbit 1.4. Toko seperti toko kartu berada di tempat yang memang sudah didatangi orang menurut rancangan.
+ja: 5つのギャングの拠点はすべて設計を上回るゾーンにある：Paulownia Craneは設計の予測の9.8倍、Foxy Tempest 7.7倍、SHENRIR 4.1倍、Capella 1.8倍、Snow Rabbit 1.4倍。カードショップのような店は、設計上すでに人が集まる場所にある。
+#208
+id: Model gravitasi Poisson untuk 24,186 perjalanan di antara 106 zona 500 m dengan efek asal dan log jarak, 13–24 Des (teleportasi dan malam tipis 21–22 Des tidak disertakan). Dipasang pada 13–16 Des, diuji pada 17–20 Des dan 23–24 Des; porsi yang dijelaskan = 1 − deviance ÷ deviance model yang hanya berisi asal. Menambahkan bangunan yang dijalankan VCR menaikkannya menjadi 75% (67% pada 23–24 Des).
+ja: 500 mの106ゾーン間の移動24,186回に対する、起点効果と距離の対数を入れたポアソン重力モデル（12月13日〜24日、テレポートとデータの薄い21日〜22日は除く）。13日〜16日で推定し、17日〜20日と23日〜24日で検証した。説明率＝1 − 逸脱度÷起点のみのモデルの逸脱度。VCRが運営する建物を加えると75%（23日〜24日は67%）に上がる。
+#209
+id: Kelebihan: kedatangan setiap zona dibagi kedatangan yang diprediksi dari rancangan, dengan interval 95% dari 200 sampel ulang malam-pemain; "jauh lebih banyak" berarti batas bawahnya di atas 1.25.
+ja: 超過：各ゾーンの到着数を設計から予測した到着数で割ったもの。95%区間はプレイヤー夜の200回の再標本化から。「はるかに多い」は下限が1.25を超えることを意味する。
+#210
+id: Bangunan yang dijalankan VCR masih didefinisikan dari persinggahan 13–20 Des. Koefisien tata guna lahan berubah antarsistem zona; dalam pemeriksaan sistem zona (13–20 Des), kelebihan di markas geng bertahan pada 250 m, 500 m dan blok, tetapi memudar pada 1 km.
+ja: VCRが運営する建物は、まだ12月13日〜20日の滞在から定義している。土地利用の係数はゾーンの区切り方で変わる。ゾーンの区切りの検証（13日〜20日）では、拠点の超過は250 m、500 m、街区では保たれたが、1 kmでは弱まった。
+#211
+id: Kedatangan dibagi kedatangan yang diprediksi dari tata guna lahan rancangan, 13–24 Des. Zona yang diberi garis tepi secara signifikan di atas rancangan. Klik untuk membuka ukuran penuh.
+ja: 到着数÷設計された土地利用から予測した到着数（12月13日〜24日）。枠で囲んだゾーンは設計を有意に上回る。クリックすると原寸で開く。
+#212
+id: Semua pemain, bisa diurutkan
+ja: 全プレイヤー（並べ替え可）
+#213
+id: Jam, km dan pertemuan mencakup 13–24 Des. Perantara (brokerage) adalah seberapa sering seorang pemain berada di jalur terpendek antara dua orang lain dalam jaringan pertemuan, dalam persen. Porsi luar adalah porsi pertemuan seorang pemain dengan orang dari kelompok lain. Klik nama untuk membuka pemain.
+ja: 時間、km、出会いは12月13日〜24日の値。仲介度は、出会いネットワークでプレイヤーが他の2人の間の最短経路上にどれだけ位置するかを%で示したもの。外部割合は、出会いのうち他のグループの人との割合。名前をクリックするとそのプレイヤーが開く。
+#214
+id: Tampilkan semua
+ja: すべて表示
+#215
+id: Metode, literatur dan batasan
+ja: 方法・文献・限界
+#216
+id: Bagaimana penelitian ini disusun, riset terdahulu apa yang menjadi dasarnya, bagaimana setiap hasil di situs ini dihitung, hipotesis mana yang sudah diuji, dan apa yang tidak bisa ditunjukkan oleh data.
+ja: この研究がどのように組み立てられたか、どの先行研究に基づくか、このサイトの各結果がどう計算されたか、どの仮説がこれまでに検定されたか、そしてデータでは何が示せないか。
+#217
+id: ⟨1⟩1. Pertanyaan dan hipotesis⟨/1⟩ ⟨2⟩2. Tinjauan pustaka⟨/2⟩ ⟨3⟩3. Data⟨/3⟩ ⟨4⟩4. Metode⟨/4⟩ ⟨5⟩5. Pemeriksaan dan ketahanan⟨/5⟩ ⟨6⟩6. Batasan⟨/6⟩ ⟨7⟩7. Etika dan penggunaan data⟨/7⟩ ⟨8⟩8. Daftar pustaka⟨/8⟩
+ja: ⟨1⟩1. 研究課題と仮説⟨/1⟩ ⟨2⟩2. 文献レビュー⟨/2⟩ ⟨3⟩3. データ⟨/3⟩ ⟨4⟩4. 方法⟨/4⟩ ⟨5⟩5. 検証と頑健性⟨/5⟩ ⟨6⟩6. 限界⟨/6⟩ ⟨7⟩7. 倫理とデータ利用⟨/7⟩ ⟨8⟩8. 参考文献⟨/8⟩
+#218
+id: ⟨1⟩Status.⟨/1⟩ Ini adalah studi pribadi yang bersifat eksploratif dan belum ditelaah sejawat. Definisi ditetapkan selama uji coba pada 13–16 Des, dan hasil di bawah memakai seluruh dua belas malam dalam arsip FollowBoard (13–24 Des). Tidak ada malam yang disisihkan sebelumnya sebagai set uji, kecuali bila sebuah model dipasang pada beberapa malam lalu diperiksa pada malam-malam sesudahnya (bagian 4.7). Bacalah hasilnya sebagai pola untuk diuji lebih lanjut, bukan sebagai temuan yang sudah terkonfirmasi.
+ja: ⟨1⟩位置づけ。⟨/1⟩ これは個人による探索的な研究で、査読を受けていない。定義は12月13日〜16日の予備調査で決め、以下の結果はFollowBoardのアーカイブにある12夜すべて（12月13日〜24日）を使っている。いくつかの夜で推定したモデルを後の夜で検証する場合（4.7節）を除き、検証用の夜をあらかじめ取り分けてはいない。結果は確定した知見ではなく、さらに検証すべきパターンとして読んでほしい。
+#219
+id: 1. Pertanyaan penelitian dan hipotesis
+ja: 1. 研究課題と仮説
+#220
+id: Penelitian ini memperlakukan para streamer VCR STORY seperti peneliti perkotaan memperlakukan jejak GPS penduduk kota. Penelitian ini mengajukan tiga pertanyaan.
+ja: この研究は、都市研究者が都市の住民のGPSの軌跡を扱うように、VCR STORYのストリーマーを扱う。問いは3つである。
+#221
+id: ⟨1⟩RQ1.⟨/1⟩ Bagaimana ruang aktivitas pemain membentuk siapa bertemu siapa, di dalam dan antarfaksi?
+ja: ⟨1⟩RQ1.⟨/1⟩ プレイヤーの活動空間は、勢力の内外で誰が誰と会うかをどう形づくるか。
+#222
+id: ⟨1⟩RQ2.⟨/1⟩ Apakah pemain yang menjadi tuan rumah banyak pertemuan, atau yang berada di antara kelompok dalam jaringan pertemuan, memegang kekuasaan lebih besar?
+ja: ⟨1⟩RQ2.⟨/1⟩ 多くの出会いの場を提供するプレイヤーや、出会いネットワークでグループの間に位置するプレイヤーは、より大きな権力を持つか。
+#223
+id: ⟨1⟩RQ3.⟨/1⟩ Apakah pola pergerakan dan pertemuan berubah setelah undian kepemimpinan geng pada 15 Desember?
+ja: ⟨1⟩RQ3.⟨/1⟩ 12月15日のギャングのリーダー抽選のあと、移動と出会いのパターンは変わったか。
+#224
+id: Sebuah hipotesis dianggap tidak didukung bila estimasinya bertanda salah atau interval 95%-nya mencakup ketiadaan efek. Tabel berikut memuat setiap hipotesis dan posisinya saat ini.
+ja: 推定値の符号が逆か、95%区間が効果なしを含む場合、その仮説は支持されないとみなす。表に各仮説と現在の状況を示す。
+#225
+id: Hipotesis
+ja: 仮説
+#226
+id: Apa yang diprediksi
+ja: 予測すること
+#227
+id: Status
+ja: 状況
+#228
+id: Hasil sejauh ini
+ja: これまでの結果
+#229
+id: Ikatan di dalam faksi lebih kuat daripada yang dihasilkan oleh tempat dan waktu anggotanya beraktivitas saja.
+ja: 勢力内の結びつきは、メンバーがいつどこへ行くかだけから生じるより強い。
+#230
+id: ⟨1⟩Sebagian diuji⟨/1⟩
+ja: ⟨1⟩一部検定済み⟨/1⟩
+#231
+id: Pemain berada dekat satu sama lain 1.57–2.37 kali lebih banyak daripada baseline pergeseran waktu, pada setiap malam. Porsi sesama faksi melampaui baseline tempat-dan-jam paling banyak 3 poin dan tidak berada di atasnya pada 5 dari 10 malam utama. Jadi sebagian besar kontak sesama faksi berasal dari berbagi tempat kerja dan markas.
+ja: どの夜も、プレイヤーは時間シフトの基準より1.57〜2.37倍多く近くにいた。同勢力割合が場所と時間帯の基準を上回ったのは最大3ポイントで、主な10夜のうち5夜では上回らなかった。つまり、同勢力の接触の多くは職場や拠点を共有していることから生じている。
+#232
+id: Pertemuan antarfaksi lebih sering terjadi di area yang diperebutkan daripada di area inti suatu faksi, bila keduanya hadir.
+ja: 双方がいる場合、勢力間の出会いは勢力の中核域より係争地域で多い。
+#233
+id: ⟨1⟩Belum diuji⟨/1⟩
+ja: ⟨1⟩未検定⟨/1⟩
+#234
+id: Peta wilayah dan lahan inti bersama sudah ada (bagian 4.8), tetapi model perjumpaan per sel dan jam belum dipasang. Satu pola terkait: Capella dan SHENRIR bertemu 40% lebih jarang daripada prediksi tempat dan jam mereka.
+ja: 縄張りの地図と共有された中核域はある（4.8節）が、セル×時間帯ごとの出会いのモデルはまだ推定していない。関連するパターンとして、CapellaとSHENRIRは場所と時間帯から予想されるより40%少なく会っている。
+#235
+id: Tumpang tindih ruang aktivitas dua pemain pada satu hari memprediksi ikatan baru keesokan harinya, melampaui faksi dan ikatan sebelumnya.
+ja: ある日の2人の活動空間の重なりは、勢力や以前の結びつきを超えて、翌日の新しい結びつきを予測する。
+#236
+id: Ruang aktivitas sudah dihitung, tetapi model tingkat diadik belum dipasang.
+ja: 活動空間は計算済みだが、ダイアド単位のモデルはまだ推定していない。
+#237
+id: Pasangan yang punya ikatan sebelumnya bertemu lebih cepat dan lebih sering; bagi orang asing, setiap pertemuan menaikkan peluang bertemu lagi.
+ja: 以前に結びつきのある組はより早く、より頻繁に会う。知らない者同士では、会うたびに再び会う確率が上がる。
+#238
+id: Selama dua belas malam, pasangan yang bertemu empat kali atau lebih bertemu lagi keesokan harinya 53–77% dari waktu, dibandingkan 6–13% untuk pasangan yang tidak bertemu. Faksi dan tempat kerja belum dikontrol, dan model peristiwa relasional belum dipasang.
+ja: 12夜を通じて、4回以上会った組が翌日も会った割合は53〜77%で、会わなかった組では6〜13%だった。勢力と職場はまだ統制しておらず、関係イベントモデルもまだ推定していない。
+#239
+id: Betweenness dan porsi menjadi tuan rumah pada satu hari berkaitan dengan kekuasaan berbasis hasil yang lebih besar keesokan harinya, dengan memperhitungkan peran, ukuran penonton dan keterlihatan.
+ja: ある日の媒介中心性と場の提供割合は、役割・視聴者数・可視性を考慮しても、翌日の成果に基づく権力の大きさと関連する。
+#240
+id: Betweenness sudah dihitung untuk seluruh 259 pemain, tetapi nilainya naik seiring jam terlihat (ρ = 0.56). Kekuasaan berbasis hasil belum dikodekan.
+ja: 媒介中心性は259人全員について計算済みだが、見える時間とともに上がる（ρ = 0.56）。成果に基づく権力はまだコード化していない。
+#241
+id: Dicadangkan: didefinisikan hanya bila terjadi pergeseran kekuasaan yang jelas selama acara.
+ja: 保留：イベント中にはっきりした権力の移動が起きた場合にだけ定義する。
+#242
+id: ⟨1⟩Dicadangkan⟨/1⟩
+ja: ⟨1⟩保留⟨/1⟩
+#243
+id: Undian 15 Des dideskripsikan, bukan diuji: porsi pertemuan sesama kelompok anggota geng naik dari 0.16 menjadi 0.53. Label geng dibuat ulang malam itu, jadi sebagian lonjakan itu berasal dari definisi baru.
+ja: 12月15日の抽選は記述しただけで、検定はしていない。ギャングのメンバーの同グループの出会いの割合は0.16から0.53に上がった。その夜にギャングのラベルが作り直されたので、跳ね上がりの一部は新しい定義によるものである。
+#244
+id: Beberapa analisis di situs ini melampaui kerangka awal: analisis perjalanan dan jalan, peta tata guna lahan hasil penelusuran, model seberapa jauh perjalanan mengikuti rancangan kota, wilayah geng per malam, dan kaitan antara kehadiran polisi dan momen hype. Analisis ini ditambahkan selama pengerjaan dan dideskripsikan sebagai eksploratif.
+ja: このサイトの分析には、当初の枠組みを超えるものもある。移動と道路の分析、トレースした土地利用図、移動が都市の設計にどれだけ従うかのモデル、夜ごとのギャングの縄張り、そして警察の存在とハイプの関係である。これらは作業の途中で加えたもので、探索的なものとして記述している。
+#245
+id: 2. Tinjauan pustaka
+ja: 2. 文献レビュー
+#246
+id: Cara makalah dibaca: makalah yang ditandai "(tidak dibaca utuh)" dikutip dari abstrak, catatan basis data atau ringkasan singkat. Temuannya tidak diperiksa secara rinci. Makalah lainnya dibaca melalui ringkasan teks lengkap dari alat pengambil (metode dan hasil), bukan teksnya langsung, jadi angka pasti dari makalah itu sebaiknya dicek ke makalahnya sebelum dipakai ulang.
+ja: 論文の読み方：「（全文未読）」と記した論文は、要旨、データベースの記録、短い要約から引用している。その知見は詳しく確認していない。それ以外の論文は、本文そのものではなく、取得ツールによる全文（方法と結果）の要約を通じて読んだ。そのため、そこからの正確な数値は再利用する前に論文で確認してほしい。
+#247
+id: 2.1 Dunia virtual sebagai tempat mempelajari kehidupan sosial
+ja: 2.1 社会生活を研究する場としての仮想世界
+#248
+id: Para peneliti sudah lama berpendapat bahwa dunia daring bisa menjadi laboratorium ilmu sosial, karena setiap tindakan meninggalkan jejak (⟨1⟩Bainbridge 2007⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩). Peringatan utama datang dari "prinsip pemetaan": pola yang terlihat di dunia virtual hanya mengatakan sesuatu tentang kehidupan luring bila perilaku di satu latar terpetakan ke latar lainnya, dan itu harus ditunjukkan, bukan diasumsikan (⟨3⟩Williams 2010⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩). Aturan setiap game juga mengarahkan apa yang dilakukan pemain dan bisa mengacaukan hasil, dan pemain bukan sampel acak dari populasi (⟨5⟩Ducheneaut 2009⟨/5⟩ ⟨6⟩(tidak dibaca utuh)⟨/6⟩). Meski begitu, masyarakat virtual yang besar telah mereproduksi pola ekonomi dan sosial yang sudah dikenal, seperti perilaku makroekonomi (⟨7⟩Castronova et al. 2009⟨/7⟩ ⟨8⟩(tidak dibaca utuh)⟨/8⟩) serta jaringan pertemanan, perdagangan dan permusuhan yang masing-masing punya strukturnya sendiri (⟨9⟩Szell, Lambiotte &amp; Thurner 2010⟨/9⟩ ⟨10⟩(tidak dibaca utuh)⟨/10⟩). Game daring juga bisa berfungsi sebagai "tempat ketiga" untuk pergaulan informal (⟨11⟩Steinkuehler &amp; Williams 2006⟨/11⟩ ⟨12⟩(tidak dibaca utuh)⟨/12⟩), meski banyak pemain bermain di dekat orang lain alih-alih bersama mereka (⟨13⟩Ducheneaut et al. 2006⟨/13⟩ ⟨14⟩(tidak dibaca utuh)⟨/14⟩).
+ja: オンラインの世界は、あらゆる行動が記録に残るため社会科学の実験室になりうると、研究者は以前から主張してきた（⟨1⟩Bainbridge 2007⟨/1⟩ ⟨2⟩（全文未読）⟨/2⟩）。主な注意点は「マッピング原理」にある。仮想世界で見られたパターンがオフラインの生活について何かを語るのは、一方の場での行動がもう一方に対応する場合だけであり、それは仮定ではなく示されなければならない（⟨3⟩Williams 2010⟨/3⟩ ⟨4⟩（全文未読）⟨/4⟩）。また、ゲームごとのルールがプレイヤーの行動を方向づけ、結果を交絡させうるうえ、プレイヤーは人々の無作為標本ではない（⟨5⟩Ducheneaut 2009⟨/5⟩ ⟨6⟩（全文未読）⟨/6⟩）。それでも、大規模な仮想社会は、マクロ経済的な行動（⟨7⟩Castronova et al. 2009⟨/7⟩ ⟨8⟩（全文未読）⟨/8⟩）や、それぞれ独自の構造をもつ友人・取引・敵対のネットワーク（⟨9⟩Szell, Lambiotte &amp; Thurner 2010⟨/9⟩ ⟨10⟩（全文未読）⟨/10⟩）など、見慣れた経済的・社会的パターンを再現してきた。オンラインゲームは気軽な社交の「サードプレイス」にもなりうる（⟨11⟩Steinkuehler &amp; Williams 2006⟨/11⟩ ⟨12⟩（全文未読）⟨/12⟩）が、多くのプレイヤーは他人と一緒にではなく、他人のそばで遊んでいる（⟨13⟩Ducheneaut et al. 2006⟨/13⟩ ⟨14⟩（全文未読）⟨/14⟩）。
+#249
+id: Yang paling dekat dengan penelitian ini adalah kajian tentang pergerakan di dalam dunia virtual. Dalam game luar angkasa Pardus, pemain berpindah antarsektor dalam lompatan pendek, terus kembali ke beberapa tempat yang sama, dan pergerakan mereka dibentuk oleh area sosial dan ekonomi selain oleh jarak (⟨1⟩Szell et al. 2012⟨/1⟩). Di Second Life, log 84,208 avatar yang dicatat setiap 10 detik menunjukkan bahwa avatar berkumpul di beberapa hotspot dan kontak di sana bisa berlangsung lama (⟨2⟩Liang et al. 2009⟨/2⟩; versi pracetaknya yang dibaca). Kajian tentang World of Warcraft menemukan bahwa pemain menghabiskan sebagian besar waktunya di beberapa zona dan hotspot (⟨3⟩Pittman &amp; GauthierDickey 2007⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩; ⟨5⟩Miller &amp; Crowcroft 2009⟨/5⟩ ⟨6⟩(tidak dibaca utuh)⟨/6⟩), dan bahwa pola kontak lebih mengikuti fungsi suatu tempat daripada dunia tempat ia berada (⟨7⟩Machado et al. 2010⟨/7⟩ ⟨8⟩(tidak dibaca utuh)⟨/8⟩).
+ja: この研究に最も近いのは、仮想世界の中の移動に関する研究である。宇宙ゲームPardusでは、プレイヤーはセクター間を短い跳躍で移動し、同じ少数の場所に戻り続け、その移動は距離だけでなく社会的・経済的な領域にも左右された（⟨1⟩Szell et al. 2012⟨/1⟩）。Second Lifeでは、10秒ごとに記録した84,208体のアバターのログから、アバターが少数のホットスポットに集まり、そこでの接触が長く続きうることが示された（⟨2⟩Liang et al. 2009⟨/2⟩。プレプリントを読んだ）。World of Warcraftの研究では、プレイヤーが時間の大半を少数のゾーンとホットスポットで過ごすこと（⟨3⟩Pittman &amp; GauthierDickey 2007⟨/3⟩ ⟨4⟩（全文未読）⟨/4⟩、⟨5⟩Miller &amp; Crowcroft 2009⟨/5⟩ ⟨6⟩（全文未読）⟨/6⟩）、そして接触のパターンがどの世界にあるかより場所の目的に従うこと（⟨7⟩Machado et al. 2010⟨/7⟩ ⟨8⟩（全文未読）⟨/8⟩）が分かっている。
+#250
+id: Dunia-dunia itu memberi pemain tujuan melalui mekanik game: misi, pertempuran, perdagangan. Server roleplay berbeda. Game hanya menyediakan sebuah kota dan nyaris tidak ada yang lain, sedangkan tatanan sosial, pekerjaan dan konflik berasal dari aturan yang ditulis dan ditegakkan para pemain. Itu membuatnya lebih mirip kota yang penduduknya menciptakan lembaga mereka sendiri, dan itulah sudut pandang penelitian ini.
+ja: それらの世界では、クエスト、戦闘、取引といったゲームの仕組みがプレイヤーに目的を与える。ロールプレイサーバーは違う。ゲームが与えるのは都市だけで、ほかにはほとんど何もない。社会秩序、仕事、対立は、プレイヤーが書き、執行するルールから生まれる。そのため、住民が自ら制度をつくる都市に近い。この研究はその視点をとる。
+#251
+id: 2.2 Siaran langsung dan roleplay GTA
+ja: 2.2 ライブ配信とGTAロールプレイ
+#252
+id: Siaran Twitch digambarkan sebagai tempat ketiga virtual tempat komunitas terbentuk di sekitar seorang streamer dan obrolannya (⟨1⟩Hamilton, Garretson &amp; Kerne 2014⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩; ⟨3⟩Taylor 2018⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩). Tentang roleplay GTA sendiri, riset yang ditemukan di sini sedikit dan sebagian besar kualitatif. Sebuah studi tentang server Brasil Cidade Alta, berdasarkan siaran Twitch, laporan pers dan berita dalam game di server itu, menggambarkan dunia berisi pekerjaan pemain, aturan ketat dan whitelist yang menuntut. Studi itu berpendapat bahwa kebersamaan dengan orang lain adalah daya tarik utama acara-acaranya, dan bahwa server itu menjadikan para streamer selebritas (⟨5⟩Moritzen &amp; Ferreira 2022⟨/5⟩). Sebuah bab berbahasa Jerman memperlakukan roleplay yang disiarkan sebagai teater yang termediasi (⟨6⟩Krell &amp; Herold 2025⟨/6⟩ ⟨7⟩(tidak dibaca utuh)⟨/7⟩), dan sebuah makalah terbaru menempatkan server roleplay di ujung paling terlembaga dari cara pemain GTA Online membangun tatanan sosial mereka sendiri (⟨8⟩Burbach 2026⟨/8⟩ ⟨9⟩(tidak dibaca utuh)⟨/9⟩). Kajian tentang menemukan momen seru dalam siaran langsung dari perilaku obrolan kolektif penonton (⟨10⟩Song, Park &amp; Cha 2021⟨/10⟩ ⟨11⟩(tidak dibaca utuh)⟨/11⟩) dekat dengan apa yang dilakukan penanda hype FollowBoard.
+ja: Twitchの配信は、ストリーマーとそのチャットのまわりにコミュニティが生まれる仮想のサードプレイスとして描かれてきた（⟨1⟩Hamilton, Garretson &amp; Kerne 2014⟨/1⟩ ⟨2⟩（全文未読）⟨/2⟩、⟨3⟩Taylor 2018⟨/3⟩ ⟨4⟩（全文未読）⟨/4⟩）。GTAのロールプレイそのものについては、見つかった研究は少なく、大半は質的研究である。ブラジルのサーバーCidade Altaの研究は、Twitchの配信、報道、サーバー内のニュースに基づき、プレイヤーの仕事、厳しいルール、厳格なホワイトリストのある世界を描いている。そして、イベントの最大の魅力は他の人と一緒にいることであり、サーバーがストリーマーを有名人にしたと論じている（⟨5⟩Moritzen &amp; Ferreira 2022⟨/5⟩）。ドイツ語のある章は、配信されるロールプレイを媒介された演劇として扱い（⟨6⟩Krell &amp; Herold 2025⟨/6⟩ ⟨7⟩（全文未読）⟨/7⟩）、最近の論文は、GTA Onlineのプレイヤーが自ら社会秩序をつくる過程の中で、ロールプレイサーバーを最も制度化された端に位置づけている（⟨8⟩Burbach 2026⟨/8⟩ ⟨9⟩（全文未読）⟨/9⟩）。視聴者の集団的なチャット行動からライブ配信の盛り上がる瞬間を見つける研究（⟨10⟩Song, Park &amp; Cha 2021⟨/10⟩ ⟨11⟩（全文未読）⟨/11⟩）は、FollowBoardのハイプの記録に近い。
+#253
+id: ⟨1⟩Celah.⟨/1⟩ Tidak ada studi yang ditemukan di OpenAlex, Consensus atau SciSpace yang mengukur di mana para pemain roleplay sebenarnya berada, siapa yang mereka temui, atau bagaimana ruang sebuah kota roleplay digunakan. Penelitian ini menambahkan hal itu dengan data posisi.
+ja: ⟨1⟩研究の空白。⟨/1⟩ OpenAlex、Consensus、SciSpaceで見つかった研究の中に、ロールプレイヤーが実際にどこにいるか、誰と会うか、ロールプレイ都市の空間がどう使われるかを測ったものはない。この研究は位置データでそれを補う。
+#254
+id: 2.3 Berada di tempat yang sama, dan ikatan sosial
+ja: 2.3 同じ場所にいることと社会的な結びつき
+#255
+id: Geografi waktu berpendapat bahwa jalur orang dalam ruang dan waktu membatasi siapa yang bisa mereka temui (⟨1⟩Hägerstrand 1970⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩). Sejak itu, data kehadiran bersama dipakai untuk menyimpulkan ikatan. Dalam studi Reality Mining, ponsel mencatat perangkat Bluetooth di dekatnya (sekitar 5 m) setiap 5 menit untuk 94 orang selama sembilan bulan. Berdekatan di luar jam kerja dan di luar kampus mengidentifikasi 95% pertemanan timbal balik, sedangkan berdekatan di tempat kerja tidak; orang juga salah mengingat berapa lama mereka berada di dekat orang lain (⟨3⟩Eagle, Pentland &amp; Lazer 2009⟨/3⟩). Pada foto Flickr, peluang dua orang berteman naik tajam seiring jumlah tempat dan hari berbeda saat keduanya memotret, dan kontrol yang diacak menghilangkan efek itu (⟨4⟩Crandall et al. 2010⟨/4⟩). Sensor yang dikenakan telah mengukur kontak tatap muka secara langsung pada jarak 1–2 m (⟨5⟩Cattuto et al. 2010⟨/5⟩ ⟨6⟩(tidak dibaca utuh)⟨/6⟩).
+ja: 時間地理学は、空間と時間の中での人の経路が、誰と会えるかを制約すると考える（⟨1⟩Hägerstrand 1970⟨/1⟩ ⟨2⟩（全文未読）⟨/2⟩）。その後、共在のデータは結びつきを推定するのに使われてきた。Reality Miningの研究では、94人の携帯電話が9か月にわたり、5分ごとに近く（約5 m）のBluetooth機器を記録した。勤務時間外やキャンパス外で近くにいることは相互の友人関係の95%を見分けたが、職場で近くにいることは見分けなかった。また人々は、他人の近くで過ごした時間を誤って記憶していた（⟨3⟩Eagle, Pentland &amp; Lazer 2009⟨/3⟩）。Flickrの写真では、2人がともに写真を撮った異なる場所と日の数が増えるほど、友人である確率は急に上がり、入れ替えた対照ではその効果が消えた（⟨4⟩Crandall et al. 2010⟨/4⟩）。装着型センサーは1〜2 mの距離での対面接触を直接測っている（⟨5⟩Cattuto et al. 2010⟨/5⟩ ⟨6⟩（全文未読）⟨/6⟩）。
+#256
+id: Ada dua pelajaran yang berlaku di sini. Pertama, kehadiran bersama yang berulang adalah sinyal yang kuat, karena itulah pertemuan berulang diuji (H1d). Kedua, banyak kehadiran bersama berasal dari tempat kerja yang sama, bukan ikatan yang dipilih, karena itulah setiap hasil dibandingkan dengan baseline yang mempertahankan tempat dan jam (bagian 4.3). Temuan bahwa kontak sesama faksi di sini sebagian besar dijelaskan oleh tempat sesuai dengan perbedaan yang ditemukan Eagle dan rekan antara kedekatan di tempat kerja dan di luar jam kerja. Ikatan lemah antarkelompok penting bagi penyebaran informasi dan peluang (⟨1⟩Granovetter 1973⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩).
+ja: ここから2つの教訓が引き継がれる。第一に、繰り返される共在は強いシグナルであり、そのため繰り返しの出会いを検定している（H1d）。第二に、共在の多くは選ばれた結びつきではなく職場の共有から生じるため、各結果を場所と時間帯を保つ基準と比べている（4.3節）。ここで同勢力の接触の大半が場所で説明されるという結果は、Eagleらが見出した職場での近さと勤務時間外の近さの違いと一致する。グループをまたぐ弱い紐帯は、情報や機会の広がりにとって重要である（⟨1⟩Granovetter 1973⟨/1⟩ ⟨2⟩（全文未読）⟨/2⟩）。
+#257
+id: 2.4 Mobilitas dan ruang aktivitas
+ja: 2.4 移動と活動空間
+#258
+id: Data ponsel berskala besar menunjukkan bahwa jangkauan tiap orang, diukur dengan radius girasi, sangat berbeda antarorang, dan bahwa orang kembali ke beberapa tempat yang sama dalam siklus harian (⟨1⟩González, Hidalgo &amp; Barabási 2008⟨/1⟩). Kajian berikutnya menemukan bahwa mobilitas punya skala yang bertingkat (⟨2⟩Alessandretti, Aslak &amp; Lehmann 2020⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩; tinjauan dalam ⟨4⟩Barbosa et al. 2018⟨/4⟩ ⟨5⟩(tidak dibaca utuh)⟨/5⟩). Dengan siapa orang terpapar bergantung pada ke mana mereka pergi, bukan hanya di mana mereka tinggal: di kota-kota AS, segregasi pendapatan yang diukur di tempat-tempat yang dikunjungi orang berkaitan dengan kebiasaan mobilitas mereka (⟨6⟩Moro et al. 2021⟨/6⟩). Ruang aktivitas di sini memakai daerah jelajah kernel dari ekologi satwa (⟨7⟩Worton 1989⟨/7⟩ ⟨8⟩(tidak dibaca utuh)⟨/8⟩), tumpang tindihnya memakai indeks UDOI (⟨9⟩Fieberg &amp; Kochanny 2005⟨/9⟩ ⟨10⟩(tidak dibaca utuh)⟨/10⟩), dan titik henti mengikuti gagasan stay point dari ⟨11⟩Li et al. 2008⟨/11⟩ ⟨12⟩(tidak dibaca utuh)⟨/12⟩. Setiap hasil yang terikat pada area bisa berubah menurut grid atau zona yang dipilih (⟨13⟩Fotheringham &amp; Wong 1991⟨/13⟩ ⟨14⟩(tidak dibaca utuh)⟨/14⟩), dan menurut konteks mana yang diasumsikan memengaruhi seseorang (⟨15⟩Kwan 2012⟨/15⟩ ⟨16⟩(tidak dibaca utuh)⟨/16⟩).
+ja: 大規模な携帯電話のデータは、回転半径で測った人の行動範囲が人によって大きく異なり、人が日々の周期で同じ少数の場所に戻ることを示している（⟨1⟩González, Hidalgo &amp; Barabási 2008⟨/1⟩）。その後の研究は、移動が入れ子状の尺度をもつことを見出した（⟨2⟩Alessandretti, Aslak &amp; Lehmann 2020⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩。レビューは⟨4⟩Barbosa et al. 2018⟨/4⟩ ⟨5⟩（全文未読）⟨/5⟩）。人が誰と接するかは、どこに住むかだけでなく、どこへ行くかで決まる。米国の都市では、人々が訪れる場所で測った所得による分離が、その人の移動の習慣と結びついていた（⟨6⟩Moro et al. 2021⟨/6⟩）。ここでの活動空間には動物生態学のカーネル行動圏（⟨7⟩Worton 1989⟨/7⟩ ⟨8⟩（全文未読）⟨/8⟩）を、その重なりにはUDOI指数（⟨9⟩Fieberg &amp; Kochanny 2005⟨/9⟩ ⟨10⟩（全文未読）⟨/10⟩）を使い、滞在地点は⟨11⟩Li et al. 2008⟨/11⟩ ⟨12⟩（全文未読）⟨/12⟩の滞在点の考え方に従う。面に結びついた結果は、選ぶグリッドやゾーン（⟨13⟩Fotheringham &amp; Wong 1991⟨/13⟩ ⟨14⟩（全文未読）⟨/14⟩）や、どの文脈が人に影響すると仮定するか（⟨15⟩Kwan 2012⟨/15⟩ ⟨16⟩（全文未読）⟨/16⟩）によって変わりうる。
+#259
+id: 2.5 Wilayah, geng dan kekuasaan
+ja: 2.5 縄張り・ギャング・権力
+#260
+id: Wilayah geng pernah dimodelkan seperti wilayah satwa. Di kawasan Hollenbeck, Los Angeles, sebuah model persaingan yang dibangun dari pusat-pusat aktivitas geng menempatkan batas di antara mereka, dan kekerasan mengelompok di dekat batas itu (⟨1⟩Brantingham et al. 2012⟨/1⟩). Di Chicago, pembunuhan oleh geng membentuk jaringan tempat pembunuhan sering dibalas setimpal, dan geng dengan wilayah bertetangga lebih mungkin saling membunuh (⟨2⟩Papachristos 2009⟨/2⟩). Kajian berikutnya menyandingkan jaringan rivalitas dan wilayah (⟨3⟩Radil, Flint &amp; Tita 2010⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩; ⟨5⟩Tita &amp; Radil 2011⟨/5⟩ ⟨6⟩(tidak dibaca utuh)⟨/6⟩) dan menimbang geografi terhadap jaringan (⟨7⟩Papachristos, Hureau &amp; Braga 2013⟨/7⟩ ⟨8⟩(tidak dibaca utuh)⟨/8⟩). Konflik diduga meningkat bila peringkat antarkelompok tidak jelas (⟨9⟩Gould 2003⟨/9⟩ ⟨10⟩(tidak dibaca utuh)⟨/10⟩), dan kekuasaan dalam jaringan sering dikaitkan dengan peran perantara, yaitu berada di antara kelompok-kelompok yang selain itu terpisah (⟨11⟩Burt 2004⟨/11⟩ ⟨12⟩(tidak dibaca utuh)⟨/12⟩), yang diukur dengan betweenness (⟨13⟩Freeman 1977⟨/13⟩ ⟨14⟩(tidak dibaca utuh)⟨/14⟩). Gagasan dalam judul bahwa ruang diproduksi oleh praktik sosial berasal dari ⟨15⟩The Production of Space⟨/15⟩ karya Lefebvre (1991) ⟨16⟩(tidak dibaca utuh)⟨/16⟩.
+ja: ギャングの縄張りは、動物のなわばりのようにモデル化されてきた。ロサンゼルスのHollenbeck地区では、ギャングの活動中心から組み立てた競争モデルがギャング間に境界を置き、暴力はその境界の近くに集中した（⟨1⟩Brantingham et al. 2012⟨/1⟩）。シカゴでは、ギャングによる殺人がネットワークを形づくり、殺人にはしばしば報復が返され、縄張りが隣り合うギャングほど殺し合いやすかった（⟨2⟩Papachristos 2009⟨/2⟩）。その後の研究は、対立のネットワークと縄張りを並べて分析し（⟨3⟩Radil, Flint &amp; Tita 2010⟨/3⟩ ⟨4⟩（全文未読）⟨/4⟩、⟨5⟩Tita &amp; Radil 2011⟨/5⟩ ⟨6⟩（全文未読）⟨/6⟩）、地理とネットワークの影響を比べた（⟨7⟩Papachristos, Hureau &amp; Braga 2013⟨/7⟩ ⟨8⟩（全文未読）⟨/8⟩）。対立はグループ間の序列が曖昧なところで高まると考えられ（⟨9⟩Gould 2003⟨/9⟩ ⟨10⟩（全文未読）⟨/10⟩）、ネットワークにおける権力は、ふだん離れているグループの間に位置する仲介としばしば結びつけられる（⟨11⟩Burt 2004⟨/11⟩ ⟨12⟩（全文未読）⟨/12⟩）。仲介は媒介中心性で測られる（⟨13⟩Freeman 1977⟨/13⟩ ⟨14⟩（全文未読）⟨/14⟩）。空間が社会的実践によって生産されるという題名の考え方は、ルフェーヴルの⟨15⟩The Production of Space⟨/15⟩（『空間の生産』、1991年英訳）⟨16⟩（全文未読）⟨/16⟩による。
+#261
+id: Geng-geng VCR adalah peran yang dimainkan: streamer memerankannya untuk penonton, di bawah aturan server. Model-model wilayah di atas memberi ekspektasi sebagai pembanding, seperti tepi bersama, lahan yang diperebutkan dan markas, tetapi kecocokan tidak berarti penyebabnya sama.
+ja: VCRのギャングは演じられたものである。ストリーマーはサーバーのルールのもとで、視聴者に向けてそれを演じている。上の縄張りのモデルは、共有された境界、係争地、拠点など比較の目安を与えるが、一致したとしても同じ原因が働いているとは限らない。
+#262
+id: 2.6 Arus, gravitasi dan tata guna lahan rancangan
+ja: 2.6 流れ・重力モデル・設計された土地利用
+#263
+id: Jumlah perjalanan antarzona dimodelkan dengan model gravitasi, yang bisa diturunkan dari maksimisasi entropi (⟨1⟩Wilson 1967⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩) dan dipasang sebagai regresi Poisson (⟨3⟩Flowerdew &amp; Aitkin 1982⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩). Model radiasi menawarkan alternatif tanpa suku jarak yang dipasang (⟨5⟩Simini et al. 2012⟨/5⟩ ⟨6⟩(tidak dibaca utuh)⟨/6⟩); model ini belum dicoba di sini. Pemusatan waktu di beberapa blok ditunjukkan dengan kurva Lorenz (⟨7⟩Lorenz 1905⟨/7⟩ ⟨8⟩(tidak dibaca utuh)⟨/8⟩). Tata guna lahan dikodekan dengan Land-Based Classification Standards (LBCS) dari American Planning Association.
+ja: ゾーン間の移動数は重力モデルでモデル化される。重力モデルはエントロピー最大化から導け（⟨1⟩Wilson 1967⟨/1⟩ ⟨2⟩（全文未読）⟨/2⟩）、ポアソン回帰として推定できる（⟨3⟩Flowerdew &amp; Aitkin 1982⟨/3⟩ ⟨4⟩（全文未読）⟨/4⟩）。放射モデルは、距離の項を推定しない代替案である（⟨5⟩Simini et al. 2012⟨/5⟩ ⟨6⟩（全文未読）⟨/6⟩）が、ここではまだ試していない。少数のブロックへの時間の集中はローレンツ曲線で示す（⟨7⟩Lorenz 1905⟨/7⟩ ⟨8⟩（全文未読）⟨/8⟩）。土地利用は米国計画協会のLand-Based Classification Standards（LBCS）でコード化している。
+#264
+id: 3. Data
+ja: 3. データ
+#265
+id: ⟨1⟩Posisi.⟨/1⟩ Arsip publik FollowBoard untuk VCR STORY 2026 memberikan posisi dalam game setiap streamer yang sedang siaran kira-kira setiap 12 detik, dari 16:30 atau 18:00 sampai 03:00 JST. Selama 13–24 Des, jumlahnya 2,286,637 posisi dari 259 pemain. Pada 21–22 Des FollowBoard hanya melacak sedikit streamer, jadi malam-malam itu tipis dan tidak disertakan dalam model perjalanan.
+ja: ⟨1⟩位置。⟨/1⟩ FollowBoardのVCR STORY 2026の公開アーカイブは、配信中の各ストリーマーのゲーム内の位置を、16:30または18:00から03:00 JSTまで約12秒ごとに記録している。12月13日〜24日で、259人分の2,286,637件の位置になる。21日〜22日はFollowBoardが追跡したストリーマーが少なかったため、データが薄く、移動のモデルからは除いた。
+#266
+id: ⟨1⟩Siapa yang terlihat.⟨/1⟩ Sebuah posisi hanya ada selama streamer sedang siaran dan diarsipkan. Dalam uji coba, polisi terlihat selama 68–74% waktu sibuk pada median, EMS 65–83% dan kru 44–61%.
+ja: ⟨1⟩誰が見えるか。⟨/1⟩ 位置が記録されるのは、ストリーマーが配信中でアーカイブされていた間だけである。予備調査では、にぎわう時間帯のうち見えていた割合の中央値は、警察68〜74%、EMS 65〜83%、クルー44〜61%だった。
+#267
+id: ⟨1⟩Kelompok.⟨/1⟩ Faksi adalah label harian FollowBoard, yang direkam saat arsip setiap hari dibuat, sehingga bisa tertinggal dari perubahan di dalam game. Label geng dibuat ulang pada 15 Des.
+ja: ⟨1⟩グループ。⟨/1⟩ 勢力はFollowBoardの日ごとのラベルで、その日のアーカイブが作られた時点で記録されるため、ゲーム内の変化より遅れることがある。ギャングのラベルは12月15日に作り直された。
+#268
+id: ⟨1⟩Momen hype.⟨/1⟩ FollowBoard menandai waktu ketika obrolan beberapa streamer melonjak bersamaan: 482 momen pada 16–20 dan 23–24 Des.
+ja: ⟨1⟩ハイプの瞬間。⟨/1⟩ FollowBoardは、複数のストリーマーのチャットが同時に盛り上がった時刻を記録している：12月16日〜20日と23日〜24日で482件。
+#269
+id: ⟨1⟩Perampokan.⟨/1⟩ Hasil 16 perampokan pada 16–19 Des berasal dari catatan penggemar tidak resmi yang disusun @Sanzou3506.
+ja: ⟨1⟩強盗。⟨/1⟩ 12月16日〜19日の16件の強盗の結果は、@Sanzou3506による非公式なファンの記録による。
+#270
+id: ⟨1⟩Peta.⟨/1⟩ Peta tampilan FollowBoard (3,145 × 4,096 px, sekitar 3 m per piksel), dipakai dengan izin. Gambar peta © Rockstar Games. Lokasi bangunan dan layanan dari berkas konfigurasi FiveM publik. Tidak ada berkas game Rockstar yang diekstrak.
+ja: ⟨1⟩マップ。⟨/1⟩ FollowBoardの表示用マップ（3,145 × 4,096 px、1ピクセル約3 m）を許可を得て使用した。マップ画像 © Rockstar Games。建物とサービスの位置は公開されたFiveMの設定ファイルによる。Rockstarのゲームファイルは抽出していない。

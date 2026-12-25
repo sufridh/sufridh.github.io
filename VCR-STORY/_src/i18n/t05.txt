@@ -1,0 +1,585 @@
+#621
+id: Porsi area inti setiap geng yang berada dalam 300 m dari markasnya.
+ja: 各ギャングの中核域のうち、拠点から300 m以内にある割合。
+#622
+id: Seberapa banyak area inti malam sebelumnya yang dipakai lagi oleh geng: area bersama dibagi gabungan area kedua malam.
+ja: 前夜の中核域をギャングがどれだけ再び使ったか：両夜に共通する範囲÷両夜の範囲の合計。
+#623
+id: Lahan di dalam area inti dua geng atau lebih pada malam yang sama. Label: porsi dari seluruh lahan inti.
+ja: 同じ夜に2つ以上のギャングの中核域に入る土地。ラベルは中核域全体に対する割合。
+#624
+id: Porsi pertemuan sesama kelompok per malam dibandingkan dua baseline kebetulan, atau matriks pasangan kelompok berisi pertemuan teramati dibagi yang diharapkan.
+ja: 夜ごとの同グループの出会いの割合と2つの偶然の基準の比較、またはグループの組ごとの観測÷期待の出会いのマトリクス。
+#625
+id: Peluang bertemu keesokan harinya naik dari 6 sampai 13 persen untuk pasangan yang tidak bertemu menjadi 53 sampai 77 persen untuk pasangan yang bertemu empat kali atau lebih.
+ja: 翌日に会う確率は、会わなかった組の6〜13%から、4回以上会った組の53〜77%まで上がる。
+#626
+id: Sepuluh pemain teratas untuk ukuran jaringan yang dipilih.
+ja: 選んだネットワーク指標の上位10人。
+#627
+id: Semua orang
+ja: 全員
+#628
+id: Sebelum dan sesudah 15 Desember: porsi sesama geng naik dari 16 menjadi 51 persen dan luas area mereka turun dari 0.86 menjadi 0.67 km persegi.
+ja: 12月15日の前後：ギャング内の割合は16%から51%に上がり、範囲は0.86 km²から0.67 km²に縮んだ。
+#629
+id: Data peta tidak bisa dimuat. Muat ulang halaman untuk mencoba lagi.
+ja: マップのデータを読み込めなかった。ページを再読み込みしてもう一度試してほしい。
+#630
+id: Tutupan lahan yang ditelusuri dari peta, dengan setiap bangunan dibuat persegi. Arahkan kursor untuk melihat kelas dan luasnya.
+ja: マップからトレースした土地被覆。建物は直角に整えている。カーソルを合わせると分類と面積が分かる。
+#631
+id: Blok yang dibatasi jaringan jalan, rel dan garis pantai, diwarnai menurut guna rancangan dengan luas lantai bangunan terbesar (LBCS).
+ja: 道路網、鉄道、海岸線に囲まれた街区を、建物の床面積が最も大きい設計上の用途（LBCS）で色分け。
+#632
+id: Masing-masing dari 1,717 bangunan diwarnai menurut guna lahan LBCS-nya. Arahkan kursor untuk melihat guna, sumber dan tingkat keyakinannya.
+ja: 1,717棟の建物をそれぞれLBCSの土地利用で色分け。カーソルを合わせると用途、情報源、確信度が分かる。
+#633
+id: Bangunan yang dipakai pemain VCR, diwarnai menurut fungsinya di VCR. Bangunan abu-abu tidak punya guna VCR yang sudah diperiksa.
+ja: VCRのプレイヤーが使った建物を、VCRでの用途で色分け。灰色の建物はVCRでの用途が確認されていない。
+#634
+id: Ruas jalan diwarnai menurut perjalanan VCR selama 12 malam (13–24 Des), dalam skala log.
+ja: 12夜（12月13日〜24日）のVCRの移動回数で道路区間を色分け（対数目盛）。
+#635
+id: Peta © Rockstar Games · ditelusuri dari FollowBoard
+ja: マップ © Rockstar Games · FollowBoardからトレース
+#636
+id: Luas petak ini
+ja: この区画の面積
+#637
+id: Blok ⟦0⟧: ⟦1⟧
+ja: 街区 ⟦0⟧：⟦1⟧
+#638
+id: Kode LBCS
+ja: LBCSコード
+#639
+id: Bagian
+ja: 区分
+#640
+id: Luas
+ja: 面積
+#641
+id: Bangunan
+ja: 建物
+#642
+id: Tutupan bangunan
+ja: 建物被覆率
+#643
+id: Bangunan ⟦0⟧
+ja: 建物 ⟦0⟧
+#644
+id: Di VCR
+ja: VCRでの用途
+#645
+id: Kelompok VCR
+ja: VCRのグループ
+#646
+id: Guna lahan
+ja: 土地利用
+#647
+id: LBCS teratas
+ja: LBCS大分類
+#648
+id: Nama dalam game
+ja: ゲーム内の名前
+#649
+id: Sumber guna
+ja: 用途の情報源
+#650
+id: Keyakinan
+ja: 確信度
+#651
+id: Tapak
+ja: 建物の面積
+#652
+id: Jam singgah VCR
+ja: VCRの滞在時間
+#653
+id: Id bangunan
+ja: 建物ID
+#654
+id: dekat
+ja: 付近
+#655
+id: Perjalanan VCR, 12 malam
+ja: VCRの移動回数（12夜）
+#656
+id: Per malam
+ja: 1夜あたり
+#657
+id: Panjang
+ja: 長さ
+#658
+id: Id ruas
+ja: 区間ID
+#659
+id: Klik bagian peta yang kosong untuk melepas sematan
+ja: マップの何もないところをクリックすると固定を解除
+#660
+id: Arahkan kursor atau ketuk objek untuk melihat atributnya.
+ja: 地物にカーソルを合わせるかタップすると属性が見られる。
+#661
+id: Jalan
+ja: 道路
+#662
+id: Jalan bebas hambatan
+ja: 高速道路
+#663
+id: Jalan tanah
+ja: 未舗装路
+#664
+id: Belum dikembangkan
+ja: 未開発
+#665
+id: Tidak ada guna VCR yang sudah diperiksa
+ja: VCRでの用途の確認なし
+#666
+id: Tidak ada perjalanan VCR
+ja: VCRの移動なし
+#667
+id: Memuat lapisan tata guna lahan (sekitar 0.5 MB)…
+ja: 土地利用レイヤーを読み込み中（約0.5 MB）…
+#669
+id: Lapisan tidak bisa dimuat (
+ja: レイヤーを読み込めなかった（
+#670
+id: ). Buka halaman ini dari situs web atau server lokal.
+ja: ）。ウェブサイトかローカルサーバーからこのページを開いてほしい。
+#671
+id: 13 Des
+ja: 12月13日
+#672
+id: 14 Des
+ja: 12月14日
+#673
+id: 15 Des
+ja: 12月15日
+#674
+id: 16 Des
+ja: 12月16日
+#675
+id: 17 Des
+ja: 12月17日
+#676
+id: 18 Des
+ja: 12月18日
+#677
+id: 19 Des
+ja: 12月19日
+#678
+id: 20 Des
+ja: 12月20日
+#679
+id: 21 Des
+ja: 12月21日
+#680
+id: 22 Des
+ja: 12月22日
+#681
+id: 23 Des
+ja: 12月23日
+#682
+id: 24 Des
+ja: 12月24日
+#683
+id: Arsip FollowBoard 13–24 Des 2026. Pertemuan = dalam 10 m selama 2+ menit. Jaringan: 15–24 Des.
+ja: FollowBoardアーカイブ（2026年12月13日〜24日）。出会い＝10 m以内に2分以上。ネットワーク：12月15日〜24日。
+#686
+id: Toko kartu
+ja: カードショップ
+#688
+id: Gedung pachinko
+ja: パチンコ店
+#690
+id: Real estat
+ja: 不動産
+#691
+id: Restoran
+ja: 飲食店
+#694
+id: Supermarket
+ja: スーパー
+#695
+id: Taksi
+ja: タクシー
+#698
+id: Raja jalanan
+ja: 走り屋
+#699
+id: 229 km
+ja: 229 km
+#700
+id: Civ:A menempuh 229 km dalam satu malam (24 Des), terbanyak dari siapa pun. Seluruh kota mencatat 101,631 km selama dua belas malam.
+ja: Civ:Aは1晩（12月24日）で229 km移動した。全員の中で最多である。街全体では12夜で101,631 kmが記録された。
+#701
+id: Kecepatan tertinggi
+ja: 最高速度
+#702
+id: 270 km/jam
+ja: 270 km/h
+#703
+id: 夢野あかり mempertahankan sekitar 270 km/jam selama 12 detik pada pukul 01:55 tanggal 18 Des, pembacaan bersih tercepat dalam arsip.
+ja: 夢野あかりは12月18日01:55に約270 km/hを12秒間保った。アーカイブで最も速い、ノイズのない記録である。
+#704
+id: Percakapan terlama
+ja: 最長の会話
+#705
+id: 129 menit
+ja: 129分
+#706
+id: Rainbrain dan 明雷 らいと berada dalam 10 m satu sama lain selama 129 menit sejak pukul 21:37 tanggal 18 Des.
+ja: Rainbrainと明雷 らいとは12月18日21:37から129分間、互いに10 m以内にいた。
+#707
+id: Tak terpisahkan
+ja: いつも一緒
+#708
+id: 日向まる dan まるたけ menghabiskan 17.9 jam berdampingan selama 9 malam, dalam 111 pertemuan terpisah: ikatan terkuat dalam arsip.
+ja: 日向まるとまるたけは9夜にわたり、111回の別々の出会いで計17.9時間並んで過ごした。アーカイブで最も強い結びつきである。
+#709
+id: 55 pemain
+ja: 55人
+#710
+id: Pada pukul 20:02 tanggal 15 Des, 55 pemain berdiri di satu blok 100 m, 310 m dari titik Yunohara Shogunate. 25 di antaranya anggota geng.
+ja: 12月15日20:02、55人のプレイヤーが1つの100 mブロックにいた。Yunohara Shogunateの地点から310 mの場所である。そのうち25人はギャングのメンバーだった。
+#711
+id: Kupu-kupu sosial
+ja: 社交家
+#712
+id: 236 pertemuan
+ja: 236件の出会い
+#713
+id: わきを punya 236 pertemuan dengan 52 orang berbeda pada 17 Des, malam tunggal tersibuk.
+ja: わきをは12月17日に52人の異なる相手と236件の出会いがあった。1晩で最も忙しい記録である。
+#714
+id: Jam sibuk obrolan
+ja: 会話のラッシュアワー
+#715
+id: 439 sekaligus
+ja: 同時に439組
+#716
+id: Pada pukul 20:59 tanggal 18 Des, 439 pasangan sedang bertemu pada saat yang sama, menit paling ramai obrolan dalam dua belas malam.
+ja: 12月18日20:59には439組が同時に出会っていた。12夜で最もにぎやかな1分である。
+#717
+id: Burung hantu malam
+ja: 夜ふかし
+#718
+id: 叶 termasuk yang terakhir masih di peta, pada pukul 03:00 JST di akhir sesi 13 Des.
+ja: 叶は12月13日のセッションの終わり、03:00 JSTにマップに残っていた最後の何人かの1人だった。
+#719
+id: Mekanik
+ja: メカニック
+#721
+id: Gedung pachislot
+ja: パチスロ店
+#722
+id: Supermarket (acara)
+ja: スーパー（イベント）
+#723
+id: Rumah sakit (EMS)
+ja: 病院（EMS）
+#724
+id: Bank Pacific Standard
+ja: Pacific Standard銀行
+#725
+id: Dermaga Del Perro
+ja: Del Perroの桟橋
+#726
+id: Lapangan udara Sandy Shores
+ja: Sandy Shores飛行場
+#727
+id: Bangunan
+ja: 建物
+#728
+id: Lahan berperkerasan / lahan terbangun
+ja: 舗装された敷地／造成地
+#729
+id: Jalan (berperkerasan)
+ja: 道路（舗装）
+#730
+id: Jalan bebas hambatan / jalan raya
+ja: 高速道路・幹線道路
+#731
+id: Jalan tanah
+ja: 未舗装路
+#732
+id: Perairan
+ja: 水域
+#733
+id: Padang rumput / vegetasi dataran rendah
+ja: 草地・低地の植生
+#734
+id: Vegetasi perbukitan
+ja: 丘陵の植生
+#735
+id: Pasir, pantai atau gurun
+ja: 砂地・浜・砂漠
+#736
+id: Rel kereta
+ja: 鉄道
+#737
+id: Hunian atau akomodasi
+ja: 住宅・宿泊
+#738
+id: Penjualan atau jasa umum
+ja: 一般の販売・サービス
+#739
+id: Manufaktur dan grosir
+ja: 製造・卸売
+#740
+id: Transportasi, komunikasi, utilitas
+ja: 交通・通信・公益設備
+#741
+id: Seni, hiburan dan rekreasi
+ja: 芸術・娯楽・レクリエーション
+#742
+id: Pendidikan, administrasi publik, kesehatan dan lembaga lain
+ja: 教育・行政・医療・その他の公共施設
+#743
+id: Terkait konstruksi
+ja: 建設関連
+#744
+id: Pertambangan dan ekstraksi
+ja: 鉱業・採掘
+#745
+id: Pertanian, kehutanan, perikanan (atau belum dikembangkan)
+ja: 農業・林業・漁業（または未開発）
+#746
+id: Tempat acara
+ja: イベント会場
+#747
+id: Lokasi aktivitas geng
+ja: ギャングの活動場所
+#748
+id: Markas geng
+ja: ギャングの拠点
+#749
+id: Pusat mekanik
+ja: メカニックの拠点
+#750
+id: Toko lain
+ja: その他の店
+#751
+id: Lokasi insiden polisi
+ja: 警察の事件現場
+#752
+id: Kantor polisi
+ja: 警察署
+#753
+id: Restoran atau kafe
+ja: レストラン・カフェ
+#754
+id: Lahan belum dikembangkan (tanpa bangunan)
+ja: 未開発地（建物なし）
+#755
+id: utuh
+ja: 全体
+#756
+id: Seni, hiburan, dan rekreasi
+ja: 芸術・娯楽・レクリエーション
+#757
+id: Transportasi, komunikasi, informasi, dan utilitas
+ja: 交通・通信・情報・公益設備
+#758
+id: bagian terbangun
+ja: 市街化部分
+#759
+id: bagian tak terbangun
+ja: 未開発部分
+#760
+id: Pendidikan, administrasi publik, kesehatan, dan lembaga lain
+ja: 教育・行政・医療・その他の公共施設
+#761
+id: Manufaktur dan perdagangan grosir
+ja: 製造・卸売業
+#762
+id: Transportasi udara
+ja: 航空輸送
+#763
+id: situs bernama
+ja: 名前のある施設
+#764
+id: sedang
+ja: 中
+#765
+id: layanan dalam game
+ja: ゲーム内サービス
+#766
+id: tinggi
+ja: 高
+#767
+id: Transportasi laut (pelabuhan)
+ja: 海上輸送（港）
+#768
+id: bentuk bangunan
+ja: 建物の形
+#769
+id: rendah
+ja: 低
+#770
+id: Diler mobil
+ja: 自動車販売店
+#771
+id: Rumah tangga pribadi (perumahan)
+ja: 個人の住まい（住宅）
+#772
+id: Layanan transportasi (parkir)
+ja: 交通サービス（駐車場）
+#773
+id: Barang olahraga (toko senjata)
+ja: スポーツ用品（銃砲店）
+#774
+id: Penjualan atau servis mobil
+ja: 自動車の販売・整備
+#775
+id: Lokasi aktivitas SHENRIR
+ja: SHENRIRの活動場所
+#776
+id: Hiburan, olahraga, atau rekreasi
+ja: 娯楽・スポーツ・レクリエーション
+#777
+id: Maze Bank Arena (acara)
+ja: Maze Bank Arena（イベント）
+#778
+id: Tempat acara supermarket
+ja: スーパーのイベント会場
+#779
+id: Layanan bahan bakar
+ja: ガソリンスタンド
+#780
+id: Barang konsumsi, lainnya
+ja: 消費財・その他
+#781
+id: Layanan makanan
+ja: 飲食サービス
+#782
+id: Pakaian, perhiasan, sepatu
+ja: 衣料・宝飾・靴
+#783
+id: Lokasi aktivitas Snow Rabbit
+ja: Snow Rabbitの活動場所
+#784
+id: Lokasi aktivitas Capella
+ja: Capellaの活動場所
+#785
+id: Bahan pangan, makanan, minuman
+ja: 食料品・食品・飲料
+#786
+id: Layanan pendidikan
+ja: 教育サービス
+#787
+id: Toko swalayan
+ja: コンビニエンスストア
+#788
+id: Restoran (kelompok Restoran)
+ja: レストラン（飲食店グループ）
+#789
+id: Jasa perorangan
+ja: 個人向けサービス
+#790
+id: Keselamatan publik
+ja: 公共安全
+#791
+id: Kantor polisi Mission Row
+ja: Mission Row警察署
+#792
+id: Barang olahraga (toko selam)
+ja: スポーツ用品（ダイビングショップ）
+#793
+id: Keuangan dan asuransi
+ja: 金融・保険
+#794
+id: Layanan kesehatan dan sosial
+ja: 医療・福祉サービス
+#795
+id: Rumah sakit EMS
+ja: EMSの病院
+#796
+id: Bahan pangan, makanan, minuman (toko minuman keras)
+ja: 食料品・食品・飲料（酒店）
+#797
+id: Administrasi publik
+ja: 行政
+#798
+id: Barang olahraga, mainan dan hobi
+ja: スポーツ用品・玩具・趣味
+#799
+id: Lokasi aktivitas Paulownia Crane
+ja: Paulownia Craneの活動場所
+#800
+id: Asosiasi / rumah perkumpulan (markas geng atau kru)
+ja: 団体・クラブハウス（ギャングやクルーの拠点）
+#801
+id: Markas Snow Rabbit
+ja: Snow Rabbitの拠点
+#802
+id: Markas Foxy Tempest
+ja: Foxy Tempestの拠点
+#803
+id: Markas Paulownia Crane
+ja: Paulownia Craneの拠点
+#804
+id: Penjualan atau jasa umum (jenis tidak diketahui)
+ja: 一般の販売・サービス（種類不明）
+#805
+id: Toko perhiasan Vangelico (perampokan)
+ja: Vangelico宝石店（強盗）
+#806
+id: Pakaian, perhiasan, koper, sepatu
+ja: 衣料・宝飾・かばん・靴
+#807
+id: Lokasi aktivitas Foxy Tempest
+ja: Foxy Tempestの活動場所
+#808
+id: Markas SHENRIR
+ja: SHENRIRの拠点
+#809
+id: Bank Pacific Standard (perampokan)
+ja: Pacific Standard銀行（強盗）
+#810
+id: Markas Capella
+ja: Capellaの拠点
+#811
+id: Fungsi pemerintahan lain (militer)
+ja: その他の政府機能（軍）
+#812
+id: Keselamatan publik (penjara)
+ja: 公共安全（刑務所）
+#813
+id: Perkakas, pusat perlengkapan rumah
+ja: 金物・ホームセンター
+#814
+id: Transportasi laut
+ja: 海上輸送
+#815
+id: Hari
+ja: 日
+#816
+id: 1. Unduh peta GTA V
+ja: 1. GTA Vのマップを取得
+#817
+id: Penjelajah peta
+ja: マップエクスプローラー
+#818
+id: Kehadiran bersama
+ja: 共在
+#821
+id: Wilayah
+ja: 縄張り
+#822
+id: Kekuasaan
+ja: 権力
+#823
+id: Mobilitas
+ja: 移動
+#824
+id: Rancangan vs hasil
+ja: 設計と実態
+#827
+id: Semua pemain
+ja: 全プレイヤー
+#828
+id: Metode
+ja: 方法
+#829
+id: Metode dan batasan
+ja: 方法と限界

@@ -153,3 +153,9 @@ location.replace(FILE[v]+(k&&!FILE[k]?'#'+encodeURIComponent(k):''));}})();</scr
 """
 (ROOT / "map.html").write_text(fwd, encoding="utf-8")
 print("built", ", ".join(p[1] for p in PAGES), "and map.html")
+
+# 9. Indonesian and Japanese pages, and the language switcher on every page
+if (HERE / "i18n" / "id.json").exists():
+    import build_i18n
+    left = build_i18n.build([p[1] for p in PAGES])
+    print("translated pages written; untranslated pieces per language:", left)

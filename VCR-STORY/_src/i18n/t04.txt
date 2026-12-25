@@ -1,0 +1,594 @@
+#421
+id: Perjalanan di setiap jalan dan pasangan zona tersibuk, 13–24 Des
+ja: 各道路の移動回数と最も混むゾーンの組（12月13日〜24日）
+#422
+id: Sasaran perampokan, dan perampokan yang ditemukan pada 16–19 Des
+ja: 強盗の標的と、12月16日〜19日に見つかった強盗
+#423
+id: Momen ketika obrolan beberapa streamer melonjak bersamaan, ditampilkan di putar ulang
+ja: 複数のストリーマーのチャットが同時に盛り上がった瞬間（リプレイに表示）
+#424
+id: Perbesar
+ja: 拡大
+#425
+id: Perkecil
+ja: 縮小
+#426
+id: Tampilkan seluruh kota
+ja: 街全体を表示
+#427
+id: Peta jalan Los Santos bagian selatan yang diwarnai menurut jumlah perjalanan VCR di setiap ruas
+ja: VCRの移動回数で区間ごとに色分けしたロス・サントス南部の道路地図
+#428
+id: Peta seluruh jaringan jalan yang diwarnai menurut kelas jalan
+ja: 道路の種別で色分けした道路網全体の地図
+#429
+id: Malam
+ja: 夜
+#430
+id: Peta area inti geng pada malam yang dipilih
+ja: 選んだ夜のギャングの中核域の地図
+#431
+id: Lapisan
+ja: レイヤー
+#432
+id: Peta tata guna lahan interaktif
+ja: インタラクティブな土地利用図
+#433
+id: Seluruh peta
+ja: マップ全体
+#434
+id: Peta tutupan lahan seluruh peta GTA V dengan bangunan VCR diwarnai menurut kategori
+ja: VCRの建物をカテゴリーで色分けした、GTA Vマップ全体の土地被覆図
+#435
+id: Pusat Los Santos dengan bangunan VCR berlabel
+ja: VCRの建物にラベルをつけたロス・サントス中心部
+#436
+id: Peta blok perencanaan yang diwarnai menurut guna lahan utamanya
+ja: 主な土地利用で色分けした計画街区の地図
+#437
+id: Peta zona 500 m yang diwarnai menurut perjalanan dibagi perjalanan prediksi rancangan, dengan diagram batang kecocokan model
+ja: 移動回数÷設計からの予測移動回数で色分けした500 mゾーンの地図と、モデルの当てはまりの棒グラフ
+#438
+id: Saring menurut nama atau faksi
+ja: 名前または勢力で絞り込む
+#439
+id: Saring pemain
+ja: プレイヤーを絞り込む
+#440
+id: Di halaman ini
+ja: このページの内容
+#441
+id: Lainnya
+ja: ほかのページ
+#442
+id: Tampilan peta yang diekspor
+ja: 書き出したマップの表示
+#443
+id: Kehadiran bersama: siapa bertemu siapa · VCR STORY 2026
+ja: 共在：誰が誰と会うか · VCR STORY 2026
+#444
+id: Wilayah: wilayah kekuasaan geng · VCR STORY 2026
+ja: 縄張り：ギャングの縄張り · VCR STORY 2026
+#445
+id: Kekuasaan: pengawasan polisi dan konflik · VCR STORY 2026
+ja: 権力：警察と対立 · VCR STORY 2026
+#446
+id: Mobilitas dan arus · VCR STORY 2026
+ja: 移動と流れ · VCR STORY 2026
+#447
+id: Ruang yang dirancang versus ruang yang dihasilkan · VCR STORY 2026
+ja: 設計された空間と生み出された空間 · VCR STORY 2026
+#448
+id: Semua pemain · VCR STORY 2026
+ja: 全プレイヤー · VCR STORY 2026
+#449
+id: Metode dan batasan · VCR STORY 2026
+ja: 方法と限界 · VCR STORY 2026
+#450
+id: Polisi
+ja: 警察
+#451
+id: EMS
+ja: EMS
+#452
+id: Mekanik
+ja: メカニック
+#453
+id: Kru geng
+ja: ギャングのクルー
+#454
+id: Usaha
+ja: 店舗
+#455
+id: Tanpa label
+ja: ラベルなし
+#456
+id: Jeda
+ja: 一時停止
+#457
+id: Memuat hari itu…
+ja: その日を読み込み中…
+#458
+id: seluruh 12 malam
+ja: 12夜すべて
+#459
+id: Pemain yang dilihat sebelumnya
+ja: 前に見たプレイヤー
+#460
+id: Pemain yang dilihat berikutnya
+ja: 次に見たプレイヤー
+#461
+id: Perluas kartu
+ja: カードを広げる
+#462
+id: Kecilkan kartu
+ja: カードを小さくする
+#463
+id: Tutup semua pemain
+ja: すべてのプレイヤーを閉じる
+#464
+id: Faksi
+ja: 勢力
+#465
+id: Tutup faksi
+ja: 勢力を閉じる
+#466
+id: Jaringan faksi
+ja: 勢力ネットワーク
+#467
+id: Hub berada di tempat setiap kelompok paling sering singgah. Lebar garis adalah jumlah pertemuan antaranggota (30+ ditampilkan). Jaringan: 15–24 Des. Setelah memperhitungkan di mana dan kapan pertemuan terjadi, 6 pasangan kelompok bertemu lebih sering daripada kebetulan dan 3 lebih jarang. Ketuk sebuah hub.
+ja: ハブは各グループが最も多く滞在した場所に置いている。線の太さはメンバー間の出会いの回数（30回以上を表示）。ネットワーク：12月15日〜24日。出会いの場所と時間を考慮すると、6つのグループの組は偶然より多く、3つは少なく会っていた。ハブをタップしてほしい。
+#468
+id: anggota
+ja: メンバー
+#469
+id: pertemuan di dalam, per 100 pasangan
+ja: 内部の出会い（100組あたり）
+#470
+id: pertemuan dengan pihak lain
+ja: 外部との出会い
+#471
+id: Paling sering bertemu dengan
+ja: 最もよく会う相手
+#472
+id: Anggota
+ja: メンバー
+#473
+id: Tekan putar untuk menonton satu malam. Ketuk sebuah titik, atau pilih nama di sebelah kiri, untuk membuka pemain. Setiap pemain yang kamu buka tetap ada sebagai tab di sini.
+ja: 再生ボタンで1晩を見られる。点をタップするか左の名前を選ぶとプレイヤーが開く。開いたプレイヤーはここにタブとして残る。
+#474
+id: Pilih pemain
+ja: プレイヤーを選ぶ
+#475
+id: Pilih nama di sebelah kiri, di tabel di bawah, atau dari kartu fakta. Setiap pemain yang kamu buka tetap ada sebagai tab, jadi kamu bisa berpindah di antaranya. Kartu itu menunjukkan di mana mereka menghabiskan waktu, siapa yang mereka temui, dan putar ulang perjalanan mereka.
+ja: 左の名前、下の表、または事実カードから選んでほしい。開いたプレイヤーはタブとして残るので、切り替えられる。カードには、どこで時間を過ごしたか、誰と会ったか、そして移動のリプレイが表示される。
+#476
+id: jam terlihat⟦1⟧
+ja: 時間見えていた⟦1⟧
+#477
+id: km ditempuh, 13–24 Des
+ja: km移動（12月13日〜24日）
+#478
+id: pertemuan, 13–24 Des
+ja: 件の出会い（12月13日〜24日）
+#479
+id: orang berbeda yang ditemui
+ja: 人の異なる相手と会った
+#480
+id: perantara, %
+ja: 仲介度（%）
+#481
+id: pertemuan di luar faksi sendiri
+ja: 自分の勢力外との出会い
+#482
+id: Perjalanan antarzona 500 m
+ja: 500 mゾーン間の移動
+#483
+id: Lini masa malam
+ja: 夜のタイムライン
+#484
+id: Memuat…
+ja: 読み込み中…
+#485
+id: Paling sering ditemui
+ja: 最もよく会った相手
+#486
+id: vs
+ja: 対
+#487
+id: Bandingkan dengan
+ja: 比較する相手
+#488
+id: Tidak ada pertemuan yang tercatat.
+ja: 記録された出会いはない。
+#489
+id: Tidak ada perjalanan yang tercatat.
+ja: 記録された移動はない。
+#490
+id: ⟦0⟧ perjalanan⟦2⟧, ⟦3⟧ di dalam satu zona⟦4⟧. Garis di peta menunjukkan perjalanan antarzona.
+ja: ⟦0⟧回の移動⟦2⟧、うち⟦3⟧回は1つのゾーン内⟦4⟧。マップの線はゾーン間の移動を示す。
+#491
+id: pada malam yang ditampilkan
+ja: （表示した夜）
+#492
+id: · median ⟦0⟧ km di jalan (13–24 Des)
+ja: · 道路上の中央値⟦0⟧ km（12月13日〜24日）
+#493
+id: Dibandingkan dengan ⟦0⟧ (biru). Tumpang tindih ruang (Bhattacharyya): ⟦1⟧ dari 1⟦2⟧
+ja: ⟦0⟧（青）と比較。空間の重なり（Bhattacharyya）：1のうち⟦1⟧⟦2⟧
+#494
+id: Berhenti membandingkan
+ja: 比較をやめる
+#495
+id: Tukar
+ja: 入れ替え
+#496
+id: Sekarang pilih pemain kedua… (batal)
+ja: 2人目のプレイヤーを選んでください…（キャンセル）
+#497
+id: Bandingkan dengan…
+ja: 比較する…
+#498
+id: Putar ulang perjalanan pemain ini malam ini
+ja: このプレイヤーの今夜の移動をリプレイ
+#500
+id: Halaman FollowBoard
+ja: FollowBoardのページ
+#501
+id: VOD ⟦0⟧
+ja: ⟦0⟧のVOD
+#502
+id: Tidak ada di peta pada hari-hari ini.
+ja: この期間はマップにいない。
+#503
+id: ⟦0⟧ · dengan ⟦1⟧ · ⟦2⟧ menit
+ja: ⟦0⟧ · ⟦1⟧と · ⟦2⟧分
+#504
+id: klik untuk menonton
+ja: クリックで再生
+#505
+id: Waktu yang dihabiskan
+ja: 過ごした時間
+#506
+id: Perjalanan di setiap jalan, 10 sampai 1,900+
+ja: 各道路の移動回数（10〜1,900以上）
+#507
+id: Perjalanan antarzona pemain ini
+ja: このプレイヤーのゾーン間の移動
+#508
+id: Hotspot (Gi*)
+ja: ホットスポット（Gi*）
+#509
+id: ⟦0⟧ blok tersibuk
+ja: 最も混む⟦0⟧ブロック
+#510
+id: Wilayah ⟦0⟧:
+ja: 縄張り ⟦0⟧：
+#511
+id: Berkendara
+ja: 車両
+#512
+id: Berjalan kaki
+ja: 徒歩
+#513
+id: Titik henti, makin besar = makin lama
+ja: 滞在地点（大きいほど長い）
+#514
+id: Sasaran perampokan
+ja: 強盗の標的
+#515
+id: Momen hype
+ja: ハイプの瞬間
+#516
+id: ⟦0⟧ pertemuan selama 12 malam
+ja: 12夜で⟦0⟧件の出会い
+#517
+id: Tidak ada pemain yang cocok dengan nama atau faksi itu pada hari-hari ini.
+ja: この期間、その名前や勢力に一致するプレイヤーはいない。
+#518
+id: Malam untuk diputar ulang
+ja: リプレイする夜
+#519
+id: Hari yang ditampilkan
+ja: 表示する日
+#520
+id: Seluruh 12 malam
+ja: 12夜すべて
+#521
+id: Putar ulang animasi posisi pemain
+ja: プレイヤーの位置のアニメーションリプレイ
+#522
+id: Peta panas pemain terpilih
+ja: 選んだプレイヤーのヒートマップ
+#523
+id: Jaringan faksi di peta kota
+ja: 街のマップ上の勢力ネットワーク
+#524
+id: Gambar ini tidak berbentuk seperti atlas 3145 × 4096, jadi tidak akan pas.
+ja: この画像は3145 × 4096のアトラスと形が違うため、位置が合わない。
+#525
+id: Ganti peta
+ja: マップを変更
+#526
+id: ⟦1⟧ anggota · ⟦2⟧ pertemuan per 100 pasangan
+ja: メンバー⟦1⟧人 · 100組あたり⟦2⟧件の出会い
+#528
+id: ⟦0⟧ ⟦1⟧ JST ·
+ja: ⟦0⟧ ⟦1⟧ JST ·
+#529
+id: ⟦0⟧ JST
+ja: ⟦0⟧ JST
+#530
+id: klik untuk menonton ⟦2⟧
+ja: クリックで⟦2⟧を再生
+#531
+id: ⟦16⟧ blok = ⟦17⟧% waktu
+ja: ⟦16⟧ブロック ＝ 時間の⟦17⟧%
+#532
+id: Porsi blok yang dikunjungi, dari yang tersibuk
+ja: 訪問されたブロックの割合（混む順）
+#533
+id: Tampilkan ⟦0⟧ blok ini di peta
+ja: この⟦0⟧ブロックをマップに表示
+#534
+id: Porsi pertemuan di dalam satu faksi: teramati (titik) dibandingkan kebetulan saat waktu diacak (kotak kosong) dan saat orang diacak di dalam blok dan jam yang sama (batang).
+ja: 同じ勢力内の出会いの割合：観測値（点）と、時間を入れ替えた場合（白い四角）、同じブロック・時間帯の中で人を入れ替えた場合（バー）の偶然の値。
+#535
+id: Teramati ⟦1⟧%
+ja: 観測値 ⟦1⟧%
+#536
+id: Kebetulan pergeseran waktu ⟦2⟧%
+ja: 時間シフトの偶然値 ⟦2⟧%
+#537
+id: Kebetulan blok dan jam yang sama ⟦3⟧%
+ja: 同ブロック・同時間帯の偶然値 ⟦3⟧%
+#538
+id: Kontak ⟦4⟧× kebetulan
+ja: 接触は偶然の⟦4⟧倍
+#539
+id: Pertemuan di dalam satu faksi
+ja: 同じ勢力内の出会い
+#540
+id: ⟦2⟧ pertemuan, ⟦3⟧ diharapkan
+ja: 出会い⟦2⟧件、期待値⟦3⟧件
+#541
+id: Rasio ⟦4⟧ · q(tinggi) ⟦5⟧, q(rendah) ⟦6⟧
+ja: 比 ⟦4⟧ · q（高）⟦5⟧、q（低）⟦6⟧
+#542
+id: ⟦0⟧ × ⟦1⟧: tidak ada pertemuan
+ja: ⟦0⟧ × ⟦1⟧：出会いなし
+#543
+id: ⟦7⟧ km
+ja: ⟦7⟧ km
+#544
+id: ⟦1⟧: ⟦2⟧ km
+ja: ⟦1⟧：⟦2⟧ km
+#545
+id: klik untuk membuka
+ja: クリックで開く
+#546
+id: Des
+ja: 日
+#547
+id: $1 → $2 Des
+ja: 12月$1日 → $2日
+#548
+id: Bertemu ⟦6⟧ kali hari ini: ⟦7⟧% bertemu besok
+ja: 今日⟦6⟧回会った：翌日も会ったのは⟦7⟧%
+#549
+id: Pertemuan dengan orang itu hari ini
+ja: 今日その相手と会った回数
+#550
+id: Perantara
+ja: 仲介度
+#551
+id: Orang yang ditemui
+ja: 会った人数
+#552
+id: Porsi luar
+ja: 外部割合
+#553
+id: Km ditempuh
+ja: 移動km
+#554
+id: Pertemuan
+ja: 出会い
+#555
+id: Tidak ada pemain.
+ja: プレイヤーなし。
+#556
+id: ⟦2⟧⟦3⟧. Warna: peran
+ja: ⟦2⟧⟦3⟧。色：役割
+#557
+id: Polisi, EMS, mekanik
+ja: 警察・EMS・メカニック
+#558
+id: Porsi di dalam faksi
+ja: 勢力内の割合
+#559
+id: km² yang menampung 95% waktu
+ja: 時間の95%が収まるkm²
+#560
+id: Pertemuan per jam
+ja: 1時間あたりの出会い
+#561
+id: Mann–Whitney p = ⟦6⟧
+ja: Mann–Whitney p = ⟦6⟧
+#562
+id: ⟦1⟧ perjalanan
+ja: ⟦1⟧回の移動
+#563
+id: Anggota geng
+ja: ギャングのメンバー
+#564
+id: ⟦16⟧ km
+ja: ⟦16⟧ km
+#565
+id: median ⟦1⟧ km · separuh tengah ⟦2⟧–⟦3⟧ km
+ja: 中央値⟦1⟧ km · 中央の半分⟦2⟧〜⟦3⟧ km
+#566
+id: ⟦4⟧ perjalanan · ⟦5⟧% di dalam satu zona
+ja: ⟦4⟧回の移動 · ⟦5⟧%が1つのゾーン内
+#567
+id: Bandingkan keduanya di peta
+ja: マップで2人を比較
+#568
+id: Buka di peta
+ja: マップで開く
+#569
+id: Tonton
+ja: 見る
+#570
+id: Kerumunan terbesar
+ja: 最大の人だかり
+#571
+id: Pemain
+ja: プレイヤー
+#572
+id: Faksi utama
+ja: 主な勢力
+#573
+id: Jam terlihat
+ja: 見えていた時間
+#574
+id: Km
+ja: km
+#575
+id: Luas, km²
+ja: 面積（km²）
+#576
+id: Perantara, %
+ja: 仲介度（%）
+#577
+id: Tampilkan semua ⟦0⟧
+ja: ⟦0⟧人すべて表示
+#578
+id: berjalan kaki
+ja: 徒歩
+#579
+id: dengan kendaraan
+ja: 車両
+#580
+id: titik tanpa nama
+ja: 名前のない場所
+#581
+id: Memuat perjalanan…
+ja: 移動を読み込み中…
+#582
+id: ⟦0⟧ · ⟦1⟧ JST
+ja: ⟦0⟧ · ⟦1⟧ JST
+#583
+id: Putar ulang perjalanan
+ja: 移動のリプレイ
+#584
+id: Dari awal
+ja: 最初から
+#585
+id: Lambat
+ja: 遅く
+#586
+id: Normal
+ja: 普通
+#587
+id: Cepat
+ja: 速く
+#588
+id: Tonton perjalanan ini di putar ulang
+ja: この移動をリプレイで見る
+#589
+id: Pilih satu malam untuk menggambar perjalanan pemain ini di peta, satu demi satu. Merah muda adalah berkendara, kuning berjalan kaki, lingkaran adalah titik henti.
+ja: 夜を選ぶと、このプレイヤーの移動を1つずつマップに描く。ピンクは車両、黄色は徒歩、丸は滞在地点。
+#590
+id: Tidak ada perjalanan yang tercatat untuk pemain ini.
+ja: このプレイヤーの移動の記録はない。
+#591
+id: ⟦4⟧ km ⟦5⟧⟦6⟧
+ja: ⟦4⟧ km ⟦5⟧⟦6⟧
+#592
+id: , dengan lompatan
+ja: 、跳躍あり
+#593
+id: Tidak ada perjalanan dengan rute pada malam ini.
+ja: この夜はルートのある移動がない。
+#594
+id: Putar lagi
+ja: もう一度再生
+#595
+id: ⟦0⟧ perjalanan, ⟦1⟧ km di jalan malam ini. Klik sebuah perjalanan untuk memutarnya ulang.
+ja: この夜の移動は⟦0⟧回、道路上で⟦1⟧ km。移動をクリックするとリプレイする。
+#596
+id: Perjalanan ⟦0⟧ dari ⟦1⟧ · ⟦2⟧ · ⟦3⟧ ke ⟦4⟧, ⟦5⟧ km ⟦6⟧
+ja: 移動 ⟦0⟧／⟦1⟧ · ⟦2⟧ · ⟦3⟧ → ⟦4⟧、⟦5⟧ km ⟦6⟧
+#597
+id: Toko perhiasan
+ja: 宝石店
+#598
+id: Union Depository
+ja: Union Depository
+#599
+id: berhasil
+ja: 成功
+#600
+id: gagal
+ja: 失敗
+#601
+id: hasil belum terkonfirmasi
+ja: 結果未確認
+#602
+id: Perampokan ⟦0⟧ · ⟦1⟧ kru di sasaran, sampai ⟦2⟧ polisi di dekatnya · ⟦3⟧
+ja: ⟦0⟧の強盗 · 標的にクルー⟦1⟧人、近くに警察最大⟦2⟧人 · ⟦3⟧
+#603
+id: ⟦0⟧ perampokan malam ini
+ja: 今夜の強盗⟦0⟧件
+#604
+id: tidak ada perampokan malam ini
+ja: 今夜は強盗なし
+#605
+id: ⟦0⟧ perampokan, 16–19 Des
+ja: 強盗⟦0⟧件（12月16日〜19日）
+#606
+id: Momen hype: obrolan ⟦0⟧ streamer melonjak bersamaan
+ja: ハイプの瞬間：⟦0⟧人のストリーマーのチャットが同時に盛り上がった
+#607
+id: Geng
+ja: ギャング
+#608
+id: Sasaran
+ja: 標的
+#609
+id: Mulai, JST
+ja: 開始（JST）
+#610
+id: Kru
+ja: クルー
+#611
+id: Hasil
+ja: 結果
+#612
+id: Tonton
+ja: 見る
+#613
+id: ⟦0⟧: area inti semua geng mencakup ⟦1⟧ km², dan ⟦2⟧ km² darinya (⟦3⟧%) berada di inti dua geng atau lebih. Titik menandai markas setiap geng.
+ja: ⟦0⟧：全ギャングの中核域は⟦1⟧ km²で、そのうち⟦2⟧ km²（⟦3⟧%）が2つ以上のギャングの中核域に入る。点は各ギャングの拠点。
+#614
+id: Area inti
+ja: 中核域
+#615
+id: Dalam 300 m dari markas
+ja: 拠点から300 m以内
+#616
+id: Dipertahankan dari malam sebelumnya
+ja: 前夜からの引き継ぎ
+#617
+id: Dipakai bersama 2+ geng
+ja: 2つ以上のギャングで共有
+#618
+id: ⟦0⟧: ⟦1⟧ km² dipakai bersama, ⟦2⟧% dari seluruh lahan inti
+ja: ⟦0⟧：共有⟦1⟧ km²、中核域全体の⟦2⟧%
+#619
+id: Wilayah geng per malam, 15 sampai 20 Desember: area inti, porsi dekat markas, porsi yang dipertahankan dari malam sebelumnya, atau lahan yang dipakai bersama dua geng atau lebih.
+ja: 夜ごとのギャングの縄張り（12月15日〜20日）：中核域、拠点近くの割合、前夜からの引き継ぎの割合、または2つ以上のギャングが共有する土地。
+#620
+id: Area inti setiap geng per malam: area terkecil yang menampung separuh waktu anggotanya di peta.
+ja: 夜ごとの各ギャングの中核域：メンバーがマップ上で過ごした時間の半分が収まる最小の範囲。

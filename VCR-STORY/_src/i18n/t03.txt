@@ -1,0 +1,297 @@
+#271
+id: 4. Metode
+ja: 4. 方法
+#272
+id: 4.1 Posisi, jarak dan kecepatan
+ja: 4.1 位置・距離・速度
+#273
+id: Posisi ditempatkan pada grid 15 detik untuk pertemuan dan wilayah. Jarak dijumlahkan di antara posisi berurutan yang berselang paling lama 60 detik. Lompatan lebih cepat dari 75 m/s dianggap teleportasi atau respawn dan dibuang. Kecepatan adalah rata-rata selama 8 sampai 20 detik.
+ja: 出会いと縄張りの分析では、位置を15秒のグリッドにそろえる。距離は、間隔が60秒以内の連続する位置の間で合計する。75 m/sより速い跳躍はテレポートやリスポーンとみなして除く。速度は8〜20秒の平均である。
+#274
+id: 4.2 Pertemuan
+ja: 4.2 出会い
+#275
+id: Pertemuan adalah dua pemain yang berada dalam 10 m satu sama lain selama 2 menit atau lebih, dengan celah sampai 60 detik dijembatani. Selama dua belas malam ada 36,415 pertemuan. Berdekatan tidak membuktikan bahwa dua pemain berbicara; pemeriksaan video sudah disiapkan (bagian 5).
+ja: 出会いとは、2人のプレイヤーが互いに10 m以内に2分以上いることで、60秒までの途切れはつなげる。12夜で36,415件の出会いがある。近くにいることは2人が話したことの証明にはならない。動画による確認を準備している（5節）。
+#276
+id: 4.3 Baseline kebetulan
+ja: 4.3 偶然の基準
+#277
+id: Setiap hasil "lebih dari kebetulan" dibandingkan dengan 1,000 versi data yang diacak.
+ja: 「偶然より多い」という結果はすべて、データを入れ替えた1,000通りと比較している。
+#278
+id: ⟨1⟩Pergeseran waktu.⟨/1⟩ Seluruh lintasan setiap pemain digeser dalam waktu minimal 30 menit, memutar di sepanjang malam. Setiap orang tetap memiliki tempat dan ritmenya sendiri, tetapi keserentakan antarorang dipatahkan. Ini menguji apakah orang berada bersama pada saat yang sama lebih sering daripada yang dihasilkan rutinitas masing-masing.
+ja: ⟨1⟩時間シフト。⟨/1⟩ 各プレイヤーの軌跡全体を、夜の中で循環させながら30分以上時間をずらす。各人は自分の場所とリズムを保つが、人と人のタイミングは崩れる。これにより、別々の日課から生じる以上に、人々が同じ瞬間に一緒にいるかを検定する。
+#279
+id: ⟨1⟩Tempat dan jam.⟨/1⟩ Orang-orang ditukar di antara mereka yang berada di blok 100 m yang sama pada jam yang sama. Ini mempertahankan di mana dan kapan setiap orang berada, dan menguji apakah siapa bertemu siapa melampaui hal itu.
+ja: ⟨1⟩場所と時間帯。⟨/1⟩ 同じ時間帯に同じ100 mブロックにいた人どうしを入れ替える。誰がいつどこにいたかは保たれ、誰が誰と会うかがそれを超えるかを検定する。
+#280
+id: Dengan 1,000 putaran, nilai p terkecil yang mungkin adalah 0.001.
+ja: 1,000回では、とりうる最小のp値は0.001である。
+#281
+id: 4.4 Jaringan pertemuan dan peran perantara
+ja: 4.4 出会いネットワークと仲介
+#282
+id: Pemain adalah simpul dan pertemuan adalah ikatan, diberi bobot menurut jumlah pertemuan. Betweenness dihitung dengan jarak = 1 / pertemuan, dinormalkan dan ditampilkan sebagai persen (⟨1⟩Brandes 2001⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩). Jaringan 13–24 Des punya 259 simpul, 11,723 pasangan dan kerapatan 0.35. Porsi luar adalah porsi pertemuan seorang pemain dengan orang dari kelompok lain. Pertemuan berulang dihitung sebagai peluang bertemu keesokan harinya, menurut seberapa sering sepasang orang bertemu pada hari sebelumnya.
+ja: プレイヤーをノード、出会いを紐帯とし、出会いの回数で重みづけする。媒介中心性は距離＝1／出会い数で計算し、正規化して%で示す（⟨1⟩Brandes 2001⟨/1⟩ ⟨2⟩（全文未読）⟨/2⟩）。12月13日〜24日のネットワークはノード259、組11,723、密度0.35である。外部割合は、プレイヤーの出会いのうち他のグループの人との割合。繰り返しの出会いは、前日に何回会ったかごとの、翌日に会う確率として数える。
+#283
+id: 4.5 Ruang aktivitas dan jangkauan
+ja: 4.5 活動空間と行動範囲
+#284
+id: Radius girasi adalah sebaran posisi seorang pemain di sekitar posisi rata-ratanya selama satu hari. Nilai median: kru 1,025 m, polisi 853 m, usaha 701 m, EMS 648 m, mekanik 472 m. Ruang aktivitas kernel (jangkauan 95% dan inti 50%) dihitung pada grid 50 m. Hotspot ditemukan dengan statistik Gi* pada sel 100 m (⟨1⟩Getis &amp; Ord 1992⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩).
+ja: 回転半径は、1日のうちのプレイヤーの位置の、平均位置のまわりでの広がりである。中央値：クルー1,025 m、警察853 m、店舗701 m、EMS 648 m、メカニック472 m。カーネル活動空間（95%範囲と50%中核域）は50 mグリッドで計算する。ホットスポットは100 mセルのGi*統計量で見つける（⟨1⟩Getis &amp; Ord 1992⟨/1⟩ ⟨2⟩（全文未読）⟨/2⟩）。
+#285
+id: 4.6 Perjalanan dan jalan
+ja: 4.6 移動と道路
+#286
+id: Titik henti adalah tetap berada dalam 40 m selama 2 menit atau lebih, dan perjalanan adalah gerakan 100 m atau lebih di antara dua titik henti. Kerangka awal merencanakan 50 m dan 5 menit, mengikuti ⟨1⟩Li et al. 2008⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩; titik henti yang lebih singkat dipakai karena banyak adegan roleplay berlangsung singkat. Ada 38,279 perjalanan, 1,614 di antaranya berisi teleportasi dan tidak dihitung. Median perjalanan 0.89 km dan 34% dimulai dan berakhir di zona 500 m yang sama. Ujung perjalanan dihitung dalam zona 500 m. Setiap perjalanan dicocokkan dengan jaringan jalan yang ditelusuri dari peta (4,558 ruas di antara 3,208 persimpangan), dan 38,088 perjalanan berhasil dicocokkan. Penggunaan jalan dibandingkan dengan posisi setiap ruas dalam jaringan melalui korelasi peringkat. Perjalanan yang melintasi jeda siaran tetap memiliki titik awal dan akhir, tetapi sebagian rutenya hilang.
+ja: 滞在地点は40 m以内に2分以上とどまることで、移動は2つの滞在地点の間の100 m以上の動きである。枠組みでは⟨1⟩Li et al. 2008⟨/1⟩ ⟨2⟩（全文未読）⟨/2⟩にならって50 mと5分を予定していたが、ロールプレイの場面には短いものが多いため、より短い滞在を使った。移動は38,279回で、そのうちテレポートを含む1,614回は数えていない。移動距離の中央値は0.89 kmで、34%は同じ500 mゾーンで始まり終わる。移動の端点は500 mゾーンで数える。各移動はマップからトレースした道路網（3,208の交差点の間の4,558区間）に照合し、38,088回が照合できた。道路の利用度は、順位相関で各区間のネットワーク上の位置と比べる。配信の途切れをまたぐ移動は始点と終点を保つが、ルートの一部が欠ける。
+#287
+id: 4.7 Tata guna lahan dan model rancangan
+ja: 4.7 土地利用と設計モデル
+#288
+id: Tutupan lahan diklasifikasikan dari warna legenda peta dan ditelusuri menjadi bentuk. Pemeriksaan 400 titik (40 per kelas) menemukan kecocokan 94.5%. Masing-masing dari 1,717 bangunan mendapat guna LBCS dari sumber pertama yang berlaku: kelompok VCR yang menjalankannya (64 bangunan, dari tempat kelompok singgah), layanan dalam game di dekatnya, situs bernama, atau bentuk bangunan. Blok perencanaan adalah area yang dibatasi jalan, rel dan perairan.
+ja: 土地被覆はマップの凡例の色から分類し、形状にトレースした。400点（各分類40点）の検証で一致率は94.5%だった。1,717棟の建物それぞれに、最初に当てはまる情報源からLBCSの用途を与えた：それを運営するVCRのグループ（グループが滞在した場所から64棟）、近くのゲーム内サービス、名前のある施設、または建物の形。計画街区は道路、鉄道、水域に囲まれた範囲である。
+#289
+id: Model rancangan menanyakan seberapa banyak tempat yang dituju pemain mengikuti kota sebagaimana dirancang. Ini adalah model gravitasi Poisson untuk 24,186 perjalanan di antara 106 zona 500 m, dengan efek untuk setiap asal, log jarak, dan daya tarik tujuan dari tata guna lahan rancangan saja (layanan dalam game, situs bernama dan bentuk bangunan, tanpa guna VCR). Model dipasang pada 13–16 Des dan diuji pada 17–20 Des dan 23–24 Des. Porsi yang dijelaskan adalah 1 − deviance ÷ deviance model yang hanya berisi asal. Pada malam baru, tata guna lahan rancangan menjelaskan 73% dan 66%, dibandingkan 50% dan 46% untuk jarak saja; menambahkan bangunan yang dijalankan VCR menaikkannya menjadi 75% dan 67%. Kedatangan setiap zona dibagi kedatangan yang diprediksi dari rancangan memberi kelebihannya, dengan interval 95% dari 200 sampel ulang malam-pemain; sebuah zona dihitung di atas rancangan bila batas bawahnya melebihi 1.25. Dua belas zona berada di atas rancangan dan menerima 38% kedatangan dibandingkan 17% yang diharapkan. Kelima markas geng berada di zona-zona itu.
+ja: 設計モデルは、プレイヤーの行き先のどれだけが設計どおりの都市に従うかを問う。これは500 mの106ゾーン間の移動24,186回に対するポアソン重力モデルで、起点ごとの効果、距離の対数、そして設計された土地利用だけからの行き先の引力（ゲーム内サービス、名前のある施設、建物の形。VCRでの用途は含めない）を入れている。12月13日〜16日で推定し、17日〜20日と23日〜24日で検証した。説明率は1 − 逸脱度÷起点のみのモデルの逸脱度。新しい夜では設計された土地利用が73%と66%を説明し、距離だけでは50%と46%だった。VCRが運営する建物を加えると75%と67%に上がる。各ゾーンの到着数を設計から予測した到着数で割ったものが超過で、95%区間はプレイヤー夜の200回の再標本化から求める。下限が1.25を超えるゾーンを設計超過とした。設計超過のゾーンは12あり、期待値17%に対して到着の38%を集める。5つのギャングの拠点はすべてその中にある。
+#290
+id: 4.8 Wilayah geng
+ja: 4.8 ギャングの縄張り
+#291
+id: Untuk setiap geng dan malam, posisi anggota pada cuplikan 15 detik dihitung pada grid 50 m dan dihaluskan dengan kernel Gauss (sigma 100 m). Inti adalah himpunan sel terpadat yang menampung 50% dari total. Geng dihitung pada malam dengan 3 anggota atau lebih di peta. Markas geng adalah sel 100 m tempat anggotanya paling sering berada selama 15–20 Des. Lahan inti geng turun dari 1.97 km² pada 15 Des menjadi 1.00 km² pada 18 Des, lalu 1.27 dan 1.37 km² pada 23 dan 24 Des. Setiap malam, 23–34% darinya berada di inti dua geng atau lebih.
+ja: ギャングと夜ごとに、15秒ごとのスナップショットのメンバー位置を50 mグリッドで数え、ガウスカーネル（シグマ100 m）で平滑化する。中核域は合計の50%を含む最も密度の高いセルの集合である。マップ上にメンバーが3人以上いた夜だけを数える。拠点は、12月15日〜20日にメンバーが最も多くいた100 mセルである。ギャングの中核域は15日の1.97 km²から18日の1.00 km²に減り、23日と24日は1.27 km²と1.37 km²だった。毎晩、その23〜34%が2つ以上のギャングの中核域に入っていた。
+#292
+id: 4.9 Malam undian
+ja: 4.9 抽選の夜
+#293
+id: Hari-pemain dengan sedikitnya satu jam terlihat pada 13–14 Des dibandingkan dengan 15–24 Des melalui uji Mann–Whitney U. Ini deskriptif: hanya ada dua malam sebelum undian, dan label geng berubah malam itu.
+ja: 12月13日〜14日に見える時間が1時間以上あったプレイヤー日を、15日〜24日とMann–WhitneyのU検定で比較する。これは記述的なものである。抽選前は2夜しかなく、その夜にギャングのラベルが変わったからだ。
+#294
+id: 4.10 Perampokan dan hype
+ja: 4.10 強盗とハイプ
+#295
+id: Perampokan ditemukan dari posisi: anggota geng berkumpul di toko perhiasan atau Union Depository sementara polisi mendekat, 16–19 Des. Setiap momen hype dicocokkan dengan posisi semua orang pada grid 15 detik di menit itu. Bagi anggota geng, peluang menjadi bagian dari momen hype dibandingkan menurut jumlah polisi dalam 150 m, memakai rasio odds antaranggota pada momen yang sama. Dengan empat polisi atau lebih di dekatnya, rasio odds-nya 2.27 (interval 95% 1.85–2.78); pada 23–24 Des saja 1.87 (1.32–2.56). Dengan tiga rekan geng atau lebih di dekatnya, nilainya 0.83 (0.69–0.98).
+ja: 強盗は位置から見つけた：12月16日〜19日に、警察が集まる中でギャングのメンバーが宝石店かUnion Depositoryに集まった場面である。各ハイプは、その分の15秒グリッドで全員の位置と照合する。ギャングのメンバーについて、ハイプに含まれる確率を150 m以内の警察の人数別に比べ、同じ瞬間のメンバーどうしのオッズ比を使う。近くに警察が4人以上いるとオッズ比は2.27（95%区間1.85〜2.78）、23日〜24日だけでは1.87（1.32〜2.56）。近くに仲間のギャングが3人以上いると0.83（0.69〜0.98）である。
+#296
+id: 5. Pemeriksaan dan ketahanan
+ja: 5. 検証と頑健性
+#297
+id: Pemeriksaan
+ja: 検証
+#298
+id: Rencana
+ja: 計画
+#299
+id: Pertemuan vs video
+ja: 出会いと動画の照合
+#300
+id: 150 klip dikodekan secara buta: 100 pertemuan dan 50 nyaris bertemu. Target: sedikitnya 70% pertemuan menunjukkan interaksi, kurang dari 30% kasus nyaris bertemu menunjukkannya, dan kesepakatan antarpengode κ ≥ 0.70 (⟨1⟩Cohen 1960⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩).
+ja: 150本のクリップを盲検でコード化：出会い100本、ニアミス50本。目標：出会いの70%以上でやりとりが見られ、ニアミスでは30%未満、コーダー間の一致はκ ≥ 0.70（⟨1⟩Cohen 1960⟨/1⟩ ⟨2⟩（全文未読）⟨/2⟩）。
+#301
+id: ⟨1⟩Disiapkan, belum dikodekan⟨/1⟩
+ja: ⟨1⟩準備済み、未コード化⟨/1⟩
+#302
+id: Galat posisi
+ja: 位置の誤差
+#303
+id: Posisi FollowBoard berada dalam 25 m dari posisi yang terlihat di siaran.
+ja: FollowBoardの位置が配信で見える位置から25 m以内にあること。
+#304
+id: ⟨1⟩Belum dilakukan⟨/1⟩
+ja: ⟨1⟩未実施⟨/1⟩
+#305
+id: Penelusuran tutupan lahan
+ja: 土地被覆のトレース
+#306
+id: 400 titik uji, 40 per kelas.
+ja: 検証点400、各分類40。
+#307
+id: ⟨1⟩Selesai: 94.5%⟨/1⟩
+ja: ⟨1⟩完了：94.5%⟨/1⟩
+#308
+id: Model rancangan pada malam baru
+ja: 新しい夜での設計モデル
+#309
+id: Dipasang pada 13–16 Des, diuji pada 17–20 dan 23–24 Des.
+ja: 12月13日〜16日で推定し、17日〜20日と23日〜24日で検証。
+#310
+id: ⟨1⟩Selesai⟨/1⟩
+ja: ⟨1⟩完了⟨/1⟩
+#311
+id: Ukuran zona
+ja: ゾーンの大きさ
+#312
+id: Kelebihan rancangan dengan zona 250 m, 500 m dan 1 km serta dengan blok perencanaan. Kelebihan di markas geng bertahan pada 250 m, 500 m dan di blok, lalu memudar pada 1 km.
+ja: 250 m、500 m、1 kmのゾーンと計画街区での設計超過。ギャングの拠点の超過は250 m、500 m、街区では保たれ、1 kmでは弱まる。
+#313
+id: Ambang pertemuan
+ja: 出会いのしきい値
+#314
+id: 5, 10 dan 25 m; 1, 2 dan 5 menit.
+ja: 5、10、25 m。1、2、5分。
+#315
+id: Ukuran grid, markas, keterlihatan
+ja: グリッドの大きさ・本部・可視性
+#316
+id: Grid 50, 100 dan 200 m; sel markas dihapus; hanya pemain yang sering terlihat; 10% streamer teratas dihapus.
+ja: 50、100、200 mのグリッド。本部のセルを除く。よく見えるプレイヤーだけ。上位10%のストリーマーを除く。
+#317
+id: Banyak uji
+ja: 多重検定
+#318
+id: Kontrol tingkat penemuan palsu (FDR) di seluruh hipotesis (⟨1⟩Benjamini &amp; Hochberg 1995⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩).
+ja: 仮説全体での偽発見率（FDR）の制御（⟨1⟩Benjamini &amp; Hochberg 1995⟨/1⟩ ⟨2⟩（全文未読）⟨/2⟩）。
+#319
+id: ⟨1⟩Belum diterapkan⟨/1⟩
+ja: ⟨1⟩未適用⟨/1⟩
+#320
+id: Model yang direncanakan
+ja: 予定しているモデル
+#321
+id: Model binomial negatif per sel dan jam (H1b); model berorientasi aktor stokastik (⟨1⟩Snijders et al. 2010⟨/1⟩ ⟨2⟩(tidak dibaca utuh)⟨/2⟩) dan model peristiwa relasional (⟨3⟩Butts 2008⟨/3⟩ ⟨4⟩(tidak dibaca utuh)⟨/4⟩) untuk H1c–H1d; model campuran untuk H2; Moran's I pada residu.
+ja: セル×時間帯ごとの負の二項モデル（H1b）。H1c〜H1dには確率的アクター志向モデル（⟨1⟩Snijders et al. 2010⟨/1⟩ ⟨2⟩（全文未読）⟨/2⟩）と関係イベントモデル（⟨3⟩Butts 2008⟨/3⟩ ⟨4⟩（全文未読）⟨/4⟩）。H2には混合モデル。残差に対するMoranのI。
+#322
+id: 6. Batasan dan ancaman terhadap validitas
+ja: 6. 限界と妥当性への脅威
+#323
+id: ⟨1⟩Hanya streamer yang terlihat.⟨/1⟩ Pemain yang tidak bersiaran, dan streamer saat offline, tidak terlihat. Pertemuan dengan mereka terlewat, dan kelompok dengan lebih sedikit streamer terlihat kurang sosial dan lebih kecil.
+ja: ⟨1⟩見えるのはストリーマーだけ。⟨/1⟩ 配信しないプレイヤーや、オフライン中のストリーマーは見えない。その人たちとの出会いは記録されず、ストリーマーの少ないグループは社交的でなく、小さく見える。
+#324
+id: ⟨1⟩Keterlihatan berbeda menurut peran.⟨/1⟩ Polisi dan EMS lebih sering terlihat daripada kru. Peran perantara naik seiring jam terlihat (ρ = 0.56), jadi sebagian darinya adalah paparan. Paparan belum disesuaikan.
+ja: ⟨1⟩可視性は役割で異なる。⟨/1⟩ 警察とEMSはクルーより長い時間見えている。仲介度は見える時間とともに上がる（ρ = 0.56）ので、その一部は曝露によるものである。曝露はまだ調整していない。
+#325
+id: ⟨1⟩Berdekatan tidak sama dengan berinteraksi.⟨/1⟩ Sampai pemeriksaan video selesai, pertemuan berarti berada dalam 10 m selama 2 menit.
+ja: ⟨1⟩近くにいることはやりとりと同じではない。⟨/1⟩ 動画による確認が終わるまで、出会いとは10 m以内に2分いることを意味する。
+#326
+id: ⟨1⟩Tidak ada set uji yang dipraregistrasi.⟨/1⟩ Definisi berasal dari uji coba, lalu semua malam dipakai, sehingga sebagian besar hasil bersifat eksploratif. Model rancangan adalah pengecualian, dengan pemasangan dan pengujian pada malam yang berbeda.
+ja: ⟨1⟩事前登録した検証データはない。⟨/1⟩ 定義は予備調査から決め、その後すべての夜を使ったため、ほとんどの結果は探索的である。例外は設計モデルで、推定と検証を別の夜で行った。
+#327
+id: ⟨1⟩Label dan undian.⟨/1⟩ Label faksi bisa tertinggal dari game, dan label geng berubah pada 15 Des. Perbandingan undian hanya punya dua malam sebelumnya.
+ja: ⟨1⟩ラベルと抽選。⟨/1⟩ 勢力のラベルはゲームより遅れることがあり、ギャングのラベルは12月15日に変わった。抽選の比較では、その前の夜が2夜しかない。
+#328
+id: ⟨1⟩Malam yang tipis dan tidak merata.⟨/1⟩ 16 Des lebih pendek, dan 21–22 Des hanya melacak sedikit pemain.
+ja: ⟨1⟩データの薄い夜、ばらつく夜。⟨/1⟩ 12月16日は短く、21日〜22日は追跡されたプレイヤーが少ない。
+#329
+id: ⟨1⟩Sirkularitas.⟨/1⟩ Bangunan yang dijalankan VCR didefinisikan dari titik henti yang sama yang membentuk perjalanan. Model yang hanya memakai rancangan menghindari hal ini, tetapi suku-suku VCR bersifat deskriptif.
+ja: ⟨1⟩循環性。⟨/1⟩ VCRが運営する建物は、移動をつくるのと同じ滞在から定義している。設計のみのモデルはこれを避けているが、VCRの項は記述的なものである。
+#330
+id: ⟨1⟩Penelusuran peta.⟨/1⟩ Bangunan yang bersambung digambar sebagai satu blok, tidak ada data ketinggian, dan guna dari bentuk bangunan (sebagian besar bangunan) adalah perkiraan.
+ja: ⟨1⟩マップのトレース。⟨/1⟩ つながった建物は1つのかたまりとして描かれ、高さの情報はなく、建物の形からの用途（大半の建物）は推測である。
+#331
+id: ⟨1⟩Hype dan perampokan.⟨/1⟩ Hype menandai aktivitas obrolan, bukan apa yang terjadi di dalam game, dan tempat ramai punya lebih banyak streamer sehingga lebih banyak peluang momen hype. Hasil perampokan berasal dari catatan penggemar.
+ja: ⟨1⟩ハイプと強盗。⟨/1⟩ ハイプが示すのはチャットの活動であってゲーム内で起きたことではなく、にぎやかな場所ほどストリーマーが多く、ハイプの機会も多い。強盗の結果はファンの記録による。
+#332
+id: ⟨1⟩Skala dan konteks.⟨/1⟩ Hasil yang terikat pada grid atau zona bisa berubah menurut ukurannya, dan baru pemeriksaan ukuran zona yang sudah dijalankan.
+ja: ⟨1⟩尺度と文脈。⟨/1⟩ グリッドやゾーンに結びついた結果は大きさによって変わりうるが、実施したのはゾーンの大きさの検証だけである。
+#333
+id: ⟨1⟩Kota yang dipentaskan.⟨/1⟩ VCR adalah teater improvisasi untuk penonton, dimainkan di bawah aturan server. Menurut prinsip pemetaan, pola-polanya tidak bisa dibaca sebagai pola kota nyata tanpa bukti bahwa pola itu terpetakan. Pola-pola ini menggambarkan bagaimana komunitas roleplay menggunakan kota virtual bersama.
+ja: ⟨1⟩演じられた都市。⟨/1⟩ VCRは、サーバーのルールのもとで視聴者に向けて演じられる即興劇である。マッピング原理に従えば、対応することの証拠がないかぎり、そのパターンを現実の都市のパターンとして読むことはできない。これらは、ロールプレイのコミュニティが共有の仮想都市をどう使うかを記述している。
+#334
+id: 7. Etika dan penggunaan data
+ja: 7. 倫理とデータ利用
+#335
+id: Data ini adalah siaran publik sebagaimana diarsipkan oleh FollowBoard, yang memberi izin untuk memakai data dan petanya. Pemain tampil dengan nama streamer atau karakter mereka, seperti yang ditampilkan FollowBoard.
+ja: データは、FollowBoardがアーカイブした公開配信であり、FollowBoardからデータとマップの使用許可を得ている。プレイヤーはFollowBoardの表示どおり、ストリーマー名またはキャラクター名で表示している。
+#336
+id: Hasil-hasil ini tentang karakter dan kelompok di dalam game, bukan tentang orang yang memainkannya.
+ja: 結果はゲーム内のキャラクターとグループについてのもので、それを演じる人についてのものではない。
+#337
+id: Tidak ada rekaman siaran yang diunduh. Pemeriksaan video menautkan ke rekaman publik pada waktu tertentu. X (Twitter) tidak di-scrape.
+ja: 配信の録画はダウンロードしていない。動画による確認は、公開されている録画の該当時刻へリンクしている。X（Twitter）のスクレイピングはしていない。
+#338
+id: Kunci yang menyatakan klip video mana yang merupakan pertemuan disimpan di luar repositori publik dan tidak dibuka sampai pengodean selesai.
+ja: どの動画クリップが出会いかを示す答えの表は、公開リポジトリの外に保管し、コード化が終わるまで開かない。
+#339
+id: Gambar peta © Rockstar Games, digambar ulang oleh FollowBoard dan dipakai dengan izin. Tidak ada berkas game Rockstar yang diekstrak.
+ja: マップ画像 © Rockstar Games、FollowBoardが描き直したものを許可を得て使用。Rockstarのゲームファイルは抽出していない。
+#340
+id: 8. Daftar pustaka
+ja: 8. 参考文献
+#341
+id: "(tidak dibaca utuh)" menandai karya yang dikutip dari abstrak, catatan basis data atau ringkasan singkat.
+ja: 「（全文未読）」は、要旨、データベースの記録、短い要約から引用した文献を示す。
+#393
+id: Sumber data: FollowBoard, peta dan faksi VCR STORY 2026 (followboard.jp/events/vcr-story-2026); cf-room.com/vcr-story; American Planning Association, Land-Based Classification Standards. Literatur ditemukan dengan OpenAlex, Consensus dan SciSpace pada 25 Des 2026; setiap DOI di atas sudah dicek terhadap OpenAlex.
+ja: データの出典：FollowBoard、VCR STORY 2026のマップと勢力（followboard.jp/events/vcr-story-2026）、cf-room.com/vcr-story、米国計画協会 Land-Based Classification Standards。文献は2026年12月25日にOpenAlex、Consensus、SciSpaceで探し、上のDOIはすべてOpenAlexで確認した。
+#394
+id: ⟨1⟩Kehadiran bersama⟨/1⟩⟨2⟩Wilayah⟨/2⟩⟨3⟩Kekuasaan⟨/3⟩⟨4⟩Mobilitas⟨/4⟩⟨5⟩Rancangan vs hasil⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+ja: ⟨1⟩共在⟨/1⟩⟨2⟩縄張り⟨/2⟩⟨3⟩権力⟨/3⟩⟨4⟩移動⟨/4⟩⟨5⟩設計と実態⟨/5⟩⟨6⟩プレイヤー⟨/6⟩⟨7⟩方法⟨/7⟩
+#395
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Wilayah⟨/2⟩⟨3⟩Kekuasaan⟨/3⟩⟨4⟩Mobilitas⟨/4⟩⟨5⟩Rancangan vs hasil⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+ja: ⟨1⟩マップ⟨/1⟩⟨2⟩縄張り⟨/2⟩⟨3⟩権力⟨/3⟩⟨4⟩移動⟨/4⟩⟨5⟩設計と実態⟨/5⟩⟨6⟩プレイヤー⟨/6⟩⟨7⟩方法⟨/7⟩
+#396
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Kehadiran bersama⟨/2⟩⟨3⟩Kekuasaan⟨/3⟩⟨4⟩Mobilitas⟨/4⟩⟨5⟩Rancangan vs hasil⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+ja: ⟨1⟩マップ⟨/1⟩⟨2⟩共在⟨/2⟩⟨3⟩権力⟨/3⟩⟨4⟩移動⟨/4⟩⟨5⟩設計と実態⟨/5⟩⟨6⟩プレイヤー⟨/6⟩⟨7⟩方法⟨/7⟩
+#397
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Kehadiran bersama⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Mobilitas⟨/4⟩⟨5⟩Rancangan vs hasil⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+ja: ⟨1⟩マップ⟨/1⟩⟨2⟩共在⟨/2⟩⟨3⟩縄張り⟨/3⟩⟨4⟩移動⟨/4⟩⟨5⟩設計と実態⟨/5⟩⟨6⟩プレイヤー⟨/6⟩⟨7⟩方法⟨/7⟩
+#398
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Kehadiran bersama⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Kekuasaan⟨/4⟩⟨5⟩Rancangan vs hasil⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+ja: ⟨1⟩マップ⟨/1⟩⟨2⟩共在⟨/2⟩⟨3⟩縄張り⟨/3⟩⟨4⟩権力⟨/4⟩⟨5⟩設計と実態⟨/5⟩⟨6⟩プレイヤー⟨/6⟩⟨7⟩方法⟨/7⟩
+#399
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Kehadiran bersama⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Kekuasaan⟨/4⟩⟨5⟩Mobilitas⟨/5⟩⟨6⟩Pemain⟨/6⟩⟨7⟩Metode⟨/7⟩
+ja: ⟨1⟩マップ⟨/1⟩⟨2⟩共在⟨/2⟩⟨3⟩縄張り⟨/3⟩⟨4⟩権力⟨/4⟩⟨5⟩移動⟨/5⟩⟨6⟩プレイヤー⟨/6⟩⟨7⟩方法⟨/7⟩
+#400
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Kehadiran bersama⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Kekuasaan⟨/4⟩⟨5⟩Mobilitas⟨/5⟩⟨6⟩Rancangan vs hasil⟨/6⟩⟨7⟩Metode⟨/7⟩
+ja: ⟨1⟩マップ⟨/1⟩⟨2⟩共在⟨/2⟩⟨3⟩縄張り⟨/3⟩⟨4⟩権力⟨/4⟩⟨5⟩移動⟨/5⟩⟨6⟩設計と実態⟨/6⟩⟨7⟩方法⟨/7⟩
+#401
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Kehadiran bersama⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Kekuasaan⟨/4⟩⟨5⟩Mobilitas⟨/5⟩⟨6⟩Rancangan vs hasil⟨/6⟩⟨7⟩Pemain⟨/7⟩
+ja: ⟨1⟩マップ⟨/1⟩⟨2⟩共在⟨/2⟩⟨3⟩縄張り⟨/3⟩⟨4⟩権力⟨/4⟩⟨5⟩移動⟨/5⟩⟨6⟩設計と実態⟨/6⟩⟨7⟩プレイヤー⟨/7⟩
+#402
+id: PNG Anda
+ja: 書き出したPNG
+#403
+id: Klik kanan gambar lalu pilih “Simpan gambar sebagai”.
+ja: 画像を右クリックして「名前を付けて画像を保存」を選ぶ。
+#404
+id: Tutup
+ja: 閉じる
+#405
+id: Bagian
+ja: セクション
+#406
+id: Kontrol
+ja: 操作
+#407
+id: Tampilan
+ja: 表示
+#408
+id: Putar
+ja: 再生
+#409
+id: Mundur 5 menit
+ja: 5分戻る
+#410
+id: Mundur 5 menit
+ja: 5分戻る
+#411
+id: Maju 5 menit
+ja: 5分進む
+#412
+id: Maju 5 menit
+ja: 5分進む
+#413
+id: Waktu
+ja: 時刻
+#414
+id: Nama atau faksi
+ja: 名前または勢力
+#415
+id: Peta Los Santos
+ja: ロス・サントスのマップ
+#416
+id: Peta
+ja: マップ
+#417
+id: Membuka atlas GTA V 3145 × 4096 dari FollowBoard. Simpan, lalu gunakan Muat peta.
+ja: FollowBoardの3145 × 4096のGTA Vアトラスを開く。保存してから「マップを読み込む」を使う。
+#418
+id: Pilih atlas yang sudah disimpan, atau jatuhkan ke peta
+ja: 保存したアトラスを選ぶか、マップにドロップする
+#419
+id: Hotspot Getis–Ord Gi*, sel 100 m
+ja: Getis–Ord Gi*のホットスポット（100 mセル）
+#420
+id: Area inti setiap geng pada malam yang dipilih, 15–24 Des
+ja: 選んだ夜の各ギャングの中核域（12月15日〜24日）

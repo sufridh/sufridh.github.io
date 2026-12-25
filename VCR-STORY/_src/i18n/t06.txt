@@ -1,0 +1,12 @@
+#830
+id: 0 sampai ⟦0⟧ menit dalam sel 48 m
+ja: 48 mセルあたり0〜⟦0⟧分
+#831
+id: 13–14 Des: ⟦2⟧⟦3⟧
+ja: 12月13日〜14日：⟦2⟧⟦3⟧
+#832
+id: 15–24 Des: ⟦4⟧⟦5⟧
+ja: 12月15日〜24日：⟦4⟧⟦5⟧
+#833
+id: 30 pasangan zona tersibuk
+ja: 最も混む30のゾーンの組

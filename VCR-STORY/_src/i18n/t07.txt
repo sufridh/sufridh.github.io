@@ -1,0 +1,12 @@
+#834
+id: (sedikit streamer)
+ja: （ストリーマー少）
+#835
+id: (sedikit)
+ja: （少）
+#836
+id: (pemain dengan 30+ pertemuan)
+ja: （出会い30回以上のプレイヤー）
+#837
+id: Hanya sedikit streamer yang terlacak malam ini
+ja: この夜は追跡されたストリーマーが少ない

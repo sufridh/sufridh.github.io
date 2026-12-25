@@ -1,0 +1,420 @@
+#1
+id: Penjelajah peta · VCR STORY 2026
+ja: マップエクスプローラー · VCR STORY 2026
+#2
+id: Penjelajah peta VCR STORY
+ja: VCR STORY マップエクスプローラー
+#3
+id: Kehadiran Bersama dan Produksi Kekuasaan di Kota Roleplay Streamer: VCR STORY 2026
+ja: ストリーマー・ロールプレイ都市における空間的共在と権力の生産：VCR STORY 2026
+#4
+id: ⟨1⟩Peta⟨/1⟩⟨2⟩Kehadiran bersama⟨/2⟩⟨3⟩Wilayah⟨/3⟩⟨4⟩Kekuasaan⟨/4⟩⟨5⟩Mobilitas⟨/5⟩⟨6⟩Rancangan vs hasil⟨/6⟩⟨7⟩Pemain⟨/7⟩⟨8⟩Metode⟨/8⟩
+ja: ⟨1⟩マップ⟨/1⟩⟨2⟩共在⟨/2⟩⟨3⟩縄張り⟨/3⟩⟨4⟩権力⟨/4⟩⟨5⟩移動⟨/5⟩⟨6⟩設計と実態⟨/6⟩⟨7⟩プレイヤー⟨/7⟩⟨8⟩方法⟨/8⟩
+#5
+id: Putar ulang
+ja: リプレイ
+#6
+id: Pemain
+ja: プレイヤー
+#7
+id: Faksi
+ja: 勢力
+#8
+id: --:--⟨1⟩JST⟨/1⟩
+ja: --:--⟨1⟩JST⟨/1⟩
+#9
+id: Kecepatan
+ja: 速度
+#10
+id: 2 menit per detik
+ja: 1秒あたり2分
+#11
+id: 5 menit per detik
+ja: 1秒あたり5分
+#12
+id: 15 menit per detik
+ja: 1秒あたり15分
+#13
+id: ⟨1⟩0⟨/1⟩⟨2⟩pemain di peta⟨/2⟩
+ja: ⟨1⟩0⟨/1⟩⟨2⟩人がマップ上⟨/2⟩
+#14
+id: ⟨1⟩0⟨/1⟩⟨2⟩pertemuan berlangsung⟨/2⟩
+ja: ⟨1⟩0⟨/1⟩⟨2⟩件の出会いが進行中⟨/2⟩
+#15
+id: ⟨1/⟩Jejak gerakan (3 menit terakhir)
+ja: ⟨1/⟩移動の軌跡（直近3分）
+#16
+id: ⟨1/⟩Kedipkan pertemuan baru
+ja: ⟨1/⟩新しい出会いを点滅表示
+#17
+id: ⟨1/⟩Kamera mengikuti pemain terpilih
+ja: ⟨1/⟩選んだプレイヤーをカメラが追う
+#18
+id: ⟨1/⟩Tampilkan hanya faksi pemain terpilih
+ja: ⟨1/⟩選んだプレイヤーの勢力だけを表示
+#19
+id: ⟨1/⟩Foto profil pada titik peta
+ja: ⟨1/⟩マップの点にプロフィール画像を表示
+#20
+id: Ketuk sebuah titik untuk membuka pemain itu. Sebuah cincin berkedip saat dua pemain mulai bertemu, artinya mereka berada dalam jarak 10 m satu sama lain selama 2 menit atau lebih. Gunakan tombol Perampokan dan Hype di peta untuk menandai peristiwa itu dalam putar ulang.
+ja: 点をタップするとそのプレイヤーが開く。2人が出会うとリングが点滅する。出会いとは、互いに10 m以内に2分以上いることである。マップの「強盗」と「ハイプ」ボタンで、それらの出来事をリプレイ上に表示できる。
+#21
+id: Hub berada di titik yang paling sering dipakai tiap kelompok, 15–24 Des. Ketuk hub untuk detailnya.
+ja: ハブは各グループが最もよく使った地点に置いてある（12月15日〜24日）。ハブをタップすると詳細が開く。
+#22
+id: Cari pemain
+ja: プレイヤーを探す
+#23
+id: ⟨1⟩Esc⟨/1⟩ tutup pemain · ⟨2⟩[⟨/2⟩ ⟨3⟩]⟨/3⟩ pemain sebelumnya dan berikutnya · ⟨4⟩Spasi⟨/4⟩ putar
+ja: ⟨1⟩Esc⟨/1⟩ プレイヤーを閉じる · ⟨2⟩[⟨/2⟩ ⟨3⟩]⟨/3⟩ 前後のプレイヤー · ⟨4⟩Space⟨/4⟩ 再生
+#24
+id: Memuat posisi…
+ja: 位置データを読み込み中…
+#25
+id: 2. Muat peta⟨1/⟩
+ja: 2. マップを読み込む⟨1/⟩
+#26
+id: Hotspot
+ja: ホットスポット
+#27
+id: Wilayah geng
+ja: ギャングの縄張り
+#28
+id: Arus jalan
+ja: 道路の交通量
+#29
+id: Perampokan
+ja: 強盗
+#30
+id: Hype
+ja: ハイプ
+#31
+id: Jejak
+ja: 軌跡
+#32
+id: Ekspor PNG
+ja: PNGで書き出す
+#33
+id: Pas
+ja: 全体
+#34
+id: Klik peta dulu, lalu gulir untuk memperbesar
+ja: まずマップをクリックし、スクロールで拡大縮小
+#35
+id: Kehadiran bersama: siapa bertemu siapa
+ja: 共在：誰が誰と会うか
+#36
+id: Bagian penelitian 1. Kapan dan di mana pemain berada bersama, apakah mereka bertemu lebih sering daripada yang dihasilkan oleh kebetulan, apakah pertemuan berulang (H1a–H1d), dan siapa yang menghubungkan kelompok-kelompok.
+ja: 研究セクション1。プレイヤーがいつどこで一緒にいるか、偶然から予想されるより頻繁に会っているか、出会いが繰り返されるか（H1a〜H1d）、そして誰がグループ同士をつないでいるか。
+#37
+id: Wilayah: wilayah kekuasaan geng
+ja: 縄張り：ギャングの縄張り
+#38
+id: Bagian penelitian 2. Bagaimana lima geng terbentuk setelah undian 15 Desember, dan bagaimana area inti mereka menyusut dan saling tumpang tindih.
+ja: 研究セクション2。12月15日の抽選のあと5つのギャングがどう形づくられ、その中核域がどう縮み、重なり合ったか。
+#39
+id: Kekuasaan: pengawasan polisi dan konflik
+ja: 権力：警察と対立
+#40
+id: Bagian penelitian 3. Perampokan, tempat polisi berkumpul, dan momen-momen yang ditanggapi penonton.
+ja: 研究セクション3。強盗、警察が集まった場所、そして視聴者が反応した瞬間。
+#41
+id: Mobilitas dan arus
+ja: 移動と流れ
+#42
+id: Bagian penelitian 4. Seberapa jauh setiap peran menjelajah, ke mana perjalanan menuju, dan jalan mana yang dilalui.
+ja: 研究セクション4。役割ごとの行動範囲、移動の行き先、そしてどの道路が使われているか。
+#43
+id: Ruang yang dirancang versus ruang yang dihasilkan
+ja: 設計された空間と生み出された空間
+#44
+id: Bagian penelitian 5. Peta permainan yang ditelusuri menjadi tutupan lahan, guna bangunan dan blok zonasi, serta seberapa jauh pemain VCR menyimpang dari rancangan kota.
+ja: 研究セクション5。ゲームのマップをトレースした土地被覆・建物用途・ゾーニング街区と、VCRのプレイヤーが都市の設計からどれだけ外れているか。
+#45
+id: Dua belas malam di kota roleplay, dipetakan
+ja: ロールプレイ都市の12夜を地図にする
+#46
+id: VCR STORY adalah server roleplay GTA V tempat para streamer memerankan karakter di Los Santos. FollowBoard mencatat posisi setiap streamer yang sedang siaran kira-kira setiap 12 detik. Halaman ini memperlakukan posisi tersebut seperti peneliti perkotaan memperlakukan jejak GPS: ke mana orang pergi, siapa yang mereka temui, dan bagaimana kelompok menggunakan kota. Gunakan peta di atas untuk memutar ulang malam mana pun, membuka pemain mana pun, atau menonton perjalanan seorang pemain. Di bawah ini ada fakta singkat, lalu temuan. Setiap temuan punya kotak berisi metode dan batasannya.
+ja: VCR STORYは、ストリーマーがロス・サントスでキャラクターを演じるGTA Vのロールプレイサーバーである。FollowBoardは配信中の各ストリーマーの位置を約12秒ごとに記録した。このページでは、都市研究者がGPSの軌跡を扱うようにその位置データを扱う。人がどこへ行き、誰と会い、グループが都市をどう使うかである。上のマップで任意の夜をリプレイし、任意のプレイヤーを開き、1人のプレイヤーの移動を見ることができる。下には短い事実、続いて分析結果がある。各結果には方法と限界を記した欄がある。
+#47
+id: ⟨1⟩2,286,637⟨/1⟩⟨2⟩titik posisi, 13–24 Des⟨/2⟩
+ja: ⟨1⟩2,286,637⟨/1⟩⟨2⟩件の位置記録（12月13日〜24日）⟨/2⟩
+#48
+id: ⟨1⟩259⟨/1⟩⟨2⟩pemain dengan identitas yang diketahui⟨/2⟩
+ja: ⟨1⟩259⟨/1⟩⟨2⟩人の身元が分かるプレイヤー⟨/2⟩
+#49
+id: ⟨1⟩36,415⟨/1⟩⟨2⟩pertemuan: berjarak 10 m selama 2+ menit⟨/2⟩
+ja: ⟨1⟩36,415⟨/1⟩⟨2⟩件の出会い：10 m以内に2分以上⟨/2⟩
+#50
+id: ⟨1⟩–⟨/1⟩⟨2⟩km total dikendarai, ditempuh berlari dan diterbangi⟨/2⟩
+ja: ⟨1⟩–⟨/1⟩⟨2⟩km：運転・走行・飛行の合計⟨/2⟩
+#51
+id: Tahukah kamu?
+ja: ご存じでしたか？
+#52
+id: Rekor dari dua belas malam. Setiap kartu membuka momen atau pemain itu di peta.
+ja: 12夜の記録。各カードからその瞬間やプレイヤーをマップで開ける。
+#53
+id: Kota paling ramai sejak sekitar pukul 20.00 sampai rekaman berhenti pukul 03.00
+ja: 街が最もにぎわうのは午後8時ごろから、記録が止まる午前3時まで
+#54
+id: Pada sepuluh malam utama, jumlah pemain di peta mencapai 80% dari puncaknya antara pukul 19:40 dan 21:40 JST dan bertahan di sekitar tingkat itu sampai 03:00. Puncaknya sekitar tengah malam.
+ja: 主な10夜では、マップ上のプレイヤー数は19:40〜21:40 JSTにピークの80%に達し、03:00までその水準近くにとどまる。ピークは深夜0時ごろである。
+#55
+id: Pada sebagian besar malam, 174 sampai 185 pemain berada di peta pada saat yang sama. Arahkan kursor ke grafik untuk membaca momen mana pun, atau klik untuk membuka waktu itu di putar ulang.
+ja: ほとんどの夜、174〜185人が同時にマップ上にいた。グラフにカーソルを合わせると任意の時刻の値が読め、クリックするとその時刻をリプレイで開ける。
+#56
+id: Untuk peneliti
+ja: 研究者向け
+#57
+id: Jumlah pemain berbeda dengan titik posisi di setiap rentang 10 menit, per hari. Puncak: 135 (13 Des), 183 (14 Des), 180 (15 Des), 185 (16 Des), 177 (17 Des), 177 (18 Des), 183 (19 Des), 174 (20 Des), 18 (21 Des), 11 (22 Des), 183 (23 Des), 182 (24 Des).
+ja: 10分ごとの区間に位置記録があるプレイヤーの人数（日別）。ピーク：135（12月13日）、183（14日）、180（15日）、185（16日）、177（17日）、177（18日）、183（19日）、174（20日）、18（21日）、11（22日）、183（23日）、182（24日）。
+#58
+id: Arsip FollowBoard berjalan dari 16:30 (13–15 Des) atau 18:00 (mulai 16 Des) sampai 03:00 JST, jadi aktivitas setelah 03:00 tidak teramati.
+ja: FollowBoardのアーカイブは16:30（12月13日〜15日）または18:00（16日以降）から03:00 JSTまでなので、03:00以降の活動は観測されていない。
+#59
+id: 21 dan 22 Des adalah malam yang tipis: hanya 23 dan 16 streamer yang terlacak, jadi keduanya ditampilkan pudar. Malam penuh kembali pada 23 dan 24 Des.
+ja: 12月21日と22日はデータが薄い夜で、追跡されたストリーマーは23人と16人だけだったため、薄く表示している。23日と24日には通常の夜に戻った。
+#60
+id: Keterlihatan bergantung pada apakah seorang streamer sedang siaran dan diarsipkan: ini adalah ritme siaran, bukan ritme karakter.
+ja: 見えるかどうかは、ストリーマーが配信中でアーカイブされていたかで決まる。これは配信のリズムであって、キャラクターのリズムではない。
+#61
+id: ⟨1⟩Sorot⟨/1⟩
+ja: ⟨1⟩強調⟨/1⟩
+#62
+id: Pemain di peta per 10 menit, JST. Klik suatu waktu untuk membukanya di putar ulang.
+ja: 10分ごとのマップ上のプレイヤー数（JST）。時刻をクリックするとリプレイで開く。
+#63
+id: Separuh dari seluruh waktu dihabiskan di 23 blok
+ja: 全時間の半分は23ブロックで過ごされている
+#64
+id: Pemain mengunjungi 2,129 blok berukuran 100 m, tetapi 23 di antaranya menampung separuh dari seluruh waktu yang dihabiskan di kota.
+ja: プレイヤーは100 m四方のブロックを2,129か所訪れたが、そのうち23か所に、街で過ごされた全時間の半分が集まっている。
+#65
+id: ⟨1⟩145⟨/1⟩⟨2⟩blok hotspot, menampung 75.2% waktu⟨/2⟩
+ja: ⟨1⟩145⟨/1⟩⟨2⟩のホットスポット・ブロックに全時間の75.2%⟨/2⟩
+#66
+id: ⟨1⟩35%⟨/1⟩⟨2⟩waktu berada di 10 blok tersibuk⟨/2⟩
+ja: ⟨1⟩35%⟨/1⟩⟨2⟩の時間が最も混む10ブロックに⟨/2⟩
+#67
+id: ⟨1⟩0.92⟨/1⟩⟨2⟩Gini waktu antarblok⟨/2⟩
+ja: ⟨1⟩0.92⟨/1⟩⟨2⟩ブロック間の時間のジニ係数⟨/2⟩
+#68
+id: Blok-blok itu adalah kantor polisi, rumah sakit, bengkel mekanik dan beberapa usaha. Sebagian besar sisa peta adalah jalan di antaranya. Geser penggeser untuk melihat seberapa cepat porsi waktu bertambah.
+ja: それらは警察署、病院、メカニックの店、そしていくつかの店舗である。マップの残りの大部分は、その間を結ぶ道路だ。スライダーを動かすと、時間の割合がどれだけ早く積み上がるかが分かる。
+#69
+id: Tampilkan 145 hotspot di peta
+ja: 145のホットスポットをマップに表示
+#70
+id: Jam-pemain per sel 100 m, seluruh dua belas malam, dari cuplikan 15 detik; titik posisi yang lebih tua dari 30 detik dihitung tidak terlihat.
+ja: 100 mセルごとのプレイヤー時間（12夜すべて、15秒ごとのスナップショットから）。30秒より古い位置記録は「見えない」として数える。
+#71
+id: Hotspot: Getis–Ord Gi* (ketetanggaan 3×3 termasuk sel itu sendiri) pada seluruh grid 75 × 100, satu sisi, Benjamini–Hochberg pada 5%.
+ja: ホットスポット：グリッド75 × 100全体に対するGetis–Ord Gi*（セル自身を含む3×3近傍）、片側検定、Benjamini–Hochberg法で5%。
+#72
+id: Gini 0.917 pada sel yang dikunjungi; 254 sel menampung 90% waktu.
+ja: 訪問されたセルでのジニ係数は0.917。254セルに時間の90%が集まる。
+#73
+id: Blok tersibuk
+ja: 最も混むブロック
+#74
+id: Tampilkan blok-blok ini di peta
+ja: これらのブロックをマップに表示
+#75
+id: Kurva Lorenz: blok diurutkan dari yang tersibuk, dan porsi seluruh waktu pemain yang ditampungnya. Garis putus-putus: waktu tersebar merata.
+ja: ローレンツ曲線：ブロックを混む順に並べ、それらが占めるプレイヤー時間の割合を示す。破線は時間が均等に分布した場合。
+#76
+id: Siapa bertemu siapa sebagian besar bergantung pada di mana orang menghabiskan waktu
+ja: 誰が誰と会うかは、主にどこで時間を過ごすかで決まる
+#77
+id: Pemain bertemu kira-kira dua kali lebih sering daripada yang diperkirakan oleh kebetulan, dan sekitar sepertiga pertemuan terjadi antaranggota kelompok yang sama. Sebagian besar porsi sesama-kelompok itu berasal dari orang yang bekerja di tempat yang sama. Setelah tempat dan jam diperhitungkan, porsinya turun paling banyak 3 poin, dan pada 5 dari 10 malam utama porsinya hilang.
+ja: プレイヤーは偶然から予想されるより約2倍多く会っており、出会いの約3分の1は同じグループのメンバー同士だった。その同グループの割合の大部分は、同じ場所で働いていることから生じている。場所と時間帯を考慮すると、その差は最大でも3ポイントにとどまり、主な10夜のうち5夜では消える。
+#78
+id: Untuk mengujinya, orang-orang di blok 100 m yang sama pada jam yang sama diacak 1,000 kali, dan porsi sesama-kelompok hampir tidak berubah. Dalam tampilan pasangan kelompok, sebagian besar pasangan bertemu kira-kira sesering yang diperkirakan dari tempat dan jam mereka. Pengecualian paling jelas adalah Capella dan SHENRIR, yang bertemu 40% lebih jarang daripada yang diperkirakan (63 pertemuan).
+ja: これを確かめるため、同じ時間帯に同じ100 mブロックにいた人々を1,000回入れ替えたが、同グループの割合はほとんど変わらなかった。グループの組み合わせで見ると、ほとんどの組は場所と時間帯から予想される程度に会っている。最もはっきりした例外はCapellaとSHENRIRで、予想より40%少なかった（63件）。
+#79
+id: Buka jaringan faksi
+ja: 勢力ネットワークを開く
+#80
+id: Kontak: menit-pasangan dalam 10 m vs null pergeseran waktu melingkar (pergeseran ≥ 30 menit, 1,000 putaran): 1.57–2.37× kebetulan pada sepuluh malam utama, p ≤ 0.001 pada setiap malam.
+ja: 接触：10 m以内のペア分数と、循環的な時間シフトの帰無モデル（ずらし幅30分以上、1,000回）との比較。主な10夜で偶然の1.57〜2.37倍、どの夜もp ≤ 0.001。
+#81
+id: Porsi sesama-faksi vs dua null (masing-masing 1,000 putaran): pergeseran waktu, dan label diacak dalam sel 100 m × jam. Di atas null sel-jam (p ≤ 0.01) pada 13 Des, 14 Des, 15 Des, 16 Des, 19 Des; tidak pada 17 Des, 18 Des, 20 Des, 23 Des, 24 Des. Kelebihan bila di atas: 0.013–0.031.
+ja: 同勢力割合と2つの帰無モデル（各1,000回）：時間シフト、および100 mセル×時間帯の中でラベルを入れ替えたもの。セル×時間帯の帰無モデルを上回った（p ≤ 0.01）のは12月13日、14日、15日、16日、19日。17日、18日、20日、23日、24日は上回らず。上回った日の超過分は0.013〜0.031。
+#82
+id: Pasangan kelompok, 15–24 Des: teramati ÷ diharapkan di bawah null sel-jam, 136 pasangan lintas kelompok, rasio 0.24–1.78. Setelah Benjamini–Hochberg, 6 di atas kebetulan (Card shop–Supermarket 1.23, EMS–Mechanics 1.18, Restaurants–Supermarket 1.16, Mechanics–Paulownia Crane 1.16, Mechanics–Snow Rabbit 1.16, Capella–Mechanics 1.15) dan 4 di bawah (Capella–ふわ★りぃむ 0.24, Capella–SHENRIR 0.60, Capella–Police 0.83, Police–Snow Rabbit 0.84).
+ja: グループの組（12月15日〜24日）：セル×時間帯の帰無モデルでの観測値÷期待値。異なるグループの組136、比は0.24〜1.78。Benjamini–Hochberg法の後、偶然を上回る組が6つ（Card shop–Supermarket 1.23、EMS–Mechanics 1.18、Restaurants–Supermarket 1.16、Mechanics–Paulownia Crane 1.16、Mechanics–Snow Rabbit 1.16、Capella–Mechanics 1.15）、下回る組が4つ（Capella–ふわ★りぃむ 0.24、Capella–SHENRIR 0.60、Capella–Police 0.83、Police–Snow Rabbit 0.84）。
+#83
+id: Label adalah afiliasi FollowBoard per hari, yang bisa tertinggal dari perubahan di dalam game.
+ja: ラベルはFollowBoardの日ごとの所属で、ゲーム内の変化より遅れることがある。
+#84
+id: Per hari
+ja: 日別
+#85
+id: Pasangan faksi
+ja: 勢力の組
+#86
+id: Anggota geng menjelajah dua kali lebih jauh daripada mekanik
+ja: ギャングのメンバーはメカニックの2倍遠くまで動く
+#87
+id: Hari seorang anggota kru biasanya tersebar dalam radius sekitar 1 km. Mekanik tetap berada sekitar 500 m dari bengkel mereka.
+ja: クルーのメンバーの1日は、典型的には半径約1 kmに広がる。メカニックはガレージから約500 m以内にとどまる。
+#88
+id: Radius girasi mengukur seberapa jauh posisi seseorang tersebar dari titik rata-ratanya dalam sehari. Polisi juga menjangkau wilayah yang luas, dan staf toko tetap dekat dengan tokonya. Setiap titik adalah satu pemain pada satu hari. Arahkan kursor untuk melihat nama, klik untuk membuka pemain.
+ja: 回転半径は、1日のうちに人の位置が平均地点からどれだけ広がるかを測る。警察も広い範囲を動き、店のスタッフは店の近くにとどまる。点1つが1人のプレイヤーの1日である。カーソルを合わせると名前が表示され、クリックするとそのプレイヤーが開く。
+#89
+id: Radius girasi per hari-pemain, dari cuplikan 15 detik, hari-pemain dengan 1+ jam terlihat (n = 1925).
+ja: プレイヤー日ごとの回転半径（15秒ごとのスナップショットから、見える時間が1時間以上のプレイヤー日、n = 1925）。
+#90
+id: Median: kru 1,025 m, tanpa label 873 m, polisi 853 m, usaha 701 m, EMS 648 m, mekanik 472 m. Kruskal–Wallis H = 441, p &lt; 0.001; hari-pemain dari satu pemain tidak saling bebas, jadi anggap nilai p ini deskriptif.
+ja: 中央値：クルー1,025 m、ラベルなし873 m、警察853 m、店舗701 m、EMS 648 m、メカニック472 m。Kruskal–Wallis H = 441、p &lt; 0.001。同じプレイヤーのプレイヤー日は独立ではないので、p値は記述的なものとして扱うこと。
+#91
+id: Sesi yang singkat memperkecil radius; 16 Des dimulai lebih lambat, dan 21–22 Des hanya punya sedikit pemain.
+ja: 短いセッションでは半径が小さくなる。12月16日は開始が遅く、21日〜22日はプレイヤーが少ない。
+#92
+id: ⟨1⟩Hari⟨/1⟩
+ja: ⟨1⟩日⟨/1⟩
+#93
+id: Radius girasi per hari-pemain, menurut peran. Batang: median.
+ja: 役割別のプレイヤー日ごとの回転半径。バーは中央値。
+#94
+id: Bertemu seseorang hari ini memprediksi bertemu mereka besok
+ja: 今日会った相手には明日も会う
+#95
+id: Pasangan yang bertemu empat kali atau lebih dalam sehari punya peluang 53–77% untuk bertemu keesokan harinya. Pasangan yang tidak pernah bertemu: 6–13%.
+ja: 1日に4回以上会った組が翌日も会う確率は53〜77%。一度も会わなかった組では6〜13%。
+#96
+id: Pasangan yang sama terus bertemu malam demi malam. Kru, rekan kerja dan teman semuanya terlihat dalam data posisi tanpa informasi lain.
+ja: 同じ組が毎晩会い続ける。クルーも同僚も友人も、ほかの情報なしに位置データだけから浮かび上がる。
+#97
+id: Semua pasangan yang hadir pada kedua hari; porsi yang bertemu pada hari d+1 menurut jumlah pertemuan pada hari d. Sebelas transisi ditampilkan terpisah; rentang di atas memakai delapan transisi antara malam utama yang berurutan, karena 21–22 Des hanya punya sedikit pasangan.
+ja: 両日にいたすべての組。d日の出会いの回数ごとに、d+1日に会った割合を示す。11の日の移り変わりを別々に表示している。上の範囲は連続する主な夜どうしの8つを使った。12月21日〜22日は組が少ないためである。
+#98
+id: Hanya deskriptif: belum ada kontrol untuk kedua pemain yang sekadar lebih sering online. Direncanakan: model peristiwa relasional atau SAOM dengan offset paparan.
+ja: 記述のみ。2人がただオンラインの時間が長いことは、まだ統制していない。予定：曝露のオフセットを入れた関係イベントモデルまたはSAOM。
+#99
+id: Peluang bertemu keesokan harinya, menurut jumlah pertemuan hari ini. Satu batang per pasangan hari; arahkan kursor untuk melihat jumlah pasangan.
+ja: 今日の出会いの回数ごとの、翌日に会う確率。2日の組ごとにバー1本。カーソルを合わせると組の数が分かる。
+#100
+id: Pemain yang menghubungkan kelompok-kelompok terpisah sebagian besar adalah staf toko
+ja: 離れたグループをつなぐプレイヤーの多くは店のスタッフ
+#101
+id: Dari sepuluh pemain yang paling sering berada di antara kelompok-kelompok yang jarang bertemu, lima bekerja di toko atau tempat pachislot, empat adalah polisi dan satu EMS.
+ja: ふだんほとんど会わないグループの間に最もよく位置する10人のうち、5人は店やパチスロ店で働き、4人は警察、1人はEMSである。
+#102
+id: Pemain usaha menghabiskan 75% pertemuan mereka dengan orang di luar kelompok sendiri, dibandingkan 40% untuk polisi, karena pelanggan mereka datang dari mana-mana. Ganti ukuran atau peran untuk melihat pemain lain.
+ja: 店舗のプレイヤーは出会いの75%を自分のグループ外の人と過ごしている。警察は40%だ。客があらゆるところから来るためである。指標や役割を切り替えると、ほかのプレイヤーが見られる。
+#103
+id: Jaringan pertemuan selama 13–24 Des: 259 simpul, 11,723 pasangan, kerapatan 0.35. Betweenness dengan jarak = 1 / pertemuan, dinormalkan, ditampilkan sebagai %.
+ja: 12月13日〜24日の出会いネットワーク：ノード259、組11,723、密度0.35。媒介中心性は距離＝1／出会い数で計算し、正規化して%で表示。
+#104
+id: Betweenness naik seiring jam terlihat (Spearman ρ = 0.56), jadi sebagian peran perantara adalah soal paparan. Ini tidak berkaitan dengan luas area aktivitas (ρ = 0.05).
+ja: 媒介中心性は見える時間とともに上がる（Spearman ρ = 0.56）ので、仲介の一部は曝露によるものである。活動範囲の広さとは関係がない（ρ = 0.05）。
+#105
+id: Median porsi pertemuan di luar kelompok sendiri: usaha 0.75, EMS 0.74, mekanik 0.65, kru 0.56, polisi 0.40.
+ja: 自分のグループ外との出会いの割合の中央値：店舗0.75、EMS 0.74、メカニック0.65、クルー0.56、警察0.40。
+#106
+id: ⟨1⟩Ukuran⟨/1⟩
+ja: ⟨1⟩指標⟨/1⟩
+#107
+id: ⟨1⟩Peran⟨/1⟩
+ja: ⟨1⟩役割⟨/1⟩
+#108
+id: 10 pemain teratas untuk ukuran yang dipilih, diwarnai menurut peran. Klik nama untuk membukanya di peta.
+ja: 選んだ指標の上位10人（役割で色分け）。名前をクリックするとマップで開く。
+#109
+id: Sebagian besar perjalanan pendek dan berlangsung di antara beberapa tempat ramai
+ja: 移動の多くは短く、いくつかのにぎやかな場所の間で行われる
+#110
+id: Pemain melakukan 36,665 perjalanan antartitik henti selama dua belas malam. Perjalanan biasa sepanjang 0.89 km di jalan, dan 34% tidak pernah keluar dari zona 500 m-nya.
+ja: プレイヤーは12夜で滞在地点間の移動を36,665回行った。典型的な移動は道路上で0.89 km、34%は500 mのゾーンから出ない。
+#111
+id: ⟨1⟩0.89 km⟨/1⟩⟨2⟩median perjalanan di jalan⟨/2⟩
+ja: ⟨1⟩0.89 km⟨/1⟩⟨2⟩道路上の移動距離の中央値⟨/2⟩
+#112
+id: ⟨1⟩34%⟨/1⟩⟨2⟩perjalanan tetap di satu zona⟨/2⟩
+ja: ⟨1⟩34%⟨/1⟩⟨2⟩の移動が1つのゾーン内で完結⟨/2⟩
+#113
+id: ⟨1⟩47%⟨/1⟩⟨2⟩perjalanan antarzona memakai 30 pasangan zona tersibuk⟨/2⟩
+ja: ⟨1⟩47%⟨/1⟩⟨2⟩のゾーン間移動が最も混む30のゾーンの組で行われる⟨/2⟩
+#114
+id: Bengkel mekanik menjadi salah satu ujung dari 5 di antara 6 pasangan zona tersibuk. Mekanik melakukan perjalanan terpendek (median 0.61 km), dan 54% perjalanan mereka tetap di zona sendiri. EMS menempuh jarak terjauh di antara peran berlabel (median 1.11 km). Untuk melihat rute seorang pemain, buka pemain itu di tampilan Pemain dan pilih malam di bawah Putar ulang perjalanan.
+ja: 最も混む6つのゾーンの組のうち5つで、メカニックの店が一方の端になっている。メカニックの移動は最も短く（中央値0.61 km）、54%が自分のゾーン内で完結する。ラベルのある役割の中で最も遠くまで移動するのはEMSである（中央値1.11 km）。1人のプレイヤーのルートを見るには、プレイヤー表示でその人を開き、「移動のリプレイ」で夜を選ぶ。
+#115
+id: Tampilkan arus jalan di peta
+ja: 道路の交通量をマップに表示
+#116
+id: Perjalanan: gerakan 100 m+ di antara dua titik henti berurutan (dalam 40 m selama 2+ menit), total 38,279. Sebanyak 1,614 yang berisi lompatan lebih cepat dari 80 m/s tidak dihitung di sini.
+ja: 移動：連続する2つの滞在地点（40 m以内に2分以上）の間の100 m以上の動き。計38,279回。80 m/sより速い跳躍を含む1,614回はここでは数えていない。
+#117
+id: Rute: setiap langkah posisi dicocokkan ke masker jalan FollowBoard dengan aturannya sendiri. Rute yang dicocokkan 21% lebih panjang daripada langkah lurus, sebagian besar di tempat langkah berbelok di tikungan. Median jalan memutar (jalan ÷ garis lurus antara dua titik henti) 1.63.
+ja: ルート：位置の各ステップをFollowBoard独自のルールで道路マスクにスナップした。スナップしたルートは直線のステップより21%長く、その多くは角を曲がる箇所である。迂回率（道路距離÷2地点間の直線距離）の中央値は1.63。
+#118
+id: 48% perjalanan berisi jeda lebih dari 60 detik dalam rekaman; titik ujungnya dihitung, tetapi sebagian rute hilang. Panjang perjalanan di sini hanya memakai perjalanan tanpa jeda (18,229).
+ja: 移動の48%は記録に60秒を超える途切れを含む。端点は数えるが、ルートの一部が欠けている。ここでの移動距離は途切れのない移動（18,229回）だけを使った。
+#119
+id: Zona: grid 500 m, 106 zona dan 1,643 pasangan zona yang dipakai. Satu garis grid melewati kantor polisi, sehingga banyak perjalanan polisi antara "Card shop · Legion Square" dan "Police · Restaurants" hanyalah gerakan pendek di sekitarnya.
+ja: ゾーン：500 mのグリッドで、使われたゾーンは106、ゾーンの組は1,643。警察署の上をグリッド線が通っているため、「Card shop · Legion Square」と「Police · Restaurants」の間の警察の移動の多くは、署のまわりの短い動きである。
+#120
+id: Median 3.9 perjalanan per jam terlihat per malam-pemain. Tabel perjalanan dan matriks OD (per pemain dan malam, per peran, per geng) ada di folder od di samping halaman ini.
+ja: プレイヤー夜ごとの、見える時間1時間あたりの移動回数の中央値は3.9。移動の表とODマトリクス（プレイヤー・夜別、役割別、ギャング別）は、このページと同じ場所のodフォルダにある。
+#121
+id: ⟨1⟩Siapa⟨/1⟩
+ja: ⟨1⟩対象⟨/1⟩
+#122
+id: Pasangan zona 500 m tersibuk, kedua arah dijumlahkan, perjalanan dalam satu zona tidak dihitung. Arahkan kursor ke batang untuk melihat jumlah perjalanan.
+ja: 最も混む500 mゾーンの組（両方向を合計、ゾーン内の移動は除く）。バーにカーソルを合わせると移動回数が分かる。
+#123
+id: Panjang perjalanan di jalan menurut peran: batang mencakup separuh tengah perjalanan, tanda di median. Perjalanan tanpa jeda.
+ja: 役割別の道路上の移動距離：バーは中央の半分、目盛りは中央値。途切れのない移動のみ。
+#124
+id: Beberapa jalan arteri menampung sebagian besar lalu lintas
+ja: 少数の幹線道路が交通の大半を担う
+#125
+id: Jaringan jalan yang ditelusuri dari peta punya 4,558 ruas jalan di antara 3,208 persimpangan. Setelah dicocokkan dengan 38,088 perjalanan, median ruas arteri dilalui 271 perjalanan selama dua belas malam, dibandingkan 36 untuk jalan bebas hambatan dan 37 untuk jalan lokal.
+ja: マップからトレースした道路網には、3,208の交差点の間に4,558の道路区間がある。38,088回の移動を照合すると、幹線道路の区間は12夜で中央値271回使われた。高速道路は36回、生活道路は37回である。
+#126
+id: ⟨1⟩271⟨/1⟩⟨2⟩perjalanan di median ruas arteri⟨/2⟩
+ja: ⟨1⟩271⟨/1⟩⟨2⟩回：幹線道路区間の中央値⟨/2⟩
+#127
+id: ⟨1⟩36⟨/1⟩⟨2⟩perjalanan di median ruas jalan bebas hambatan⟨/2⟩
+ja: ⟨1⟩36⟨/1⟩⟨2⟩回：高速道路区間の中央値⟨/2⟩
+#128
+id: ⟨1⟩0.26⟨/1⟩⟨2⟩korelasi peringkat antara penggunaan dan posisi dalam jaringan⟨/2⟩
+ja: ⟨1⟩0.26⟨/1⟩⟨2⟩利用度とネットワーク上の位置の順位相関⟨/2⟩
+#129
+id: Jalan tersibuk melewati kantor-kantor polisi dan rumah sakit Pillbox. Ke mana streamer berkendara hanya sebagian mengikuti bentuk jaringan: banyak jalan yang letaknya strategis jarang dipakai, dan beberapa jalan kecil ramai karena ada markas atau toko di sana.
+ja: 最も混む道路は警察署やPillbox病院の前を通る。ストリーマーがどこを走るかは、道路網の形に部分的にしか従わない。好位置にある道路の多くはほとんど使われず、拠点や店がある脇道がにぎわうこともある。
+#130
+id: Jaringan: garis tengah ditelusuri per kelas jalan dari peta tampilan FollowBoard, dengan jalan bebas hambatan diteruskan melintasi jalan yang tergambar di atasnya. Persilangan jalan bebas hambatan dengan jalan lain diperlakukan sebagai tingkat berbeda (49 persilangan, tanpa persimpangan); 16 persilangan jalan dijadikan persimpangan.
+ja: 道路網：FollowBoardの表示用マップから道路の種別ごとに中心線をトレースし、上に道路が描かれている箇所でも高速道路をつなげた。高速道路と他の道路の交差は別の高さとして扱い（49か所、交差点なし）、一般道どうしの交差16か所を交差点にした。
+#131
+id: Penggunaan: setiap jalur perjalanan dipadatkan setiap 10 m dan dicocokkan ke ruas terdekat dalam 20 m; satu perjalanan dihitung sekali per ruas. Posisi dalam jaringan: betweenness berbobot panjang pada jaringan utama (1,500 titik asal sampel).
+ja: 利用度：各移動の経路を10 mごとに点を補い、20 m以内の最も近い区間に照合した。1回の移動は区間ごとに1回だけ数える。ネットワーク上の位置：主要道路網での長さで重みづけした媒介中心性（起点1,500をサンプリング）。
+#132
+id: Pencocokan dalam 20 m bisa memberi kredit perjalanan ke jalan di bawah atau di samping jalan bebas hambatan, jadi angka jalan bebas hambatan kemungkinan terlalu rendah.
+ja: 20 m以内の照合では、高速道路の下や脇の道路に移動が割り当てられることがあるため、高速道路の数は少なめに出ている可能性が高い。
+#133
+id: Jaringan jalan dengan semua atributnya tersedia sebagai GeoPackage di berkas penelitian (tidak ada di situs ini).
+ja: すべての属性つきの道路網は研究ファイルにGeoPackageとしてある（このサイトにはない）。
+#134
+id: Perjalanan VCR di setiap ruas jalan, 13–24 Des, skala log. Klik untuk membuka ukuran penuh.
+ja: 道路区間ごとのVCRの移動回数（12月13日〜24日、対数目盛）。クリックすると原寸で開く。
+#135
+id: Jaringan jalan hasil penelusuran menurut kelas: jalan bebas hambatan, arteri, jalan lokal, jalan tanah dan rel. Klik untuk membuka ukuran penuh.
+ja: トレースした道路網（種別ごと）：高速道路、幹線道路、生活道路、未舗装路、鉄道。クリックすると原寸で開く。
+#136
+id: Setelah undian 15 Desember, anggota geng lebih sering berkumpul
+ja: 12月15日の抽選のあと、ギャングのメンバーはより固まるようになった
+#137
+id: Setelah para bos geng diundi dan kru dibentuk ulang pada 15 Des, porsi pertemuan anggota geng dengan geng sendiri naik dari 16% menjadi 53%, dan area yang mereka pakai menyusut sekitar seperlima.
+ja: 12月15日にギャングのボスが抽選で決まりクルーが再編されると、ギャングのメンバーの出会いのうち自分のギャングとの割合は16%から53%に上がり、使う範囲は約5分の1縮んだ。
+#138
+id: ⟨1⟩16% → 53%⟨/1⟩⟨2⟩pertemuan geng dengan geng sendiri⟨/2⟩
+ja: ⟨1⟩16% → 53%⟨/1⟩⟨2⟩ギャングの出会いのうち自分のギャングとの割合⟨/2⟩
+#139
+id: ⟨1⟩0.86 → 0.69⟨/1⟩⟨2⟩km² yang menampung 95% waktu seorang anggota geng⟨/2⟩
+ja: ⟨1⟩0.86 → 0.69⟨/1⟩⟨2⟩km²：ギャングのメンバーの時間の95%が収まる面積⟨/2⟩
+#140
+id: Pada malam-malam berikutnya, area inti geng biasanya terus menyusut, dari 0.62 km² pada 15 Des menjadi 0.28 km² pada 18 Des. Bagian berikutnya menampilkan ini malam demi malam. Polisi, EMS dan mekanik juga bertemu lebih sedikit orang per jam setelah aktivitas geng meningkat.
+ja: その後の夜も、典型的なギャングの中核域は縮み続け、12月15日の0.62 km²から18日の0.28 km²になった。次のセクションで夜ごとに示す。ギャングの活動が活発になると、警察、EMS、メカニックも1時間あたりに会う人数が減った。

@@ -1,0 +1,837 @@
+1	html	Map explorer · VCR STORY 2026
+2	html	VCR STORY map explorer
+3	html	Spatial Co-Presence and the Production of Power in a Streamer Roleplay City: VCR STORY 2026
+4	html	⟨1⟩Map⟨/1⟩⟨2⟩Co-presence⟨/2⟩⟨3⟩Territory⟨/3⟩⟨4⟩Power⟨/4⟩⟨5⟩Mobility⟨/5⟩⟨6⟩Designed vs produced⟨/6⟩⟨7⟩Players⟨/7⟩⟨8⟩Methods⟨/8⟩
+5	html	Replay
+6	html	Players
+7	html	Factions
+8	html	--:--⟨1⟩JST⟨/1⟩
+9	html	Speed
+10	html	2 min per second
+11	html	5 min per second
+12	html	15 min per second
+13	html	⟨1⟩0⟨/1⟩⟨2⟩players on the map⟨/2⟩
+14	html	⟨1⟩0⟨/1⟩⟨2⟩meetings under way⟨/2⟩
+15	html	⟨1/⟩Movement tails (last 3 min)
+16	html	⟨1/⟩Flash new meetings
+17	html	⟨1/⟩Camera follows the chosen player
+18	html	⟨1/⟩Show only the chosen player's faction
+19	html	⟨1/⟩Profile pictures on map dots
+20	html	Tap a dot to open that player. A ring flashes when two players start a meeting, meaning they stay within 10 m of each other for 2 minutes or more. Use the Heists and Hype buttons on the map to mark those events in the replay.
+21	html	Hubs sit on each group's most-used spot, 15–24 Dec. Tap a hub for details.
+22	html	Find a player
+23	html	⟨1⟩Esc⟨/1⟩ close player · ⟨2⟩[⟨/2⟩ ⟨3⟩]⟨/3⟩ previous and next player · ⟨4⟩Space⟨/4⟩ play
+24	html	Loading positions…
+25	html	2. Load map⟨1/⟩
+26	html	Hotspots
+27	html	Gang turf
+28	html	Road flows
+29	html	Heists
+30	html	Hype
+31	html	Trails
+32	html	Export PNG
+33	html	Fit
+34	html	Click the map first, then scroll to zoom
+35	html	Co-presence: who meets whom
+36	html	Research section 1. When and where players are together, whether they meet more often than chance would give, whether meetings repeat (H1a–H1d), and who links the groups.
+37	html	Territory: gang turf
+38	html	Research section 2. How the five gangs formed after the 15 December lottery, and how their core areas shrank and overlapped.
+39	html	Power: policing and conflict
+40	html	Research section 3. Heists, where police gathered, and the moments viewers reacted to.
+41	html	Mobility and flows
+42	html	Research section 4. How far each role roams, where trips go, and which roads carry them.
+43	html	Designed against produced space
+44	html	Research section 5. The game map traced into land cover, building uses and zoning blocks, and how far VCR players depart from the city's design.
+45	html	Twelve nights of a roleplay city, mapped
+46	html	VCR STORY is a GTA V roleplay server where streamers play characters in Los Santos. FollowBoard logged each live streamer's position about every 12 seconds. This page treats those positions the way an urban researcher treats GPS traces: where people go, who they meet, and how groups use the city. Use the map above to replay any night, open any player, or watch one player's trips. Below are short facts, then the findings. Each finding has a box with the method and its limits.
+47	html	⟨1⟩2,286,637⟨/1⟩⟨2⟩position fixes, 13–24 Dec⟨/2⟩
+48	html	⟨1⟩259⟨/1⟩⟨2⟩players with a known identity⟨/2⟩
+49	html	⟨1⟩36,415⟨/1⟩⟨2⟩meetings: 10 m apart for 2+ min⟨/2⟩
+50	html	⟨1⟩–⟨/1⟩⟨2⟩km driven, run and flown in total⟨/2⟩
+51	html	Did you know?
+52	html	Records from the twelve nights. Each card opens that moment or player on the map.
+53	html	The town is busiest from about 8 pm until the recording stops at 3 am
+54	html	On the ten main nights, the number of players on the map reaches 80% of its peak between 19:40 and 21:40 JST and stays near that level until 03:00. The peak is around midnight.
+55	html	On most nights 174 to 185 players were on the map at the same time. Hover the chart to read any moment, or click it to open that time in the replay.
+56	html	For researchers
+57	html	Distinct players with a fix in each 10-minute bin, by day. Peaks: 135 (13 Dec), 183 (14 Dec), 180 (15 Dec), 185 (16 Dec), 177 (17 Dec), 177 (18 Dec), 183 (19 Dec), 174 (20 Dec), 18 (21 Dec), 11 (22 Dec), 183 (23 Dec), 182 (24 Dec).
+58	html	FollowBoard's archive runs from 16:30 (13–15 Dec) or 18:00 (from 16 Dec) to 03:00 JST, so activity after 03:00 is not observed.
+59	html	21 and 22 Dec were thin nights: only 23 and 16 streamers were tracked, so they are shown faded. Full nights resumed on 23 and 24 Dec.
+60	html	Visibility depends on whether a streamer was live and archived: this is the rhythm of streams, not of characters.
+61	html	⟨1⟩Highlight⟨/1⟩
+62	html	Players on the map per 10 minutes, JST. Click a time to open it in the replay.
+63	html	Half of all time is spent in 23 blocks
+64	html	Players visited 2,129 blocks of 100 m, but 23 of them hold half of all the time spent in the city.
+65	html	⟨1⟩145⟨/1⟩⟨2⟩hotspot blocks, holding 75.2% of time⟨/2⟩
+66	html	⟨1⟩35%⟨/1⟩⟨2⟩of time in the 10 busiest blocks⟨/2⟩
+67	html	⟨1⟩0.92⟨/1⟩⟨2⟩Gini of time across blocks⟨/2⟩
+68	html	They are the police station, the hospital, the mechanic shop and a few businesses. Most of the rest of the map is the roads between them. Drag the slider to see how quickly the share of time adds up.
+69	html	Show the 145 hotspots on the map
+70	html	Player-hours per 100 m cell, all twelve nights, from 15 s snapshots; a fix older than 30 s counts as not visible.
+71	html	Hotspots: Getis–Ord Gi* (3×3 neighbourhood including the cell) over the full 75 × 100 grid, one-sided, Benjamini–Hochberg at 5%.
+72	html	Gini 0.917 over visited cells; 254 cells hold 90% of time.
+73	html	Busiest blocks
+74	html	Show these blocks on the map
+75	html	Lorenz curve: blocks sorted from busiest, and the share of all player time they hold. Dashed: time spread evenly.
+76	html	Who meets whom depends mostly on where people spend their time
+77	html	Players met about twice as often as chance would predict, and about a third of meetings were between members of the same group. Most of that same-group share comes from people working in the same places. Once place and hour are allowed for, it drops by at most 3 points, and on 5 of the 10 main nights it disappears.
+78	html	To test this, the people in the same 100 m block in the same hour were shuffled 1,000 times, and the same-group share hardly changed. In the group-pair view, most pairs met about as often as their places and hours predict. The clearest exception is Capella and SHENRIR, who met 40% less often than expected (63 meetings).
+79	html	Open the faction network
+80	html	Contact: pair-minutes within 10 m vs a circular time-shift null (offset ≥ 30 min, 1,000 runs): 1.57–2.37× chance on the ten main nights, p ≤ 0.001 on every night.
+81	html	Same-faction share vs two nulls (1,000 runs each): time-shift, and labels shuffled within 100 m cell × clock hour. Above the cell-hour null (p ≤ 0.01) on 13 Dec, 14 Dec, 15 Dec, 16 Dec, 19 Dec; not on 17 Dec, 18 Dec, 20 Dec, 23 Dec, 24 Dec. Excess where above: 0.013–0.031.
+82	html	Group pairs, 15–24 Dec: observed ÷ expected under the cell-hour null, 136 cross-group pairs, ratio 0.24–1.78. After Benjamini–Hochberg, 6 above chance (Card shop–Supermarket 1.23, EMS–Mechanics 1.18, Restaurants–Supermarket 1.16, Mechanics–Paulownia Crane 1.16, Mechanics–Snow Rabbit 1.16, Capella–Mechanics 1.15) and 4 below (Capella–ふわ★りぃむ 0.24, Capella–SHENRIR 0.60, Capella–Police 0.83, Police–Snow Rabbit 0.84).
+83	html	Labels are each day's FollowBoard affiliation, which can lag in-game changes.
+84	html	By day
+85	html	Faction pairs
+86	html	Gang members roam twice as far as mechanics
+87	html	A typical crew member's day spreads over a radius of about 1 km. Mechanics stay within about 500 m of their garage.
+88	html	Radius of gyration measures how far a person's positions spread from their average spot over a day. Police also cover a lot of ground, and shop staff stay close to their shops. Each dot is one player on one day. Hover for the name, click to open the player.
+89	html	Radius of gyration per player-day, from 15 s snapshots, player-days with 1+ visible hour (n = 1925).
+90	html	Medians: crews 1,025 m, unlabelled 873 m, police 853 m, businesses 701 m, EMS 648 m, mechanics 472 m. Kruskal–Wallis H = 441, p &lt; 0.001; player-days of one player are not independent, so treat the p-value as descriptive.
+91	html	Short sessions shrink the radius; 16 Dec started later, and 21–22 Dec have few players.
+92	html	⟨1⟩Day⟨/1⟩
+93	html	Radius of gyration per player-day, by role. Bar: median.
+94	html	Meeting someone today predicts meeting them tomorrow
+95	html	Pairs who met four or more times in a day had a 53–77% chance of meeting the next day. Pairs who never met: 6–13%.
+96	html	The same pairs keep meeting night after night. Crews, coworkers and friends all show up in the position data without any other information.
+97	html	All pairs present on both days; share meeting on day d+1 by the number of meetings on day d. Eleven transitions shown separately; the ranges above use the eight between consecutive main nights, since 21–22 Dec have few pairs.
+98	html	Descriptive only: no control yet for both players simply being online more. Planned: relational event model or SAOM with exposure offsets.
+99	html	Chance of meeting the next day, by meetings today. One bar per pair of days; hover for the number of pairs.
+100	html	The players who link separate groups are mostly shop staff
+101	html	Of the ten players who most often sit between groups that otherwise rarely meet, five work in shops or the pachislot parlour, four are police and one is EMS.
+102	html	Business players spend 75% of their meetings with people outside their own group, compared with 40% for police, because their customers come from everywhere. Switch the measure or the role to see other players.
+103	html	Meeting network over 13–24 Dec: 259 nodes, 11,723 pairs, density 0.35. Betweenness with distance = 1 / meetings, normalised, shown as %.
+104	html	Betweenness rises with hours visible (Spearman ρ = 0.56), so some brokerage is exposure. It is unrelated to activity area (ρ = 0.05).
+105	html	Median share of meetings outside own group: businesses 0.75, EMS 0.74, mechanics 0.65, crews 0.56, police 0.40.
+106	html	⟨1⟩Measure⟨/1⟩
+107	html	⟨1⟩Role⟨/1⟩
+108	html	Top 10 players for the chosen measure, coloured by role. Click a name to open them on the map.
+109	html	Most trips are short and run between a few busy places
+110	html	Players made 36,665 trips between stops over twelve nights. A typical trip is 0.89 km on the road, and 34% never leave their 500 m zone.
+111	html	⟨1⟩0.89 km⟨/1⟩⟨2⟩median trip on the road⟨/2⟩
+112	html	⟨1⟩34%⟨/1⟩⟨2⟩of trips stay in one zone⟨/2⟩
+113	html	⟨1⟩47%⟨/1⟩⟨2⟩of trips between zones use the 30 busiest zone pairs⟨/2⟩
+114	html	The mechanic shop is at one end of 5 of the 6 busiest zone pairs. Mechanics make the shortest trips (median 0.61 km), and 54% of their trips stay in their own zone. EMS travel the furthest of the labelled roles (median 1.11 km). To see one player's routes, open them in Players view and pick a night under Trip replay.
+115	html	Show road flows on the map
+116	html	Trip: 100 m+ of movement between two consecutive stops (within 40 m for 2+ min), 38,279 in all. 1,614 that contain a jump faster than 80 m/s are left out of the counts here.
+117	html	Routes: each position step snapped to FollowBoard's road mask with its own rules. Snapped routes are 21% longer than the straight steps, mostly where a step turns a corner. Median detour (road ÷ straight line between the two stops) 1.63.
+118	html	48% of trips contain a pause over 60 s in the record; their ends count, but part of the route is missing. Trip lengths here use only trips with no pause (18,229).
+119	html	Zones: a 500 m grid, 106 zones and 1,643 zone pairs used. A grid line runs through the police station, so many police trips between "Card shop · Legion Square" and "Police · Restaurants" are short moves around it.
+120	html	Median 3.9 trips per visible hour per player-night. Trip table and OD matrices (per player and night, by role, by gang) are in the od folder beside this page.
+121	html	⟨1⟩Who⟨/1⟩
+122	html	Busiest pairs of 500 m zones, both directions summed, trips within one zone left out. Hover a bar for the number of trips.
+123	html	Trip length on the road by role: bar spans the middle half of trips, tick at the median. Trips with no pause.
+124	html	A few arterial streets carry most of the traffic
+125	html	The road network traced from the map has 4,558 road segments between 3,208 junctions. Matched to 38,088 trips, the median arterial segment carried 271 trips over the twelve nights, against 36 for freeways and 37 for local streets.
+126	html	⟨1⟩271⟨/1⟩⟨2⟩trips on the median arterial segment⟨/2⟩
+127	html	⟨1⟩36⟨/1⟩⟨2⟩trips on the median freeway segment⟨/2⟩
+128	html	⟨1⟩0.26⟨/1⟩⟨2⟩rank correlation between use and network position⟨/2⟩
+129	html	The busiest roads run past the police stations and Pillbox hospital. Where streamers drive only partly follows the shape of the network: many well-placed roads are barely used, and some side streets are busy because a base or shop sits on them.
+130	html	Network: centrelines traced per road class from FollowBoard's display map, with freeways carried across streets painted over them. Freeway crossings with other roads are treated as different levels (49 crossings, no junction); 16 street crossings were made into junctions.
+131	html	Use: each trip path densified every 10 m and matched to the nearest segment within 20 m; a trip counts once per segment. Network position: length-weighted betweenness on the main network (1,500 sampled origins).
+132	html	Matching within 20 m can credit a trip to a street under or beside a freeway, so freeway counts are likely too low.
+133	html	The road network with all attributes is a GeoPackage in the research files (not on this site).
+134	html	VCR trips on each road segment, 13–24 Dec, log scale. Click to open full size.
+135	html	The traced road network by class: freeway, arterial, local street, unpaved track and rail. Click to open full size.
+136	html	After the 15 December lottery, gang members kept closer together
+137	html	After the gang bosses were drawn and the crews re-formed on 15 Dec, the share of gang members' meetings that were with their own gang rose from 16% to 53%, and the area they used shrank by about a fifth.
+138	html	⟨1⟩16% → 53%⟨/1⟩⟨2⟩gang meetings within own gang⟨/2⟩
+139	html	⟨1⟩0.86 → 0.69⟨/1⟩⟨2⟩km² holding 95% of a gang member's time⟨/2⟩
+140	html	Over the following nights the typical gang's core area kept shrinking, from 0.62 km² on 15 Dec to 0.28 km² on 18 Dec. The next section shows this night by night. Police, EMS and mechanics also met fewer people per hour once gang activity picked up.
+141	html	Show gang turf on the map
+142	html	Watch the lottery-night crowd
+143	html	Player-days with 1+ visible hour; 13–14 Dec (pre) against 15–24 Dec (post), Mann–Whitney U. Gangs: same-group share 0.16 → 0.53 (p &lt; 0.001); 95% range 0.86 → 0.69 km² (p &lt; 0.001); meetings per hour 7.9 → 5.7 (p &lt; 0.001). Police, EMS, mechanics: meetings per hour 9.6 → 6.9 (p &lt; 0.001); 95% range 0.77 → 0.57 km² (p &lt; 0.001).
+144	html	Big caveat: gang labels were remade on 15 Dec, so part of the same-group jump is definitional. Only two nights before the lottery; 16 Dec is shorter and 21–22 Dec have few players. Descriptive, not a test of RQ3.
+145	html	Gang core areas (50% kernel isopleth, 50 m grid, 100 m kernel), median across gangs: 15 Dec 0.62 km², 16 Dec 0.43 km², 17 Dec 0.33 km², 18 Dec 0.28 km², 19 Dec 0.28 km², 20 Dec 0.35 km², 23 Dec 0.35 km², 24 Dec 0.41 km².
+146	html	Before (13–14 Dec, open) and after (15–24 Dec, filled) medians per player-day; same-faction share is a mean. Hover for n and p.
+147	html	Gang turf shrank over the week, and about a third of it stayed shared
+148	html	All five gangs' core areas together covered 1.97 km² on 15 Dec, 1.00 km² on 18 Dec and 1.27 km² on 20 Dec, then 1.27 and 1.37 km² on 23 and 24 Dec. On each night, 23–34% of that land sat inside two or more gangs' cores.
+149	html	⟨1⟩1.97 → 1.00⟨/1⟩⟨2⟩km² of gang core land, 15 to 18 Dec⟨/2⟩
+150	html	⟨1⟩23–34%⟨/1⟩⟨2⟩of core land shared by two or more gangs each night⟨/2⟩
+151	html	⟨1⟩66–89%⟨/1⟩⟨2⟩of Snow Rabbit's area kept from the night before, 18–20 Dec⟨/2⟩
+152	html	Snow Rabbit settled the most and stayed close to its base. Paulownia Crane moved around the most: only 0–27% of its core was within 300 m of its base. SHENRIR's core shrank on almost every night from 0.52 km² on 15 Dec to 0.23 km² on 20 Dec, and was about 0.33 km² on 23–24 Dec. Press play to step through the nights, or drag the slider.
+153	html	Play the nights
+154	html	Show this night on the main map
+155	html	Core area: for each gang and night, member positions on 15 s snapshots counted on a 50 m grid, smoothed with a Gaussian kernel (sigma 100 m); the core is the densest set of cells holding 50% of the total. Gangs count on nights with 3 or more members on the map.
+156	html	Base: the 100 m cell where a gang's members were most often, using its most common nightly value over 15–20 Dec. It is drawn in the same place every night.
+157	html	Kept from the night before: cells in the core on both nights divided by cells in the core on either night. Shared land: cells inside two or more gangs' cores on the same night. It means the gangs used the same ground that night, not necessarily at the same time.
+158	html	15 Dec was the first gang night, a test day and the lottery night, so part of the drop after it may be early exploring. 21–22 Dec are left out because only one gang had enough members on the map, so 23 Dec has no 'kept from the night before' value. Five gangs over eight nights is a small sample, so these are descriptions, not tests.
+159	html	⟨1⟩Chart⟨/1⟩
+160	html	More heists failed than succeeded, and hype moments happened where police were
+161	html	The positions show 16 heists at the jewellery store and Union Depository between 16 and 19 Dec. 6 succeeded, 8 failed and 2 have no confirmed result.
+162	html	⟨1⟩16⟨/1⟩⟨2⟩heists found from positions, 16–19 Dec⟨/2⟩
+163	html	⟨1⟩6 / 8⟨/1⟩⟨2⟩succeeded / failed (2 unconfirmed)⟨/2⟩
+164	html	⟨1⟩21.3%⟨/1⟩⟨2⟩chance of a hype moment with 4+ police within 150 m, against 10.7% with none⟨/2⟩
+165	html	A crew usually had 6 to 13 members at the target, and at the busiest moment there were 6 to 15 police nearby. Hype moments, when several streamers' chats spike together, were about twice as likely when four or more police were close by, and the chance was highest around the Mission Row police station. Use Watch to see a heist in the replay, or turn on the Heists and Hype buttons on the map.
+166	html	Show heists on the map
+167	html	Show hype moments in the replay
+168	html	Heists: a gang's members gathering at a target while police converge on it, matched to an unofficial heist record kept by @Sanzou3506 for 16–19 Dec. Crew counts the gang's members at the target; police counts the most police near the target at one time. Times are JST.
+169	html	Hype: 482 FollowBoard hype moments on 16–20 and 23–24 Dec, matched to everyone's positions on a 15-second grid at that minute. Chance of a gang member being part of a hype moment, by the number of police within 150 m: none 10.7%, 1–3 14.5%, 4 or more 21.3% (same-moment odds ratio 2.27 for 4+, 95% interval 1.85–2.78). On 23–24 Dec alone the odds ratio is 1.87 (1.32–2.56), against 2.47 on 16–20 Dec. With 3 or more gang-mates nearby the odds were lower (0.83, 0.69–0.98), though not clearly on 23–24 Dec alone (0.92).
+170	html	Hype marks chat activity, not what happened in the game. Busy places have more streamers and so more chances to be part of a hype moment.
+171	html	Heists by night. Crew: members at the target. Police: the most police nearby at one time. Watch opens the heist in the replay.
+172	html	Explore the land-use layers
+173	html	The traced map as data: every land-cover patch, planning block, building and road segment, with its attributes. Hover or tap a feature to read it; drag and scroll to move around.
+174	html	Land cover
+175	html	Zoning blocks
+176	html	Building use
+177	html	VCR buildings
+178	html	Road use by VCR
+179	html	⟨1/⟩ Game map underneath
+180	html	City
+181	html	All
+182	html	Download the data: ⟨1⟩land use GeoPackage⟨/1⟩ (land cover, buildings, blocks, landmarks; 14 MB) · ⟨2⟩road network GeoPackage⟨/2⟩ (4 MB). Coordinates are GTA V world metres. Map © Rockstar Games, traced from FollowBoard's map.
+183	html	The city drawn as a land-use map
+184	html	Every building, road, lot, park and patch of land on FollowBoard's map was traced into ten land-cover classes, and each of the 1,717 buildings was given a use. Buildings that VCR players turned into gang bases, shops, police posts and event venues are coloured by what they were in VCR.
+185	html	⟨1⟩1,717⟨/1⟩⟨2⟩buildings, each with a land use⟨/2⟩
+186	html	⟨1⟩64⟨/1⟩⟨2⟩buildings with a checked VCR use⟨/2⟩
+187	html	⟨1⟩94.5%⟨/1⟩⟨2⟩tracing accuracy on 400 check points⟨/2⟩
+188	html	Of the 64 VCR buildings, 13 are gang bases and 9 more are places where gangs gathered, such as the jewellery store and the Pacific Standard bank. 13 are restaurants or cafés run by players, 6 are police stations and 7 are places where police often attended incidents.
+189	html	Land cover: each map pixel given the nearest legend colour (CIELAB), cleaned with context rules, upscaled and traced into sharp polygons. Classes and building uses follow the American Planning Association's LBCS codes.
+190	html	The maps here show each cover class smoothed by 3 m and simplified, with buildings squared off (GeoPackage layer ⟨1⟩land_cover_tidy⟨/1⟩); the unsmoothed tracing stays in ⟨2⟩land_cover⟨/2⟩.
+191	html	Building use, first source that applies: VCR group use (stops of 2+ min, 13–20 Dec), in-game service from public FiveM configs, named site, then building shape and setting (low confidence).
+192	html	VCR buildings were checked against each group's most-used spot: a gang base lies within 60 m of it (or 200 m with half the stop time); other gang buildings are gang activity sites.
+193	html	The map draws joined buildings as one block, so footprints are building groups, and there are no heights.
+194	html	Land cover, with VCR buildings coloured by what they were in VCR. Click to open full size.
+195	html	Central Los Santos: what each VCR building was. Click to open full size.
+196	html	Zoning blocks: the city's planned uses
+197	html	The road network, rail and the coast enclose 1,149 blocks. Each block takes the use that covers most of its building floor area, like a zoning map; large blocks are split into a built part and undeveloped land (1,406 pieces).
+198	html	Downtown and the strip along the main roads are commercial, the hills and the edges are housing, and the port and the airport are industry and transport. This is the city as the game designed it, before players moved in.
+199	html	Blocks: the faces enclosed by the cleaned road centrelines, rail lines and the coastline, clipped to land. Blocks over 10 ha are split into a built part (within 35 m of buildings) and the unbuilt rest.
+200	html	Block use: the LBCS top-level use with the largest building footprint in the block, using the designed use of each building; unbuilt blocks are undeveloped, or parks where the earlier traced blocks had a park. GeoPackage layer ⟨1⟩zoning_blocks⟨/1⟩; the earlier pixel-traced blocks stay in ⟨2⟩planning_blocks⟨/2⟩.
+201	html	Planning blocks coloured by their main designed use. Click to open full size.
+202	html	Players mostly follow the city's design, except around gang bases
+203	html	A model that knows only distance and the game's designed land use predicts 73% of where trips go on nights it has not seen, against 50% for distance alone, and 66% against 46% on 23–24 Dec, two nights added after the model was first built. The places that draw far more trips than the design predicts are mostly the gangs' bases.
+204	html	⟨1⟩73%⟨/1⟩⟨2⟩of trip destinations predicted from design on new nights⟨/2⟩
+205	html	⟨1⟩12⟨/1⟩⟨2⟩zones drawing far more trips than designed⟨/2⟩
+206	html	⟨1⟩38%⟨/1⟩⟨2⟩of arrivals go to those zones, against 17% expected⟨/2⟩
+207	html	All five gang bases are in zones above design: Paulownia Crane 9.8 times what the design predicts, Foxy Tempest 7.7, SHENRIR 4.1, Capella 1.8 and Snow Rabbit 1.4. Shops such as the card shop sit where the design already brings people.
+208	html	Poisson gravity model of 24,186 trips between 106 zones of 500 m with origin effects and log distance, 13–24 Dec (teleports and the thin 21–22 Dec left out). Fitted on 13–16 Dec, tested on 17–20 Dec and on 23–24 Dec; share explained = 1 − deviance ÷ deviance of an origin-only model. Adding VCR-run buildings raises it to 75% (67% on 23–24 Dec).
+209	html	Excess: each zone's arrivals divided by the arrivals predicted from design, with 95% intervals from 200 resamples of player-nights; "far more" means the lower bound is above 1.25.
+210	html	VCR-run buildings are still defined from 13–20 Dec stops. Land-use coefficients change between zone systems; in the zone-system check (13–20 Dec) the gang-base excess holds at 250 m and 500 m and in blocks, but fades at 1 km.
+211	html	Arrivals divided by arrivals predicted from the designed land use, 13–24 Dec. Outlined zones are significantly above design. Click to open full size.
+212	html	Every player, sortable
+213	html	Hours, km and meetings cover 13–24 Dec. Brokerage is how often a player sits on the shortest path between two others in the meeting network, as a percentage. Outside share is the share of a player's meetings with people from other groups. Click a name to open the player.
+214	html	Show all
+215	html	Methods, literature and limits
+216	html	How this study was set up, what earlier research it builds on, how each result on this site was computed, which hypotheses have been tested so far, and what the data cannot show.
+217	html	⟨1⟩1. Questions and hypotheses⟨/1⟩ ⟨2⟩2. Literature review⟨/2⟩ ⟨3⟩3. Data⟨/3⟩ ⟨4⟩4. Methods⟨/4⟩ ⟨5⟩5. Checks and robustness⟨/5⟩ ⟨6⟩6. Limitations⟨/6⟩ ⟨7⟩7. Ethics and data use⟨/7⟩ ⟨8⟩8. References⟨/8⟩
+218	html	⟨1⟩Status.⟨/1⟩ This is a personal, exploratory study and it is not peer reviewed. The definitions were fixed during a pilot on 13–16 Dec, and the results below use all twelve nights in FollowBoard's archive (13–24 Dec). No night was set aside beforehand as a test set, except where a model is fitted on some nights and checked on later ones (section 4.7). Read the results as patterns to test further, not as confirmed findings.
+219	html	1. Research questions and hypotheses
+220	html	The study treats VCR STORY's streamers the way an urban researcher treats GPS traces from a city's residents. It asks three questions.
+221	html	⟨1⟩RQ1.⟨/1⟩ How do players' activity spaces shape who meets whom, within and between factions?
+222	html	⟨1⟩RQ2.⟨/1⟩ Do players who host many meetings, or who sit between groups in the meeting network, hold more power?
+223	html	⟨1⟩RQ3.⟨/1⟩ Did movement and meeting patterns change after the gang leadership lottery of 15 December?
+224	html	A hypothesis counts as unsupported if its estimate has the wrong sign or its 95% interval includes no effect. The table gives each hypothesis and where it stands now.
+225	html	Hypothesis
+226	html	What it predicts
+227	html	Status
+228	html	Result so far
+229	html	Ties within a faction are stronger than where and when its members go would produce on their own.
+230	html	⟨1⟩Partly tested⟨/1⟩
+231	html	Players were near each other 1.57–2.37 times as much as the time-shifted baseline gives, on every night. The same-faction share beat the place-and-hour baseline by at most 3 points and was not above it on 5 of the 10 main nights. So most same-faction contact comes from sharing workplaces and bases.
+232	html	Meetings between factions are more frequent in contested areas than in a faction's core area, given that both are present.
+233	html	⟨1⟩Not tested⟨/1⟩
+234	html	Turf maps and shared core land exist (section 4.8), but the encounter model per cell and hour has not been fitted. One related pattern: Capella and SHENRIR met 40% less often than their places and hours predict.
+235	html	Overlap of two players' activity spaces on one day predicts a new tie the next day, beyond faction and earlier ties.
+236	html	Activity spaces are computed, but the dyad-level model has not been fitted.
+237	html	Pairs with an earlier tie meet sooner and more often; for strangers, each meeting raises the chance of meeting again.
+238	html	Over the twelve nights, pairs that met four or more times met again the next day 53–77% of the time, against 6–13% for pairs that did not meet. Faction and workplace are not controlled yet, and the relational event model has not been fitted.
+239	html	Betweenness and hosting share on one day go with more outcome-based power the next day, allowing for role, audience size and visibility.
+240	html	Betweenness is computed for all 259 players, but it rises with hours visible (ρ = 0.56). Outcome-based power has not been coded yet.
+241	html	Reserved: defined only if a clear shift in power happens during the event.
+242	html	⟨1⟩Reserved⟨/1⟩
+243	html	The 15 Dec lottery was described, not tested: gang members' same-group meeting share went from 0.16 to 0.53. Gang labels were remade that night, so part of that jump comes from the new definitions.
+244	html	Some analyses on this site go beyond the original framework: the trip and road analysis, the traced land-use map, the model of how far trips follow the city's design, the nightly gang turf, and the link between police presence and hype moments. These were added during the work and are described as exploratory.
+245	html	2. Literature review
+246	html	How the papers were read: papers marked "(not read in full)" are cited from their abstract, a database record or a short summary. Their findings are not checked in detail. The others were read through a fetch tool's account of the full text (methods and results), not the text itself, so an exact figure from them should be checked in the paper before it is reused.
+247	html	2.1 Virtual worlds as places to study social life
+248	html	Researchers have long argued that online worlds can work as laboratories for social science, because every action leaves a record (⟨1⟩Bainbridge 2007⟨/1⟩ ⟨2⟩(not read in full)⟨/2⟩). The main caution comes from the "mapping principle": a pattern seen in a virtual world says something about offline life only if behaviour in one setting maps onto the other, and that has to be shown, not assumed (⟨3⟩Williams 2010⟨/3⟩ ⟨4⟩(not read in full)⟨/4⟩). Each game's rules also steer what players do and can confound a result, and players are not a random sample of people (⟨5⟩Ducheneaut 2009⟨/5⟩ ⟨6⟩(not read in full)⟨/6⟩). Even so, large virtual societies have reproduced familiar economic and social patterns, such as macroeconomic behaviour (⟨7⟩Castronova et al. 2009⟨/7⟩ ⟨8⟩(not read in full)⟨/8⟩) and networks of friendship, trade and enmity that each have their own structure (⟨9⟩Szell, Lambiotte &amp; Thurner 2010⟨/9⟩ ⟨10⟩(not read in full)⟨/10⟩). Online games can also act as "third places" for informal sociability (⟨11⟩Steinkuehler &amp; Williams 2006⟨/11⟩ ⟨12⟩(not read in full)⟨/12⟩), though many players play near others rather than with them (⟨13⟩Ducheneaut et al. 2006⟨/13⟩ ⟨14⟩(not read in full)⟨/14⟩).
+249	html	Closest to this study is work on movement inside virtual worlds. In the space game Pardus, players moved between sectors in short hops, kept returning to the same few places, and their movement was shaped by social and economic areas as well as by distance (⟨1⟩Szell et al. 2012⟨/1⟩). In Second Life, logs of 84,208 avatars sampled every 10 s showed that avatars gather at a few hotspots and that contacts there can last a long time (⟨2⟩Liang et al. 2009⟨/2⟩; the preprint was read). Studies of World of Warcraft found that players spend most of their time in a few zones and hotspots (⟨3⟩Pittman &amp; GauthierDickey 2007⟨/3⟩ ⟨4⟩(not read in full)⟨/4⟩; ⟨5⟩Miller &amp; Crowcroft 2009⟨/5⟩ ⟨6⟩(not read in full)⟨/6⟩), and that contact patterns follow the purpose of a place more than the world it is in (⟨7⟩Machado et al. 2010⟨/7⟩ ⟨8⟩(not read in full)⟨/8⟩).
+250	html	These worlds give players goals through game mechanics: quests, battles, trade. A roleplay server is different. The game supplies a city and very little else, and the social order, jobs and conflicts come from rules that players write and enforce. That makes it closer to a city whose residents produce their own institutions, which is the angle this study takes.
+251	html	2.2 Livestreaming and GTA roleplay
+252	html	Twitch streams have been described as virtual third places where communities form around a streamer and its chat (⟨1⟩Hamilton, Garretson &amp; Kerne 2014⟨/1⟩ ⟨2⟩(not read in full)⟨/2⟩; ⟨3⟩Taylor 2018⟨/3⟩ ⟨4⟩(not read in full)⟨/4⟩). On GTA roleplay itself, the research found here is small and mostly qualitative. A study of the Brazilian server Cidade Alta, based on Twitch streams, press reports and the server's in-game news, describes a world of player jobs, strict rules and a demanding whitelist. It argues that being together with others was the main draw of its events, and that the server turned streamers into celebrities (⟨5⟩Moritzen &amp; Ferreira 2022⟨/5⟩). A German chapter treats streamed roleplay as mediatised theatre (⟨6⟩Krell &amp; Herold 2025⟨/6⟩ ⟨7⟩(not read in full)⟨/7⟩), and a recent paper places roleplay servers at the most institutionalised end of how GTA Online players build their own social order (⟨8⟩Burbach 2026⟨/8⟩ ⟨9⟩(not read in full)⟨/9⟩). Work on finding exciting moments in live streams from viewers' collective chat behaviour (⟨10⟩Song, Park &amp; Cha 2021⟨/10⟩ ⟨11⟩(not read in full)⟨/11⟩) is close to what FollowBoard's hype marks do.
+253	html	⟨1⟩Gap.⟨/1⟩ No study found in OpenAlex, Consensus or SciSpace measures where roleplayers actually are, who they meet, or how a roleplay city's space is used. This study adds that with position data.
+254	html	2.3 Being in the same place, and social ties
+255	html	Time geography holds that people's paths through space and time limit whom they can meet (⟨1⟩Hägerstrand 1970⟨/1⟩ ⟨2⟩(not read in full)⟨/2⟩). Data on co-presence have since been used to infer ties. In the Reality Mining study, phones logged nearby Bluetooth devices (about 5 m) every 5 minutes for 94 people over nine months. Being close outside work hours and off campus identified 95% of mutual friendships, while being close at work did not; people also misremembered how much time they spent near others (⟨3⟩Eagle, Pentland &amp; Lazer 2009⟨/3⟩). In Flickr photos, the chance that two people were friends rose steeply with the number of distinct places and days on which both took photos, and a shuffled control removed the effect (⟨4⟩Crandall et al. 2010⟨/4⟩). Wearable sensors have measured face-to-face contact directly at a range of 1–2 m (⟨5⟩Cattuto et al. 2010⟨/5⟩ ⟨6⟩(not read in full)⟨/6⟩).
+256	html	Two lessons carry over. First, repeated co-presence is a strong signal, which is why repeat meetings are tested (H1d). Second, much co-presence comes from shared workplaces rather than chosen ties, which is why each result is compared with a baseline that keeps places and hours (section 4.3). The finding that same-faction contact here is mostly explained by place matches the gap Eagle and colleagues found between work and off-hours proximity. Weak ties across groups matter for how information and opportunity spread (⟨1⟩Granovetter 1973⟨/1⟩ ⟨2⟩(not read in full)⟨/2⟩).
+257	html	2.4 Mobility and activity space
+258	html	Large phone datasets show that each person's range, measured by radius of gyration, varies widely between people, and that people return to the same few places on daily cycles (⟨1⟩González, Hidalgo &amp; Barabási 2008⟨/1⟩). Later work finds that mobility has nested scales (⟨2⟩Alessandretti, Aslak &amp; Lehmann 2020⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩; review in ⟨4⟩Barbosa et al. 2018⟨/4⟩ ⟨5⟩(not read in full)⟨/5⟩). Who people are exposed to depends on where they go, not only where they live: in US cities, income segregation measured at the places people visit was linked to their mobility habits (⟨6⟩Moro et al. 2021⟨/6⟩). Activity spaces here use kernel home ranges from animal ecology (⟨7⟩Worton 1989⟨/7⟩ ⟨8⟩(not read in full)⟨/8⟩), their overlap uses the UDOI index (⟨9⟩Fieberg &amp; Kochanny 2005⟨/9⟩ ⟨10⟩(not read in full)⟨/10⟩), and stops follow the stay-point idea of ⟨11⟩Li et al. 2008⟨/11⟩ ⟨12⟩(not read in full)⟨/12⟩. Any result tied to areas can change with the grid or zones chosen (⟨13⟩Fotheringham &amp; Wong 1991⟨/13⟩ ⟨14⟩(not read in full)⟨/14⟩), and with which context is assumed to affect a person (⟨15⟩Kwan 2012⟨/15⟩ ⟨16⟩(not read in full)⟨/16⟩).
+259	html	2.5 Territory, gangs and power
+260	html	Gang territory has been modelled like animal territory. In Los Angeles's Hollenbeck area, a competition model built from gangs' activity centres placed boundaries between them, and violence clustered near those boundaries (⟨1⟩Brantingham et al. 2012⟨/1⟩). In Chicago, gang murders formed a network in which killings were often answered in kind, and gangs with neighbouring turf were more likely to kill each other (⟨2⟩Papachristos 2009⟨/2⟩). Later work put rivalry networks and territory side by side (⟨3⟩Radil, Flint &amp; Tita 2010⟨/3⟩ ⟨4⟩(not read in full)⟨/4⟩; ⟨5⟩Tita &amp; Radil 2011⟨/5⟩ ⟨6⟩(not read in full)⟨/6⟩) and weighed geography against networks (⟨7⟩Papachristos, Hureau &amp; Braga 2013⟨/7⟩ ⟨8⟩(not read in full)⟨/8⟩). Conflict is thought to rise where rank between groups is unclear (⟨9⟩Gould 2003⟨/9⟩ ⟨10⟩(not read in full)⟨/10⟩), and power in networks is often linked to brokerage, sitting between groups that are otherwise apart (⟨11⟩Burt 2004⟨/11⟩ ⟨12⟩(not read in full)⟨/12⟩), measured by betweenness (⟨13⟩Freeman 1977⟨/13⟩ ⟨14⟩(not read in full)⟨/14⟩). The title's idea that space is produced by social practice comes from Lefebvre's ⟨15⟩The Production of Space⟨/15⟩ (1991) ⟨16⟩(not read in full)⟨/16⟩.
+261	html	VCR's gangs are performed: streamers play them for an audience, under server rules. The territorial models above give expectations to compare against, such as shared edges, contested land and bases, but a match would not mean the same causes are at work.
+262	html	2.6 Flows, gravity and designed land use
+263	html	Trip counts between zones are modelled with gravity models, which can be derived from entropy maximisation (⟨1⟩Wilson 1967⟨/1⟩ ⟨2⟩(not read in full)⟨/2⟩) and fitted as Poisson regressions (⟨3⟩Flowerdew &amp; Aitkin 1982⟨/3⟩ ⟨4⟩(not read in full)⟨/4⟩). The radiation model offers an alternative without fitted distance terms (⟨5⟩Simini et al. 2012⟨/5⟩ ⟨6⟩(not read in full)⟨/6⟩); it has not been tried here. Concentration of time in a few blocks is shown with a Lorenz curve (⟨7⟩Lorenz 1905⟨/7⟩ ⟨8⟩(not read in full)⟨/8⟩). Land use is coded with the American Planning Association's Land-Based Classification Standards (LBCS).
+264	html	3. Data
+265	html	⟨1⟩Positions.⟨/1⟩ FollowBoard's public archive for VCR STORY 2026 gives each live streamer's in-game position about every 12 s, from 16:30 or 18:00 to 03:00 JST. Over 13–24 Dec this is 2,286,637 positions from 259 players. On 21–22 Dec FollowBoard tracked few streamers, so those nights are thin and are left out of the trip models.
+266	html	⟨1⟩Who is visible.⟨/1⟩ A position exists only while a streamer was live and archived. In the pilot, police were visible for 68–74% of busy time at the median, EMS for 65–83% and crews for 44–61%.
+267	html	⟨1⟩Groups.⟨/1⟩ Factions are FollowBoard's daily labels, captured when each day's archive was built, so they can lag changes in the game. Gang labels were remade on 15 Dec.
+268	html	⟨1⟩Hype moments.⟨/1⟩ FollowBoard marks times when several streamers' chats spiked together: 482 moments on 16–20 and 23–24 Dec.
+269	html	⟨1⟩Heists.⟨/1⟩ Outcomes for 16 heists on 16–19 Dec come from an unofficial fan record kept by @Sanzou3506.
+270	html	⟨1⟩Map.⟨/1⟩ FollowBoard's display map (3,145 × 4,096 px, about 3 m per pixel), used with permission. Map image © Rockstar Games. Building and service locations from public FiveM configuration files. No Rockstar game files were extracted.
+271	html	4. Methods
+272	html	4.1 Positions, distance and speed
+273	html	Positions are put on a 15 s grid for meetings and turf. Distance is summed between consecutive positions up to 60 s apart. Jumps faster than 75 m/s are treated as teleports or respawns and dropped. Speeds are averages over 8 to 20 s.
+274	html	4.2 Meetings
+275	html	A meeting is two players within 10 m of each other for 2 minutes or more, with gaps of up to 60 s bridged. Over the twelve nights there are 36,415 meetings. Being close does not prove that two players talked; a video check is set up (section 5).
+276	html	4.3 Chance baselines
+277	html	Each "more than chance" result is compared with 1,000 shuffled versions of the data.
+278	html	⟨1⟩Time-shifted.⟨/1⟩ Each player's whole track is moved in time by at least 30 minutes, wrapping around the night. Each person keeps their own places and rhythm, but the timing between people is broken. This tests whether people are together at the same moments more than their separate routines would give.
+279	html	⟨1⟩Place and hour.⟨/1⟩ People are swapped among those in the same 100 m block in the same clock hour. This keeps where and when everyone was and tests whether who meets whom goes beyond that.
+280	html	With 1,000 runs, the smallest possible p-value is 0.001.
+281	html	4.4 Meeting network and brokerage
+282	html	Players are nodes and meetings are ties, weighted by the number of meetings. Betweenness is computed with distance = 1 / meetings, normalised and shown as a percentage (⟨1⟩Brandes 2001⟨/1⟩ ⟨2⟩(not read in full)⟨/2⟩). The 13–24 Dec network has 259 nodes, 11,723 pairs and a density of 0.35. Outside share is the share of a player's meetings with people from other groups. Repeat meetings are counted as the chance of meeting on the next day, by how often a pair met on the day before.
+283	html	4.5 Activity space and range
+284	html	Radius of gyration is the spread of a player's positions around their average position over one day. Median values: crews 1,025 m, police 853 m, businesses 701 m, EMS 648 m, mechanics 472 m. Kernel activity spaces (95% range and 50% core) are computed on a 50 m grid. Hotspots are found with the Gi* statistic on 100 m cells (⟨1⟩Getis &amp; Ord 1992⟨/1⟩ ⟨2⟩(not read in full)⟨/2⟩).
+285	html	4.6 Trips and roads
+286	html	A stop is staying within 40 m for 2 minutes or more, and a trip is 100 m or more of movement between two stops. The framework had planned 50 m and 5 minutes, after ⟨1⟩Li et al. 2008⟨/1⟩ ⟨2⟩(not read in full)⟨/2⟩; shorter stops were used because many roleplay scenes are brief. There are 38,279 trips, 1,614 of which contain a teleport and are left out of the counts. The median trip is 0.89 km and 34% start and end in the same 500 m zone. Trip ends are counted in 500 m zones. Each trip is matched to the road network traced from the map (4,558 segments between 3,208 junctions), and 38,088 trips were matched. Road use is compared with each segment's position in the network by rank correlation. Trips that cross a pause in a stream keep their start and end, but part of the route is missing.
+287	html	4.7 Land use and the design model
+288	html	Land cover is classified from the map's legend colours and traced into shapes. A check of 400 points (40 per class) found 94.5% agreement. Each of the 1,717 buildings gets an LBCS use from the first source that applies: a VCR group that runs it (64 buildings, from where groups stop), an in-game service nearby, a named site, or the building's form. Planning blocks are the areas enclosed by roads, rail and water.
+289	html	The design model asks how much of where players go follows the city as designed. It is a Poisson gravity model of 24,186 trips between 106 zones of 500 m, with an effect for each origin, log distance, and destination pull from the designed land use only (in-game services, named sites and building form, with VCR use left out). It is fitted on 13–16 Dec and tested on 17–20 Dec and on 23–24 Dec. The share explained is 1 − deviance ÷ deviance of an origin-only model. On new nights the designed land use explains 73% and 66%, against 50% and 46% for distance alone; adding VCR-run buildings raises this to 75% and 67%. Each zone's arrivals divided by the arrivals predicted from design give its excess, with 95% intervals from 200 resamples of player-nights; a zone counts as above design when the lower bound exceeds 1.25. Twelve zones are above design and take 38% of arrivals against 17% expected. All five gang bases are in them.
+290	html	4.8 Gang turf
+291	html	For each gang and night, members' positions on 15 s snapshots are counted on a 50 m grid and smoothed with a Gaussian kernel (sigma 100 m). The core is the densest set of cells holding 50% of the total. A gang counts on nights with 3 or more members on the map. A gang's base is the 100 m cell where its members were most often over 15–20 Dec. Gang core land fell from 1.97 km² on 15 Dec to 1.00 km² on 18 Dec, then was 1.27 and 1.37 km² on 23 and 24 Dec. Each night, 23–34% of it lay in two or more gangs' cores.
+292	html	4.9 Lottery night
+293	html	Player-days with at least one visible hour on 13–14 Dec are compared with 15–24 Dec by Mann–Whitney U tests. This is descriptive: there are only two nights before the lottery, and the gang labels changed that night.
+294	html	4.10 Heists and hype
+295	html	Heists were found from positions: a gang's members gathering at the jewellery store or Union Depository while police converged on it, 16–19 Dec. Each hype moment is matched to everyone's positions on a 15 s grid at that minute. For gang members, the chance of being part of a hype moment is compared by the number of police within 150 m, using an odds ratio between members at the same moment. With four or more police nearby the odds ratio is 2.27 (95% interval 1.85–2.78); on 23–24 Dec alone it is 1.87 (1.32–2.56). With three or more gang-mates nearby it is 0.83 (0.69–0.98).
+296	html	5. Checks and robustness
+297	html	Check
+298	html	Plan
+299	html	Meetings vs video
+300	html	150 clips coded blind: 100 meetings and 50 near misses. Targets: at least 70% of meetings show interaction, under 30% of near misses do, and agreement between coders of κ ≥ 0.70 (⟨1⟩Cohen 1960⟨/1⟩ ⟨2⟩(not read in full)⟨/2⟩).
+301	html	⟨1⟩Set up, not coded⟨/1⟩
+302	html	Position error
+303	html	FollowBoard positions within 25 m of the position seen on stream.
+304	html	⟨1⟩Not done⟨/1⟩
+305	html	Land-cover tracing
+306	html	400 check points, 40 per class.
+307	html	⟨1⟩Done: 94.5%⟨/1⟩
+308	html	Design model on new nights
+309	html	Fit on 13–16 Dec, test on 17–20 and 23–24 Dec.
+310	html	⟨1⟩Done⟨/1⟩
+311	html	Zone size
+312	html	Design excess with 250 m, 500 m and 1 km zones and with planning blocks. The gang-base excess holds at 250 m, 500 m and in blocks, and fades at 1 km.
+313	html	Meeting thresholds
+314	html	5, 10 and 25 m; 1, 2 and 5 minutes.
+315	html	Grid size, HQs, visibility
+316	html	50, 100 and 200 m grids; HQ cells removed; well-visible players only; top 10% of streamers removed.
+317	html	Many tests
+318	html	False discovery rate control across hypotheses (⟨1⟩Benjamini &amp; Hochberg 1995⟨/1⟩ ⟨2⟩(not read in full)⟨/2⟩).
+319	html	⟨1⟩Not applied yet⟨/1⟩
+320	html	Planned models
+321	html	Negative binomial model per cell and hour (H1b); stochastic actor-oriented models (⟨1⟩Snijders et al. 2010⟨/1⟩ ⟨2⟩(not read in full)⟨/2⟩) and relational event models (⟨3⟩Butts 2008⟨/3⟩ ⟨4⟩(not read in full)⟨/4⟩) for H1c–H1d; mixed model for H2; Moran's I on residuals.
+322	html	6. Limitations and threats to validity
+323	html	⟨1⟩Only streamers are seen.⟨/1⟩ Players who do not stream, and streamers while offline, are invisible. Meetings with them are missed, and groups with fewer streamers look less social and smaller.
+324	html	⟨1⟩Visibility differs by role.⟨/1⟩ Police and EMS are visible more of the time than crews. Brokerage rises with hours visible (ρ = 0.56), so some of it is exposure. Exposure is not yet adjusted for.
+325	html	⟨1⟩Close is not the same as interacting.⟨/1⟩ Until the video check is done, a meeting means being within 10 m for 2 minutes.
+326	html	⟨1⟩No pre-registered test set.⟨/1⟩ The definitions came from the pilot and all nights were then used, so most results are exploratory. The design model is the exception, with fitting and testing on different nights.
+327	html	⟨1⟩Labels and lottery.⟨/1⟩ Faction labels can lag the game, and the gang labels changed on 15 Dec. The lottery comparison has only two nights before it.
+328	html	⟨1⟩Thin and uneven nights.⟨/1⟩ 16 Dec was shorter, and 21–22 Dec tracked few players.
+329	html	⟨1⟩Circularity.⟨/1⟩ VCR-run buildings are defined from the same stops that make the trips. The designed-only model avoids this, but the VCR terms are descriptive.
+330	html	⟨1⟩Map tracing.⟨/1⟩ Joined buildings are drawn as one block, there are no heights, and uses from building form (most buildings) are guesses.
+331	html	⟨1⟩Hype and heists.⟨/1⟩ Hype marks chat activity, not what happened in the game, and busy places have more streamers and so more chances of a hype moment. Heist outcomes come from a fan record.
+332	html	⟨1⟩Scale and context.⟨/1⟩ Results tied to grids or zones can change with their size, and only the zone-size check has been run.
+333	html	⟨1⟩A performed city.⟨/1⟩ VCR is improvised theatre for an audience, played under server rules. By the mapping principle, its patterns cannot be read as patterns of real cities without evidence that they map across. They describe how a roleplay community uses a shared virtual city.
+334	html	7. Ethics and data use
+335	html	The data are public broadcasts as archived by FollowBoard, which gave permission to use its data and map. Players appear by their streamer or character names, as FollowBoard shows them.
+336	html	Results are about characters and groups inside the game, not about the people who play them.
+337	html	No stream recordings were downloaded. The video check links to the public recordings at set times. X (Twitter) was not scraped.
+338	html	The key that says which video clips are meetings is kept out of the public repository and unopened until coding is done.
+339	html	Map image © Rockstar Games, redrawn by FollowBoard and used with permission. No Rockstar game files were extracted.
+340	html	8. References
+341	html	"(not read in full)" marks works cited from an abstract, database record or short summary.
+342	html	Alessandretti L, Aslak U, Lehmann S (2020). The scales of human mobility. ⟨1⟩Nature⟨/1⟩. ⟨2⟩doi:10.1038/s41586-020-2909-1⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+343	html	Bainbridge WS (2007). The scientific research potential of virtual worlds. ⟨1⟩Science⟨/1⟩. ⟨2⟩doi:10.1126/science.1146930⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+344	html	Barbosa H et al. (2018). Human mobility: models and applications. ⟨1⟩Physics Reports⟨/1⟩. ⟨2⟩doi:10.1016/j.physrep.2018.01.001⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+345	html	Benjamini Y, Hochberg Y (1995). Controlling the false discovery rate. ⟨1⟩J R Stat Soc B⟨/1⟩. ⟨2⟩doi:10.1111/j.2517-6161.1995.tb02031.x⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+346	html	Brandes U (2001). A faster algorithm for betweenness centrality. ⟨1⟩J Math Sociol⟨/1⟩. ⟨2⟩doi:10.1080/0022250x.2001.9990249⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+347	html	Brantingham PJ, Tita GE, Short MB, Reid SE (2012). The ecology of gang territorial boundaries. ⟨1⟩Criminology⟨/1⟩. ⟨2⟩doi:10.1111/j.1745-9125.2012.00281.x⟨/2⟩
+348	html	Burbach J (2026). Soziale Aneignung in offenen digitalen Spielräumen. ⟨1⟩IU Discussion Papers⟨/1⟩. ⟨2⟩doi:10.56250/4147⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+349	html	Burt RS (2004). Structural holes and good ideas. ⟨1⟩Am J Sociol⟨/1⟩. ⟨2⟩doi:10.1086/421787⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+350	html	Butts CT (2008). A relational event framework for social action. ⟨1⟩Sociol Methodol⟨/1⟩. ⟨2⟩doi:10.1111/j.1467-9531.2008.00203.x⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+351	html	Castronova E et al. (2009). As real as real? Macroeconomic behavior in a large-scale virtual world. ⟨1⟩New Media &amp; Society⟨/1⟩. ⟨2⟩doi:10.1177/1461444809105346⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+352	html	Cattuto C et al. (2010). Dynamics of person-to-person interactions from distributed RFID sensor networks. ⟨1⟩PLoS ONE⟨/1⟩. ⟨2⟩doi:10.1371/journal.pone.0011596⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+353	html	Cohen J (1960). A coefficient of agreement for nominal scales. ⟨1⟩Educ Psychol Meas⟨/1⟩. ⟨2⟩doi:10.1177/001316446002000104⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+354	html	Crandall DJ et al. (2010). Inferring social ties from geographic coincidences. ⟨1⟩PNAS⟨/1⟩. ⟨2⟩doi:10.1073/pnas.1006155107⟨/2⟩
+355	html	Ducheneaut N (2009). Massively multiplayer online games as living laboratories: opportunities and pitfalls. In ⟨1⟩Online Worlds⟨/1⟩, Springer. ⟨2⟩doi:10.1007/978-1-84882-825-4_11⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+356	html	Ducheneaut N, Yee N, Nickell E, Moore RJ (2006). "Alone together?" Exploring the social dynamics of massively multiplayer online games. ⟨1⟩CHI⟨/1⟩. ⟨2⟩doi:10.1145/1124772.1124834⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+357	html	Eagle N, Pentland A, Lazer D (2009). Inferring friendship network structure by using mobile phone data. ⟨1⟩PNAS⟨/1⟩. ⟨2⟩doi:10.1073/pnas.0900282106⟨/2⟩
+358	html	Fieberg J, Kochanny CO (2005). Quantifying home-range overlap: the importance of the utilization distribution. ⟨1⟩J Wildl Manage⟨/1⟩. ⟨2⟩doi:10.2193/0022-541X(2005)69[1346:QHOTIO]2.0.CO;2⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+359	html	Flowerdew R, Aitkin M (1982). A method of fitting the gravity model based on the Poisson distribution. ⟨1⟩J Reg Sci⟨/1⟩. ⟨2⟩doi:10.1111/j.1467-9787.1982.tb00744.x⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+360	html	Fotheringham AS, Wong DWS (1991). The modifiable areal unit problem in multivariate statistical analysis. ⟨1⟩Environ Plan A⟨/1⟩. ⟨2⟩doi:10.1068/a231025⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+361	html	Freeman LC (1977). A set of measures of centrality based on betweenness. ⟨1⟩Sociometry⟨/1⟩. ⟨2⟩doi:10.2307/3033543⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+362	html	Getis A, Ord JK (1992). The analysis of spatial association by use of distance statistics. ⟨1⟩Geogr Anal⟨/1⟩. ⟨2⟩doi:10.1111/j.1538-4632.1992.tb00261.x⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+363	html	González MC, Hidalgo CA, Barabási A-L (2008). Understanding individual human mobility patterns. ⟨1⟩Nature⟨/1⟩. ⟨2⟩doi:10.1038/nature06958⟨/2⟩
+364	html	Gould RV (2003). ⟨1⟩Collision of Wills: How Ambiguity about Social Rank Breeds Conflict⟨/1⟩. University of Chicago Press. ⟨2⟩doi:10.7208/chicago/9780226305516.001.0001⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+365	html	Granovetter MS (1973). The strength of weak ties. ⟨1⟩Am J Sociol⟨/1⟩. ⟨2⟩doi:10.1086/225469⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+366	html	Hägerstrand T (1970). What about people in regional science? ⟨1⟩Pap Reg Sci Assoc⟨/1⟩. ⟨2⟩doi:10.1111/j.1435-5597.1970.tb01464.x⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+367	html	Hamilton WA, Garretson O, Kerne A (2014). Streaming on Twitch: fostering participatory communities of play within live mixed media. ⟨1⟩CHI⟨/1⟩. ⟨2⟩doi:10.1145/2556288.2557048⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+368	html	Krell F, Herold M (2025). +1 RP: Mediatisierte Theatralität in Livestreaming-Rollenspielen. In ⟨1⟩Filmische Dokumentarismen⟨/1⟩, Springer VS. ⟨2⟩doi:10.1007/978-3-658-46326-7_5⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+369	html	Kwan M-P (2012). The uncertain geographic context problem. ⟨1⟩Ann Assoc Am Geogr⟨/1⟩. ⟨2⟩doi:10.1080/00045608.2012.687349⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+370	html	Lefebvre H (1991). ⟨1⟩The Production of Space⟨/1⟩. Blackwell. ⟨2⟩(not read in full)⟨/2⟩
+371	html	Li Q et al. (2008). Mining user similarity based on location history. ⟨1⟩ACM SIGSPATIAL GIS⟨/1⟩. ⟨2⟩doi:10.1145/1463434.1463477⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+372	html	Liang H, De Silva RN, Ooi WT, Motani M (2009). Avatar mobility in user-created networked virtual worlds: measurements, analysis, and implications. ⟨1⟩Multimed Tools Appl⟨/1⟩. ⟨2⟩doi:10.1007/s11042-009-0304-x⟨/2⟩ (preprint read)
+373	html	Lorenz MO (1905). Methods of measuring the concentration of wealth. ⟨1⟩Publ Am Stat Assoc⟨/1⟩. ⟨2⟩doi:10.1080/15225437.1905.10503443⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+374	html	Machado FVK, Santos M, Almeida VAF, Guedes DO (2010). Characterizing mobility and contact networks in virtual worlds. In ⟨1⟩Facets of Virtual Environments⟨/1⟩, Springer. ⟨2⟩doi:10.1007/978-3-642-11743-5_4⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+375	html	Miller JL, Crowcroft J (2009). Avatar movement in World of Warcraft battlegrounds. ⟨1⟩NetGames⟨/1⟩. ⟨2⟩doi:10.1109/netgames.2009.5446226⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+376	html	Moritzen K, Ferreira EM (2022). "Salve o teu carnaval": cena gamer, GTA Roleplay e o carnaval do Cidade Alta. ⟨1⟩Revista ECO-Pós⟨/1⟩. ⟨2⟩doi:10.29146/ecops.v25i1.27863⟨/2⟩
+377	html	Moro E, Calacci D, Dong X, Pentland A (2021). Mobility patterns are associated with experienced income segregation in large US cities. ⟨1⟩Nat Commun⟨/1⟩. ⟨2⟩doi:10.1038/s41467-021-24899-8⟨/2⟩
+378	html	Papachristos AV (2009). Murder by structure: dominance relations and the social structure of gang homicide. ⟨1⟩Am J Sociol⟨/1⟩. ⟨2⟩doi:10.1086/597791⟨/2⟩
+379	html	Papachristos AV, Hureau DM, Braga AA (2013). The corner and the crew: the influence of geography and social networks on gang violence. ⟨1⟩Am Sociol Rev⟨/1⟩. ⟨2⟩doi:10.1177/0003122413486800⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+380	html	Pittman D, GauthierDickey C (2007). A measurement study of virtual populations in massively multiplayer online games. ⟨1⟩NetGames⟨/1⟩. ⟨2⟩doi:10.1145/1326257.1326262⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+381	html	Radil SM, Flint C, Tita GE (2010). Spatializing social networks: using social network analysis to investigate geographies of gang rivalry, territoriality, and violence in Los Angeles. ⟨1⟩Ann Assoc Am Geogr⟨/1⟩. ⟨2⟩doi:10.1080/00045600903550428⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+382	html	Simini F, González MC, Maritan A, Barabási A-L (2012). A universal model for mobility and migration patterns. ⟨1⟩Nature⟨/1⟩. ⟨2⟩doi:10.1038/nature10856⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+383	html	Snijders TAB, van de Bunt GG, Steglich CEG (2010). Introduction to stochastic actor-based models for network dynamics. ⟨1⟩Social Networks⟨/1⟩. ⟨2⟩doi:10.1016/j.socnet.2009.02.004⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+384	html	Song H, Park K, Cha M (2021). Finding epic moments in live content through deep learning on collective decisions. ⟨1⟩EPJ Data Sci⟨/1⟩. ⟨2⟩doi:10.1140/epjds/s13688-021-00295-6⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+385	html	Steinkuehler CA, Williams D (2006). Where everybody knows your (screen) name: online games as "third places". ⟨1⟩J Comput-Mediat Commun⟨/1⟩. ⟨2⟩doi:10.1111/j.1083-6101.2006.00300.x⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+386	html	Szell M, Lambiotte R, Thurner S (2010). Multirelational organization of large-scale social networks in an online world. ⟨1⟩PNAS⟨/1⟩. ⟨2⟩doi:10.1073/pnas.1004008107⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+387	html	Szell M, Sinatra R, Petri G, Thurner S, Latora V (2012). Understanding mobility in a social petri dish. ⟨1⟩Sci Rep⟨/1⟩. ⟨2⟩doi:10.1038/srep00457⟨/2⟩
+388	html	Taylor TL (2018). ⟨1⟩Watch Me Play: Twitch and the Rise of Game Live Streaming⟨/1⟩. Princeton University Press. ⟨2⟩doi:10.1515/9780691184975⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+389	html	Tita GE, Radil SM (2011). Spatializing the social networks of gangs to explore patterns of violence. ⟨1⟩J Quant Criminol⟨/1⟩. ⟨2⟩doi:10.1007/s10940-011-9136-8⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+390	html	Williams D (2010). The mapping principle, and a research framework for virtual worlds. ⟨1⟩Commun Theory⟨/1⟩. ⟨2⟩doi:10.1111/j.1468-2885.2010.01371.x⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+391	html	Wilson AG (1967). A statistical theory of spatial distribution models. ⟨1⟩Transportation Research⟨/1⟩. ⟨2⟩doi:10.1016/0041-1647(67)90035-4⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+392	html	Worton BJ (1989). Kernel methods for estimating the utilization distribution in home-range studies. ⟨1⟩Ecology⟨/1⟩. ⟨2⟩doi:10.2307/1938423⟨/2⟩ ⟨3⟩(not read in full)⟨/3⟩
+393	html	Data sources: FollowBoard, VCR STORY 2026 map and factions (followboard.jp/events/vcr-story-2026); cf-room.com/vcr-story; American Planning Association, Land-Based Classification Standards. Literature found with OpenAlex, Consensus and SciSpace on 25 Dec 2026; every DOI above was checked against OpenAlex.
+394	html	⟨1⟩Co-presence⟨/1⟩⟨2⟩Territory⟨/2⟩⟨3⟩Power⟨/3⟩⟨4⟩Mobility⟨/4⟩⟨5⟩Designed vs produced⟨/5⟩⟨6⟩Players⟨/6⟩⟨7⟩Methods⟨/7⟩
+395	html	⟨1⟩Map⟨/1⟩⟨2⟩Territory⟨/2⟩⟨3⟩Power⟨/3⟩⟨4⟩Mobility⟨/4⟩⟨5⟩Designed vs produced⟨/5⟩⟨6⟩Players⟨/6⟩⟨7⟩Methods⟨/7⟩
+396	html	⟨1⟩Map⟨/1⟩⟨2⟩Co-presence⟨/2⟩⟨3⟩Power⟨/3⟩⟨4⟩Mobility⟨/4⟩⟨5⟩Designed vs produced⟨/5⟩⟨6⟩Players⟨/6⟩⟨7⟩Methods⟨/7⟩
+397	html	⟨1⟩Map⟨/1⟩⟨2⟩Co-presence⟨/2⟩⟨3⟩Territory⟨/3⟩⟨4⟩Mobility⟨/4⟩⟨5⟩Designed vs produced⟨/5⟩⟨6⟩Players⟨/6⟩⟨7⟩Methods⟨/7⟩
+398	html	⟨1⟩Map⟨/1⟩⟨2⟩Co-presence⟨/2⟩⟨3⟩Territory⟨/3⟩⟨4⟩Power⟨/4⟩⟨5⟩Designed vs produced⟨/5⟩⟨6⟩Players⟨/6⟩⟨7⟩Methods⟨/7⟩
+399	html	⟨1⟩Map⟨/1⟩⟨2⟩Co-presence⟨/2⟩⟨3⟩Territory⟨/3⟩⟨4⟩Power⟨/4⟩⟨5⟩Mobility⟨/5⟩⟨6⟩Players⟨/6⟩⟨7⟩Methods⟨/7⟩
+400	html	⟨1⟩Map⟨/1⟩⟨2⟩Co-presence⟨/2⟩⟨3⟩Territory⟨/3⟩⟨4⟩Power⟨/4⟩⟨5⟩Mobility⟨/5⟩⟨6⟩Designed vs produced⟨/6⟩⟨7⟩Methods⟨/7⟩
+401	html	⟨1⟩Map⟨/1⟩⟨2⟩Co-presence⟨/2⟩⟨3⟩Territory⟨/3⟩⟨4⟩Power⟨/4⟩⟨5⟩Mobility⟨/5⟩⟨6⟩Designed vs produced⟨/6⟩⟨7⟩Players⟨/7⟩
+402	html	Your PNG
+403	html	Right-click the image and choose “Save image as”.
+404	html	Close
+405	attr	Sections
+406	attr	Controls
+407	attr	View
+408	attr	Play
+409	attr	Back 5 minutes
+410	attr	Back 5 min
+411	attr	Forward 5 minutes
+412	attr	Forward 5 min
+413	attr	Time of day
+414	attr	Name or faction
+415	attr	Map of Los Santos
+416	attr	Map
+417	attr	Opens the 3145 × 4096 GTA V atlas from FollowBoard. Save it, then use Load map.
+418	attr	Choose the saved atlas, or drop it on the map
+419	attr	Getis–Ord Gi* hotspots, 100 m cells
+420	attr	Each gang's core area on the chosen night, 15–24 Dec
+421	attr	Trips on each road and the busiest zone pairs, 13–24 Dec
+422	attr	Heist targets, and the heists found on 16–19 Dec
+423	attr	Moments when several streamers' chats spiked together, shown in the replay
+424	attr	Zoom in
+425	attr	Zoom out
+426	attr	Fit the city
+427	attr	Map of southern Los Santos roads coloured by the number of VCR trips on each segment
+428	attr	Map of the whole road network coloured by road class
+429	attr	Night
+430	attr	Map of gang core areas on the chosen night
+431	attr	Layer
+432	attr	Interactive land-use map
+433	attr	Whole map
+434	attr	Land cover map of the whole GTA V map with VCR buildings coloured by category
+435	attr	Central Los Santos with labelled VCR buildings
+436	attr	Map of planning blocks coloured by their main land use
+437	attr	Map of 500 m zones coloured by trips over design-predicted trips, with a bar chart of model fit
+438	attr	Filter by name or faction
+439	attr	Filter players
+440	attr	On this page
+441	attr	More
+442	attr	Exported map view
+443	html	Co-presence: who meets whom · VCR STORY 2026
+444	html	Territory: gang turf · VCR STORY 2026
+445	html	Power: policing and conflict · VCR STORY 2026
+446	html	Mobility and flows · VCR STORY 2026
+447	html	Designed against produced space · VCR STORY 2026
+448	html	Every player · VCR STORY 2026
+449	html	Methods and limits · VCR STORY 2026
+450	js	Police
+451	js	EMS
+452	js	Mechanics
+453	js	Gang crews
+454	js	Businesses
+455	js	Unlabelled
+456	js	Pause
+457	js	Loading the day…
+458	js	all 12 nights
+459	js	Previous player viewed
+460	js	Next player viewed
+461	js	Expand card
+462	js	Minimise card
+463	js	Close all players
+464	js	Faction
+465	js	Close faction
+466	js	Faction network
+467	js	Hubs sit where each group stopped most. Line width is the number of meetings between members (30+ shown). Network: 15–24 Dec. After allowing for where and when meetings happened, 6 group pairs met more often than chance and 3 less often. Tap a hub.
+468	js	members
+469	js	meetings within, per 100 pairs
+470	js	meetings with others
+471	js	Meets most with
+472	js	Members
+473	js	Press play to watch an evening. Tap a dot, or pick a name on the left, to open a player. Each player you open stays as a tab here.
+474	js	Pick a player
+475	js	Choose a name on the left, in the table below, or from a fact card. Each player you open stays as a tab, so you can switch between them. The card shows where they spent time, who they met, and a replay of their trips.
+476	js	hours visible⟦1⟧
+477	js	km travelled, 13–24 Dec
+478	js	meetings, 13–24 Dec
+479	js	different people met
+480	js	brokerage, %
+481	js	meetings outside own faction
+482	js	Trips between 500 m zones
+483	js	Evening timeline
+484	js	Loading…
+485	js	Met most often
+486	js	vs
+487	js	Compare with
+488	js	No meetings recorded.
+489	js	No trips recorded.
+490	js	⟦0⟧ trip⟦1⟧⟦2⟧, ⟦3⟧ within one zone⟦4⟧. Lines on the map show the trips between zones.
+491	js	on the nights shown
+492	js	· median ⟦0⟧ km on the road (13–24 Dec)
+493	js	Compared with ⟦0⟧ (blue). Space overlap (Bhattacharyya): ⟦1⟧ of 1⟦2⟧
+494	js	Stop comparing
+495	js	Swap
+496	js	Now pick a second player… (cancel)
+497	js	Compare with…
+498	js	Replay this player's trips tonight
+499	js	_blank
+500	js	FollowBoard page
+501	js	⟦0⟧ VOD
+502	js	Not on the map these days.
+503	js	⟦0⟧ · with ⟦1⟧ · ⟦2⟧ min
+504	js	click to watch
+505	js	Time spent
+506	js	Trips on each road, 10 to 1,900+
+507	js	This player's trips between zones
+508	js	Hotspot (Gi*)
+509	js	⟦0⟧ busiest blocks
+510	js	Turf ⟦0⟧:
+511	js	Driving
+512	js	On foot
+513	js	Stop, bigger = longer
+514	js	Heist target
+515	js	Hype moment
+516	js	⟦0⟧ meetings over 12 nights
+517	js	No player matches that name or faction on these days.
+518	js	Evening to replay
+519	js	Days shown
+520	js	All 12 nights
+521	js	Animated replay of player positions
+522	js	Heatmap of the selected player
+523	js	Faction network on the city map
+524	js	This image is not shaped like the 3145 × 4096 atlas, so it will not line up.
+525	js	Change map
+526	js	⟦1⟧ members · ⟦2⟧ meetings per 100 pairs
+527	js	--hh
+528	js	⟦0⟧ ⟦1⟧ JST ·
+529	js	⟦0⟧ JST
+530	js	click to watch ⟦2⟧
+531	js	⟦16⟧ blocks = ⟦17⟧% of time
+532	js	Share of visited blocks, busiest first
+533	js	Show these ⟦0⟧ blocks on the map
+534	js	Share of meetings within one faction: observed (dot) against chance when shuffling time (open square) and when shuffling people within the same block and hour (bar).
+535	js	Observed ⟦1⟧%
+536	js	Time-shift chance ⟦2⟧%
+537	js	Same block and hour chance ⟦3⟧%
+538	js	Contact ⟦4⟧× chance
+539	js	Meetings within one faction
+540	js	⟦2⟧ meetings, ⟦3⟧ expected
+541	js	Ratio ⟦4⟧ · q(high) ⟦5⟧, q(low) ⟦6⟧
+542	js	⟦0⟧ × ⟦1⟧: no meetings
+543	js	⟦7⟧ km
+544	js	⟦1⟧: ⟦2⟧ km
+545	js	click to open
+546	js	Dec
+547	js	$1 → $2 Dec
+548	js	Met ⟦6⟧ times today: ⟦7⟧% met tomorrow
+549	js	Meetings with that person today
+550	js	Brokerage
+551	js	People met
+552	js	Outside share
+553	js	Km travelled
+554	js	Meetings
+555	js	No players.
+556	js	⟦2⟧⟦3⟧. Colour: role
+557	js	Police, EMS, mechanics
+558	js	Within-faction share
+559	js	km² holding 95% of time
+560	js	Meetings per hour
+561	js	Mann–Whitney p = ⟦6⟧
+562	js	⟦1⟧ trips
+563	js	Gang members
+564	js	⟦16⟧ km
+565	js	median ⟦1⟧ km · middle half ⟦2⟧–⟦3⟧ km
+566	js	⟦4⟧ trips · ⟦5⟧% within one zone
+567	js	Compare them on the map
+568	js	Open on the map
+569	js	Watch it
+570	js	Biggest crowd
+571	js	Player
+572	js	Main faction
+573	js	Hours visible
+574	js	Km
+575	js	Area, km²
+576	js	Brokerage, %
+577	js	Show all ⟦0⟧
+578	js	on foot
+579	js	by vehicle
+580	js	an unnamed spot
+581	js	Loading trips…
+582	js	⟦0⟧ · ⟦1⟧ JST
+583	js	Trip replay
+584	js	From the start
+585	js	Slow
+586	js	Normal
+587	js	Fast
+588	js	Watch this trip in the replay
+589	js	Pick a night to draw this player\'s trips on the map, one after another. Pink is driving, yellow is on foot, circles are stops.
+590	js	No trips recorded for this player.
+591	js	⟦4⟧ km ⟦5⟧⟦6⟧
+592	js	, with a jump
+593	js	No trips with a route on this night.
+594	js	Play again
+595	js	⟦0⟧ trips, ⟦1⟧ km on the road this night. Click a trip to replay it.
+596	js	Trip ⟦0⟧ of ⟦1⟧ · ⟦2⟧ · ⟦3⟧ to ⟦4⟧, ⟦5⟧ km ⟦6⟧
+597	js	Jewellery store
+598	js	Union Depository
+599	js	succeeded
+600	js	failed
+601	js	result not confirmed
+602	js	⟦0⟧ heist · ⟦1⟧ crew at the target, up to ⟦2⟧ police nearby · ⟦3⟧
+603	js	⟦0⟧ heist⟦1⟧ tonight
+604	js	no heists tonight
+605	js	⟦0⟧ heists, 16–19 Dec
+606	js	Hype moment: ⟦0⟧ streamers' chats spiked together
+607	js	Gang
+608	js	Target
+609	js	Start, JST
+610	js	Crew
+611	js	Result
+612	js	Watch
+613	js	⟦0⟧: all gangs' core areas cover ⟦1⟧ km², and ⟦2⟧ km² of that (⟦3⟧%) is in two or more gangs' cores. Dots mark each gang's base.
+614	js	Core area
+615	js	Within 300 m of base
+616	js	Kept from the night before
+617	js	Shared by 2+ gangs
+618	js	⟦0⟧: ⟦1⟧ km² shared, ⟦2⟧% of all core land
+619	js	Gang turf by night, 15 to 20 December: core area, share near base, share kept from the night before, or land shared by two or more gangs.
+620	js	Each gang's core area per night: the smallest area that holds half of its members' time on the map.
+621	js	Share of each gang's core area within 300 m of its base.
+622	js	How much of the night before's core area a gang used again: shared area divided by both nights' area combined.
+623	js	Land inside two or more gangs' core areas on the same night. Labels: share of all core land.
+624	js	Same-group meeting share per night against two chance baselines, or a group-pair matrix of observed over expected meetings.
+625	js	Chance of meeting the next day rises from 6 to 13 percent for pairs that did not meet to 53 to 77 percent for pairs that met four or more times.
+626	js	Top ten players for the chosen network measure.
+627	js	Everyone
+628	js	Before and after 15 December: gangs\' within-gang share rose from 16 to 51 percent and their area fell from 0.86 to 0.67 square km.
+629	js	The map data could not load. Reload the page to try again.
+630	lumap	Land cover traced from the map, with each building squared off. Hover for the class and area.
+631	lumap	Blocks enclosed by the road network, rail and the coast, coloured by the designed use with the most building floor area (LBCS).
+632	lumap	Each of the 1,717 buildings coloured by its LBCS land use. Hover for its use, source and confidence.
+633	lumap	Buildings that VCR players used, coloured by what they were in VCR. Grey buildings had no checked VCR use.
+634	lumap	Road segments coloured by VCR trips over 12 nights (13–24 Dec), on a log scale.
+635	lumap	Map © Rockstar Games · traced from FollowBoard
+636	lumap	Area of this patch
+637	lumap	Block ⟦0⟧: ⟦1⟧
+638	lumap	LBCS code
+639	lumap	Part
+640	lumap	Area
+641	lumap	Buildings
+642	lumap	Building cover
+643	lumap	Building ⟦0⟧
+644	lumap	In VCR
+645	lumap	VCR group
+646	lumap	Land use
+647	lumap	LBCS top
+648	lumap	In-game name
+649	lumap	Use source
+650	lumap	Confidence
+651	lumap	Footprint
+652	lumap	VCR stop hours
+653	lumap	Building id
+654	lumap	near
+655	lumap	VCR trips, 12 nights
+656	lumap	Per night
+657	lumap	Length
+658	lumap	Segment id
+659	lumap	Click empty map to unpin
+660	lumap	Hover or tap a feature for its attributes.
+661	lumap	Street
+662	lumap	Freeway
+663	lumap	Track
+664	lumap	Undeveloped
+665	lumap	No checked VCR use
+666	lumap	No VCR trips
+667	lumap	Loading the land-use layers (about 0.5 MB)…
+668	lumap	landuse/layers.json
+669	lumap	The layers could not be loaded (
+670	lumap	). Open this page from the website or a local server.
+671	data	13 Dec
+672	data	14 Dec
+673	data	15 Dec
+674	data	16 Dec
+675	data	17 Dec
+676	data	18 Dec
+677	data	19 Dec
+678	data	20 Dec
+679	data	21 Dec
+680	data	22 Dec
+681	data	23 Dec
+682	data	24 Dec
+683	data	FollowBoard archive 13–24 Dec 2026. Meeting = within 10 m for 2+ min. Network: 15–24 Dec.
+684	data	Cafe de Cass
+685	data	Capella
+686	data	Card shop
+687	data	Foxy Tempest
+688	data	Pachinko parlour
+689	data	Paulownia Crane
+690	data	Real estate
+691	data	Restaurants
+692	data	SHENRIR
+693	data	Snow Rabbit
+694	data	Supermarket
+695	data	Taxi
+696	data	Yunohara Shogunate
+697	data	dttoチーム
+698	data	Road warrior
+699	data	229 km
+700	data	Civ:A covered 229 km in one evening (24 Dec), the most of anyone. The whole city logged 101,631 km over twelve nights.
+701	data	Top speed
+702	data	270 km/h
+703	data	夢野あかり held about 270 km/h over 12 seconds at 01:55 on 18 Dec, the fastest clean reading in the archive.
+704	data	Longest conversation
+705	data	129 min
+706	data	Rainbrain and 明雷 らいと stayed within 10 m of each other for 129 minutes from 21:37 on 18 Dec.
+707	data	Inseparable
+708	data	日向まる and まるたけ spent 17.9 hours side by side across 9 nights, in 111 separate meetings: the strongest tie in the archive.
+709	data	55 players
+710	data	At 20:02 on 15 Dec, 55 players stood in one 100 m block, 310 m from the Yunohara Shogunate spot. 25 of them were gang members.
+711	data	Social butterfly
+712	data	236 meetings
+713	data	わきを had 236 meetings with 52 different people on 17 Dec, the busiest single evening.
+714	data	Rush hour of talk
+715	data	439 at once
+716	data	At 20:59 on 18 Dec, 439 pairs were in meetings at the same moment, the chattiest minute of the twelve nights.
+717	data	Night owl
+718	data	叶 was among the last still on the map, at 03:00 JST at the end of the 13 Dec session.
+719	data	Mechanic
+720	data	Legion Square
+721	data	Pachislot parlour
+722	data	Supermarket (event)
+723	data	Hospital (EMS)
+724	data	Pacific Standard bank
+725	data	Del Perro pier
+726	data	Sandy Shores airfield
+727	data	Building
+728	data	Paved lot / developed ground
+729	data	Road (paved street)
+730	data	Freeway / highway
+731	data	Unpaved track
+732	data	Water
+733	data	Open grass / lowland vegetation
+734	data	Hill vegetation
+735	data	Sand, beach or desert
+736	data	Railway
+737	data	Residence or accommodation
+738	data	General sales or services
+739	data	Manufacturing and wholesale
+740	data	Transportation, communication, utilities
+741	data	Arts, entertainment and recreation
+742	data	Education, public admin, health and other institutions
+743	data	Construction-related
+744	data	Mining and extraction
+745	data	Agriculture, forestry, fishing (or undeveloped)
+746	data	Event venue
+747	data	Gang activity site
+748	data	Gang base
+749	data	Mechanic centre
+750	data	Other shop
+751	data	Police incident scene
+752	data	Police station
+753	data	Restaurant or café
+754	data	Undeveloped land (no buildings)
+755	data	whole
+756	data	Arts, entertainment, and recreation
+757	data	Transportation, communication, information, and utilities
+758	data	built part
+759	data	unbuilt part
+760	data	Education, public admin., health care, and other inst.
+761	data	Manufacturing and wholesale trade
+762	data	Air transportation
+763	data	named site
+764	data	medium
+765	data	in-game service
+766	data	high
+767	data	Marine transportation (port)
+768	data	building form
+769	data	low
+770	data	Car dealer
+771	data	Private household (housing)
+772	data	Transportation services (parking)
+773	data	Sporting goods (gun store)
+774	data	Automobile sales or service
+775	data	SHENRIR activity site
+776	data	Amusement, sports, or recreation
+777	data	Maze Bank Arena (event)
+778	data	Supermarket event venue
+779	data	Gasoline service
+780	data	Consumer goods, other
+781	data	Food services
+782	data	Clothing, jewelry, shoes
+783	data	Snow Rabbit activity site
+784	data	Capella activity site
+785	data	Grocery, food, beverage
+786	data	Educational services
+787	data	Convenience store
+788	data	Restaurant (Restaurants group)
+789	data	Personal services
+790	data	Public safety
+791	data	Mission Row police station
+792	data	Sporting goods (dive shop)
+793	data	Finance and insurance
+794	data	Health and human services
+795	data	EMS hospital
+796	data	Grocery, food, beverage (liquor store)
+797	data	Public administration
+798	data	Sporting goods, toy and hobby
+799	data	Paulownia Crane activity site
+800	data	Associations / clubhouse (gang or crew base)
+801	data	Snow Rabbit base
+802	data	Foxy Tempest base
+803	data	Paulownia Crane base
+804	data	General sales or services (type not known)
+805	data	Vangelico jewellery (heist)
+806	data	Clothing, jewelry, luggage, shoes
+807	data	Foxy Tempest activity site
+808	data	SHENRIR base
+809	data	Pacific Standard bank (heist)
+810	data	Capella base
+811	data	Other government functions (military)
+812	data	Public safety (prison)
+813	data	Hardware, home centers
+814	data	Marine transportation
+815	data	Day
+816	data	1. Get GTA V map
+817	build	Map explorer
+818	build	Co-presence
+819	build	Research section 1. When and where players are together, whether they meet more often than chance would give, 
+820	build	whether meetings repeat (H1a–H1d), and who links the groups.
+821	build	Territory
+822	build	Power
+823	build	Mobility
+824	build	Designed vs produced
+825	build	Research section 5. The game map traced into land cover, building uses and zoning blocks, 
+826	build	and how far VCR players depart from the city's design.
+827	build	Every player
+828	build	Methods
+829	build	Methods and limits
+830	js	0 to ⟦0⟧ min in a 48 m cell
+831	js	13–14 Dec: ⟦2⟧⟦3⟧
+832	js	15–24 Dec: ⟦4⟧⟦5⟧
+833	js	30 busiest zone pairs
+834	js	(few streamers)
+835	js	(few)
+836	js	(players with 30+ meetings)
+837	js	Only a few streamers were tracked this night

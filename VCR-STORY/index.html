@@ -42,7 +42,15 @@ body:not([data-view="map"]) [data-view="map"],body:not([data-view="copresence"])
 .lufig{margin:0 0 22px}.lufig img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
 .vnext{display:flex;gap:12px;flex-wrap:wrap;padding:24px 0 8px;border-top:1px solid var(--line)}.vnext a{border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:600}
 </style>
-</head>
+<style>
+.langnav{display:flex;gap:4px;align-items:center;align-self:center}
+.langnav a{font-size:13px;font-weight:600;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;min-height:28px;display:inline-flex;align-items:center}
+.langnav a[aria-current="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+header .langnav{margin-left:auto;padding-left:6px}
+header nav#viewnav + .langnav{margin-left:12px}
+:lang(ja) h1,:lang(ja) h2,:lang(ja) h3{font-family:"Noto Sans JP",Barlow,sans-serif;letter-spacing:0}
+:lang(ja) p,:lang(ja) li,:lang(ja) td{line-break:strict}
+</style><link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="id" href="index.id.html"><link rel="alternate" hreflang="ja" href="index.ja.html"></head>
 <body data-view="map" data-page="map">
 <div id="tip" role="tooltip"></div>
 <style>
@@ -56,7 +64,7 @@ header nav a{color:var(--ink);text-underline-offset:4px;text-decoration-color:va
   <h1>VCR STORY map explorer</h1>
   <p>Spatial Co-Presence and the Production of Power in a Streamer Roleplay City: VCR STORY 2026</p>
   <nav aria-label="Sections" id="viewnav"><a href="index.html" data-v="map">Map</a><a href="copresence.html" data-v="copresence">Co-presence</a><a href="territory.html" data-v="territory">Territory</a><a href="power.html" data-v="power">Power</a><a href="mobility.html" data-v="mobility">Mobility</a><a href="space.html" data-v="space">Designed vs produced</a><a href="players.html" data-v="players">Players</a><a href="methods.html" data-v="methods">Methods</a></nav>
-</header>
+<nav class="langnav" aria-label="Language"><a href="index.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="index.id.html" hreflang="id" lang="id" title="Bahasa Indonesia">ID</a><a href="index.ja.html" hreflang="ja" lang="ja" title="日本語">日本語</a></nav><script>document.querySelectorAll('.langnav a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('vcrLang',a.hreflang);}catch(e){}a.href=a.getAttribute('href').split('#')[0]+location.hash;}));</script></header>
 
 <style>
 .app{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);height:calc(100svh - var(--hh,64px));min-height:600px;border-bottom:1px solid var(--line)}

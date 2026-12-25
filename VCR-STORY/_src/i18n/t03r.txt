@@ -1,0 +1,153 @@
+#342
+id: Alessandretti L, Aslak U, Lehmann S (2020). The scales of human mobility. ⟨1⟩Nature⟨/1⟩. ⟨2⟩doi:10.1038/s41586-020-2909-1⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Alessandretti L, Aslak U, Lehmann S (2020). The scales of human mobility. ⟨1⟩Nature⟨/1⟩. ⟨2⟩doi:10.1038/s41586-020-2909-1⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#343
+id: Bainbridge WS (2007). The scientific research potential of virtual worlds. ⟨1⟩Science⟨/1⟩. ⟨2⟩doi:10.1126/science.1146930⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Bainbridge WS (2007). The scientific research potential of virtual worlds. ⟨1⟩Science⟨/1⟩. ⟨2⟩doi:10.1126/science.1146930⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#344
+id: Barbosa H et al. (2018). Human mobility: models and applications. ⟨1⟩Physics Reports⟨/1⟩. ⟨2⟩doi:10.1016/j.physrep.2018.01.001⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Barbosa H et al. (2018). Human mobility: models and applications. ⟨1⟩Physics Reports⟨/1⟩. ⟨2⟩doi:10.1016/j.physrep.2018.01.001⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#345
+id: Benjamini Y, Hochberg Y (1995). Controlling the false discovery rate. ⟨1⟩J R Stat Soc B⟨/1⟩. ⟨2⟩doi:10.1111/j.2517-6161.1995.tb02031.x⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Benjamini Y, Hochberg Y (1995). Controlling the false discovery rate. ⟨1⟩J R Stat Soc B⟨/1⟩. ⟨2⟩doi:10.1111/j.2517-6161.1995.tb02031.x⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#346
+id: Brandes U (2001). A faster algorithm for betweenness centrality. ⟨1⟩J Math Sociol⟨/1⟩. ⟨2⟩doi:10.1080/0022250x.2001.9990249⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Brandes U (2001). A faster algorithm for betweenness centrality. ⟨1⟩J Math Sociol⟨/1⟩. ⟨2⟩doi:10.1080/0022250x.2001.9990249⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#347
+id: Brantingham PJ, Tita GE, Short MB, Reid SE (2012). The ecology of gang territorial boundaries. ⟨1⟩Criminology⟨/1⟩. ⟨2⟩doi:10.1111/j.1745-9125.2012.00281.x⟨/2⟩
+ja: Brantingham PJ, Tita GE, Short MB, Reid SE (2012). The ecology of gang territorial boundaries. ⟨1⟩Criminology⟨/1⟩. ⟨2⟩doi:10.1111/j.1745-9125.2012.00281.x⟨/2⟩
+#348
+id: Burbach J (2026). Soziale Aneignung in offenen digitalen Spielräumen. ⟨1⟩IU Discussion Papers⟨/1⟩. ⟨2⟩doi:10.56250/4147⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Burbach J (2026). Soziale Aneignung in offenen digitalen Spielräumen. ⟨1⟩IU Discussion Papers⟨/1⟩. ⟨2⟩doi:10.56250/4147⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#349
+id: Burt RS (2004). Structural holes and good ideas. ⟨1⟩Am J Sociol⟨/1⟩. ⟨2⟩doi:10.1086/421787⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Burt RS (2004). Structural holes and good ideas. ⟨1⟩Am J Sociol⟨/1⟩. ⟨2⟩doi:10.1086/421787⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#350
+id: Butts CT (2008). A relational event framework for social action. ⟨1⟩Sociol Methodol⟨/1⟩. ⟨2⟩doi:10.1111/j.1467-9531.2008.00203.x⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Butts CT (2008). A relational event framework for social action. ⟨1⟩Sociol Methodol⟨/1⟩. ⟨2⟩doi:10.1111/j.1467-9531.2008.00203.x⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#351
+id: Castronova E et al. (2009). As real as real? Macroeconomic behavior in a large-scale virtual world. ⟨1⟩New Media &amp; Society⟨/1⟩. ⟨2⟩doi:10.1177/1461444809105346⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Castronova E et al. (2009). As real as real? Macroeconomic behavior in a large-scale virtual world. ⟨1⟩New Media &amp; Society⟨/1⟩. ⟨2⟩doi:10.1177/1461444809105346⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#352
+id: Cattuto C et al. (2010). Dynamics of person-to-person interactions from distributed RFID sensor networks. ⟨1⟩PLoS ONE⟨/1⟩. ⟨2⟩doi:10.1371/journal.pone.0011596⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Cattuto C et al. (2010). Dynamics of person-to-person interactions from distributed RFID sensor networks. ⟨1⟩PLoS ONE⟨/1⟩. ⟨2⟩doi:10.1371/journal.pone.0011596⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#353
+id: Cohen J (1960). A coefficient of agreement for nominal scales. ⟨1⟩Educ Psychol Meas⟨/1⟩. ⟨2⟩doi:10.1177/001316446002000104⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Cohen J (1960). A coefficient of agreement for nominal scales. ⟨1⟩Educ Psychol Meas⟨/1⟩. ⟨2⟩doi:10.1177/001316446002000104⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#354
+id: Crandall DJ et al. (2010). Inferring social ties from geographic coincidences. ⟨1⟩PNAS⟨/1⟩. ⟨2⟩doi:10.1073/pnas.1006155107⟨/2⟩
+ja: Crandall DJ et al. (2010). Inferring social ties from geographic coincidences. ⟨1⟩PNAS⟨/1⟩. ⟨2⟩doi:10.1073/pnas.1006155107⟨/2⟩
+#355
+id: Ducheneaut N (2009). Massively multiplayer online games as living laboratories: opportunities and pitfalls. Dalam ⟨1⟩Online Worlds⟨/1⟩, Springer. ⟨2⟩doi:10.1007/978-1-84882-825-4_11⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Ducheneaut N (2009). Massively multiplayer online games as living laboratories: opportunities and pitfalls. 所収：⟨1⟩Online Worlds⟨/1⟩, Springer. ⟨2⟩doi:10.1007/978-1-84882-825-4_11⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#356
+id: Ducheneaut N, Yee N, Nickell E, Moore RJ (2006). "Alone together?" Exploring the social dynamics of massively multiplayer online games. ⟨1⟩CHI⟨/1⟩. ⟨2⟩doi:10.1145/1124772.1124834⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Ducheneaut N, Yee N, Nickell E, Moore RJ (2006). "Alone together?" Exploring the social dynamics of massively multiplayer online games. ⟨1⟩CHI⟨/1⟩. ⟨2⟩doi:10.1145/1124772.1124834⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#357
+id: Eagle N, Pentland A, Lazer D (2009). Inferring friendship network structure by using mobile phone data. ⟨1⟩PNAS⟨/1⟩. ⟨2⟩doi:10.1073/pnas.0900282106⟨/2⟩
+ja: Eagle N, Pentland A, Lazer D (2009). Inferring friendship network structure by using mobile phone data. ⟨1⟩PNAS⟨/1⟩. ⟨2⟩doi:10.1073/pnas.0900282106⟨/2⟩
+#358
+id: Fieberg J, Kochanny CO (2005). Quantifying home-range overlap: the importance of the utilization distribution. ⟨1⟩J Wildl Manage⟨/1⟩. ⟨2⟩doi:10.2193/0022-541X(2005)69[1346:QHOTIO]2.0.CO;2⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Fieberg J, Kochanny CO (2005). Quantifying home-range overlap: the importance of the utilization distribution. ⟨1⟩J Wildl Manage⟨/1⟩. ⟨2⟩doi:10.2193/0022-541X(2005)69[1346:QHOTIO]2.0.CO;2⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#359
+id: Flowerdew R, Aitkin M (1982). A method of fitting the gravity model based on the Poisson distribution. ⟨1⟩J Reg Sci⟨/1⟩. ⟨2⟩doi:10.1111/j.1467-9787.1982.tb00744.x⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Flowerdew R, Aitkin M (1982). A method of fitting the gravity model based on the Poisson distribution. ⟨1⟩J Reg Sci⟨/1⟩. ⟨2⟩doi:10.1111/j.1467-9787.1982.tb00744.x⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#360
+id: Fotheringham AS, Wong DWS (1991). The modifiable areal unit problem in multivariate statistical analysis. ⟨1⟩Environ Plan A⟨/1⟩. ⟨2⟩doi:10.1068/a231025⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Fotheringham AS, Wong DWS (1991). The modifiable areal unit problem in multivariate statistical analysis. ⟨1⟩Environ Plan A⟨/1⟩. ⟨2⟩doi:10.1068/a231025⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#361
+id: Freeman LC (1977). A set of measures of centrality based on betweenness. ⟨1⟩Sociometry⟨/1⟩. ⟨2⟩doi:10.2307/3033543⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Freeman LC (1977). A set of measures of centrality based on betweenness. ⟨1⟩Sociometry⟨/1⟩. ⟨2⟩doi:10.2307/3033543⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#362
+id: Getis A, Ord JK (1992). The analysis of spatial association by use of distance statistics. ⟨1⟩Geogr Anal⟨/1⟩. ⟨2⟩doi:10.1111/j.1538-4632.1992.tb00261.x⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Getis A, Ord JK (1992). The analysis of spatial association by use of distance statistics. ⟨1⟩Geogr Anal⟨/1⟩. ⟨2⟩doi:10.1111/j.1538-4632.1992.tb00261.x⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#363
+id: González MC, Hidalgo CA, Barabási A-L (2008). Understanding individual human mobility patterns. ⟨1⟩Nature⟨/1⟩. ⟨2⟩doi:10.1038/nature06958⟨/2⟩
+ja: González MC, Hidalgo CA, Barabási A-L (2008). Understanding individual human mobility patterns. ⟨1⟩Nature⟨/1⟩. ⟨2⟩doi:10.1038/nature06958⟨/2⟩
+#364
+id: Gould RV (2003). ⟨1⟩Collision of Wills: How Ambiguity about Social Rank Breeds Conflict⟨/1⟩. University of Chicago Press. ⟨2⟩doi:10.7208/chicago/9780226305516.001.0001⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Gould RV (2003). ⟨1⟩Collision of Wills: How Ambiguity about Social Rank Breeds Conflict⟨/1⟩. University of Chicago Press. ⟨2⟩doi:10.7208/chicago/9780226305516.001.0001⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#365
+id: Granovetter MS (1973). The strength of weak ties. ⟨1⟩Am J Sociol⟨/1⟩. ⟨2⟩doi:10.1086/225469⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Granovetter MS (1973). The strength of weak ties. ⟨1⟩Am J Sociol⟨/1⟩. ⟨2⟩doi:10.1086/225469⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#366
+id: Hägerstrand T (1970). What about people in regional science? ⟨1⟩Pap Reg Sci Assoc⟨/1⟩. ⟨2⟩doi:10.1111/j.1435-5597.1970.tb01464.x⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Hägerstrand T (1970). What about people in regional science? ⟨1⟩Pap Reg Sci Assoc⟨/1⟩. ⟨2⟩doi:10.1111/j.1435-5597.1970.tb01464.x⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#367
+id: Hamilton WA, Garretson O, Kerne A (2014). Streaming on Twitch: fostering participatory communities of play within live mixed media. ⟨1⟩CHI⟨/1⟩. ⟨2⟩doi:10.1145/2556288.2557048⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Hamilton WA, Garretson O, Kerne A (2014). Streaming on Twitch: fostering participatory communities of play within live mixed media. ⟨1⟩CHI⟨/1⟩. ⟨2⟩doi:10.1145/2556288.2557048⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#368
+id: Krell F, Herold M (2025). +1 RP: Mediatisierte Theatralität in Livestreaming-Rollenspielen. Dalam ⟨1⟩Filmische Dokumentarismen⟨/1⟩, Springer VS. ⟨2⟩doi:10.1007/978-3-658-46326-7_5⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Krell F, Herold M (2025). +1 RP: Mediatisierte Theatralität in Livestreaming-Rollenspielen. 所収：⟨1⟩Filmische Dokumentarismen⟨/1⟩, Springer VS. ⟨2⟩doi:10.1007/978-3-658-46326-7_5⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#369
+id: Kwan M-P (2012). The uncertain geographic context problem. ⟨1⟩Ann Assoc Am Geogr⟨/1⟩. ⟨2⟩doi:10.1080/00045608.2012.687349⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Kwan M-P (2012). The uncertain geographic context problem. ⟨1⟩Ann Assoc Am Geogr⟨/1⟩. ⟨2⟩doi:10.1080/00045608.2012.687349⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#370
+id: Lefebvre H (1991). ⟨1⟩The Production of Space⟨/1⟩. Blackwell. ⟨2⟩(tidak dibaca utuh)⟨/2⟩
+ja: Lefebvre H (1991). ⟨1⟩The Production of Space⟨/1⟩. Blackwell. ⟨2⟩（全文未読）⟨/2⟩
+#371
+id: Li Q et al. (2008). Mining user similarity based on location history. ⟨1⟩ACM SIGSPATIAL GIS⟨/1⟩. ⟨2⟩doi:10.1145/1463434.1463477⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Li Q et al. (2008). Mining user similarity based on location history. ⟨1⟩ACM SIGSPATIAL GIS⟨/1⟩. ⟨2⟩doi:10.1145/1463434.1463477⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#372
+id: Liang H, De Silva RN, Ooi WT, Motani M (2009). Avatar mobility in user-created networked virtual worlds: measurements, analysis, and implications. ⟨1⟩Multimed Tools Appl⟨/1⟩. ⟨2⟩doi:10.1007/s11042-009-0304-x⟨/2⟩ (versi pracetak dibaca)
+ja: Liang H, De Silva RN, Ooi WT, Motani M (2009). Avatar mobility in user-created networked virtual worlds: measurements, analysis, and implications. ⟨1⟩Multimed Tools Appl⟨/1⟩. ⟨2⟩doi:10.1007/s11042-009-0304-x⟨/2⟩ （プレプリントを読んだ）
+#373
+id: Lorenz MO (1905). Methods of measuring the concentration of wealth. ⟨1⟩Publ Am Stat Assoc⟨/1⟩. ⟨2⟩doi:10.1080/15225437.1905.10503443⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Lorenz MO (1905). Methods of measuring the concentration of wealth. ⟨1⟩Publ Am Stat Assoc⟨/1⟩. ⟨2⟩doi:10.1080/15225437.1905.10503443⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#374
+id: Machado FVK, Santos M, Almeida VAF, Guedes DO (2010). Characterizing mobility and contact networks in virtual worlds. Dalam ⟨1⟩Facets of Virtual Environments⟨/1⟩, Springer. ⟨2⟩doi:10.1007/978-3-642-11743-5_4⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Machado FVK, Santos M, Almeida VAF, Guedes DO (2010). Characterizing mobility and contact networks in virtual worlds. 所収：⟨1⟩Facets of Virtual Environments⟨/1⟩, Springer. ⟨2⟩doi:10.1007/978-3-642-11743-5_4⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#375
+id: Miller JL, Crowcroft J (2009). Avatar movement in World of Warcraft battlegrounds. ⟨1⟩NetGames⟨/1⟩. ⟨2⟩doi:10.1109/netgames.2009.5446226⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Miller JL, Crowcroft J (2009). Avatar movement in World of Warcraft battlegrounds. ⟨1⟩NetGames⟨/1⟩. ⟨2⟩doi:10.1109/netgames.2009.5446226⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#376
+id: Moritzen K, Ferreira EM (2022). "Salve o teu carnaval": cena gamer, GTA Roleplay e o carnaval do Cidade Alta. ⟨1⟩Revista ECO-Pós⟨/1⟩. ⟨2⟩doi:10.29146/ecops.v25i1.27863⟨/2⟩
+ja: Moritzen K, Ferreira EM (2022). "Salve o teu carnaval": cena gamer, GTA Roleplay e o carnaval do Cidade Alta. ⟨1⟩Revista ECO-Pós⟨/1⟩. ⟨2⟩doi:10.29146/ecops.v25i1.27863⟨/2⟩
+#377
+id: Moro E, Calacci D, Dong X, Pentland A (2021). Mobility patterns are associated with experienced income segregation in large US cities. ⟨1⟩Nat Commun⟨/1⟩. ⟨2⟩doi:10.1038/s41467-021-24899-8⟨/2⟩
+ja: Moro E, Calacci D, Dong X, Pentland A (2021). Mobility patterns are associated with experienced income segregation in large US cities. ⟨1⟩Nat Commun⟨/1⟩. ⟨2⟩doi:10.1038/s41467-021-24899-8⟨/2⟩
+#378
+id: Papachristos AV (2009). Murder by structure: dominance relations and the social structure of gang homicide. ⟨1⟩Am J Sociol⟨/1⟩. ⟨2⟩doi:10.1086/597791⟨/2⟩
+ja: Papachristos AV (2009). Murder by structure: dominance relations and the social structure of gang homicide. ⟨1⟩Am J Sociol⟨/1⟩. ⟨2⟩doi:10.1086/597791⟨/2⟩
+#379
+id: Papachristos AV, Hureau DM, Braga AA (2013). The corner and the crew: the influence of geography and social networks on gang violence. ⟨1⟩Am Sociol Rev⟨/1⟩. ⟨2⟩doi:10.1177/0003122413486800⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Papachristos AV, Hureau DM, Braga AA (2013). The corner and the crew: the influence of geography and social networks on gang violence. ⟨1⟩Am Sociol Rev⟨/1⟩. ⟨2⟩doi:10.1177/0003122413486800⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#380
+id: Pittman D, GauthierDickey C (2007). A measurement study of virtual populations in massively multiplayer online games. ⟨1⟩NetGames⟨/1⟩. ⟨2⟩doi:10.1145/1326257.1326262⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Pittman D, GauthierDickey C (2007). A measurement study of virtual populations in massively multiplayer online games. ⟨1⟩NetGames⟨/1⟩. ⟨2⟩doi:10.1145/1326257.1326262⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#381
+id: Radil SM, Flint C, Tita GE (2010). Spatializing social networks: using social network analysis to investigate geographies of gang rivalry, territoriality, and violence in Los Angeles. ⟨1⟩Ann Assoc Am Geogr⟨/1⟩. ⟨2⟩doi:10.1080/00045600903550428⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Radil SM, Flint C, Tita GE (2010). Spatializing social networks: using social network analysis to investigate geographies of gang rivalry, territoriality, and violence in Los Angeles. ⟨1⟩Ann Assoc Am Geogr⟨/1⟩. ⟨2⟩doi:10.1080/00045600903550428⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#382
+id: Simini F, González MC, Maritan A, Barabási A-L (2012). A universal model for mobility and migration patterns. ⟨1⟩Nature⟨/1⟩. ⟨2⟩doi:10.1038/nature10856⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Simini F, González MC, Maritan A, Barabási A-L (2012). A universal model for mobility and migration patterns. ⟨1⟩Nature⟨/1⟩. ⟨2⟩doi:10.1038/nature10856⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#383
+id: Snijders TAB, van de Bunt GG, Steglich CEG (2010). Introduction to stochastic actor-based models for network dynamics. ⟨1⟩Social Networks⟨/1⟩. ⟨2⟩doi:10.1016/j.socnet.2009.02.004⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Snijders TAB, van de Bunt GG, Steglich CEG (2010). Introduction to stochastic actor-based models for network dynamics. ⟨1⟩Social Networks⟨/1⟩. ⟨2⟩doi:10.1016/j.socnet.2009.02.004⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#384
+id: Song H, Park K, Cha M (2021). Finding epic moments in live content through deep learning on collective decisions. ⟨1⟩EPJ Data Sci⟨/1⟩. ⟨2⟩doi:10.1140/epjds/s13688-021-00295-6⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Song H, Park K, Cha M (2021). Finding epic moments in live content through deep learning on collective decisions. ⟨1⟩EPJ Data Sci⟨/1⟩. ⟨2⟩doi:10.1140/epjds/s13688-021-00295-6⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#385
+id: Steinkuehler CA, Williams D (2006). Where everybody knows your (screen) name: online games as "third places". ⟨1⟩J Comput-Mediat Commun⟨/1⟩. ⟨2⟩doi:10.1111/j.1083-6101.2006.00300.x⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Steinkuehler CA, Williams D (2006). Where everybody knows your (screen) name: online games as "third places". ⟨1⟩J Comput-Mediat Commun⟨/1⟩. ⟨2⟩doi:10.1111/j.1083-6101.2006.00300.x⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#386
+id: Szell M, Lambiotte R, Thurner S (2010). Multirelational organization of large-scale social networks in an online world. ⟨1⟩PNAS⟨/1⟩. ⟨2⟩doi:10.1073/pnas.1004008107⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Szell M, Lambiotte R, Thurner S (2010). Multirelational organization of large-scale social networks in an online world. ⟨1⟩PNAS⟨/1⟩. ⟨2⟩doi:10.1073/pnas.1004008107⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#387
+id: Szell M, Sinatra R, Petri G, Thurner S, Latora V (2012). Understanding mobility in a social petri dish. ⟨1⟩Sci Rep⟨/1⟩. ⟨2⟩doi:10.1038/srep00457⟨/2⟩
+ja: Szell M, Sinatra R, Petri G, Thurner S, Latora V (2012). Understanding mobility in a social petri dish. ⟨1⟩Sci Rep⟨/1⟩. ⟨2⟩doi:10.1038/srep00457⟨/2⟩
+#388
+id: Taylor TL (2018). ⟨1⟩Watch Me Play: Twitch and the Rise of Game Live Streaming⟨/1⟩. Princeton University Press. ⟨2⟩doi:10.1515/9780691184975⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Taylor TL (2018). ⟨1⟩Watch Me Play: Twitch and the Rise of Game Live Streaming⟨/1⟩. Princeton University Press. ⟨2⟩doi:10.1515/9780691184975⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#389
+id: Tita GE, Radil SM (2011). Spatializing the social networks of gangs to explore patterns of violence. ⟨1⟩J Quant Criminol⟨/1⟩. ⟨2⟩doi:10.1007/s10940-011-9136-8⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Tita GE, Radil SM (2011). Spatializing the social networks of gangs to explore patterns of violence. ⟨1⟩J Quant Criminol⟨/1⟩. ⟨2⟩doi:10.1007/s10940-011-9136-8⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#390
+id: Williams D (2010). The mapping principle, and a research framework for virtual worlds. ⟨1⟩Commun Theory⟨/1⟩. ⟨2⟩doi:10.1111/j.1468-2885.2010.01371.x⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Williams D (2010). The mapping principle, and a research framework for virtual worlds. ⟨1⟩Commun Theory⟨/1⟩. ⟨2⟩doi:10.1111/j.1468-2885.2010.01371.x⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#391
+id: Wilson AG (1967). A statistical theory of spatial distribution models. ⟨1⟩Transportation Research⟨/1⟩. ⟨2⟩doi:10.1016/0041-1647(67)90035-4⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Wilson AG (1967). A statistical theory of spatial distribution models. ⟨1⟩Transportation Research⟨/1⟩. ⟨2⟩doi:10.1016/0041-1647(67)90035-4⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
+#392
+id: Worton BJ (1989). Kernel methods for estimating the utilization distribution in home-range studies. ⟨1⟩Ecology⟨/1⟩. ⟨2⟩doi:10.2307/1938423⟨/2⟩ ⟨3⟩(tidak dibaca utuh)⟨/3⟩
+ja: Worton BJ (1989). Kernel methods for estimating the utilization distribution in home-range studies. ⟨1⟩Ecology⟨/1⟩. ⟨2⟩doi:10.2307/1938423⟨/2⟩ ⟨3⟩（全文未読）⟨/3⟩
