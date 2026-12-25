@@ -1,95 +1,107 @@
 zone,zx,zy,cx_m,cy_m,cx_px,cy_px,name,name_source,trip_ends,trip_end_x_m,trip_end_y_m
--1_-1,-1,-1,-250.0,-250.0,1370.8,2843.7,Mechanics · Mechanic,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",9221,-189.5,-359.1
-0_-2,0,-2,250.0,-750.0,1536.2,3007.9,Card shop · Legion Square,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",6781,322.6,-880.3
-0_-3,0,-3,250.0,-1250.0,1536.2,3172.2,Police · Restaurants,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",6450,397.4,-1074.1
-0_-4,0,-4,250.0,-1750.0,1536.2,3336.5,Supermarket (event),"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",4655,70.7,-1752.9
--1_-2,-1,-2,-250.0,-750.0,1370.8,3007.9,Pachislot parlour,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",4588,-304.6,-869.1
--2_-1,-2,-1,-750.0,-250.0,1205.4,2843.7,Snow Rabbit · Cafe de Cass,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",2982,-647.6,-254.7
-0_-1,0,-1,250.0,-250.0,1536.2,2843.7,Yunohara Shogunate,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",2982,179.0,-203.2
--2_-2,-2,-2,-750.0,-750.0,1205.4,3007.9,熱血てふてカフェ,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",2476,-676.9,-856.0
--3_-4,-3,-4,-1250.0,-1750.0,1040.1,3336.5,ふわ★りぃむ,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",2330,-1184.1,-1602.9
--1_-3,-1,-3,-250.0,-1250.0,1370.8,3172.2,EMS · Hospital (EMS),"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",2069,-436.2,-1056.1
--3_-3,-3,-3,-1250.0,-1250.0,1040.1,3172.2,パティスリーおすし,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1608,-1145.5,-1368.9
--4_-1,-4,-1,-1750.0,-250.0,874.7,2843.7,Foxy Tempest,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1483,-1823.9,-349.2
--1_0,-1,0,-250.0,250.0,1370.8,2679.4,Capella,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1422,-170.0,328.2
-1_-3,1,-3,750.0,-1250.0,1701.5,3172.2,Supermarket,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1275,645.7,-1195.1
-0_0,0,0,250.0,250.0,1536.2,2679.4,Pacific Standard bank,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1222,273.3,126.5
--5_-1,-5,-1,-2250.0,-250.0,709.3,2843.7,Paulownia Crane,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1195,-2023.4,-359.8
--2_-3,-2,-3,-750.0,-1250.0,1205.4,3172.2,Hospital (EMS),"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",992,-705.1,-1174.1
-1_-1,1,-1,750.0,-250.0,1701.5,2843.7,SHENRIR,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",920,940.8,-138.7
--1_-4,-1,-4,-250.0,-1750.0,1370.8,3336.5,Supermarket (event),"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",896,-60.0,-1724.1
--2_-4,-2,-4,-750.0,-1750.0,1205.4,3336.5,,,508,-611.9,-1620.2
--2_0,-2,0,-750.0,250.0,1205.4,2679.4,Cafe de Cass,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",467,-613.4,288.3
--3_-1,-3,-1,-1250.0,-250.0,1040.1,2843.7,,,449,-1286.3,-302.0
-2_-1,2,-1,1250.0,-250.0,1866.9,2843.7,SHENRIR,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",348,1065.1,-209.7
-1_-2,1,-2,750.0,-750.0,1701.5,3007.9,Police,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",327,572.1,-924.8
--4_-3,-4,-3,-1750.0,-1250.0,874.7,3172.2,Del Perro pier,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",306,-1758.7,-1162.3
--3_-2,-3,-2,-1250.0,-750.0,1040.1,3007.9,,,282,-1215.4,-750.1
-2_-2,2,-2,1250.0,-750.0,1866.9,3007.9,,,258,1117.1,-739.7
--1_-5,-1,-5,-250.0,-2250.0,1370.8,3500.8,,,250,-270.5,-2047.7
--7_1,-7,1,-3250.0,750.0,378.6,2515.1,,,141,-3077.1,674.1
--7_0,-7,0,-3250.0,250.0,378.6,2679.4,,,120,-3035.6,147.5
-2_-4,2,-4,1250.0,-1750.0,1866.9,3336.5,,,119,1145.1,-1872.0
--2_1,-2,1,-750.0,750.0,1205.4,2515.1,,,115,-699.9,684.8
-1_0,1,0,750.0,250.0,1701.5,2679.4,,,114,638.6,217.0
--6_0,-6,0,-2750.0,250.0,544.0,2679.4,,,114,-2966.3,446.7
--1_12,-1,12,-250.0,6250.0,1370.8,707.9,,,110,-207.5,6304.0
-3_7,3,7,1750.0,3750.0,2032.3,1529.4,,,90,1905.3,3723.2
--7_2,-7,2,-3250.0,1250.0,378.6,2350.8,,,89,-3229.4,1017.3
-2_0,2,0,1250.0,250.0,1866.9,2679.4,,,77,1126.6,191.1
-3_5,3,5,1750.0,2750.0,2032.3,1857.9,,,64,1698.0,2578.0
--4_0,-4,0,-1750.0,250.0,874.7,2679.4,,,58,-1859.5,202.8
--4_-2,-4,-2,-1750.0,-750.0,874.7,3007.9,Del Perro pier,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",54,-1677.3,-617.0
--3_0,-3,0,-1250.0,250.0,1040.1,2679.4,,,52,-1230.8,299.4
-0_-5,0,-5,250.0,-2250.0,1536.2,3500.8,,,49,309.0,-2121.3
-1_-4,1,-4,750.0,-1750.0,1701.5,3336.5,Supermarket,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",42,829.8,-1710.3
--4_1,-4,1,-1750.0,750.0,874.7,2515.1,,,39,-1816.0,768.0
-3_9,3,9,1750.0,4750.0,2032.3,1200.8,,,36,1699.0,4913.1
+-1_-1,-1,-1,-250.0,-250.0,1370.8,2843.7,Mechanics · Mechanic,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",11462,-183.5,-361.1
+0_-2,0,-2,250.0,-750.0,1536.2,3007.9,Card shop · Legion Square,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",9083,313.0,-877.6
+0_-3,0,-3,250.0,-1250.0,1536.2,3172.2,Police · Restaurants,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",8058,401.0,-1070.8
+-1_-2,-1,-2,-250.0,-750.0,1370.8,3007.9,熱血てふてカフェ · Pachislot parlour,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",5579,-302.2,-870.6
+0_-4,0,-4,250.0,-1750.0,1536.2,3336.5,Supermarket (event),"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",5239,72.0,-1755.4
+-2_-1,-2,-1,-750.0,-250.0,1205.4,2843.7,Snow Rabbit · Cafe de Cass,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",3897,-645.0,-248.7
+0_-1,0,-1,250.0,-250.0,1536.2,2843.7,Yunohara Shogunate,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",3790,177.0,-211.2
+-3_-4,-3,-4,-1250.0,-1750.0,1040.1,3336.5,ふわ★りぃむ,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",2955,-1187.0,-1594.1
+-2_-2,-2,-2,-750.0,-750.0,1205.4,3007.9,Hospital (EMS),"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",2915,-679.5,-857.7
+-1_-3,-1,-3,-250.0,-1250.0,1370.8,3172.2,EMS · Hospital (EMS),"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",2471,-435.7,-1053.8
+-3_-3,-3,-3,-1250.0,-1250.0,1040.1,3172.2,パティスリーおすし,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",2160,-1143.2,-1370.8
+-4_-1,-4,-1,-1750.0,-250.0,874.7,2843.7,Foxy Tempest,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",2139,-1827.1,-348.2
+0_0,0,0,250.0,250.0,1536.2,2679.4,Pacific Standard bank,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1846,259.4,152.1
+-1_0,-1,0,-250.0,250.0,1370.8,2679.4,Capella,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1797,-164.6,335.1
+1_-3,1,-3,750.0,-1250.0,1701.5,3172.2,Supermarket,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1648,638.9,-1189.4
+-5_-1,-5,-1,-2250.0,-250.0,709.3,2843.7,Paulownia Crane,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1566,-2024.7,-359.7
+1_-1,1,-1,750.0,-250.0,1701.5,2843.7,SHENRIR,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1175,941.7,-141.0
+-2_-3,-2,-3,-750.0,-1250.0,1205.4,3172.2,Hospital (EMS),"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",1115,-705.0,-1169.7
+-1_-4,-1,-4,-250.0,-1750.0,1370.8,3336.5,Supermarket (event),"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",984,-59.2,-1725.9
+-3_-1,-3,-1,-1250.0,-250.0,1040.1,2843.7,,,692,-1301.1,-330.3
+-2_-4,-2,-4,-750.0,-1750.0,1205.4,3336.5,,,541,-615.0,-1619.7
+-2_0,-2,0,-750.0,250.0,1205.4,2679.4,Cafe de Cass,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",521,-619.0,285.4
+-3_-2,-3,-2,-1250.0,-750.0,1040.1,3007.9,,,475,-1277.5,-675.2
+2_-1,2,-1,1250.0,-250.0,1866.9,2843.7,SHENRIR,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",453,1056.0,-198.9
+1_-2,1,-2,750.0,-750.0,1701.5,3007.9,Police,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",439,563.4,-928.7
+-4_-3,-4,-3,-1750.0,-1250.0,874.7,3172.2,Del Perro pier,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",356,-1757.1,-1161.8
+2_-2,2,-2,1250.0,-750.0,1866.9,3007.9,,,276,1119.2,-740.0
+-1_-5,-1,-5,-250.0,-2250.0,1370.8,3500.8,,,267,-270.6,-2046.9
+-7_1,-7,1,-3250.0,750.0,378.6,2515.1,,,151,-3079.5,678.9
+2_-4,2,-4,1250.0,-1750.0,1866.9,3336.5,,,149,1168.6,-1852.5
+3_5,3,5,1750.0,2750.0,2032.3,1857.9,,,143,1698.0,2578.0
+-1_8,-1,8,-250.0,4250.0,1370.8,1365.1,,,137,-343.8,4299.1
+-7_0,-7,0,-3250.0,250.0,378.6,2679.4,,,136,-3038.5,149.4
+-2_1,-2,1,-750.0,750.0,1205.4,2515.1,,,134,-695.1,689.4
+-6_0,-6,0,-2750.0,250.0,544.0,2679.4,,,126,-2966.7,449.1
+1_0,1,0,750.0,250.0,1701.5,2679.4,,,125,636.6,216.8
+3_7,3,7,1750.0,3750.0,2032.3,1529.4,,,123,1887.3,3712.6
+-1_12,-1,12,-250.0,6250.0,1370.8,707.9,,,116,-210.3,6301.7
+0_-5,0,-5,250.0,-2250.0,1536.2,3500.8,,,99,339.2,-2090.4
+-7_2,-7,2,-3250.0,1250.0,378.6,2350.8,,,94,-3229.2,1017.4
+2_0,2,0,1250.0,250.0,1866.9,2679.4,,,80,1126.7,187.9
+-4_-2,-4,-2,-1750.0,-750.0,874.7,3007.9,Del Perro pier,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",68,-1673.3,-609.7
+-3_0,-3,0,-1250.0,250.0,1040.1,2679.4,,,62,-1249.7,283.9
+-4_0,-4,0,-1750.0,250.0,874.7,2679.4,,,62,-1860.8,207.5
+-2_8,-2,8,-750.0,4250.0,1205.4,1365.1,,,49,-561.9,4356.7
+-4_1,-4,1,-1750.0,750.0,874.7,2515.1,,,49,-1815.1,769.1
+1_-4,1,-4,750.0,-1750.0,1701.5,3336.5,Supermarket,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",46,842.1,-1700.4
+3_9,3,9,1750.0,4750.0,2032.3,1200.8,,,44,1697.6,4920.7
+2_5,2,5,1250.0,2750.0,1866.9,1857.9,,,40,1146.0,2650.0
+5_2,5,2,2750.0,1250.0,2363.0,2350.8,,,36,2743.0,1361.0
 0_13,0,13,250.0,6750.0,1536.2,543.7,,,34,158.0,6610.0
+5_3,5,3,2750.0,1750.0,2363.0,2186.5,,,33,2749.0,1710.0
+1_5,1,5,750.0,2750.0,1701.5,1857.9,,,32,553.7,2689.2
 4_10,4,10,2250.0,5250.0,2197.6,1036.5,,,32,2349.7,5097.3
-2_5,2,5,1250.0,2750.0,1866.9,1857.9,,,32,1145.7,2651.3
--1_1,-1,1,-250.0,750.0,1370.8,2515.1,Capella,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",28,-249.5,633.8
-1_5,1,5,750.0,2750.0,1701.5,1857.9,,,27,553.9,2689.7
-2_-5,2,-5,1250.0,-2250.0,1866.9,3500.8,,,25,1090.3,-2151.9
+-1_9,-1,9,-250.0,4750.0,1370.8,1200.8,,,32,-456.7,4563.6
+-1_1,-1,1,-250.0,750.0,1370.8,2515.1,Capella,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",31,-259.5,635.8
+0_1,0,1,250.0,750.0,1536.2,2515.1,,,26,184.1,576.1
+-2_10,-2,10,-750.0,5250.0,1205.4,1036.5,,,26,-727.3,5261.7
 4_9,4,9,2250.0,4750.0,2197.6,1200.8,,,25,2414.7,4860.4
-0_1,0,1,250.0,750.0,1536.2,2515.1,,,23,172.4,555.3
--3_1,-3,1,-1250.0,750.0,1040.1,2515.1,,,18,-1099.4,600.2
+2_-5,2,-5,1250.0,-2250.0,1866.9,3500.8,,,25,1090.3,-2151.9
+1_-5,1,-5,750.0,-2250.0,1701.5,3500.8,,,23,704.6,-2140.7
+-3_1,-3,1,-1250.0,750.0,1040.1,2515.1,,,22,-1094.2,597.4
 1_1,1,1,750.0,750.0,1701.5,2515.1,,,18,638.7,563.6
 2_7,2,7,1250.0,3750.0,1866.9,1529.4,,,17,1408.0,3618.1
-1_-5,1,-5,750.0,-2250.0,1701.5,3500.8,,,14,740.7,-2183.3
+3_12,3,12,1750.0,6250.0,2032.3,707.9,,,17,1622.4,6416.4
 5_9,5,9,2750.0,4750.0,2363.0,1200.8,,,14,2560.6,4839.6
-3_12,3,12,1750.0,6250.0,2032.3,707.9,,,11,1613.4,6402.4
+0_7,0,7,250.0,3750.0,1536.2,1529.4,,,13,57.7,3668.9
+-2_9,-2,9,-750.0,4750.0,1205.4,1200.8,,,11,-526.2,4524.6
+3_-4,3,-4,1750.0,-1750.0,2032.3,3336.5,,,10,1712.4,-1663.8
 0_5,0,5,250.0,2750.0,1536.2,1857.9,,,10,324.1,2656.5
--1_8,-1,8,-250.0,4250.0,1370.8,1365.1,,,10,-280.9,4278.9
+-1_3,-1,3,-250.0,1750.0,1370.8,2186.5,,,9,-111.0,1904.3
 2_-3,2,-3,1250.0,-1250.0,1866.9,3172.2,,,9,1114.3,-1314.2
--2_10,-2,10,-750.0,5250.0,1205.4,1036.5,,,8,-657.2,5264.8
 5_6,5,6,2750.0,3250.0,2363.0,1693.7,,,8,2613.0,3250.8
+-5_-2,-5,-2,-2250.0,-750.0,709.3,3007.9,Paulownia Crane,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",7,-2063.8,-601.9
 -1_2,-1,2,-250.0,1250.0,1370.8,2350.8,,,7,-417.0,1105.0
--6_1,-6,1,-2750.0,750.0,544.0,2515.1,,,6,-2964.6,542.5
 5_10,5,10,2750.0,5250.0,2363.0,1036.5,,,6,2612.7,5046.1
--1_9,-1,9,-250.0,4750.0,1370.8,1200.8,,,5,-456.4,4507.2
--2_9,-2,9,-750.0,4750.0,1205.4,1200.8,,,4,-520.4,4523.4
-4_8,4,8,2250.0,4250.0,2197.6,1365.1,,,4,2393.0,4265.5
-1_7,1,7,750.0,3750.0,1701.5,1529.4,,,4,904.4,3696.0
--3_9,-3,9,-1250.0,4750.0,1040.1,1200.8,,,4,-1103.0,4931.0
+3_13,3,13,1750.0,6750.0,2032.3,543.7,,,6,1579.0,6591.0
+5_-1,5,-1,2750.0,-250.0,2363.0,2843.7,,,6,2503.0,-387.0
+3_6,3,6,1750.0,3250.0,2032.3,1693.7,Sandy Shores airfield,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",6,1652.9,3495.2
+-6_1,-6,1,-2750.0,750.0,544.0,2515.1,,,6,-2964.6,542.5
+-3_9,-3,9,-1250.0,4750.0,1040.1,1200.8,,,6,-1103.0,4931.0
+-2_12,-2,12,-750.0,6250.0,1205.4,707.9,,,4,-516.7,6019.3
 0_12,0,12,250.0,6250.0,1536.2,707.9,,,4,163.0,6410.0
--5_-2,-5,-2,-2250.0,-750.0,709.3,3007.9,Paulownia Crane,"group bases inside the zone (most members first), then FollowBoard labels nearest the zone's trip ends; else nearest within 150 m",3,-2075.7,-726.3
--2_12,-2,12,-750.0,6250.0,1205.4,707.9,,,2,-507.0,6035.5
+4_8,4,8,2250.0,4250.0,2197.6,1365.1,,,4,2393.0,4265.5
+4_3,4,3,2250.0,1750.0,2197.6,2186.5,,,4,2499.0,1638.0
+1_7,1,7,750.0,3750.0,1701.5,1529.4,,,4,904.4,3696.0
+4_5,4,5,2250.0,2750.0,2197.6,1857.9,,,4,2238.0,2750.0
+-5_7,-5,7,-2250.0,3750.0,709.3,1529.4,,,4,-2389.0,3522.0
+1_4,1,4,750.0,2250.0,1701.5,2022.2,,,4,852.0,2288.0
+-5_1,-5,1,-2250.0,750.0,709.3,2515.1,,,2,-2028.0,506.2
+3_3,3,3,1750.0,1750.0,2032.3,2186.5,,,2,1573.0,1672.0
+3_4,3,4,1750.0,2250.0,2032.3,2022.2,,,2,1559.0,2205.0
+3_10,3,10,1750.0,5250.0,2032.3,1036.5,,,2,1697.0,5023.0
 -2_11,-2,11,-750.0,5750.0,1205.4,872.2,,,2,-569.0,5963.0
 -2_-5,-2,-5,-750.0,-2250.0,1205.4,3500.8,,,2,-606.0,-2180.0
-3_3,3,3,1750.0,1750.0,2032.3,2186.5,,,2,1573.0,1672.0
--2_8,-2,8,-750.0,4250.0,1205.4,1365.1,,,2,-557.0,4364.0
--5_1,-5,1,-2250.0,750.0,709.3,2515.1,,,2,-2028.0,506.2
--5_7,-5,7,-2250.0,3750.0,709.3,1529.4,,,2,-2389.0,3522.0
-3_10,3,10,1750.0,5250.0,2032.3,1036.5,,,2,1697.0,5023.0
+1_12,1,12,750.0,6250.0,1701.5,707.9,,,2,529.0,6484.0
+0_11,0,11,250.0,5750.0,1536.2,872.2,,,2,460.0,5616.0
+1_2,1,2,750.0,1250.0,1701.5,2350.8,,,2,768.0,1282.0
 2_2,2,2,1250.0,1250.0,1866.9,2350.8,,,2,1423.0,1216.0
-2_13,2,13,1250.0,6750.0,1866.9,543.7,,,2,1410.0,6564.0
-1_4,1,4,750.0,2250.0,1701.5,2022.2,,,2,852.0,2288.0
-4_5,4,5,2250.0,2750.0,2197.6,1857.9,,,2,2128.0,2937.0
 4_6,4,6,2250.0,3250.0,2197.6,1693.7,,,2,2169.0,3382.0
-3_4,3,4,1750.0,2250.0,2032.3,2022.2,,,2,1559.0,2205.0
-3_13,3,13,1750.0,6750.0,2032.3,543.7,,,2,1579.0,6591.0
+4_7,4,7,2250.0,3750.0,2197.6,1529.4,,,2,2128.0,3883.6
+2_13,2,13,1250.0,6750.0,1866.9,543.7,,,2,1410.0,6564.0
 5_8,5,8,2750.0,4250.0,2363.0,1365.1,,,2,2884.4,4383.7
--1_11,-1,11,-250.0,5750.0,1370.8,872.2,,,1,-430.0,5971.0
-0_7,0,7,250.0,3750.0,1536.2,1529.4,,,1,13.0,3617.0
 -4_-4,-4,-4,-1750.0,-1750.0,874.7,3336.5,,,1,-1585.0,-1636.0
+-1_11,-1,11,-250.0,5750.0,1370.8,872.2,,,1,-430.0,5971.0
+-1_5,-1,5,-250.0,2750.0,1370.8,1857.9,,,1,-427.0,2840.0
