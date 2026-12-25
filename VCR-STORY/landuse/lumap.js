@@ -6,12 +6,12 @@ const root=document.getElementById('lumap');if(!root)return;
 const cv=root.querySelector('canvas'),g=cv.getContext('2d'),box=root.querySelector('.lu-canvas');
 const info=root.querySelector('.lu-info'),legend=root.querySelector('.lu-legend'),note=root.querySelector('.lu-note');
 const hit=document.createElement('canvas').getContext('2d');
-let L=null,base=null,loading=false,layer='cover',showBase=true,hover=null,pinned=null;
+let L=null,base=null,loading=false,layer='cover',showBase=false,hover=null,pinned=null;
 const view={s:0.2,cx:1500,cy:2300};let W=0,H=0,dpr=1;
 const ATLAS=[3145,4096];
 const LAYERS={
-  cover:{label:'Land cover',pick:'cover',text:'Ten land-cover classes traced from the map. Hover for the class and area.'},
-  zoning:{label:'Zoning blocks',pick:'blocks',text:'Blocks between roads, rail and water, coloured by the main designed use of their buildings (LBCS).'},
+  cover:{label:'Land cover',pick:'cover',text:'Land cover traced from the map, with each building squared off. Hover for the class and area.'},
+  zoning:{label:'Zoning blocks',pick:'blocks',text:'Blocks enclosed by the road network, rail and the coast, coloured by the designed use with the most building floor area (LBCS).'},
   buildings:{label:'Building use',pick:'buildings',text:'Each of the 1,717 buildings coloured by its LBCS land use. Hover for its use, source and confidence.'},
   vcr:{label:'VCR buildings',pick:'buildings',text:'Buildings that VCR players used, coloured by what they were in VCR. Grey buildings had no checked VCR use.'},
   roads:{label:'Road use by VCR',pick:'roads',text:'Road segments coloured by VCR trips over 12 nights (13–24 Dec), on a log scale.'}
@@ -35,6 +35,12 @@ function prepare(raw){const q=raw.q,F=raw.fields;
     o.cx=(o.bb[0]+o.bb[2])/2;o.cy=(o.bb[1]+o.bb[3])/2;delete o.polys;return o;});
   raw.roads=raw.roads.map(r=>{const o=obj(F.roads,r);[o.p,o.bb]=decode(o.line,q,false);delete o.line;return o;});
   raw.maxTrips=Math.max(...raw.roads.map(r=>r.vcr_trips));
+  raw.roadPath={};for(const r of raw.roads){(raw.roadPath[r.network_class]||(raw.roadPath[r.network_class]=new Path2D())).addPath(r.p);}
+  // one label per VCR place: buildings sharing a label within 200 m are one place, labelled at its largest building
+  const groups=[];for(const b of raw.buildings){if(!b.vcr_category)continue;const t=b.vcr_label||b.vcr_category;
+    const g=groups.find(x=>x.t===t&&Math.hypot(x.cx-b.cx,x.cy-b.cy)<66);if(g){g.n++;if(b.footprint_m2>g.fp){g.fp=b.footprint_m2;g.b=b;}}
+    else groups.push({t,cx:b.cx,cy:b.cy,fp:b.footprint_m2,b,n:1});}
+  raw.labels=groups.sort((a,b)=>b.fp-a.fp);
   return raw;}
 
 // colours
@@ -55,8 +61,11 @@ let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();});
 const toAtlas=(x,y)=>[view.cx+(x-W/2)/view.s,view.cy+(y-H/2)/view.s];
 function visible(bb,pad){const [x0,y0]=toAtlas(-pad,-pad),[x1,y1]=toAtlas(W+pad,H+pad);return bb[2]>=x0&&bb[0]<=x1&&bb[3]>=y0&&bb[1]<=y1;}
 
-function roadsUnder(color){for(const r of L.roads){if(!visible(r.bb,20))continue;
-  g.strokeStyle=color||ROADC[r.network_class];g.lineWidth=Math.max(ROADW[r.network_class]||2,0.8/view.s);g.stroke(r.p);}}
+const ROADORDER=['track','local street','arterial','freeway'];
+function roadsUnder(color){const s=view.s;
+  for(const c of ROADORDER){const p=L.roadPath[c];if(!p)continue;const w=Math.max(ROADW[c]||2,0.9/s);
+    if(!color&&c==='freeway'){g.strokeStyle='#b8862a';g.lineWidth=w+Math.max(1.2,1.6/s);g.stroke(p);}
+    g.strokeStyle=color||ROADC[c];g.lineWidth=w;g.stroke(p);}}
 function draw(){if(!W)return;const s=view.s;
   g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#17121c';g.fillRect(0,0,W,H);
   g.setTransform(dpr*s,0,0,dpr*s,dpr*(W/2-view.cx*s),dpr*(H/2-view.cy*s));
@@ -64,12 +73,15 @@ function draw(){if(!W)return;const s=view.s;
   if(showBase&&base){g.globalAlpha=layer==='roads'?0.55:0.35;g.filter=layer==='roads'?'saturate(0.3) brightness(0.55)':'saturate(0.4)';
     g.drawImage(base,0,0,ATLAS[0],ATLAS[1]);g.filter='none';g.globalAlpha=1;}
   if(!L){g.setTransform(dpr,0,0,dpr,0,0);return;}
-  const a=showBase?0.82:1;
-  if(layer==='cover'){g.globalAlpha=a;for(const f of L.cover){if(!visible(f.bb,4))continue;g.fillStyle=L.coverCol[f.c];g.fill(f.p,'evenodd');}
-    roadsUnder();g.globalAlpha=1;}
-  else if(layer==='zoning'){g.globalAlpha=a;for(const b of L.blocks){if(!visible(b.bb,4))continue;g.fillStyle=blockCol(b);g.fill(b.p,'evenodd');}
-    g.globalAlpha=1;g.strokeStyle='rgba(23,18,28,.55)';g.lineWidth=lw;for(const b of L.blocks)if(visible(b.bb,4))g.stroke(b.p);
-    roadsUnder('rgba(255,255,255,.85)');}
+  const a=showBase?0.8:1;
+  if(layer==='cover'){g.globalAlpha=a;if(!showBase){g.fillStyle='#e7e4df';g.fillRect(0,0,ATLAS[0],ATLAS[1]);}
+    for(const f of L.cover){if(!visible(f.bb,4))continue;g.fillStyle=L.coverCol[f.c];g.strokeStyle=L.coverCol[f.c];g.lineWidth=0.6;g.fill(f.p,'evenodd');g.stroke(f.p);}
+    g.globalAlpha=1;g.fillStyle=L.coverCol[1];g.strokeStyle='#2c2c2c';g.lineWidth=0.5*lw;
+    for(const b of L.buildings){if(!visible(b.bb,4))continue;g.fill(b.p,'evenodd');g.stroke(b.p);}
+    roadsUnder();}
+  else if(layer==='zoning'){g.globalAlpha=showBase?0.75:1;if(!showBase){g.fillStyle=L.undevCol;g.fillRect(0,0,ATLAS[0],ATLAS[1]);}
+    for(const b of L.blocks){if(!visible(b.bb,4))continue;g.fillStyle=blockCol(b);g.strokeStyle=blockCol(b);g.lineWidth=0.6;g.fill(b.p,'evenodd');g.stroke(b.p);}
+    g.globalAlpha=1;roadsUnder('#ffffff');}
   else if(layer==='buildings'||layer==='vcr'){
     if(!showBase){g.globalAlpha=.5;roadsUnder('#5a4f63');g.globalAlpha=1;}
     for(const b of L.buildings){if(!visible(b.bb,4))continue;
@@ -78,10 +90,15 @@ function draw(){if(!W)return;const s=view.s;
       g.fill(b.p,'evenodd');}
     g.strokeStyle='rgba(15,11,19,.8)';g.lineWidth=0.8*lw;
     for(const b of L.buildings)if(visible(b.bb,4)&&(layer==='buildings'||b.vcr_category))g.stroke(b.p);
-    if(layer==='vcr'&&s>0.55){g.setTransform(dpr,0,0,dpr,0,0);g.font='600 12px system-ui,sans-serif';g.textAlign='center';
-      for(const b of L.buildings){if(!b.vcr_category||!visible(b.bb,0))continue;const t=b.vcr_label||b.vcr_category;
-        const x=W/2+(b.cx-view.cx)*s,y=H/2+(b.bb[1]-view.cy)*s-6;g.lineWidth=3;g.strokeStyle='#17121c';g.strokeText(t,x,y);g.fillStyle='#fff';g.fillText(t,x,y);}
-      g.setTransform(dpr*s,0,0,dpr*s,dpr*(W/2-view.cx*s),dpr*(H/2-view.cy*s));}}
+    if(layer==='vcr'&&s>0.45){g.setTransform(dpr,0,0,dpr,0,0);g.font='600 12px system-ui,sans-serif';g.textAlign='center';g.textBaseline='bottom';
+      const placed=[],pad=3,ctrl={x0:W-64,y0:0,x1:W,y1:200},scale={x0:W-150,y0:H-36,x1:W,y1:H};
+      const hit=(r,q)=>r.x0<q.x1&&r.x1>q.x0&&r.y0<q.y1&&r.y1>q.y0;
+      for(const L_ of L.labels){const b=L_.b;const x0=W/2+(b.cx-view.cx)*s,y=H/2+(b.bb[1]-view.cy)*s-5;
+        if(x0<0||x0>W||y<14||y>H)continue;const t=L_.t,w=g.measureText(t).width;
+        const x=Math.max(w/2+6,Math.min(W-w/2-6,x0));const r={x0:x-w/2-pad,y0:y-14,x1:x+w/2+pad,y1:y+2};
+        if(hit(r,ctrl)||hit(r,scale)||placed.some(q=>hit(r,q)))continue;placed.push(r);
+        g.lineWidth=3;g.strokeStyle='#17121c';g.strokeText(t,x,y);g.fillStyle='#fff';g.fillText(t,x,y);}
+      g.textBaseline='alphabetic';g.setTransform(dpr*s,0,0,dpr*s,dpr*(W/2-view.cx*s),dpr*(H/2-view.cy*s));}}
   else if(layer==='roads'){const rs=L.roads.filter(r=>visible(r.bb,20)).sort((x,y)=>x.vcr_trips-y.vcr_trips);
     for(const r of rs){g.strokeStyle=r.vcr_trips?rampCol(tripT(r.vcr_trips)):'rgba(140,130,150,.45)';
       g.lineWidth=Math.max((ROADW[r.network_class]||2)*(r.vcr_trips?1.25:0.8),1.2/s);g.stroke(r.p);}}
@@ -97,6 +114,7 @@ function draw(){if(!W)return;const s=view.s;
 // picking
 function pick(x,y){if(!L)return null;const [ax,ay]=toAtlas(x,y),kind=LAYERS[layer].pick,arr=L[kind];
   hit.setTransform(1,0,0,1,0,0);
+  if(layer==='cover'){for(let i=L.buildings.length-1;i>=0;i--){const f=L.buildings[i];if(ax<f.bb[0]||ax>f.bb[2]||ay<f.bb[1]||ay>f.bb[3])continue;if(hit.isPointInPath(f.p,ax,ay,'evenodd'))return {kind:'buildings',f};}}
   if(kind==='roads'){hit.lineWidth=Math.max(6,8/view.s);let best=null;
     for(const r of arr){const p=hit.lineWidth;if(ax<r.bb[0]-p||ax>r.bb[2]+p||ay<r.bb[1]-p||ay>r.bb[3]+p)continue;
       if(hit.isPointInStroke(r.p,ax,ay)&&(!best||r.vcr_trips>best.vcr_trips))best=r;}

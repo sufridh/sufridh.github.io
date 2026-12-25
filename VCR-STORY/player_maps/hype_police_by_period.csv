@@ -1,0 +1,4 @@
+nights,moments,member_snapshots,clustered_obs,clustered_random,clustered_p,rate_police_0,rate_police_1_3,rate_police_4plus,n_police_4plus,rate_mates_0,rate_mates_3plus,or_police4,or_police4_ci,or_mates3,or_mates3_ci
+16–20 Dec,338,11132,0.25,0.21,0.0022984327371986975,10.3,14.0,22.5,712,12.7,10.1,2.47,"(np.float64(1.93), np.float64(3.1))",0.79,"(np.float64(0.62), np.float64(0.99))"
+23–24 Dec,144,5294,0.25,0.2,0.031487294347549016,11.5,16.0,18.6,317,13.8,11.7,1.87,"(np.float64(1.32), np.float64(2.56))",0.92,"(np.float64(0.66), np.float64(1.25))"
+16–20 and 23–24 Dec,482,16426,0.25,0.2,0.00018049921309768404,10.7,14.5,21.3,1029,13.0,10.5,2.27,"(np.float64(1.85), np.float64(2.78))",0.83,"(np.float64(0.69), np.float64(0.98))"

@@ -477,12 +477,12 @@ details ul{padding-left:18px;margin:8px 0}
   <div>
     <h2>More heists failed than succeeded, and hype moments happened where police were</h2>
     <p class="lede">The positions show 16 heists at the jewellery store and Union Depository between 16 and 19 Dec. 6 succeeded, 8 failed and 2 have no confirmed result.</p>
-    <div class="big3"><div><b class="num acc">16</b><span>heists found from positions, 16–19 Dec</span></div><div><b class="num">6 / 8</b><span>succeeded / failed (2 unconfirmed)</span></div><div><b class="num">22.5%</b><span>chance of a hype moment with 4+ police within 150 m, against 10.3% with none</span></div></div>
+    <div class="big3"><div><b class="num acc">16</b><span>heists found from positions, 16–19 Dec</span></div><div><b class="num">6 / 8</b><span>succeeded / failed (2 unconfirmed)</span></div><div><b class="num">21.3%</b><span>chance of a hype moment with 4+ police within 150 m, against 10.7% with none</span></div></div>
     <p class="say">A crew usually had 6 to 13 members at the target, and at the busiest moment there were 6 to 15 police nearby. Hype moments, when several streamers' chats spike together, were about twice as likely when four or more police were close by, and the chance was highest around the Mission Row police station. Use Watch to see a heist in the replay, or turn on the Heists and Hype buttons on the map.</p>
     <button class="go" data-go="heist">Show heists on the map</button><button class="go" data-go="hype">Show hype moments in the replay</button>
     <details><summary>For researchers</summary>
       <ul><li>Heists: a gang's members gathering at a target while police converge on it, matched to an unofficial heist record kept by @Sanzou3506 for 16–19 Dec. Crew counts the gang's members at the target; police counts the most police near the target at one time. Times are JST.</li>
-      <li>Hype: 338 FollowBoard hype moments on 16–20 Dec, matched to everyone's positions on a 15-second grid at that minute. Chance of being part of a hype moment, by the number of police within 150 m: none 10.3%, 1–3 14.0%, 4 or more 22.5% (odds ratio 2.47 for 4+). With 3 or more gang-mates nearby the odds were lower (0.79).</li>
+      <li>Hype: 482 FollowBoard hype moments on 16–20 and 23–24 Dec, matched to everyone's positions on a 15-second grid at that minute. Chance of a gang member being part of a hype moment, by the number of police within 150 m: none 10.7%, 1–3 14.5%, 4 or more 21.3% (same-moment odds ratio 2.27 for 4+, 95% interval 1.85–2.78). On 23–24 Dec alone the odds ratio is 1.87 (1.32–2.56), against 2.47 on 16–20 Dec. With 3 or more gang-mates nearby the odds were lower (0.83, 0.69–0.98), though not clearly on 23–24 Dec alone (0.92).</li>
       <li>Hype marks chat activity, not what happened in the game. Busy places have more streamers and so more chances to be part of a hype moment.</li></ul>
     </details>
   </div>
@@ -493,7 +493,7 @@ details ul{padding-left:18px;margin:8px 0}
   <p class="lede">The traced map as data: every land-cover patch, planning block, building and road segment, with its attributes. Hover or tap a feature to read it; drag and scroll to move around.</p></div>
   <div class="lu-bar"><div class="pills" role="group" aria-label="Layer">
     <button data-lu="cover" aria-pressed="true">Land cover</button><button data-lu="zoning" aria-pressed="false">Zoning blocks</button><button data-lu="buildings" aria-pressed="false">Building use</button><button data-lu="vcr" aria-pressed="false">VCR buildings</button><button data-lu="roads" aria-pressed="false">Road use by VCR</button></div>
-    <label class="lu-chk"><input type="checkbox" id="luBase" checked> Game map underneath</label></div>
+    <label class="lu-chk"><input type="checkbox" id="luBase"> Game map underneath</label></div>
   <p class="lu-note cap"></p>
   <div class="lu-wrap"><div class="lu-canvas"><canvas aria-label="Interactive land-use map"></canvas>
     <div class="lu-zoom"><button class="cbtn" data-z="in" title="Zoom in">+</button><button class="cbtn" data-z="out" title="Zoom out">−</button><button class="cbtn lu-txt" data-z="fit" title="Fit the city">City</button><button class="cbtn lu-txt" data-z="all" title="Whole map">All</button></div></div>
@@ -508,6 +508,7 @@ details ul{padding-left:18px;margin:8px 0}
     <p class="say">Of the 64 VCR buildings, 13 are gang bases and 9 more are places where gangs gathered, such as the jewellery store and the Pacific Standard bank. 13 are restaurants or cafés run by players, 6 are police stations and 7 are places where police often attended incidents.</p>
     <details><summary>For researchers</summary>
       <ul><li>Land cover: each map pixel given the nearest legend colour (CIELAB), cleaned with context rules, upscaled and traced into sharp polygons. Classes and building uses follow the American Planning Association's LBCS codes.</li>
+      <li>The maps here show each cover class smoothed by 3 m and simplified, with buildings squared off (GeoPackage layer <code>land_cover_tidy</code>); the unsmoothed tracing stays in <code>land_cover</code>.</li>
       <li>Building use, first source that applies: VCR group use (stops of 2+ min, 13–20 Dec), in-game service from public FiveM configs, named site, then building shape and setting (low confidence).</li>
       <li>VCR buildings were checked against each group's most-used spot: a gang base lies within 60 m of it (or 200 m with half the stop time); other gang buildings are gang activity sites.</li>
       <li>The map draws joined buildings as one block, so footprints are building groups, and there are no heights.</li></ul>
@@ -521,11 +522,11 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" id="zoning" data-view="landuse">
   <div>
     <h2>Zoning blocks: the city's planned uses</h2>
-    <p class="lede">The land between roads, rail and water forms 1,032 planning blocks. Each block takes the use that covers most of its building floor area, like a zoning map.</p>
+    <p class="lede">The road network, rail and the coast enclose 1,149 blocks. Each block takes the use that covers most of its building floor area, like a zoning map; large blocks are split into a built part and undeveloped land (1,406 pieces).</p>
     <p class="say">Downtown and the strip along the main roads are commercial, the hills and the edges are housing, and the port and the airport are industry and transport. This is the city as the game designed it, before players moved in.</p>
     <details><summary>For researchers</summary>
-      <ul><li>Blocks: connected areas not covered by road, freeway, rail or water. Blocks over 10 ha are split into a built part (buildings and lots plus 25 m) and an unbuilt rest.</li>
-      <li>Block use: the LBCS top-level use with the largest building footprint in the block, using the designed use of each building; unbuilt blocks are undeveloped, or parks where open grass sits among buildings.</li></ul>
+      <ul><li>Blocks: the faces enclosed by the cleaned road centrelines, rail lines and the coastline, clipped to land. Blocks over 10 ha are split into a built part (within 35 m of buildings) and the unbuilt rest.</li>
+      <li>Block use: the LBCS top-level use with the largest building footprint in the block, using the designed use of each building; unbuilt blocks are undeveloped, or parks where the earlier traced blocks had a park. GeoPackage layer <code>zoning_blocks</code>; the earlier pixel-traced blocks stay in <code>planning_blocks</code>.</li></ul>
     </details>
   </div>
   <div><figure class="lufig"><a href="landuse/zoning_map.webp" target="_blank" rel="noopener"><img src="landuse/zoning_map.webp" alt="Map of planning blocks coloured by their main land use" loading="lazy"></a><figcaption class="cap">Planning blocks coloured by their main designed use. Click to open full size.</figcaption></figure></div>
@@ -533,16 +534,16 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" id="design" data-view="landuse">
   <div>
     <h2>Players mostly follow the city's design, except around gang bases</h2>
-    <p class="lede">A model that knows only distance and the game's designed land use predicts 72% of where trips go on nights it has not seen, against 49% for distance alone. The places that draw far more trips than the design predicts are mostly the gangs' bases.</p>
-    <div class="big3"><div><b class="num acc">72%</b><span>of trip destinations predicted from design on new nights</span></div><div><b class="num">13</b><span>zones drawing far more trips than designed</span></div><div><b class="num">40%</b><span>of arrivals go to those zones, against 18% expected</span></div></div>
-    <p class="say">All five gang bases are in zones above design: Paulownia Crane 9.4 times what the design predicts, Foxy Tempest 7.5, SHENRIR 3.9, Capella 1.8 and Snow Rabbit 1.4. Shops such as the card shop sit where the design already brings people.</p>
+    <p class="lede">A model that knows only distance and the game's designed land use predicts 73% of where trips go on nights it has not seen, against 50% for distance alone, and 66% against 46% on 23–24 Dec, two nights added after the model was first built. The places that draw far more trips than the design predicts are mostly the gangs' bases.</p>
+    <div class="big3"><div><b class="num acc">73%</b><span>of trip destinations predicted from design on new nights</span></div><div><b class="num">12</b><span>zones drawing far more trips than designed</span></div><div><b class="num">38%</b><span>of arrivals go to those zones, against 17% expected</span></div></div>
+    <p class="say">All five gang bases are in zones above design: Paulownia Crane 9.8 times what the design predicts, Foxy Tempest 7.7, SHENRIR 4.1, Capella 1.8 and Snow Rabbit 1.4. Shops such as the card shop sit where the design already brings people.</p>
     <details><summary>For researchers</summary>
-      <ul><li>Poisson gravity model of trips between 500 m zones with origin effects and log distance, 13–20 Dec (teleports and thin nights left out). Fitted on 13–16 Dec, tested on 17–20 Dec; share explained = 1 − deviance ÷ deviance of an origin-only model. Adding VCR-run buildings raises it to 74%.</li>
+      <ul><li>Poisson gravity model of 24,186 trips between 106 zones of 500 m with origin effects and log distance, 13–24 Dec (teleports and the thin 21–22 Dec left out). Fitted on 13–16 Dec, tested on 17–20 Dec and on 23–24 Dec; share explained = 1 − deviance ÷ deviance of an origin-only model. Adding VCR-run buildings raises it to 75% (67% on 23–24 Dec).</li>
       <li>Excess: each zone's arrivals divided by the arrivals predicted from design, with 95% intervals from 200 resamples of player-nights; "far more" means the lower bound is above 1.25.</li>
-      <li>23–24 Dec are not yet in this model. Land-use coefficients change between zone systems; the gang-base excess holds at 250 m and 500 m and in blocks, but fades at 1 km.</li></ul>
+      <li>VCR-run buildings are still defined from 13–20 Dec stops. Land-use coefficients change between zone systems; in the zone-system check (13–20 Dec) the gang-base excess holds at 250 m and 500 m and in blocks, but fades at 1 km.</li></ul>
     </details>
   </div>
-  <div><figure class="lufig"><a href="landuse/designed_vs_produced.webp" target="_blank" rel="noopener"><img src="landuse/designed_vs_produced.webp" alt="Map of 500 m zones coloured by trips over design-predicted trips, with a bar chart of model fit" loading="lazy"></a><figcaption class="cap">Arrivals divided by arrivals predicted from the designed land use, 13–20 Dec. Outlined zones are significantly above design. Click to open full size.</figcaption></figure></div>
+  <div><figure class="lufig"><a href="landuse/designed_vs_produced.webp" target="_blank" rel="noopener"><img src="landuse/designed_vs_produced.webp" alt="Map of 500 m zones coloured by trips over design-predicted trips, with a bar chart of model fit" loading="lazy"></a><figcaption class="cap">Arrivals divided by arrivals predicted from the designed land use, 13–24 Dec. Outlined zones are significantly above design. Click to open full size.</figcaption></figure></div>
 </section>
 </main>
 
