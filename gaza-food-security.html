@@ -12,15 +12,15 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 :root {
-  --bg: #eef1f5;
+  --bg: #eaf2fd;
   --surface: #ffffff;
-  --surface2: #f7f9fc;
+  --surface2: #f3f6ff;
   --surface3: #eef2f8;
-  --border: #e4e9f0;
-  --border2: #d7dfea;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #5e6d82;
+  --border: #dbe3f6;
+  --border2: #b8c5ea;
+  --text-primary: #14215a;
+  --text-secondary: #2b3a78;
+  --text-muted: #52608c;
   --phase5: #640000;
   --phase5-glow: rgba(220,38,38,0.35);
   --phase4: #c80000;
@@ -120,11 +120,11 @@ body {
 #map {
   width: 100%;
   height: 100%;
-  background: #e9edf3;
+  background: #dfe9fa;
 }
 
 /* Leaflet overrides */
-.leaflet-container { background: #e9edf3 !important; }
+.leaflet-container { background: #dfe9fa !important; }
 .leaflet-popup-content-wrapper {
   background: rgba(255,255,255,0.97);
   color: var(--text-primary);
@@ -753,12 +753,12 @@ body {
 .ov-st{font-size:12px;font-weight:800;color:var(--text-primary)}
 .ov-sub{font-size:11px;color:var(--text-muted);line-height:1.5;margin:3px 0 8px}
 #matrix svg,#peopleChart svg{display:block;overflow:visible}
-.mx-ax{font-size:11px;fill:#94a3b8;font-weight:700;font-family:var(--sans)}
-.mx-ax.on{fill:#0f172a}
-.mx-g{font-size:11px;fill:#0f172a;font-weight:700;font-family:var(--sans);dominant-baseline:middle}
+.mx-ax{font-size:11px;fill:#8290b8;font-weight:700;font-family:var(--sans)}
+.mx-ax.on{fill:#14215a}
+.mx-g{font-size:11px;fill:#14215a;font-weight:700;font-family:var(--sans);dominant-baseline:middle}
 .mx-f{font-size:11px;fill:#640000;font-weight:800;font-family:var(--sans)}
 .mx-c{cursor:pointer;outline:none}
-.mx-c:hover rect:first-child,.mx-c:focus-visible rect:first-child{stroke:#0f172a;stroke-width:1.6;stroke-dasharray:0}
+.mx-c:hover rect:first-child,.mx-c:focus-visible rect:first-child{stroke:#14215a;stroke-width:1.6;stroke-dasharray:0}
 .ov-leg{display:flex;gap:12px;margin-top:6px;font-size:11px;font-weight:700;color:var(--text-secondary)}
 .ov-leg span{display:inline-flex;align-items:center;gap:5px}
 .ov-leg i{width:9px;height:9px;border-radius:2px}
@@ -779,9 +779,9 @@ body {
 .header-eyebrow{color:var(--pf-acc);font-weight:800;letter-spacing:1.4px}
 .header-title{font-weight:800;letter-spacing:-.3px}
 .layer-tab.active{color:var(--pf-acc);border-bottom-color:var(--pf-acc);background:var(--pf-accsoft)}
-.leaflet-container{background:#e9edf3!important}
+.leaflet-container{background:#dfe9fa!important}
 .leaflet-popup-content-wrapper{backdrop-filter:none}
-.leaflet-control-zoom a{background:#fff!important;color:#0f172a!important}
+.leaflet-control-zoom a{background:#fff!important;color:#14215a!important}
 .hstat-val,.kpi b,.period-tick{font-variant-numeric:tabular-nums}
 
 /* impeccable pass: page kickers read as a meta line under the title, not a label above it */
@@ -792,6 +792,30 @@ body {
 #famineBanner,#famineBanner b,.famine-banner,.famine-banner b{color:#a11a1a}
 </style>
 <script defer src="shell.js" data-base="" data-dir="" data-project="gaza-food-security" data-layout="app"></script>
+<link rel="stylesheet" href="atlas.css">
+<style>
+/* ---- atlas redesign: this page only ---- */
+/* no drawings and no yellow signs on this page; the subject asks for restraint */
+.header{padding:14px 20px 12px;border-bottom:3px solid var(--at-navy)}
+.header-title{font-size:24px;letter-spacing:-.03em;line-height:1.1}
+.header-eyebrow{margin:4px 0 0!important}
+.header-stats{gap:30px}
+.hstat{text-align:left}
+.hstat-val{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.hstat-label{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
+.ov-t{font-size:22px;letter-spacing:-.03em;line-height:1.12}
+.ov-k,.map-period-tag{text-transform:none;letter-spacing:0;font-size:12px}
+.ov-kpis{gap:14px;margin-top:16px}
+.ov-kpis div{background:none;border:0;border-radius:0;padding:0}
+.ov-kpis b{font-size:26px;letter-spacing:-.035em;line-height:1.05}
+.ov-kpis span{font-size:12px}
+.ov-sec{border-top:2px dotted var(--border2);padding-top:14px}
+.ov-st{font-size:15px;letter-spacing:-.01em}
+.map-period-overlay{border:2.5px solid var(--at-navy);border-radius:3px 14px 3px 14px;backdrop-filter:none}
+.play-btn{border:2px solid var(--at-navy)}
+.sidebar{border-left:3px solid var(--at-navy)}
+@media(max-width:900px){.header-title{font-size:20px}.hstat-val{font-size:19px}.header-stats{gap:12px}.sidebar{border-left:0}}
+</style>
 </head>
 <body>
 

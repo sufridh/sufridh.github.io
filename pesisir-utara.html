@@ -129,8 +129,22 @@ table.cmp td i{display:inline-block;width:9px;height:9px;border-radius:2px;margi
 /* impeccable pass: page kickers read as a meta line under the title, not a label above it */
 .eyebrow,.header-eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;line-height:1.45!important;margin:6px 0 12px!important;display:block}
 </style>
+<link rel="stylesheet" href="atlas.css">
+<style>
+/* ---- atlas redesign: this page only ---- */
+/* the page is already pushed below the bar, so the panels must not add its height again */
+main.story{--pf-navh:0px}
+#panel{border:14px solid transparent;border-image:var(--at-sheet-y) 20 fill/20px/0 stretch;border-radius:0;background:none;box-shadow:none;padding:2px 4px;width:316px}
+#panel h3{text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)}
+.seg button,#segScen button{border-radius:3px 11px 3px 11px}
+.readout div{background:none;border-radius:0;padding:0}
+.readout b{font-size:26px;font-weight:800;letter-spacing:-.035em}
+#yearOut{font-size:36px;font-weight:800;letter-spacing:-.04em;min-width:88px}
+#play{border-radius:46% 54% 50% 50%/54% 46% 54% 46%}
+#tip,#ctip{border-radius:3px 12px 3px 12px;border:2px solid var(--ink);box-shadow:none}
+</style>
 </head>
-<body>
+<body class="at-story">
 <main class="story">
   <div id="map" role="region" aria-label="Peta 3D pesisir: ketinggian tanah, daratan di bawah pasang tertinggi, bangunan, dan tanggul laut"></div>
   <div id="loading">Memuat peta dan data bangunan…</div>

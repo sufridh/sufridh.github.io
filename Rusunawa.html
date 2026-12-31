@@ -136,7 +136,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric
 .pt tbody tr.on{background:var(--pf-accsoft)}
 .pt tbody tr.on td:first-child{color:var(--pf-acc)}
 .mb{display:flex;align-items:center;justify-content:flex-end;gap:6px}
-.mbt{position:relative;width:54px;height:6px;background:#eaeef4;border-radius:3px;flex:none}
+.mbt{position:relative;width:54px;height:6px;background:#dbe3f6;border-radius:3px;flex:none}
 .mbt i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--pf-ink);opacity:.72}
 .mbt em{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:var(--pf-acc)}
 
@@ -169,7 +169,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric
 
 /* ---------- map ---------- */
 #mapwrap{position:relative;min-height:0;min-width:0}
-#map{position:absolute;inset:0;background:#e9edf3}
+#map{position:absolute;inset:0;background:#dfe9fa}
 .leaflet-container{font-family:var(--pf-font);font-size:12px}
 .leaflet-control-zoom{border:1px solid var(--pf-line)!important;border-radius:10px!important;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.1)!important}
 .leaflet-control-zoom a{color:var(--pf-ink)!important;width:32px!important;height:32px!important;line-height:32px!important}
@@ -207,7 +207,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric
 .pp-g b{display:block;font-size:13px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
 .pp-g span{display:block;font-size:11px;color:var(--pf-mut);font-weight:600;margin-top:1px}
 .pp-l{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--pf-mut);margin-bottom:6px}
-.pp-tr{position:relative;height:9px;background:#eaeef4;border-radius:5px;margin:16px 0 6px}
+.pp-tr{position:relative;height:9px;background:#dbe3f6;border-radius:5px;margin:16px 0 6px}
 .pp-tr>i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--pf-ink);opacity:.8}
 .pp-tk{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--pf-acc);border-radius:1px}
 .pp-tk span{position:absolute;bottom:100%;transform:translateX(-50%);font-size:11px;font-weight:800;color:var(--pf-acc);white-space:nowrap;margin-bottom:1px}
@@ -237,12 +237,12 @@ table.pt{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric
 .ckey span{display:inline-flex;align-items:center;gap:5px}
 .ckey i{width:9px;height:9px;border-radius:50%;flex:none}
 .ckey b{color:var(--pf-ink);font-weight:800}
-.ckey .hol{border:2px solid #64748b;background:#fff}
-.ckey .ci{width:16px;height:3px;border-radius:2px;background:#1d4ed8;opacity:.45}
+.ckey .hol{border:2px solid #52608c;background:#fff}
+.ckey .ci{width:16px;height:3px;border-radius:2px;background:#2f5ce0;opacity:.45}
 .mnote{font-size:11px;color:var(--pf-faint);line-height:1.5;margin-top:6px}
 #tiles svg .tile{cursor:pointer;outline:none}
-#tiles svg .tile:hover rect:first-child,#tiles svg .tile:focus-visible rect:first-child{stroke:#0f172a;stroke-width:2}
-#tiles .tl{font-size:11px;font-weight:800;fill:#0f172a;font-family:var(--pf-font);dominant-baseline:middle;pointer-events:none}
+#tiles svg .tile:hover rect:first-child,#tiles svg .tile:focus-visible rect:first-child{stroke:#14215a;stroke-width:2}
+#tiles .tl{font-size:11px;font-weight:800;fill:#14215a;font-family:var(--pf-font);dominant-baseline:middle;pointer-events:none}
 #tiles .tl.inv{fill:#fff}
 .tkey{display:flex;align-items:center;gap:8px;margin:8px 0 16px;font-size:11px;font-weight:700;color:var(--pf-mut)}
 .tkey .ramp{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#1c5cab,#e2e7ee 50%,#c2410c)}
@@ -277,15 +277,43 @@ table.pt{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric
 /* impeccable pass: readable footer credit */
 .foot{color:#5a6478}
 </style>
+<link rel="stylesheet" href="atlas.css">
+<style>
+/* ---- atlas redesign: this page only ---- */
+#side{border-right:3px solid var(--at-navy)}
+.hd{padding:24px 20px 42px;--at-shore:var(--pf-panel)}
+.hd h1{font-size:30px;letter-spacing:-.035em;line-height:1.02;margin:0;max-width:7em}
+.hd p{color:var(--at-navy);font-weight:600;font-size:13px;padding-right:96px}
+.hd .land{position:absolute;right:14px;bottom:2px;width:104px;z-index:1}
+.kpis{padding:12px 20px 0;margin:0;gap:14px 20px}
+.kpi{background:none;border:0;border-radius:0;padding:0}
+.kpi b{font-size:27px;letter-spacing:-.035em}
+.kpi:first-child b{color:var(--at-blue)}
+.flt{border-top:2px dotted var(--at-rule2)}
+.flab{text-transform:none;letter-spacing:0;font-size:13px;color:var(--pf-ink)}
+.seg,.seg button,.chip,.sel{border-radius:var(--at-leafr)}
+.seg button[aria-pressed="true"]{background:var(--at-navy);color:#fff;box-shadow:none}
+.tabs{border-bottom:3px solid var(--at-navy);gap:0}
+.tab{font-size:13px;border:0;margin:0;padding:9px 13px 9px;border-radius:3px 12px 0 0}
+.tab[aria-selected="true"]{background:var(--at-navy);color:#fff}
+.find{border:0;border-radius:0;padding:4px 0 16px;border-bottom:2px dotted var(--at-rule2)}
+.find+.find{margin-top:14px}
+.find .n{font-size:38px;letter-spacing:-.04em;color:var(--at-blue)}
+.find h3{font-size:15px}.find p{font-size:13px}
+#mode,#legend{border-radius:3px 16px 3px 16px;border:2.5px solid var(--at-navy);box-shadow:none}
+#mode button{border-radius:3px 10px 3px 10px}
+@media(max-width:860px){.hd{padding:16px 18px 34px}.hd h1{font-size:24px}}
+</style>
 </head>
 <body>
 
 <aside id="side" aria-label="Analysis panel">
-  <div class="hd">
+  <div class="hd at-sea">
     <h1>Rusunawa Nasional</h1><div class="eyebrow">Public housing · 2019–2022</div>
     <p>Where Indonesia's rental flat (<b>rusunawa</b>) programme built between 2019 and 2022, who the blocks house, and what each unit cost. Every dot is one project.</p>
-    <div class="kpis" id="kpis"></div>
+    <img class="land" src="art/rusunawa.svg" alt="">
   </div>
+  <div class="kpis" id="kpis"></div>
 
   <div class="sx flt" role="group" aria-label="Filters">
     <div class="fgrp">

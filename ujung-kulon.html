@@ -15,7 +15,7 @@
 <script defer src="shell.js" data-base="" data-dir="" data-project="ujung-kulon" data-layout="app"></script>
 <style>
 :root{
-  --h1:#dca031;--h2:#d0582c;--h3:#8a1430;--h0:#e4e9f0;
+  --h1:#dca031;--h2:#d0582c;--h3:#8a1430;--h0:#dbe3f6;
   --ink:var(--at-ink);--mut:var(--at-mut);--line:var(--at-rule);--line2:var(--at-rule2);--card:var(--at-card);--acc:var(--at-teal);
   --font:var(--at-sans);
 }
@@ -102,7 +102,7 @@ table.ck td:first-child{font-weight:700;color:var(--ink)}
 table.ck .cell{display:flex;gap:5px;align-items:flex-start}
 table.ck .cell span{color:var(--at-ink2)}
 .ic{flex:none;width:16px;height:16px;border-radius:5px;display:inline-grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px}
-.ic.g{background:#dcf0e4;color:#147c3b}.ic.b{background:#fbe0d8;color:#b91c1c}.ic.q{background:#ece8de;color:#475569}.ic.n{background:none;color:var(--at-faint)}
+.ic.g{background:#dcf0e4;color:#147c3b}.ic.b{background:#fbe0d8;color:#b91c1c}.ic.q{background:#ece8de;color:#2b3a78}.ic.n{background:none;color:var(--at-faint)}
 .homelinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .homelinks .hl{display:flex;gap:9px;align-items:center;border:1.5px solid var(--ink);border-radius:12px;padding:10px 11px;text-decoration:none;color:var(--ink);background:var(--card);transition:.15s}
 .homelinks .hl:hover{background:var(--at-tealsoft)}
@@ -268,6 +268,16 @@ table.ck .cell span{color:var(--at-ink2)}
 
 /* impeccable pass: page kickers read as a meta line under the title, not a label above it */
 .eyebrow,.header-eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;line-height:1.45!important;margin:6px 0 12px!important;display:block}
+</style>
+<link rel="stylesheet" href="atlas.css">
+<style>
+/* ---- atlas redesign: this page only ---- */
+.slide h1{font-size:29px;font-weight:800;letter-spacing:-.03em}
+.slide h2{font-weight:800;letter-spacing:-.02em}
+.signrow,#tools .lx,#tbody .lt{text-transform:none;letter-spacing:0;font-size:13px}
+#tbody .lt{color:var(--ink)}
+#stepLbl{border-radius:var(--at-leafr)}
+.how3d{border-radius:3px 16px 3px 16px}
 </style>
 </head>
 <body>

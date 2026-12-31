@@ -23,12 +23,19 @@ The `survei/` and `botabek/` folders are separate sites and do not use the share
 
 ## Shared assets
 
-- **`theme.css`** — the "Atlas" design system: illustrated-map paper and sea colours,
-  wayfinding-sign teal and "you are here" orange, indigo ink linework, Fraunces + Plus Jakarta
-  Sans. New tokens are `--at-*`; the older `--pf-*` tokens are kept unchanged because the
-  dashboards use them internally. Also styles the fixed top bar and the project directory.
-- **`shell.js`** — injects the top bar and the project directory into each analysis page,
-  and tells `theme.css` whether the page is a full-height `app` or a scrolling `page`.
+- **`theme.css`**: colour tokens (navy, blue, white, yellow), the top bar and the project
+  directory. `--pf-*` are the names the dashboards use, `--at-*` the names the shapes use.
+- **`atlas.css`**: the shapes, loaded last on every page. Coast header (`.at-sea`, `.at-hero`),
+  ribbon titles, arrow signs (`.at-arrow`), hand-cut map sheets for panels that float over a
+  map, and the shared storymap card (`body.at-story`).
+- **`shell.js`**: injects the top bar and the project directory into each analysis page, and
+  tells `theme.css` whether the page is a full-height `app` or a scrolling `page`.
+- **`art/`**: the seven landmark drawings as SVG files, taken from the homepage map.
+
+Each page keeps a short `atlas redesign: this page only` style block at the end of its head.
+Rules of the look: one large number instead of a row of equal boxes, boxes only around things
+that float over a map, yellow only for the main action and the current place, chart and map
+colours untouched. The Gaza page has no drawings on purpose.
 
 ### 3D storymap services
 `ujung-kulon.html` loads MapLibre GL JS 4.7.1 (unpkg), the OpenFreeMap vector basemap

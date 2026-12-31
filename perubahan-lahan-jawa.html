@@ -16,15 +16,15 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg:        #eef1f5;
+    --bg:        #eaf2fd;
     --bg-grad:   #e7ecf3;
     --surface:   #ffffff;
-    --border:    #e4e9f0;
-    --border-strong: #cfd8e6;
-    --text:      #0f172a;
-    --muted:     #5e6d82;
+    --border:    #dbe3f6;
+    --border-strong: #b8c5ea;
+    --text:      #14215a;
+    --muted:     #52608c;
     --faint:     #5a6d87;
-    --blue:      #1d4ed8;
+    --blue:      #2f5ce0;
     --green:     #16a34a;
     --forest:    #16a34a;
     --red:       #dc2626;
@@ -273,14 +273,14 @@
   }
 
   /* ─── 13 · Keandalan data (Des 2026) ─── */
-  body{--rp-empty:#eef1f5}
+  body{--rp-empty:#eaf2fd}
   body[data-theme="dark"]{--rp-empty:#1b2538}
   .rel-card{margin-bottom:14px}
   .rel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
   .rel-head>div:first-child{flex:1 1 320px}
   .rel-lede{font-size:13px;line-height:1.55;color:var(--text);margin:8px 0 10px;max-width:880px}
   #relPulse svg,#relAgree svg{display:block;overflow:visible}
-  .rp-col{fill:#1d4ed8;opacity:.85}.rp-col.neg{fill:#c2410c}
+  .rp-col{fill:#2f5ce0;opacity:.85}.rp-col.neg{fill:#c2410c}
   .rp-v{font:700 10.5px var(--sans);fill:var(--text);font-variant-numeric:tabular-nums}
   .rp-l{font:700 10.5px var(--sans);fill:var(--text)}
   .rp-s{font:500 10px var(--sans);fill:var(--muted)}
@@ -299,7 +299,7 @@
   .rt-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 3.2em;gap:10px;align-items:center;width:100%;border:0;background:none;padding:7px 6px;border-radius:8px;cursor:pointer;font:600 12.5px var(--sans);color:var(--text);text-align:left}
   .rt-r:hover{background:var(--bg)}
   .rt-n{display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.rt-n i{flex:none;width:8px;height:8px;border-radius:50%}
-  .rt-b{height:10px;background:var(--bg);border-radius:4px;overflow:hidden}.rt-b i{display:block;height:100%;background:#1d4ed8;opacity:.8;border-radius:0 4px 4px 0}
+  .rt-b{height:10px;background:var(--bg);border-radius:4px;overflow:hidden}.rt-b i{display:block;height:100%;background:#2f5ce0;opacity:.8;border-radius:0 4px 4px 0}
   .rt-v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
   .rel-tip{position:fixed;z-index:3000;pointer-events:none;max-width:290px;background:var(--surface);border:1px solid var(--border-strong);border-radius:9px;box-shadow:0 10px 28px rgba(15,23,42,.2);padding:8px 11px;font:500 11.5px/1.5 var(--sans);color:var(--text);opacity:0;transition:opacity .1s}
   .rel-tip.on{opacity:1}.rel-tip .rp-hint{color:var(--muted);font-size:12px}
@@ -324,10 +324,10 @@ body[data-theme="dark"] #pfNav{
 body[data-theme="dark"] #pfNav .pf-home{color:#e2e8f0}
 body[data-theme="dark"] #pfNav .pf-home:hover{background:#1e293b;color:#93b4fc}
 body[data-theme="dark"] #pfNav .pf-sep{background:#24304a}
-body[data-theme="dark"] #pfNav .pf-title{color:#5e6d82}
+body[data-theme="dark"] #pfNav .pf-title{color:#52608c}
 body[data-theme="dark"] #pfNav .pf-title b{color:#e2e8f0}
 body[data-theme="dark"] #pfNav .pf-switch{
-  background:#1d4ed8;border-color:#1d4ed8;color:#fff;
+  background:#2f5ce0;border-color:#2f5ce0;color:#fff;
 }
 body[data-theme="dark"] #pfMenu{background:#141d2f;border-color:#24304a}
 body[data-theme="dark"] #pfMenu a{color:#e2e8f0}
@@ -345,6 +345,49 @@ body:not([data-theme="dark"]) .kpi-delta.warn{color:#b45309}
 body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab-link.active{color:#166534}
 </style>
 <script defer src="shell.js" data-base="" data-dir="" data-project="perubahan-lahan-jawa" data-layout="page"></script>
+<link rel="stylesheet" href="atlas.css">
+<style>
+/* ---- atlas redesign: this page only ---- */
+:root{--at-w:1120px;--forest:#2f5ce0}
+body{background:var(--bg);padding-top:0;--at-shore:var(--bg)}
+.coast{margin:0 -1rem 2.25rem}
+body[data-theme="dark"]{--muted:#9aa8cc;--faint:#9aa8cc;--blue:#7f9dff;--forest:#7f9dff}
+body[data-theme="dark"] .kpi-delta.pos{color:var(--text)}body[data-theme="dark"] .neg{color:#ff8a80}
+body[data-theme="dark"] .fab-toggle{background:#ffc933}
+body[data-theme="dark"] #pfMenu{background:none;border-color:transparent}
+.kpi-row:not(.esri-kpis){grid-template-columns:1.5fr 1fr 1fr 1fr;gap:20px 34px;align-items:end;margin-bottom:3rem}
+.kpi,.explorer-kpi{background:none;border:0;border-radius:0;padding:0}
+.kpi:hover{transform:none;box-shadow:none}
+.kpi-label{font-size:13px;font-weight:600}
+.kpi-val{font-size:34px;font-weight:800;letter-spacing:-.035em}
+.explorer-kpi .kpi-val,.esri-kpis .kpi-val{font-size:28px}
+.kpi-row:not(.esri-kpis) .kpi:first-child .kpi-val{font-size:clamp(48px,6.6vw,80px);line-height:.95;color:var(--blue)}
+.kpi-row:not(.esri-kpis) .kpi:first-child .kpi-label{font-size:16px;font-weight:700;color:var(--text)}
+.kpi-delta{font-size:13px;font-weight:600}
+body:not([data-theme="dark"]) .kpi-delta.pos{color:var(--text)}
+.section-label{width:fit-content;max-width:100%;margin:3.5rem 0 1.1rem;background:#14215a;color:#fff;font-size:17px;font-weight:800;letter-spacing:-.01em;text-transform:none;line-height:1.25;gap:12px;
+  padding:9px 38px 10px 18px;clip-path:polygon(0 0,100% 0,calc(100% - 15px) 50%,100% 100%,0 100%);scroll-margin-top:calc(var(--pf-navh) + 14px)}
+.section-label::before,.section-label::after{display:none}
+.section-label .n{color:#ffc933;font-variant-numeric:tabular-nums}
+body[data-theme="dark"] .section-label{background:#2f5ce0}
+.section-note{margin:0 0 1rem;font-size:13px;max-width:80ch}
+.card{border:0;border-radius:3px 3px 30px 3px;padding:1.3rem 1.4rem}
+.card:hover{box-shadow:none}
+.card-title{font-size:17px;font-weight:800;letter-spacing:-.015em}
+.era-chip,.city-rank-chip,.rank-pill{border-radius:3px 11px 3px 11px}
+.level-switch,.level-btn,.map-toolbar,.map-icon-btn,.map-year-select,.city-select-wrap input,.gov-note,.mover{border-radius:3px 10px 3px 10px}
+.fab-toggle{border-radius:46% 54% 50% 50%/54% 46% 54% 46%;background:#ffc933;color:#14215a;border:3px solid #14215a;box-shadow:none}
+.fab-toggle:hover{background:#ffd75e;box-shadow:none}
+.fab-panel{border-radius:3px 20px 3px 20px;border:2.5px solid #14215a;box-shadow:none}
+body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab-link.active{color:#2f5ce0}
+.scroll-progress{background:#ffc933;top:calc(var(--pf-navh) - 6px);height:6px;z-index:100002;opacity:.92}
+body[data-theme="dark"] #pfNav{background:#14215a}
+body[data-theme="dark"] #pfNav .pf-home,body[data-theme="dark"] #pfNav .pf-home:hover{color:#14215a;background:#ffc933}
+body[data-theme="dark"] #pfNav .pf-title{color:#c5d0f3}body[data-theme="dark"] #pfNav .pf-switch{background:none;border-color:#fff}
+body[data-theme="dark"] #pfNav .pf-switch[aria-expanded="true"]{background:#fff;color:#14215a}
+body[data-theme="dark"] #pfMenu a{color:#14215a}body[data-theme="dark"] #pfMenu a:hover{background:#f3f6ff}body[data-theme="dark"] #pfMenu a.on{background:#ffe38a}body[data-theme="dark"] #pfMenu a.on .pf-mt{color:#14215a}
+@media(max-width:700px){.kpi-row:not(.esri-kpis){grid-template-columns:1fr 1fr}.kpi-row:not(.esri-kpis) .kpi:first-child{grid-column:1/-1}.kpi-val{font-size:28px}.explorer-kpi .kpi-val{font-size:21px}.explorer-kpi,.kpi,.card{min-width:0}.card:has(table){overflow-x:auto}.explorer-kpi .kpi-label{flex-wrap:wrap}}
+</style>
 </head>
 <body>
 
@@ -378,12 +421,10 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
   </button>
 </div>
 
-<div class="page">
+<header class="at-sea at-hero coast"><div class="in"><h1>Perubahan Tutupan Lahan Pulau Jawa</h1><div class="header-eyebrow">Analisis geospasial · 119 kabupaten/kota · Data tutupan lahan KLHK &amp; Esri Sentinel-2</div>
+    <p>Dasbor ini menelusuri urbanisasi, deforestasi, alih fungsi lahan pertanian, dan perluasan kegiatan ekstraktif di Pulau Jawa (13,2 juta hektare) selama lebih dari dua dekade. Analisis utamanya memakai 13 tahun data tutupan lahan KLHK (2000–2022) yang dikaitkan dengan periode pemerintahan, lalu dilengkapi data Esri Sentinel-2 beresolusi 10 m untuk tahun 2017–2025.</p><img class="land" src="art/perubahan-lahan-jawa.svg" alt=""></div></header>
 
-  <div class="header">
-    <h1>Pulau Jawa — Perubahan Tutupan Lahan</h1><div class="header-eyebrow">Analisis geospasial · 119 kabupaten/kota · Data tutupan lahan KLHK &amp; Esri Sentinel-2</div>
-    <p>Dasbor ini menelusuri urbanisasi, deforestasi, alih fungsi lahan pertanian, dan perluasan kegiatan ekstraktif di Pulau Jawa (13,2 juta hektare) selama lebih dari dua dekade. Analisis utamanya memakai 13 tahun data tutupan lahan KLHK (2000–2022) yang dikaitkan dengan periode pemerintahan, lalu dilengkapi data Esri Sentinel-2 beresolusi 10 m untuk tahun 2017–2025.</p>
-  </div>
+<div class="page">
 
   <!-- KPI row -->
   <div class="kpi-row">
@@ -410,7 +451,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
   </div>
 
   <!-- Section 1 -->
-  <div class="section-label" id="sec1">1 — Tren tutupan lahan di Pulau Jawa</div>
+  <div class="section-label" id="sec1"><span class="n">1</span>Tren tutupan lahan di Pulau Jawa</div>
   <div class="section-note">Warna latar menandai periode kepresidenan. Batas tiap periode disesuaikan dengan tahun survei yang paling dekat dengan tanggal pelantikan.</div>
   <div class="grid-2">
     <div class="card">
@@ -443,7 +484,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
   </div>
 
   <!-- Section 2 -->
-  <div class="section-label" id="sec2">2 — Tekanan urbanisasi per kabupaten/kota</div>
+  <div class="section-label" id="sec2"><span class="n">2</span>Tekanan urbanisasi per kabupaten/kota</div>
   <div class="grid-1">
     <div class="card">
       <div class="card-title">20 kabupaten/kota dengan pertambahan permukiman terluas (ha), 2000–2022</div>
@@ -455,7 +496,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
   </div>
 
   <!-- Section 3 -->
-  <div class="section-label" id="sec3">3 — Ketahanan pangan: menyusutnya sawah</div>
+  <div class="section-label" id="sec3"><span class="n">3</span>Ketahanan pangan: menyusutnya sawah</div>
   <div class="grid-2">
     <div class="card">
       <div class="card-title">15 kabupaten/kota dengan kehilangan sawah terbesar (ha)</div>
@@ -478,7 +519,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
   </div>
 
   <!-- Section 4 -->
-  <div class="section-label" id="sec4">4 — Kehilangan hutan &amp; perluasan pertambangan</div>
+  <div class="section-label" id="sec4"><span class="n">4</span>Kehilangan hutan &amp; perluasan pertambangan</div>
   <div class="grid-2">
     <div class="card">
       <div class="card-title">10 kabupaten/kota dengan kehilangan hutan terbesar (ha)</div>
@@ -497,7 +538,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
   </div>
 
   <!-- Section 5 -->
-  <div class="section-label" id="sec5">5 — Komposisi tutupan lahan</div>
+  <div class="section-label" id="sec5"><span class="n">5</span>Komposisi tutupan lahan</div>
   <div class="grid-2">
     <div class="card">
       <div class="card-title">Komposisi tahun 2000</div>
@@ -516,7 +557,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
   </div>
 
   <!-- Section 6 -->
-  <div class="section-label" id="sec6">6 — Jelajahi per kabupaten/kota</div>
+  <div class="section-label" id="sec6"><span class="n">6</span>Jelajahi per kabupaten/kota</div>
   <div class="section-note">Pilih kabupaten/kota untuk melihat tren dan komposisi tutupan lahannya. Tombol <b>Lapisan periode</b> mengganti warna latar grafik tren sesuai masa jabatan Presiden, Gubernur, atau Bupati/Wali Kota. Data Bupati/Wali Kota baru terverifikasi untuk 80 dari 119 kabupaten/kota.</div>
   <div class="card" style="margin-bottom:14px;">
     <div class="explorer-bar">
@@ -566,7 +607,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
     <div class="movers-row" id="moversRow"><!-- filled by JS --></div>
   </div>
 
-  <div class="section-label" id="sec7">7 — Peta tutupan lahan KLHK</div>
+  <div class="section-label" id="sec7"><span class="n">7</span>Peta tutupan lahan KLHK</div>
   <div class="section-note">Peta ini memakai skema klasifikasi KLHK dengan 24 kelas. Gunakan kotak pencarian di pojok kiri atas untuk menuju lokasi tertentu, atau perbesar peta untuk melihat pola di tingkat kabupaten/kota. Arahkan kursor ke suatu wilayah untuk melihat namanya; garis batas 119 kabupaten/kota dapat disembunyikan melalui ikon peta di bilah alat. Ikon cahaya menampilkan citra cahaya malam (<i>night-time lights</i>, NTL) sebagai pembanding visual area terbangun, tersedia untuk tahun 2015 dan 2019–2022.</div>
   <div class="card" style="margin-bottom:14px;">
     <div class="map-bar">
@@ -601,7 +642,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
   </div>
 
   <!-- Section 8: Esri Sentinel-2 summary (mirrors sections 1–5) -->
-  <div class="section-label" id="sec8">8 — Ringkasan tutupan lahan Esri Sentinel-2, 2017–2025</div>
+  <div class="section-label" id="sec8"><span class="n">8</span>Ringkasan tutupan lahan Esri Sentinel-2, 2017–2025</div>
   <div class="section-note">Bagian ini merangkum data Esri Sentinel-2 dengan pola yang sama seperti bagian 1–5, lalu membandingkannya dengan data KLHK pada tahun-tahun yang beririsan. Kedua sumber tidak dapat disandingkan kelas per kelas: Esri tidak memisahkan sawah dari tegalan, tidak memiliki kelas pertambangan, dan memasukkan kebun campuran ke kelas Pepohonan atau Padang Rumput/Semak. Hasil klasifikasi Esri juga cukup berfluktuasi dari tahun ke tahun, sehingga perbandingan awal dan akhir periode di bagian ini memakai rata-rata dua tahun (2017–2018 dibanding 2024–2025).</div>
 
   <div class="kpi-row esri-kpis" id="esriKpiRow"><!-- filled by JS --></div>
@@ -681,7 +722,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
     </div>
   </div>
 
-  <div class="section-label" id="sec9">9 — Peta tutupan lahan · Esri Sentinel-2 10 m</div>
+  <div class="section-label" id="sec9"><span class="n">9</span>Peta tutupan lahan · Esri Sentinel-2 10 m</div>
   <div class="section-note">Peta tahunan dari citra Sentinel-2 beresolusi 10 m (Esri, Impact Observatory, dan Microsoft) dengan 9 kelas untuk tahun 2017–2025. Peta ini lebih rinci daripada peta KLHK di bagian 7 dan menjangkau tahun yang lebih baru. Namun, skema kelasnya berbeda: sawah, tegalan, dan kebun campuran, misalnya, seluruhnya masuk ke kelas "Lahan Pertanian". Karena itu, kedua sumber lebih tepat dibandingkan secara visual daripada melalui angka luasnya.</div>
   <div class="card" style="margin-bottom:14px;">
     <div class="map-bar">
@@ -715,7 +756,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
     <div class="legend" id="landcoverLegend3" style="margin-top:10px;"></div>
   </div>
 
-  <div class="section-label" id="sec10">10 — Jelajahi per kabupaten/kota · Esri Sentinel-2</div>
+  <div class="section-label" id="sec10"><span class="n">10</span>Jelajahi per kabupaten/kota · Esri Sentinel-2</div>
   <div class="section-note">Luas setiap kelas dihitung langsung dari piksel 10 m di dalam batas 119 kabupaten/kota untuk setiap tahun 2017–2025. Perlu dicatat bahwa Esri mengklasifikasikan setiap tahun secara terpisah, sehingga sebagian perubahan antartahun lebih mencerminkan perbedaan hasil klasifikasi daripada perubahan lahan yang sebenarnya. Gejala ini paling jelas pada kelas Pepohonan dan Padang Rumput/Semak, yang luasnya se-Jawa bisa bergeser ratusan ribu hektare dari satu tahun ke tahun berikutnya. Tren jangka panjang tetap layak dibaca, tetapi selisih antara dua tahun yang berdekatan perlu ditafsirkan dengan hati-hati. Tombol <b>Lapisan periode</b> berfungsi sama seperti di bagian 6.</div>
   <div class="card" style="margin-bottom:14px;">
     <div class="explorer-bar">
@@ -764,7 +805,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
     <div class="movers-row" id="esriMoversRow"><!-- filled by JS --></div>
   </div>
 
-  <div class="section-label" id="sec11">11 — Peta kepadatan penduduk</div>
+  <div class="section-label" id="sec11"><span class="n">11</span>Peta kepadatan penduduk</div>
   <div class="section-note">Kepadatan dihitung dengan dua cara: <b>Kepadatan Penduduk</b> (jumlah penduduk dibagi luas administratif) dan <b>Kepadatan Penduduk Perkotaan</b> (jumlah penduduk dibagi luas kelas "Permukiman" KLHK). Keduanya tersedia untuk Sensus 2000, 2010, dan 2020. Pada Sensus 2000, penduduk 13 wilayah hasil pemekaran diperkirakan dari data wilayah induknya dan diberi tanda "*". Arahkan kursor atau klik suatu wilayah untuk melihat rinciannya, atau gunakan menu "Lompat ke…" untuk mencari kabupaten/kota tertentu. Penjelasan penyesuaian data beserta keterbatasannya tersedia pada catatan metodologi di bawah peta.</div>
   <div class="card" style="margin-bottom:14px;">
     <div class="map-bar">
@@ -872,7 +913,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
     </ul>
   </div>
 
-  <div class="section-label" id="sec12">12 — Laju pertumbuhan penduduk vs. permukiman (LPP &amp; LPAP)</div>
+  <div class="section-label" id="sec12"><span class="n">12</span>Laju pertumbuhan penduduk vs. permukiman (LPP &amp; LPAP)</div>
   <div class="section-note">
     <b>LPP</b> (laju pertumbuhan penduduk) dan <b>LPAP</b> (laju pertumbuhan area permukiman) dihitung sebagai laju
     pertumbuhan majemuk tahunan (CAGR): <code>((nilai akhir ÷ nilai awal)^(1/jumlah tahun) − 1) × 100%</code>. Data
@@ -920,7 +961,7 @@ body:not([data-theme="dark"]) .fab-link:hover,body:not([data-theme="dark"]) .fab
   </div>
 
   <!-- Section 13 (Des 2026) -->
-  <div class="section-label" id="sec13">13 — Membaca data dengan hati-hati: denyut pembaruan &amp; kesepakatan sumber</div>
+  <div class="section-label" id="sec13"><span class="n">13</span>Membaca data dengan hati-hati: denyut pembaruan &amp; kesepakatan sumber</div>
   <div class="section-note">Dua pemeriksaan atas data yang dipakai di halaman ini, dihitung dari angka yang sama tanpa sumber baru. Keduanya tidak membatalkan tren di atas, tetapi menunjukkan bagian mana yang aman dibaca sebagai laju tahunan dan mana yang tidak.</div>
   <div class="card rel-card">
     <div class="rel-head">
