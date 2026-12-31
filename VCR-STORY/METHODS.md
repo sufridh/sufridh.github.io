@@ -2,7 +2,7 @@
 
 How this study was set up, what earlier research it builds on, how each result on this site was computed, which hypotheses have been tested so far, and what the data cannot show.
 
-**Status.** This is a personal, exploratory study and it is not peer reviewed. The definitions were fixed during a pilot on 13–16 Dec, and the results below use all twelve nights in FollowBoard's archive (13–24 Dec). No night was set aside beforehand as a test set, except where a model is fitted on some nights and checked on later ones (section 4.7). Read the results as patterns to test further, not as confirmed findings.
+**Status.** This is a personal, exploratory study and it is not peer reviewed. The definitions were fixed during a pilot on 13–16 Dec, and the results below use all eighteen nights in FollowBoard's archive (13–30 Dec), the whole event. No night was set aside beforehand as a test set, except where a model is fitted on some nights and checked on later ones (section 4.7). Read the results as patterns to test further, not as confirmed findings.
 
 ## 1. Research questions and hypotheses
 
@@ -18,12 +18,12 @@ A hypothesis counts as unsupported if its estimate has the wrong sign or its 95%
 
 | Hypothesis | What it predicts | Status | Result so far |
 |---|---|---|---|
-| H1a | Ties within a faction are stronger than where and when its members go would produce on their own. | Partly tested | Players were near each other 1.57–2.37 times as much as the time-shifted baseline gives, on every night. The same-faction share beat the place-and-hour baseline by at most 3 points and was not above it on 5 of the 10 main nights. So most same-faction contact comes from sharing workplaces and bases. |
-| H1b | Meetings between factions are more frequent in contested areas than in a faction's core area, given that both are present. | Not tested | Turf maps and shared core land exist (section 4.8), but the encounter model per cell and hour has not been fitted. One related pattern: Capella and SHENRIR met 40% less often than their places and hours predict. |
+| H1a | Ties within a faction are stronger than where and when its members go would produce on their own. | Partly tested | Players were near each other 1.57–3.12 times as much as the time-shifted baseline gives, on every night. The same-faction share beat the place-and-hour baseline by at most 3 points and was not above it on 7 of the 16 main nights; on the best-tracked player-nights it was not above it on any night. So most same-faction contact comes from sharing workplaces and bases. |
+| H1b | Meetings between factions are more frequent in contested areas than in a faction's core area, given that both are present. | Not tested | Turf maps and shared core land exist (section 4.8), but the encounter model per cell and hour has not been fitted. One related pattern: Capella and SHENRIR met 14% less often than their places and hours predict. |
 | H1c | Overlap of two players' activity spaces on one day predicts a new tie the next day, beyond faction and earlier ties. | Not tested | Activity spaces are computed, but the dyad-level model has not been fitted. |
-| H1d | Pairs with an earlier tie meet sooner and more often; for strangers, each meeting raises the chance of meeting again. | Partly tested | Over the twelve nights, pairs that met four or more times met again the next day 53–77% of the time, against 6–13% for pairs that did not meet. Faction and workplace are not controlled yet, and the relational event model has not been fitted. |
-| H2 | Betweenness and hosting share on one day go with more outcome-based power the next day, allowing for role, audience size and visibility. | Not tested | Betweenness is computed for all 259 players, but it rises with hours visible (ρ = 0.56). Outcome-based power has not been coded yet. |
-| H3 | Reserved: defined only if a clear shift in power happens during the event. | Reserved | The 15 Dec lottery was described, not tested: gang members' same-group meeting share went from 0.16 to 0.53. Gang labels were remade that night, so part of that jump comes from the new definitions. |
+| H1d | Pairs with an earlier tie meet sooner and more often; for strangers, each meeting raises the chance of meeting again. | Partly tested | Over the eighteen nights, pairs that met four or more times met again the next day 53–83% of the time, against 6–15% for pairs that did not meet. Faction and workplace are not controlled yet, and the relational event model has not been fitted. |
+| H2 | Betweenness and hosting share on one day go with more outcome-based power the next day, allowing for role, audience size and visibility. | Not tested | Betweenness is computed for all 268 players, but it rises with hours visible (ρ = 0.53). Outcome-based power has not been coded yet. |
+| H3 | Reserved: defined only if a clear shift in power happens during the event. | Reserved | The 15 Dec lottery was described, not tested: gang members' same-group meeting share went from 0.16 to 0.55 (0.13 to 0.49 on the best-tracked player-nights). Gang labels were remade that night, so part of that jump comes from the new definitions. |
 
 Some analyses on this site go beyond the original framework: the trip and road analysis, the traced land-use map, the model of how far trips follow the city's design, the nightly gang turf, and the link between police presence and hype moments. These were added during the work and are described as exploratory.
 
@@ -67,13 +67,13 @@ Trip counts between zones are modelled with gravity models, which can be derived
 
 ## 3. Data
 
-- **Positions.** FollowBoard's public archive for VCR STORY 2026 gives each live streamer's in-game position about every 12 s, from 16:30 or 18:00 to 03:00 JST. Over 13–24 Dec this is 2,286,637 positions from 259 players. On 21–22 Dec FollowBoard tracked few streamers, so those nights are thin and are left out of the trip models.
+- **Positions.** FollowBoard's public archive for VCR STORY 2026 gives each live streamer's in-game position about every 12 s, from 16:30 or 18:00 to 03:00 JST. Over 13–30 Dec, the whole event, this is 3,781,873 positions from 268 players. On 21–22 Dec FollowBoard tracked few streamers, so those nights are thin and are left out of the trip models.
 
 - **Who is visible.** A position exists only while a streamer was live and archived. In the pilot, police were visible for 68–74% of busy time at the median, EMS for 65–83% and crews for 44–61%.
 
 - **Groups.** Factions are FollowBoard's daily labels, captured when each day's archive was built, so they can lag changes in the game. Gang labels were remade on 15 Dec.
 
-- **Hype moments.** FollowBoard marks times when several streamers' chats spiked together: 482 moments on 16–20 and 23–24 Dec.
+- **Hype moments.** FollowBoard marks times when several streamers' chats spiked together: 895 moments matched to positions on 16–20 and 23–30 Dec.
 
 - **Heists.** Outcomes for 16 heists on 16–19 Dec come from an unofficial fan record kept by @Sanzou3506.
 
@@ -87,7 +87,7 @@ Positions are put on a 15 s grid for meetings and turf. Distance is summed betwe
 
 ### 4.2 Meetings
 
-A meeting is two players within 10 m of each other for 2 minutes or more, with gaps of up to 60 s bridged. Over the twelve nights there are 36,415 meetings. Being close does not prove that two players talked; a video check is set up (section 5).
+A meeting is two players within 10 m of each other for 2 minutes or more, with gaps of up to 60 s bridged. Over the eighteen nights there are 69,440 meetings. Being close does not prove that two players talked; a video check is set up (section 5).
 
 ### 4.3 Chance baselines
 
@@ -101,33 +101,33 @@ With 1,000 runs, the smallest possible p-value is 0.001.
 
 ### 4.4 Meeting network and brokerage
 
-Players are nodes and meetings are ties, weighted by the number of meetings. Betweenness is computed with distance = 1 / meetings, normalised and shown as a percentage ([Brandes 2001](https://doi.org/10.1080/0022250x.2001.9990249) (not read in full)). The 13–24 Dec network has 259 nodes, 11,723 pairs and a density of 0.35. Outside share is the share of a player's meetings with people from other groups. Repeat meetings are counted as the chance of meeting on the next day, by how often a pair met on the day before.
+Players are nodes and meetings are ties, weighted by the number of meetings. Betweenness is computed with distance = 1 / meetings, normalised and shown as a percentage ([Brandes 2001](https://doi.org/10.1080/0022250x.2001.9990249) (not read in full)). The 13–30 Dec network has 268 nodes, 16,354 pairs and a density of 0.46. Outside share is the share of a player's meetings with people from other groups. Repeat meetings are counted as the chance of meeting on the next day, by how often a pair met on the day before.
 
 ### 4.5 Activity space and range
 
-Radius of gyration is the spread of a player's positions around their average position over one day. Median values: crews 1,025 m, police 853 m, businesses 701 m, EMS 648 m, mechanics 472 m. Kernel activity spaces (95% range and 50% core) are computed on a 50 m grid. Hotspots are found with the Gi* statistic on 100 m cells ([Getis & Ord 1992](https://doi.org/10.1111/j.1538-4632.1992.tb00261.x) (not read in full)).
+Radius of gyration is the spread of a player's positions around their average position over one day. Median values: crews 1,115 m, police 906 m, businesses 751 m, EMS 702 m, mechanics 534 m. Kernel activity spaces (95% range and 50% core) are computed on a 50 m grid. Hotspots are found with the Gi* statistic on 100 m cells ([Getis & Ord 1992](https://doi.org/10.1111/j.1538-4632.1992.tb00261.x) (not read in full)).
 
 ### 4.6 Trips and roads
 
-A stop is staying within 40 m for 2 minutes or more, and a trip is 100 m or more of movement between two stops. The framework had planned 50 m and 5 minutes, after [Li et al. 2008](https://doi.org/10.1145/1463434.1463477) (not read in full); shorter stops were used because many roleplay scenes are brief. There are 38,279 trips, 1,614 of which contain a teleport and are left out of the counts. The median trip is 0.89 km and 34% start and end in the same 500 m zone. Trip ends are counted in 500 m zones. Each trip is matched to the road network traced from the map (4,558 segments between 3,208 junctions), and 38,088 trips were matched. Road use is compared with each segment's position in the network by rank correlation. Trips that cross a pause in a stream keep their start and end, but part of the route is missing.
+A stop is staying within 40 m for 2 minutes or more, and a trip is 100 m or more of movement between two stops. The framework had planned 50 m and 5 minutes, after [Li et al. 2008](https://doi.org/10.1145/1463434.1463477) (not read in full); shorter stops were used because many roleplay scenes are brief. There are 62,428 trips, 3,658 of which contain a teleport and are left out of the counts. The median trip is 0.84 km and 36% start and end in the same 500 m zone. Trip ends are counted in 500 m zones. Each trip is matched to the road network traced from the map (4,558 segments between 3,208 junctions), and 62,077 trips were matched. Road use is compared with each segment's position in the network by rank correlation. Trips that cross a pause in a stream keep their start and end, but part of the route is missing.
 
 ### 4.7 Land use and the design model
 
 Land cover is classified from the map's legend colours and traced into shapes. A check of 400 points (40 per class) found 94.5% agreement. Each of the 1,717 buildings gets an LBCS use from the first source that applies: a VCR group that runs it (64 buildings, from where groups stop), an in-game service nearby, a named site, or the building's form. Planning blocks are the areas enclosed by roads, rail and water.
 
-The design model asks how much of where players go follows the city as designed. It is a Poisson gravity model of 24,186 trips between 106 zones of 500 m, with an effect for each origin, log distance, and destination pull from the designed land use only (in-game services, named sites and building form, with VCR use left out). It is fitted on 13–16 Dec and tested on 17–20 Dec and on 23–24 Dec. The share explained is 1 − deviance ÷ deviance of an origin-only model. On new nights the designed land use explains 73% and 66%, against 50% and 46% for distance alone; adding VCR-run buildings raises this to 75% and 67%. Each zone's arrivals divided by the arrivals predicted from design give its excess, with 95% intervals from 200 resamples of player-nights; a zone counts as above design when the lower bound exceeds 1.25. Twelve zones are above design and take 38% of arrivals against 17% expected. All five gang bases are in them.
+The design model asks how much of where players go follows the city as designed. It is a Poisson gravity model of 37,398 trips between 125 zones of 500 m, with an effect for each origin, log distance, and destination pull from the designed land use only (in-game services, named sites and building form, with VCR use left out). It is fitted on 13–16 Dec and tested on 17–20, 23–24 and 25–30 Dec. The share explained is 1 − deviance ÷ deviance of an origin-only model. On new nights the designed land use explains 75%, 68% and 72%, against 51%, 47% and 49% for distance alone; adding VCR-run buildings raises this to 77%, 69% and 73%. Each zone's arrivals divided by the arrivals predicted from design give its excess, with 95% intervals from 200 resamples of player-nights; a zone counts as above design when the lower bound exceeds 1.25. Fifteen zones are above design and take 38% of arrivals against 17% expected. All five gang bases are in them.
 
 ### 4.8 Gang turf
 
-For each gang and night, members' positions on 15 s snapshots are counted on a 50 m grid and smoothed with a Gaussian kernel (sigma 100 m). The core is the densest set of cells holding 50% of the total. A gang counts on nights with 3 or more members on the map. A gang's base is the 100 m cell where its members were most often over 15–20 Dec. Gang core land fell from 1.97 km² on 15 Dec to 1.00 km² on 18 Dec, then was 1.27 and 1.37 km² on 23 and 24 Dec. Each night, 23–34% of it lay in two or more gangs' cores.
+For each gang and night, members' positions on 15 s snapshots are counted on a 50 m grid and smoothed with a Gaussian kernel (sigma 100 m). The core is the densest set of cells holding 50% of the total. A gang counts on nights with 3 or more members on the map. A gang's base is the 100 m cell where its members were most often over 15–20 Dec. Gang core land fell from 1.97 km² on 15 Dec to 1.00 km² on 18 Dec, then was 1.22–1.63 km² a night on 23–30 Dec. Each night, 14–34% of it lay in two or more gangs' cores.
 
 ### 4.9 Lottery night
 
-Player-days with at least one visible hour on 13–14 Dec are compared with 15–24 Dec by Mann–Whitney U tests. This is descriptive: there are only two nights before the lottery, and the gang labels changed that night.
+Player-days with at least one visible hour on 13–14 Dec are compared with 15–30 Dec by Mann–Whitney U tests. This is descriptive: there are only two nights before the lottery, and the gang labels changed that night.
 
 ### 4.10 Heists and hype
 
-Heists were found from positions: a gang's members gathering at the jewellery store or Union Depository while police converged on it, 16–19 Dec. Each hype moment is matched to everyone's positions on a 15 s grid at that minute. For gang members, the chance of being part of a hype moment is compared by the number of police within 150 m, using an odds ratio between members at the same moment. With four or more police nearby the odds ratio is 2.27 (95% interval 1.85–2.78); on 23–24 Dec alone it is 1.87 (1.32–2.56). With three or more gang-mates nearby it is 0.83 (0.69–0.98).
+Heists were found from positions: a gang's members gathering at the jewellery store or Union Depository while police converged on it, 16–19 Dec. Each hype moment is matched to everyone's positions on a 15 s grid at that minute. For gang members, the chance of being part of a hype moment is compared by the number of police within 150 m, using an odds ratio between members at the same moment. With four or more police nearby the odds ratio is 2.17 (95% interval 1.85–2.53); it is 1.87 (1.32–2.56) on 23–24 Dec and 2.09 (1.70–2.58) on 25–30 Dec. With three or more gang-mates nearby it is 0.87 (0.77–0.97).
 
 ## 5. Checks and robustness
 
@@ -136,8 +136,9 @@ Heists were found from positions: a gang's members gathering at the jewellery st
 | Meetings vs video | 150 clips coded blind: 100 meetings and 50 near misses. Targets: at least 70% of meetings show interaction, under 30% of near misses do, and agreement between coders of κ ≥ 0.70 ([Cohen 1960](https://doi.org/10.1177/001316446002000104) (not read in full)). | Set up, not coded |
 | Position error | FollowBoard positions within 25 m of the position seen on stream. | Not done |
 | Land-cover tracing | 400 check points, 40 per class. | Done: 94.5% |
-| Design model on new nights | Fit on 13–16 Dec, test on 17–20 and 23–24 Dec. | Done |
+| Design model on new nights | Fit on 13–16 Dec, test on 17–20, 23–24 and 25–30 Dec. | Done |
 | Zone size | Design excess with 250 m, 500 m and 1 km zones and with planning blocks. The gang-base excess holds at 250 m, 500 m and in blocks, and fades at 1 km. | Done |
+| Tracking gaps | The main results rerun on player-nights with under 30% and under 20% of tracked time in gaps over 60 s (1,784 and 894 of 3,205). Contact above chance holds (1.40–3.16×), repeat meetings hold (4+ meetings: 50–100% next day, against 8–34%), the lottery jump holds but is smaller (0.13 → 0.49), and the busiest zone pairs stay the same (Spearman 0.95). The small same-group excess over the place-and-hour baseline disappears. | Done |
 | Meeting thresholds | 5, 10 and 25 m; 1, 2 and 5 minutes. | Not done |
 | Grid size, HQs, visibility | 50, 100 and 200 m grids; HQ cells removed; well-visible players only; top 10% of streamers removed. | Not done |
 | Many tests | False discovery rate control across hypotheses ([Benjamini & Hochberg 1995](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) (not read in full)). | Not applied yet |
@@ -147,7 +148,7 @@ Heists were found from positions: a gang's members gathering at the jewellery st
 
 - **Only streamers are seen.** Players who do not stream, and streamers while offline, are invisible. Meetings with them are missed, and groups with fewer streamers look less social and smaller.
 
-- **Visibility differs by role.** Police and EMS are visible more of the time than crews. Brokerage rises with hours visible (ρ = 0.56), so some of it is exposure. Exposure is not yet adjusted for.
+- **Visibility differs by role.** Police and EMS are visible more of the time than crews. Brokerage rises with hours visible (ρ = 0.53), so some of it is exposure. Exposure is not yet adjusted for.
 
 - **Close is not the same as interacting.** Until the video check is done, a meeting means being within 10 m for 2 minutes.
 
@@ -156,6 +157,7 @@ Heists were found from positions: a gang's members gathering at the jewellery st
 - **Labels and lottery.** Faction labels can lag the game, and the gang labels changed on 15 Dec. The lottery comparison has only two nights before it.
 
 - **Thin and uneven nights.** 16 Dec was shorter, and 21–22 Dec tracked few players.
+- **Tracking gaps.** FollowBoard logs a streamer about every 12 s, but at the median 28% of a player-night's tracked time sits in gaps over 60 s, and 47% of trips cross such a gap. Meetings in a gap are missed, and routes and road counts are lower bounds. The main results hold on the best-tracked player-nights (section 5).
 
 - **Circularity.** VCR-run buildings are defined from the same stops that make the trips. The designed-only model avoids this, but the VCR terms are descriptive.
 

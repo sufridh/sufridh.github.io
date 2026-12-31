@@ -226,7 +226,7 @@ dialog button{background:var(--ink);color:var(--bg);border:0;border-radius:10px;
     <label for="mapfile" id="loadlbl" title="Choose the saved atlas, or drop it on the map">2. Load map<input id="mapfile" type="file" accept="image/*"></label>
     <button id="lyHot" aria-pressed="false" title="Getis–Ord Gi* hotspots, 100 m cells">Hotspots</button>
     <button id="lyTer" aria-pressed="false" title="Each gang's core area on the chosen night, 15–24 Dec">Gang turf</button>
-    <button id="lyFlow" aria-pressed="false" title="Trips on each road and the busiest zone pairs, 13–24 Dec">Road flows</button>
+    <button id="lyFlow" aria-pressed="false" title="Trips on each road and the busiest zone pairs, 13–30 Dec">Road flows</button>
     <button id="lyHeist" aria-pressed="false" title="Heist targets, and the heists found on 16–19 Dec">Heists</button>
     <button id="lyHype" aria-pressed="false" title="Moments when several streamers' chats spiked together, shown in the replay">Hype</button>
     <button id="lyTrails" aria-pressed="true">Trails</button>
@@ -287,31 +287,31 @@ details ul{padding-left:18px;margin:8px 0}
 <main><section class="vhead" data-view="copresence"><h2>Co-presence: who meets whom</h2><p>Research section 1. When and where players are together, whether they meet more often than chance would give, whether meetings repeat (H1a–H1d), and who links the groups.</p></section><section class="vhead" data-view="territory"><h2>Territory: gang turf</h2><p>Research section 2. How the five gangs formed after the 15 December lottery, and how their core areas shrank and overlapped.</p></section><section class="vhead" data-view="power"><h2>Power: policing and conflict</h2><p>Research section 3. Heists, where police gathered, and the moments viewers reacted to.</p></section><section class="vhead" data-view="mobility"><h2>Mobility and flows</h2><p>Research section 4. How far each role roams, where trips go, and which roads carry them.</p></section><section class="vhead" data-view="space"><h2>Designed against produced space</h2><p>Research section 5. The game map traced into land cover, building uses and zoning blocks, and how far VCR players depart from the city's design.</p></section>
 <section class="intro" data-view="map">
   <div>
-    <h2>Twelve nights of a roleplay city, mapped</h2>
+    <h2>Eighteen nights of a roleplay city, mapped</h2>
     <p>VCR STORY is a GTA V roleplay server where streamers play characters in Los Santos. FollowBoard logged each live streamer's position about every 12 seconds. This page treats those positions the way an urban researcher treats GPS traces: where people go, who they meet, and how groups use the city. Use the map above to replay any night, open any player, or watch one player's trips. Below are short facts, then the findings. Each finding has a box with the method and its limits.</p>
   </div>
   <div class="kpis">
-    <div><b class="num">2,286,637</b><span>position fixes, 13–24 Dec</span></div>
-    <div><b class="num">259</b><span>players with a known identity</span></div>
-    <div><b class="num">36,415</b><span>meetings: 10 m apart for 2+ min</span></div>
+    <div><b class="num">3,781,873</b><span>position fixes, 13–30 Dec</span></div>
+    <div><b class="num">268</b><span>players with a known identity</span></div>
+    <div><b class="num">69,440</b><span>meetings: 10 m apart for 2+ min</span></div>
     <div><b class="num" id="kKm">–</b><span>km driven, run and flown in total</span></div>
   </div>
 </section>
 
 <section class="facts" id="facts" data-view="map">
   <h2>Did you know?</h2>
-  <p class="note">Records from the twelve nights. Each card opens that moment or player on the map.</p>
+  <p class="note">Records from the eighteen nights. Each card opens that moment or player on the map.</p>
   <div class="fgrid" id="fgrid"></div>
 </section>
 
 <section class="finding" id="findings" data-view="copresence">
   <div>
     <h2>The town is busiest from about 8 pm until the recording stops at 3 am</h2>
-    <p class="lede">On the ten main nights, the number of players on the map reaches 80% of its peak between 19:40 and 21:40 JST and stays near that level until 03:00. The peak is around midnight.</p>
-    <p class="say">On most nights 174 to 185 players were on the map at the same time. Hover the chart to read any moment, or click it to open that time in the replay.</p>
+    <p class="lede">On the sixteen main nights, the number of players on the map reaches 80% of its peak between 19:40 and 21:40 JST and stays near that level until 03:00 (02:00 on 30 Dec). The peak is around midnight.</p>
+    <p class="say">On most nights 168 to 206 players were on the map at the same time. Hover the chart to read any moment, or click it to open that time in the replay.</p>
     <details><summary>For researchers</summary>
-      <ul><li>Distinct players with a fix in each 10-minute bin, by day. Peaks: 135 (13 Dec), 183 (14 Dec), 180 (15 Dec), 185 (16 Dec), 177 (17 Dec), 177 (18 Dec), 183 (19 Dec), 174 (20 Dec), 18 (21 Dec), 11 (22 Dec), 183 (23 Dec), 182 (24 Dec).</li>
-      <li>FollowBoard's archive runs from 16:30 (13–15 Dec) or 18:00 (from 16 Dec) to 03:00 JST, so activity after 03:00 is not observed.</li><li>21 and 22 Dec were thin nights: only 23 and 16 streamers were tracked, so they are shown faded. Full nights resumed on 23 and 24 Dec.</li>
+      <ul><li>Distinct players with a fix in each 10-minute bin, by day. Peaks: 135 (13 Dec), 183 (14 Dec), 180 (15 Dec), 185 (16 Dec), 177 (17 Dec), 177 (18 Dec), 183 (19 Dec), 174 (20 Dec), 18 (21 Dec), 11 (22 Dec), 183 (23 Dec), 182 (24 Dec), 180 (25 Dec), 183 (26 Dec), 174 (27 Dec), 168 (28 Dec), 180 (29 Dec), 206 (30 Dec).</li>
+      <li>FollowBoard's archive runs from 16:30 (13–15 Dec) or 18:00 (from 16 Dec) to 03:00 JST, so activity after 03:00 is not observed.</li><li>21 and 22 Dec were thin nights: only 23 and 16 streamers were tracked, so they are shown faded. Full nights resumed on 23 Dec and ran to the end of the event.</li>
       <li>Visibility depends on whether a streamer was live and archived: this is the rhythm of streams, not of characters.</li></ul>
     </details>
   </div>
@@ -323,14 +323,14 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" data-view="copresence">
   <div>
     <h2>Half of all time is spent in 23 blocks</h2>
-    <p class="lede">Players visited 2,129 blocks of 100 m, but 23 of them hold half of all the time spent in the city.</p>
-    <div class="big3"><div><b class="num acc">145</b><span>hotspot blocks, holding 75.2% of time</span></div><div><b class="num">35%</b><span>of time in the 10 busiest blocks</span></div><div><b class="num">0.92</b><span>Gini of time across blocks</span></div></div>
+    <p class="lede">Players visited 2,547 blocks of 100 m, but 23 of them hold half of all the time spent in the city.</p>
+    <div class="big3"><div><b class="num acc">157</b><span>hotspot blocks, holding 75.8% of time</span></div><div><b class="num">34%</b><span>of time in the 10 busiest blocks</span></div><div><b class="num">0.92</b><span>Gini of time across blocks</span></div></div>
     <p class="say">They are the police station, the hospital, the mechanic shop and a few businesses. Most of the rest of the map is the roads between them. Drag the slider to see how quickly the share of time adds up.</p>
-    <button class="go" data-go="hot">Show the 145 hotspots on the map</button>
+    <button class="go" data-go="hot">Show the 157 hotspots on the map</button>
     <details><summary>For researchers</summary>
-      <ul><li>Player-hours per 100 m cell, all twelve nights, from 15 s snapshots; a fix older than 30 s counts as not visible.</li>
+      <ul><li>Player-hours per 100 m cell, all eighteen nights, from 15 s snapshots; a fix older than 30 s counts as not visible.</li>
       <li>Hotspots: Getis–Ord Gi* (3×3 neighbourhood including the cell) over the full 75 × 100 grid, one-sided, Benjamini–Hochberg at 5%.</li>
-      <li>Gini 0.917 over visited cells; 254 cells hold 90% of time.</li></ul>
+      <li>Gini 0.924 over visited cells; 283 cells hold 90% of time.</li></ul>
     </details>
   </div>
   <div>
@@ -342,13 +342,13 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" data-view="copresence">
   <div>
     <h2>Who meets whom depends mostly on where people spend their time</h2>
-    <p class="lede">Players met about twice as often as chance would predict, and about a third of meetings were between members of the same group. Most of that same-group share comes from people working in the same places. Once place and hour are allowed for, it drops by at most 3 points, and on 5 of the 10 main nights it disappears.</p>
-    <p class="say">To test this, the people in the same 100 m block in the same hour were shuffled 1,000 times, and the same-group share hardly changed. In the group-pair view, most pairs met about as often as their places and hours predict. The clearest exception is Capella and SHENRIR, who met 40% less often than expected (63 meetings).</p>
+    <p class="lede">Players met two to three times as often as chance would predict, and a third to a half of that contact was between members of the same group. Most of that same-group share comes from people working in the same places. Once place and hour are allowed for, it drops by at most 3 points, and on 7 of the 16 main nights it disappears.</p>
+    <p class="say">To test this, the people in the same 100 m block in the same hour were shuffled 1,000 times, and the same-group share hardly changed. In the group-pair view, most pairs met about as often as their places and hours predict. The pairs that met least, relative to that, were Capella with SHENRIR and Capella with the Supermarket, each 14% below expected.</p>
     <button class="go" data-go="fac">Open the faction network</button>
     <details><summary>For researchers</summary>
-      <ul><li>Contact: pair-minutes within 10 m vs a circular time-shift null (offset ≥ 30 min, 1,000 runs): 1.57–2.37× chance on the ten main nights, p ≤ 0.001 on every night.</li>
-      <li>Same-faction share vs two nulls (1,000 runs each): time-shift, and labels shuffled within 100 m cell × clock hour. Above the cell-hour null (p ≤ 0.01) on 13 Dec, 14 Dec, 15 Dec, 16 Dec, 19 Dec; not on 17 Dec, 18 Dec, 20 Dec, 23 Dec, 24 Dec. Excess where above: 0.013–0.031.</li>
-      <li>Group pairs, 15–24 Dec: observed ÷ expected under the cell-hour null, 136 cross-group pairs, ratio 0.24–1.78. After Benjamini–Hochberg, 6 above chance (Card shop–Supermarket 1.23, EMS–Mechanics 1.18, Restaurants–Supermarket 1.16, Mechanics–Paulownia Crane 1.16, Mechanics–Snow Rabbit 1.16, Capella–Mechanics 1.15) and 4 below (Capella–ふわ★りぃむ 0.24, Capella–SHENRIR 0.60, Capella–Police 0.83, Police–Snow Rabbit 0.84).</li>
+      <ul><li>Contact: pair-minutes within 10 m vs a circular time-shift null (offset ≥ 30 min, 1,000 runs): 1.57–3.12× chance on the sixteen main nights, p ≤ 0.001 on every night.</li>
+      <li>Same-faction share vs two nulls (1,000 runs each): time-shift, and labels shuffled within 100 m cell × clock hour. Above the cell-hour null (p ≤ 0.01) on 13, 14, 15, 16, 19, 25, 26, 28 and 30 Dec; not on 17, 18, 20, 23, 24, 27 and 29 Dec. Excess where above: 0.011–0.031.</li>
+      <li>Group pairs, 15–30 Dec: observed ÷ expected under the cell-hour null, 136 cross-group pairs, ratio 0.33–1.89. After Benjamini–Hochberg, 12 above chance (Supermarket–ふわ★りぃむ 1.29, Card shop–Restaurants 1.19, Cafe de Cass–Mechanics 1.17, Mechanics–Snow Rabbit 1.16, Supermarket–熱血てふてカフェ 1.16, Restaurants–Supermarket 1.16, EMS–Mechanics 1.14, Card shop–Mechanics 1.12, Mechanics–Paulownia Crane 1.11, Capella–Mechanics 1.10, Mechanics–Supermarket 1.10, Mechanics–Police 1.08) and 6 below (Capella–SHENRIR 0.86, Capella–Supermarket 0.86, Paulownia Crane–Police 0.88, Capella–Police 0.89, Foxy Tempest–Police 0.90, Police–Snow Rabbit 0.91).</li>
       <li>Labels are each day's FollowBoard affiliation, which can lag in-game changes.</li></ul>
     </details>
   </div>
@@ -363,8 +363,8 @@ details ul{padding-left:18px;margin:8px 0}
     <p class="lede">A typical crew member's day spreads over a radius of about 1 km. Mechanics stay within about 500 m of their garage.</p>
     <p class="say">Radius of gyration measures how far a person's positions spread from their average spot over a day. Police also cover a lot of ground, and shop staff stay close to their shops. Each dot is one player on one day. Hover for the name, click to open the player.</p>
     <details><summary>For researchers</summary>
-      <ul><li>Radius of gyration per player-day, from 15 s snapshots, player-days with 1+ visible hour (n = 1925).</li>
-      <li>Medians: crews 1,025 m, unlabelled 873 m, police 853 m, businesses 701 m, EMS 648 m, mechanics 472 m. Kruskal–Wallis H = 441, p &lt; 0.001; player-days of one player are not independent, so treat the p-value as descriptive.</li>
+      <ul><li>Radius of gyration per player-day, from 15 s snapshots, player-days with 1+ visible hour (n = 3089).</li>
+      <li>Medians: crews 1,115 m, police 906 m, unlabelled 861 m, businesses 751 m, EMS 702 m, mechanics 534 m. Kruskal–Wallis H = 606, p &lt; 0.001; player-days of one player are not independent, so treat the p-value as descriptive.</li>
       <li>Short sessions shrink the radius; 16 Dec started later, and 21–22 Dec have few players.</li></ul>
     </details>
   </div>
@@ -376,10 +376,10 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" data-view="copresence">
   <div>
     <h2>Meeting someone today predicts meeting them tomorrow</h2>
-    <p class="lede">Pairs who met four or more times in a day had a 53–77% chance of meeting the next day. Pairs who never met: 6–13%.</p>
+    <p class="lede">Pairs who met four or more times in a day had a 53–83% chance of meeting the next day. Pairs who never met: 6–15%.</p>
     <p class="say">The same pairs keep meeting night after night. Crews, coworkers and friends all show up in the position data without any other information.</p>
     <details><summary>For researchers</summary>
-      <ul><li>All pairs present on both days; share meeting on day d+1 by the number of meetings on day d. Eleven transitions shown separately; the ranges above use the eight between consecutive main nights, since 21–22 Dec have few pairs.</li>
+      <ul><li>All pairs present on both days; share meeting on day d+1 by the number of meetings on day d. Seventeen transitions shown separately; the ranges above use the fourteen between consecutive main nights, since 21–22 Dec have few pairs.</li>
       <li>Descriptive only: no control yet for both players simply being online more. Planned: relational event model or SAOM with exposure offsets.</li></ul>
     </details>
   </div>
@@ -388,13 +388,13 @@ details ul{padding-left:18px;margin:8px 0}
 
 <section class="finding" data-view="copresence">
   <div>
-    <h2>The players who link separate groups are mostly shop staff</h2>
-    <p class="lede">Of the ten players who most often sit between groups that otherwise rarely meet, five work in shops or the pachislot parlour, four are police and one is EMS.</p>
-    <p class="say">Business players spend 75% of their meetings with people outside their own group, compared with 40% for police, because their customers come from everywhere. Switch the measure or the role to see other players.</p>
+    <h2>The players who link separate groups are mostly shop staff and police</h2>
+    <p class="lede">Of the ten players who most often sit between groups that otherwise rarely meet, four work in shops or the pachislot parlour and three are police; one each is a gang member, EMS and a mechanic.</p>
+    <p class="say">Business players spend 72% of their meetings with people outside their own group, compared with 32% for police, because their customers come from everywhere. Switch the measure or the role to see other players.</p>
     <details><summary>For researchers</summary>
-      <ul><li>Meeting network over 13–24 Dec: 259 nodes, 11,723 pairs, density 0.35. Betweenness with distance = 1 / meetings, normalised, shown as %.</li>
-      <li>Betweenness rises with hours visible (Spearman ρ = 0.56), so some brokerage is exposure. It is unrelated to activity area (ρ = 0.05).</li>
-      <li>Median share of meetings outside own group: businesses 0.75, EMS 0.74, mechanics 0.65, crews 0.56, police 0.40.</li></ul>
+      <ul><li>Meeting network over 13–30 Dec: 268 nodes, 16,354 pairs, density 0.46. Betweenness with distance = 1 / meetings, normalised, shown as %.</li>
+      <li>Betweenness rises with hours visible (Spearman ρ = 0.53), so some brokerage is exposure. It is unrelated to activity area (ρ = 0.05).</li>
+      <li>Median share of meetings outside own group: EMS 0.74, businesses 0.72, mechanics 0.65, crews 0.52, police 0.32.</li></ul>
     </details>
   </div>
   <div>
@@ -406,16 +406,16 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" id="trips" data-view="mobility">
   <div>
     <h2>Most trips are short and run between a few busy places</h2>
-    <p class="lede">Players made 36,665 trips between stops over twelve nights. A typical trip is 0.89 km on the road, and 34% never leave their 500 m zone.</p>
-    <div class="big3"><div><b class="num acc">0.89 km</b><span>median trip on the road</span></div><div><b class="num">34%</b><span>of trips stay in one zone</span></div><div><b class="num">47%</b><span>of trips between zones use the 30 busiest zone pairs</span></div></div>
-    <p class="say">The mechanic shop is at one end of 5 of the 6 busiest zone pairs. Mechanics make the shortest trips (median 0.61 km), and 54% of their trips stay in their own zone. EMS travel the furthest of the labelled roles (median 1.11 km). To see one player's routes, open them in Players view and pick a night under Trip replay.</p>
+    <p class="lede">Players made 58,770 trips between stops over eighteen nights. A typical trip is 0.84 km on the road, and 36% never leave their 500 m zone.</p>
+    <div class="big3"><div><b class="num acc">0.84 km</b><span>median trip on the road</span></div><div><b class="num">36%</b><span>of trips stay in one zone</span></div><div><b class="num">48%</b><span>of trips between zones use the 30 busiest zone pairs</span></div></div>
+    <p class="say">The busiest zone pair is the police station and the zone just south of it, mostly police moving around their base. The mechanic shop is at one end of 4 of the 6 busiest pairs. Mechanics make the shortest trips (median 0.56 km), and 56% of their trips stay in their own zone. EMS travel the furthest of the labelled roles (median 1.12 km). To see one player's routes, open them in Players view and pick a night under Trip replay.</p>
     <button class="go" data-go="flow">Show road flows on the map</button>
     <details><summary>For researchers</summary>
-      <ul><li>Trip: 100 m+ of movement between two consecutive stops (within 40 m for 2+ min), 38,279 in all. 1,614 that contain a jump faster than 80 m/s are left out of the counts here.</li>
-      <li>Routes: each position step snapped to FollowBoard's road mask with its own rules. Snapped routes are 21% longer than the straight steps, mostly where a step turns a corner. Median detour (road ÷ straight line between the two stops) 1.63.</li>
-      <li>48% of trips contain a pause over 60 s in the record; their ends count, but part of the route is missing. Trip lengths here use only trips with no pause (18,229).</li>
-      <li>Zones: a 500 m grid, 106 zones and 1,643 zone pairs used. A grid line runs through the police station, so many police trips between "Card shop · Legion Square" and "Police · Restaurants" are short moves around it.</li>
-      <li>Median 3.9 trips per visible hour per player-night. Trip table and OD matrices (per player and night, by role, by gang) are in the od folder beside this page.</li></ul>
+      <ul><li>Trip: 100 m+ of movement between two consecutive stops (within 40 m for 2+ min), 62,428 in all. 3,658 that contain a jump faster than 80 m/s are left out of the counts here.</li>
+      <li>Routes: each position step snapped to FollowBoard's road mask with its own rules. Snapped routes are 21% longer than the straight steps, mostly where a step turns a corner. Median detour (road ÷ straight line between the two stops) 1.64.</li>
+      <li>47% of trips contain a pause over 60 s in the record; their ends count, but part of the route is missing. Trip lengths here use only trips with no pause (31,070).</li>
+      <li>Zones: a 500 m grid, 125 zones and 2,160 zone pairs used. A grid line runs through the police station, so many police trips between "Police · Card shop" and "ビジラン亭" (76% of that pair's trips) are short moves around it.</li>
+      <li>Median 3.4–4.1 trips per visible hour per player-night, depending on role. Trip table and OD matrices (per player and night, by role, by gang) are in the od folder beside this page.</li></ul>
     </details>
   </div>
   <div>
@@ -428,9 +428,9 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" id="roads" data-view="mobility">
   <div>
     <h2>A few arterial streets carry most of the traffic</h2>
-    <p class="lede">The road network traced from the map has 4,558 road segments between 3,208 junctions. Matched to 38,088 trips, the median arterial segment carried 271 trips over the twelve nights, against 36 for freeways and 37 for local streets.</p>
-    <div class="big3"><div><b class="num acc">271</b><span>trips on the median arterial segment</span></div><div><b class="num">36</b><span>trips on the median freeway segment</span></div><div><b class="num">0.26</b><span>rank correlation between use and network position</span></div></div>
-    <p class="say">The busiest roads run past the police stations and Pillbox hospital. Where streamers drive only partly follows the shape of the network: many well-placed roads are barely used, and some side streets are busy because a base or shop sits on them.</p>
+    <p class="lede">The road network traced from the map has 4,558 road segments between 3,208 junctions. Matched to 62,077 trips, the median arterial segment carried 444 trips over the eighteen nights, against 87 for freeways and 85 for local streets.</p>
+    <div class="big3"><div><b class="num acc">444</b><span>trips on the median arterial segment</span></div><div><b class="num">87</b><span>trips on the median freeway segment</span></div><div><b class="num">0.27</b><span>rank correlation between use and network position</span></div></div>
+    <p class="say">The busiest roads run past the police stations and the mechanic shop. Where streamers drive only partly follows the shape of the network: many well-placed roads are barely used, and some side streets are busy because a base or shop sits on them.</p>
     <details><summary>For researchers</summary>
       <ul><li>Network: centrelines traced per road class from FollowBoard's display map, with freeways carried across streets painted over them. Freeway crossings with other roads are treated as different levels (49 crossings, no junction); 16 street crossings were made into junctions.</li>
       <li>Use: each trip path densified every 10 m and matched to the nearest segment within 20 m; a trip counts once per segment. Network position: length-weighted betweenness on the main network (1,500 sampled origins).</li>
@@ -439,38 +439,38 @@ details ul{padding-left:18px;margin:8px 0}
     </details>
   </div>
   <div>
-    <figure class="lufig"><a href="landuse/road_vcr_use_map.webp" target="_blank" rel="noopener"><img src="landuse/road_vcr_use_map.webp" alt="Map of southern Los Santos roads coloured by the number of VCR trips on each segment" loading="lazy"></a><figcaption class="cap">VCR trips on each road segment, 13–24 Dec, log scale. Click to open full size.</figcaption></figure>
+    <figure class="lufig"><a href="landuse/road_vcr_use_map.webp" target="_blank" rel="noopener"><img src="landuse/road_vcr_use_map.webp" alt="Map of southern Los Santos roads coloured by the number of VCR trips on each segment" loading="lazy"></a><figcaption class="cap">VCR trips on each road segment, 13–30 Dec, log scale. Tracking gaps hide parts of some routes, so these counts are a lower bound. Click to open full size.</figcaption></figure>
     <figure class="lufig"><a href="landuse/road_network_map.webp" target="_blank" rel="noopener"><img src="landuse/road_network_map.webp" alt="Map of the whole road network coloured by road class" loading="lazy"></a><figcaption class="cap">The traced road network by class: freeway, arterial, local street, unpaved track and rail. Click to open full size.</figcaption></figure>
   </div>
 </section>
 <section class="finding" id="lottery" data-view="territory">
   <div>
     <h2>After the 15 December lottery, gang members kept closer together</h2>
-    <p class="lede">After the gang bosses were drawn and the crews re-formed on 15 Dec, the share of gang members' meetings that were with their own gang rose from 16% to 53%, and the area they used shrank by about a fifth.</p>
-    <div class="big3"><div><b class="num acc">16% → 53%</b><span>gang meetings within own gang</span></div><div><b class="num">0.86 → 0.69</b><span>km² holding 95% of a gang member's time</span></div></div>
-    <p class="say">Over the following nights the typical gang's core area kept shrinking, from 0.62 km² on 15 Dec to 0.28 km² on 18 Dec. The next section shows this night by night. Police, EMS and mechanics also met fewer people per hour once gang activity picked up.</p>
+    <p class="lede">After the gang bosses were drawn and the crews re-formed on 15 Dec, the share of gang members' meetings that were with their own gang rose from 16% to 55%, and the area they used shrank by about a fifth.</p>
+    <div class="big3"><div><b class="num acc">16% → 55%</b><span>gang meetings within own gang</span></div><div><b class="num">0.86 → 0.70</b><span>km² holding 95% of a gang member's time</span></div></div>
+    <p class="say">Over the following nights the typical gang's core area kept shrinking, from 0.62 km² on 15 Dec to 0.28 km² on 18 Dec, and stayed between 0.25 and 0.43 km² after that. The next section shows this night by night. Police, EMS and mechanics also used a smaller area once gang activity picked up, but their meetings per hour did not clearly change.</p>
     <button class="go" data-go="ter">Show gang turf on the map</button><button class="go" data-go="lottery">Watch the lottery-night crowd</button>
     <details><summary>For researchers</summary>
-      <ul><li>Player-days with 1+ visible hour; 13–14 Dec (pre) against 15–24 Dec (post), Mann–Whitney U. Gangs: same-group share 0.16 → 0.53 (p &lt; 0.001); 95% range 0.86 → 0.69 km² (p &lt; 0.001); meetings per hour 7.9 → 5.7 (p &lt; 0.001). Police, EMS, mechanics: meetings per hour 9.6 → 6.9 (p &lt; 0.001); 95% range 0.77 → 0.57 km² (p &lt; 0.001).</li>
-      <li>Big caveat: gang labels were remade on 15 Dec, so part of the same-group jump is definitional. Only two nights before the lottery; 16 Dec is shorter and 21–22 Dec have few players. Descriptive, not a test of RQ3.</li>
-      <li>Gang core areas (50% kernel isopleth, 50 m grid, 100 m kernel), median across gangs: 15 Dec 0.62 km², 16 Dec 0.43 km², 17 Dec 0.33 km², 18 Dec 0.28 km², 19 Dec 0.28 km², 20 Dec 0.35 km², 23 Dec 0.35 km², 24 Dec 0.41 km².</li></ul>
+      <ul><li>Player-days with 1+ visible hour; 13–14 Dec (pre) against 15–30 Dec (post), Mann–Whitney U. Gangs: same-group share 0.16 → 0.55 (p &lt; 0.001); 95% range 0.86 → 0.70 km² (p &lt; 0.001); meetings per hour 7.9 → 6.0 (p &lt; 0.001). Police, EMS, mechanics: meetings per hour 9.6 → 8.5 (p = 0.24); 95% range 0.77 → 0.54 km² (p &lt; 0.001).</li>
+      <li>Big caveat: gang labels were remade on 15 Dec, so part of the same-group jump is definitional. Only two nights before the lottery; 16 Dec is shorter and 21–22 Dec have few players. On the best-tracked player-nights (under 20% of time in gaps) the gang share goes from 0.13 to 0.49, so the jump holds but is a little smaller. Descriptive, not a test of RQ3.</li>
+      <li>Gang core areas (50% kernel isopleth, 50 m grid, 100 m kernel), median across gangs: 15 Dec 0.62 km², 16 Dec 0.43 km², 17 Dec 0.32 km², 18 Dec 0.28 km², 19 Dec 0.28 km², 20 Dec 0.36 km², 23 Dec 0.35 km², 24 Dec 0.41 km², 25 Dec 0.32 km², 26 Dec 0.38 km², 27 Dec 0.25 km², 28 Dec 0.30 km², 29 Dec 0.41 km², 30 Dec 0.27 km².</li></ul>
     </details>
   </div>
-  <div><div class="chart" id="chBA"></div><p class="cap">Before (13–14 Dec, open) and after (15–24 Dec, filled) medians per player-day; same-faction share is a mean. Hover for n and p.</p></div>
+  <div><div class="chart" id="chBA"></div><p class="cap">Before (13–14 Dec, open) and after (15–30 Dec, filled) medians per player-day; same-faction share is a mean. Hover for n and p.</p></div>
 </section>
 <section class="finding" id="turf" data-view="territory">
   <div>
-    <h2>Gang turf shrank over the week, and about a third of it stayed shared</h2>
-    <p class="lede">All five gangs' core areas together covered 1.97 km² on 15 Dec, 1.00 km² on 18 Dec and 1.27 km² on 20 Dec, then 1.27 and 1.37 km² on 23 and 24 Dec. On each night, 23–34% of that land sat inside two or more gangs' cores.</p>
-    <div class="big3"><div><b class="num acc">1.97 → 1.00</b><span>km² of gang core land, 15 to 18 Dec</span></div><div><b class="num">23–34%</b><span>of core land shared by two or more gangs each night</span></div><div><b class="num">66–89%</b><span>of Snow Rabbit's area kept from the night before, 18–20 Dec</span></div></div>
-    <p class="say">Snow Rabbit settled the most and stayed close to its base. Paulownia Crane moved around the most: only 0–27% of its core was within 300 m of its base. SHENRIR's core shrank on almost every night from 0.52 km² on 15 Dec to 0.23 km² on 20 Dec, and was about 0.33 km² on 23–24 Dec. Press play to step through the nights, or drag the slider.</p>
+    <h2>Gang turf shrank over the week, and up to a third of it stayed shared</h2>
+    <p class="lede">All five gangs' core areas together covered 1.97 km² on 15 Dec and 1.00 km² on 18 Dec, then 1.22 to 1.63 km² a night on 23–30 Dec. On each night, 14–34% of that land sat inside two or more gangs' cores.</p>
+    <div class="big3"><div><b class="num acc">1.97 → 1.00</b><span>km² of gang core land, 15 to 18 Dec</span></div><div><b class="num">14–34%</b><span>of core land shared by two or more gangs each night</span></div><div><b class="num">66–89%</b><span>of Snow Rabbit's area kept from the night before, 18–20 Dec</span></div></div>
+    <p class="say">Snow Rabbit settled the most in the first week and stayed close to its base, but kept only 26–43% of its area from night to night on 24–30 Dec. Paulownia Crane moved around the most: only 0–27% of its core was within 300 m of its base. SHENRIR's core shrank on almost every night from 0.52 km² on 15 Dec to 0.23 km² on 20 Dec, and was 0.19–0.46 km² on 23–30 Dec. Press play to step through the nights, or drag the slider.</p>
     <div class="slider"><button class="go" id="turfPlay" style="margin:0">Play the nights</button><input id="turfN" type="range" min="0" max="5" value="0" aria-label="Night"><output id="turfOut" class="num"></output></div>
     <button class="go" id="turfShow">Show this night on the main map</button>
     <details><summary>For researchers</summary>
       <ul><li>Core area: for each gang and night, member positions on 15 s snapshots counted on a 50 m grid, smoothed with a Gaussian kernel (sigma 100 m); the core is the densest set of cells holding 50% of the total. Gangs count on nights with 3 or more members on the map.</li>
       <li>Base: the 100 m cell where a gang's members were most often, using its most common nightly value over 15–20 Dec. It is drawn in the same place every night.</li>
       <li>Kept from the night before: cells in the core on both nights divided by cells in the core on either night. Shared land: cells inside two or more gangs' cores on the same night. It means the gangs used the same ground that night, not necessarily at the same time.</li>
-      <li>15 Dec was the first gang night, a test day and the lottery night, so part of the drop after it may be early exploring. 21–22 Dec are left out because only one gang had enough members on the map, so 23 Dec has no 'kept from the night before' value. Five gangs over eight nights is a small sample, so these are descriptions, not tests.</li></ul>
+      <li>15 Dec was the first gang night, a test day and the lottery night, so part of the drop after it may be early exploring. 21–22 Dec are left out because only one gang had enough members on the map, so 23 Dec has no 'kept from the night before' value. Five gangs over fourteen nights is a small sample, so these are descriptions, not tests.</li></ul>
     </details>
   </div>
   <div>
@@ -485,12 +485,12 @@ details ul{padding-left:18px;margin:8px 0}
   <div>
     <h2>More heists failed than succeeded, and hype moments happened where police were</h2>
     <p class="lede">The positions show 16 heists at the jewellery store and Union Depository between 16 and 19 Dec. 6 succeeded, 8 failed and 2 have no confirmed result.</p>
-    <div class="big3"><div><b class="num acc">16</b><span>heists found from positions, 16–19 Dec</span></div><div><b class="num">6 / 8</b><span>succeeded / failed (2 unconfirmed)</span></div><div><b class="num">21.3%</b><span>chance of a hype moment with 4+ police within 150 m, against 10.7% with none</span></div></div>
+    <div class="big3"><div><b class="num acc">16</b><span>heists found from positions, 16–19 Dec</span></div><div><b class="num">6 / 8</b><span>succeeded / failed (2 unconfirmed)</span></div><div><b class="num">21.3%</b><span>chance of a hype moment with 4+ police within 150 m, against 10.6% with none</span></div></div>
     <p class="say">A crew usually had 6 to 13 members at the target, and at the busiest moment there were 6 to 15 police nearby. Hype moments, when several streamers' chats spike together, were about twice as likely when four or more police were close by, and the chance was highest around the Mission Row police station. Use Watch to see a heist in the replay, or turn on the Heists and Hype buttons on the map.</p>
     <button class="go" data-go="heist">Show heists on the map</button><button class="go" data-go="hype">Show hype moments in the replay</button>
     <details><summary>For researchers</summary>
       <ul><li>Heists: a gang's members gathering at a target while police converge on it, matched to an unofficial heist record kept by @Sanzou3506 for 16–19 Dec. Crew counts the gang's members at the target; police counts the most police near the target at one time. Times are JST.</li>
-      <li>Hype: 482 FollowBoard hype moments on 16–20 and 23–24 Dec, matched to everyone's positions on a 15-second grid at that minute. Chance of a gang member being part of a hype moment, by the number of police within 150 m: none 10.7%, 1–3 14.5%, 4 or more 21.3% (same-moment odds ratio 2.27 for 4+, 95% interval 1.85–2.78). On 23–24 Dec alone the odds ratio is 1.87 (1.32–2.56), against 2.47 on 16–20 Dec. With 3 or more gang-mates nearby the odds were lower (0.83, 0.69–0.98), though not clearly on 23–24 Dec alone (0.92).</li>
+      <li>Hype: 895 FollowBoard hype moments on 16–20 and 23–30 Dec, matched to everyone's positions on a 15-second grid at that minute. Chance of a gang member being part of a hype moment, by the number of police within 150 m: none 10.6%, 1–3 14.8%, 4 or more 21.3% (same-moment odds ratio 2.17 for 4+, 95% interval 1.85–2.53). The odds ratio is 2.46 on 16–20 Dec, 1.87 (1.32–2.56) on 23–24 Dec and 2.09 (1.70–2.58) on 25–30 Dec. With 3 or more gang-mates nearby the odds were a little lower (0.87, 0.77–0.97), though not clearly on 23–24 or 25–30 Dec alone (0.92 and 0.91).</li>
       <li>Hype marks chat activity, not what happened in the game. Busy places have more streamers and so more chances to be part of a hype moment.</li></ul>
     </details>
   </div>
@@ -542,16 +542,16 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" id="design" data-view="space">
   <div>
     <h2>Players mostly follow the city's design, except around gang bases</h2>
-    <p class="lede">A model that knows only distance and the game's designed land use predicts 73% of where trips go on nights it has not seen, against 50% for distance alone, and 66% against 46% on 23–24 Dec, two nights added after the model was first built. The places that draw far more trips than the design predicts are mostly the gangs' bases.</p>
-    <div class="big3"><div><b class="num acc">73%</b><span>of trip destinations predicted from design on new nights</span></div><div><b class="num">12</b><span>zones drawing far more trips than designed</span></div><div><b class="num">38%</b><span>of arrivals go to those zones, against 17% expected</span></div></div>
-    <p class="say">All five gang bases are in zones above design: Paulownia Crane 9.8 times what the design predicts, Foxy Tempest 7.7, SHENRIR 4.1, Capella 1.8 and Snow Rabbit 1.4. Shops such as the card shop sit where the design already brings people.</p>
+    <p class="lede">A model that knows only distance and the game's designed land use predicts 75% of where trips go on nights it has not seen, against 51% for distance alone. On 23–24 Dec it is 68% against 47%, and on 25–30 Dec, nights recorded after the model was built, 72% against 49%. The places that draw far more trips than the design predicts are mostly the gangs' bases.</p>
+    <div class="big3"><div><b class="num acc">75%</b><span>of trip destinations predicted from design on new nights</span></div><div><b class="num">15</b><span>zones drawing far more trips than designed</span></div><div><b class="num">38%</b><span>of arrivals go to those zones, against 17% expected</span></div></div>
+    <p class="say">All five gang bases are in zones above design: Paulownia Crane 10.0 times what the design predicts, Foxy Tempest 7.1, SHENRIR 4.5, Capella 1.6 and Snow Rabbit 1.5. Shops such as the card shop sit where the design already brings people.</p>
     <details><summary>For researchers</summary>
-      <ul><li>Poisson gravity model of 24,186 trips between 106 zones of 500 m with origin effects and log distance, 13–24 Dec (teleports and the thin 21–22 Dec left out). Fitted on 13–16 Dec, tested on 17–20 Dec and on 23–24 Dec; share explained = 1 − deviance ÷ deviance of an origin-only model. Adding VCR-run buildings raises it to 75% (67% on 23–24 Dec).</li>
+      <ul><li>Poisson gravity model of 37,398 trips between 125 zones of 500 m with origin effects and log distance, 13–30 Dec (teleports and the thin 21–22 Dec left out). Fitted on 13–16 Dec, tested on 17–20, 23–24 and 25–30 Dec; share explained = 1 − deviance ÷ deviance of an origin-only model. Adding VCR-run buildings raises it to 77% (69% on 23–24 Dec, 73% on 25–30 Dec).</li>
       <li>Excess: each zone's arrivals divided by the arrivals predicted from design, with 95% intervals from 200 resamples of player-nights; "far more" means the lower bound is above 1.25.</li>
       <li>VCR-run buildings are still defined from 13–20 Dec stops. Land-use coefficients change between zone systems; in the zone-system check (13–20 Dec) the gang-base excess holds at 250 m and 500 m and in blocks, but fades at 1 km.</li></ul>
     </details>
   </div>
-  <div><figure class="lufig"><a href="landuse/designed_vs_produced.webp" target="_blank" rel="noopener"><img src="landuse/designed_vs_produced.webp" alt="Map of 500 m zones coloured by trips over design-predicted trips, with a bar chart of model fit" loading="lazy"></a><figcaption class="cap">Arrivals divided by arrivals predicted from the designed land use, 13–24 Dec. Outlined zones are significantly above design. Click to open full size.</figcaption></figure></div>
+  <div><figure class="lufig"><a href="landuse/designed_vs_produced.webp" target="_blank" rel="noopener"><img src="landuse/designed_vs_produced.webp" alt="Map of 500 m zones coloured by trips over design-predicted trips, with a bar chart of model fit" loading="lazy"></a><figcaption class="cap">Arrivals divided by arrivals predicted from the designed land use, 13–30 Dec. Outlined zones are significantly above design. Click to open full size.</figcaption></figure></div>
 </section>
 </main>
 
@@ -572,7 +572,7 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 </style>
 <section class="tblwrap" id="table" data-view="players">
   <h2>Every player, sortable</h2>
-  <p class="note">Hours, km and meetings cover 13–24 Dec. Brokerage is how often a player sits on the shortest path between two others in the meeting network, as a percentage. Outside share is the share of a player's meetings with people from other groups. Click a name to open the player.</p>
+  <p class="note">Hours, km and meetings cover 13–30 Dec. Brokerage is how often a player sits on the shortest path between two others in the meeting network, as a percentage. Outside share is the share of a player's meetings with people from other groups. Click a name to open the player.</p>
   <div class="tbar"><input id="tq" type="search" placeholder="Filter by name or faction" aria-label="Filter players"></div>
   <div class="scroll"><table id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
   <button class="more" id="tmore">Show all</button>
@@ -620,7 +620,7 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
     <a href="#m-ethics">7. Ethics and data use</a>
     <a href="#m-refs">8. References</a>
   </nav>
-  <div class="box"><p><strong>Status.</strong> This is a personal, exploratory study and it is not peer reviewed. The definitions were fixed during a pilot on 13–16 Dec, and the results below use all twelve nights in FollowBoard's archive (13–24 Dec). No night was set aside beforehand as a test set, except where a model is fitted on some nights and checked on later ones (section 4.7). Read the results as patterns to test further, not as confirmed findings.</p></div>
+  <div class="box"><p><strong>Status.</strong> This is a personal, exploratory study and it is not peer reviewed. The definitions were fixed during a pilot on 13–16 Dec, and the results below use all eighteen nights in FollowBoard's archive (13–30 Dec), the whole event. No night was set aside beforehand as a test set, except where a model is fitted on some nights and checked on later ones (section 4.7). Read the results as patterns to test further, not as confirmed findings.</p></div>
 
   <h3 id="m-questions">1. Research questions and hypotheses</h3>
   <p>The study treats VCR STORY's streamers the way an urban researcher treats GPS traces from a city's residents. It asks three questions.</p>
@@ -633,12 +633,12 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
   <div class="mscroll"><table class="mtab">
     <thead><tr><th>Hypothesis</th><th>What it predicts</th><th>Status</th><th>Result so far</th></tr></thead>
     <tbody>
-      <tr><td>H1a</td><td>Ties within a faction are stronger than where and when its members go would produce on their own.</td><td><span class="mst mst-p">Partly tested</span></td><td>Players were near each other 1.57–2.37 times as much as the time-shifted baseline gives, on every night. The same-faction share beat the place-and-hour baseline by at most 3 points and was not above it on 5 of the 10 main nights. So most same-faction contact comes from sharing workplaces and bases.</td></tr>
-      <tr><td>H1b</td><td>Meetings between factions are more frequent in contested areas than in a faction's core area, given that both are present.</td><td><span class="mst mst-n">Not tested</span></td><td>Turf maps and shared core land exist (section 4.8), but the encounter model per cell and hour has not been fitted. One related pattern: Capella and SHENRIR met 40% less often than their places and hours predict.</td></tr>
+      <tr><td>H1a</td><td>Ties within a faction are stronger than where and when its members go would produce on their own.</td><td><span class="mst mst-p">Partly tested</span></td><td>Players were near each other 1.57–3.12 times as much as the time-shifted baseline gives, on every night. The same-faction share beat the place-and-hour baseline by at most 3 points and was not above it on 7 of the 16 main nights; on the best-tracked player-nights it was not above it on any night. So most same-faction contact comes from sharing workplaces and bases.</td></tr>
+      <tr><td>H1b</td><td>Meetings between factions are more frequent in contested areas than in a faction's core area, given that both are present.</td><td><span class="mst mst-n">Not tested</span></td><td>Turf maps and shared core land exist (section 4.8), but the encounter model per cell and hour has not been fitted. One related pattern: Capella and SHENRIR met 14% less often than their places and hours predict.</td></tr>
       <tr><td>H1c</td><td>Overlap of two players' activity spaces on one day predicts a new tie the next day, beyond faction and earlier ties.</td><td><span class="mst mst-n">Not tested</span></td><td>Activity spaces are computed, but the dyad-level model has not been fitted.</td></tr>
-      <tr><td>H1d</td><td>Pairs with an earlier tie meet sooner and more often; for strangers, each meeting raises the chance of meeting again.</td><td><span class="mst mst-p">Partly tested</span></td><td>Over the twelve nights, pairs that met four or more times met again the next day 53–77% of the time, against 6–13% for pairs that did not meet. Faction and workplace are not controlled yet, and the relational event model has not been fitted.</td></tr>
-      <tr><td>H2</td><td>Betweenness and hosting share on one day go with more outcome-based power the next day, allowing for role, audience size and visibility.</td><td><span class="mst mst-n">Not tested</span></td><td>Betweenness is computed for all 259 players, but it rises with hours visible (ρ = 0.56). Outcome-based power has not been coded yet.</td></tr>
-      <tr><td>H3</td><td>Reserved: defined only if a clear shift in power happens during the event.</td><td><span class="mst mst-n">Reserved</span></td><td>The 15 Dec lottery was described, not tested: gang members' same-group meeting share went from 0.16 to 0.53. Gang labels were remade that night, so part of that jump comes from the new definitions.</td></tr>
+      <tr><td>H1d</td><td>Pairs with an earlier tie meet sooner and more often; for strangers, each meeting raises the chance of meeting again.</td><td><span class="mst mst-p">Partly tested</span></td><td>Over the eighteen nights, pairs that met four or more times met again the next day 53–83% of the time, against 6–15% for pairs that did not meet. Faction and workplace are not controlled yet, and the relational event model has not been fitted.</td></tr>
+      <tr><td>H2</td><td>Betweenness and hosting share on one day go with more outcome-based power the next day, allowing for role, audience size and visibility.</td><td><span class="mst mst-n">Not tested</span></td><td>Betweenness is computed for all 268 players, but it rises with hours visible (ρ = 0.53). Outcome-based power has not been coded yet.</td></tr>
+      <tr><td>H3</td><td>Reserved: defined only if a clear shift in power happens during the event.</td><td><span class="mst mst-n">Reserved</span></td><td>The 15 Dec lottery was described, not tested: gang members' same-group meeting share went from 0.16 to 0.55 (0.13 to 0.49 on the best-tracked player-nights). Gang labels were remade that night, so part of that jump comes from the new definitions.</td></tr>
     </tbody>
   </table></div>
   <p>Some analyses on this site go beyond the original framework: the trip and road analysis, the traced land-use map, the model of how far trips follow the city's design, the nightly gang turf, and the link between police presence and hype moments. These were added during the work and are described as exploratory.</p>
@@ -671,10 +671,10 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 
   <h3 id="m-data">3. Data</h3>
   <ul>
-    <li><strong>Positions.</strong> FollowBoard's public archive for VCR STORY 2026 gives each live streamer's in-game position about every 12 s, from 16:30 or 18:00 to 03:00 JST. Over 13–24 Dec this is 2,286,637 positions from 259 players. On 21–22 Dec FollowBoard tracked few streamers, so those nights are thin and are left out of the trip models.</li>
+    <li><strong>Positions.</strong> FollowBoard's public archive for VCR STORY 2026 gives each live streamer's in-game position about every 12 s, from 16:30 or 18:00 to 03:00 JST. Over 13–30 Dec, the whole event, this is 3,781,873 positions from 268 players. On 21–22 Dec FollowBoard tracked few streamers, so those nights are thin and are left out of the trip models.</li>
     <li><strong>Who is visible.</strong> A position exists only while a streamer was live and archived. In the pilot, police were visible for 68–74% of busy time at the median, EMS for 65–83% and crews for 44–61%.</li>
     <li><strong>Groups.</strong> Factions are FollowBoard's daily labels, captured when each day's archive was built, so they can lag changes in the game. Gang labels were remade on 15 Dec.</li>
-    <li><strong>Hype moments.</strong> FollowBoard marks times when several streamers' chats spiked together: 482 moments on 16–20 and 23–24 Dec.</li>
+    <li><strong>Hype moments.</strong> FollowBoard marks times when several streamers' chats spiked together: 895 moments matched to positions on 16–20 and 23–30 Dec.</li>
     <li><strong>Heists.</strong> Outcomes for 16 heists on 16–19 Dec come from an unofficial fan record kept by @Sanzou3506.</li>
     <li><strong>Map.</strong> FollowBoard's display map (3,145 × 4,096 px, about 3 m per pixel), used with permission. Map image © Rockstar Games. Building and service locations from public FiveM configuration files. No Rockstar game files were extracted.</li>
   </ul>
@@ -683,7 +683,7 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
   <h4>4.1 Positions, distance and speed</h4>
   <p>Positions are put on a 15 s grid for meetings and turf. Distance is summed between consecutive positions up to 60 s apart. Jumps faster than 75 m/s are treated as teleports or respawns and dropped. Speeds are averages over 8 to 20 s.</p>
   <h4>4.2 Meetings</h4>
-  <p>A meeting is two players within 10 m of each other for 2 minutes or more, with gaps of up to 60 s bridged. Over the twelve nights there are 36,415 meetings. Being close does not prove that two players talked; a video check is set up (section 5).</p>
+  <p>A meeting is two players within 10 m of each other for 2 minutes or more, with gaps of up to 60 s bridged. Over the eighteen nights there are 69,440 meetings. Being close does not prove that two players talked; a video check is set up (section 5).</p>
   <h4>4.3 Chance baselines</h4>
   <p>Each "more than chance" result is compared with 1,000 shuffled versions of the data.</p>
   <ul>
@@ -692,20 +692,20 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
   </ul>
   <p>With 1,000 runs, the smallest possible p-value is 0.001.</p>
   <h4>4.4 Meeting network and brokerage</h4>
-  <p>Players are nodes and meetings are ties, weighted by the number of meetings. Betweenness is computed with distance = 1 / meetings, normalised and shown as a percentage (<a href="https://doi.org/10.1080/0022250x.2001.9990249">Brandes 2001</a> <span class="nr">(not read in full)</span>). The 13–24 Dec network has 259 nodes, 11,723 pairs and a density of 0.35. Outside share is the share of a player's meetings with people from other groups. Repeat meetings are counted as the chance of meeting on the next day, by how often a pair met on the day before.</p>
+  <p>Players are nodes and meetings are ties, weighted by the number of meetings. Betweenness is computed with distance = 1 / meetings, normalised and shown as a percentage (<a href="https://doi.org/10.1080/0022250x.2001.9990249">Brandes 2001</a> <span class="nr">(not read in full)</span>). The 13–30 Dec network has 268 nodes, 16,354 pairs and a density of 0.46. Outside share is the share of a player's meetings with people from other groups. Repeat meetings are counted as the chance of meeting on the next day, by how often a pair met on the day before.</p>
   <h4>4.5 Activity space and range</h4>
-  <p>Radius of gyration is the spread of a player's positions around their average position over one day. Median values: crews 1,025 m, police 853 m, businesses 701 m, EMS 648 m, mechanics 472 m. Kernel activity spaces (95% range and 50% core) are computed on a 50 m grid. Hotspots are found with the Gi* statistic on 100 m cells (<a href="https://doi.org/10.1111/j.1538-4632.1992.tb00261.x">Getis &amp; Ord 1992</a> <span class="nr">(not read in full)</span>).</p>
+  <p>Radius of gyration is the spread of a player's positions around their average position over one day. Median values: crews 1,115 m, police 906 m, businesses 751 m, EMS 702 m, mechanics 534 m. Kernel activity spaces (95% range and 50% core) are computed on a 50 m grid. Hotspots are found with the Gi* statistic on 100 m cells (<a href="https://doi.org/10.1111/j.1538-4632.1992.tb00261.x">Getis &amp; Ord 1992</a> <span class="nr">(not read in full)</span>).</p>
   <h4>4.6 Trips and roads</h4>
-  <p>A stop is staying within 40 m for 2 minutes or more, and a trip is 100 m or more of movement between two stops. The framework had planned 50 m and 5 minutes, after <a href="https://doi.org/10.1145/1463434.1463477">Li et al. 2008</a> <span class="nr">(not read in full)</span>; shorter stops were used because many roleplay scenes are brief. There are 38,279 trips, 1,614 of which contain a teleport and are left out of the counts. The median trip is 0.89 km and 34% start and end in the same 500 m zone. Trip ends are counted in 500 m zones. Each trip is matched to the road network traced from the map (4,558 segments between 3,208 junctions), and 38,088 trips were matched. Road use is compared with each segment's position in the network by rank correlation. Trips that cross a pause in a stream keep their start and end, but part of the route is missing.</p>
+  <p>A stop is staying within 40 m for 2 minutes or more, and a trip is 100 m or more of movement between two stops. The framework had planned 50 m and 5 minutes, after <a href="https://doi.org/10.1145/1463434.1463477">Li et al. 2008</a> <span class="nr">(not read in full)</span>; shorter stops were used because many roleplay scenes are brief. There are 62,428 trips, 3,658 of which contain a teleport and are left out of the counts. The median trip is 0.84 km and 36% start and end in the same 500 m zone. Trip ends are counted in 500 m zones. Each trip is matched to the road network traced from the map (4,558 segments between 3,208 junctions), and 62,077 trips were matched. Road use is compared with each segment's position in the network by rank correlation. Trips that cross a pause in a stream keep their start and end, but part of the route is missing.</p>
   <h4>4.7 Land use and the design model</h4>
   <p>Land cover is classified from the map's legend colours and traced into shapes. A check of 400 points (40 per class) found 94.5% agreement. Each of the 1,717 buildings gets an LBCS use from the first source that applies: a VCR group that runs it (64 buildings, from where groups stop), an in-game service nearby, a named site, or the building's form. Planning blocks are the areas enclosed by roads, rail and water.</p>
-  <p>The design model asks how much of where players go follows the city as designed. It is a Poisson gravity model of 24,186 trips between 106 zones of 500 m, with an effect for each origin, log distance, and destination pull from the designed land use only (in-game services, named sites and building form, with VCR use left out). It is fitted on 13–16 Dec and tested on 17–20 Dec and on 23–24 Dec. The share explained is 1 − deviance ÷ deviance of an origin-only model. On new nights the designed land use explains 73% and 66%, against 50% and 46% for distance alone; adding VCR-run buildings raises this to 75% and 67%. Each zone's arrivals divided by the arrivals predicted from design give its excess, with 95% intervals from 200 resamples of player-nights; a zone counts as above design when the lower bound exceeds 1.25. Twelve zones are above design and take 38% of arrivals against 17% expected. All five gang bases are in them.</p>
+  <p>The design model asks how much of where players go follows the city as designed. It is a Poisson gravity model of 37,398 trips between 125 zones of 500 m, with an effect for each origin, log distance, and destination pull from the designed land use only (in-game services, named sites and building form, with VCR use left out). It is fitted on 13–16 Dec and tested on 17–20, 23–24 and 25–30 Dec. The share explained is 1 − deviance ÷ deviance of an origin-only model. On new nights the designed land use explains 75%, 68% and 72%, against 51%, 47% and 49% for distance alone; adding VCR-run buildings raises this to 77%, 69% and 73%. Each zone's arrivals divided by the arrivals predicted from design give its excess, with 95% intervals from 200 resamples of player-nights; a zone counts as above design when the lower bound exceeds 1.25. Fifteen zones are above design and take 38% of arrivals against 17% expected. All five gang bases are in them.</p>
   <h4>4.8 Gang turf</h4>
-  <p>For each gang and night, members' positions on 15 s snapshots are counted on a 50 m grid and smoothed with a Gaussian kernel (sigma 100 m). The core is the densest set of cells holding 50% of the total. A gang counts on nights with 3 or more members on the map. A gang's base is the 100 m cell where its members were most often over 15–20 Dec. Gang core land fell from 1.97 km² on 15 Dec to 1.00 km² on 18 Dec, then was 1.27 and 1.37 km² on 23 and 24 Dec. Each night, 23–34% of it lay in two or more gangs' cores.</p>
+  <p>For each gang and night, members' positions on 15 s snapshots are counted on a 50 m grid and smoothed with a Gaussian kernel (sigma 100 m). The core is the densest set of cells holding 50% of the total. A gang counts on nights with 3 or more members on the map. A gang's base is the 100 m cell where its members were most often over 15–20 Dec. Gang core land fell from 1.97 km² on 15 Dec to 1.00 km² on 18 Dec, then was 1.22–1.63 km² a night on 23–30 Dec. Each night, 14–34% of it lay in two or more gangs' cores.</p>
   <h4>4.9 Lottery night</h4>
-  <p>Player-days with at least one visible hour on 13–14 Dec are compared with 15–24 Dec by Mann–Whitney U tests. This is descriptive: there are only two nights before the lottery, and the gang labels changed that night.</p>
+  <p>Player-days with at least one visible hour on 13–14 Dec are compared with 15–30 Dec by Mann–Whitney U tests. This is descriptive: there are only two nights before the lottery, and the gang labels changed that night.</p>
   <h4>4.10 Heists and hype</h4>
-  <p>Heists were found from positions: a gang's members gathering at the jewellery store or Union Depository while police converged on it, 16–19 Dec. Each hype moment is matched to everyone's positions on a 15 s grid at that minute. For gang members, the chance of being part of a hype moment is compared by the number of police within 150 m, using an odds ratio between members at the same moment. With four or more police nearby the odds ratio is 2.27 (95% interval 1.85–2.78); on 23–24 Dec alone it is 1.87 (1.32–2.56). With three or more gang-mates nearby it is 0.83 (0.69–0.98).</p>
+  <p>Heists were found from positions: a gang's members gathering at the jewellery store or Union Depository while police converged on it, 16–19 Dec. Each hype moment is matched to everyone's positions on a 15 s grid at that minute. For gang members, the chance of being part of a hype moment is compared by the number of police within 150 m, using an odds ratio between members at the same moment. With four or more police nearby the odds ratio is 2.17 (95% interval 1.85–2.53); it is 1.87 (1.32–2.56) on 23–24 Dec and 2.09 (1.70–2.58) on 25–30 Dec. With three or more gang-mates nearby it is 0.87 (0.77–0.97).</p>
 
   <h3 id="m-valid">5. Checks and robustness</h3>
   <div class="mscroll"><table class="mtab">
@@ -714,8 +714,9 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
       <tr><td>Meetings vs video</td><td>150 clips coded blind: 100 meetings and 50 near misses. Targets: at least 70% of meetings show interaction, under 30% of near misses do, and agreement between coders of κ ≥ 0.70 (<a href="https://doi.org/10.1177/001316446002000104">Cohen 1960</a> <span class="nr">(not read in full)</span>).</td><td><span class="mst mst-p">Set up, not coded</span></td></tr>
       <tr><td>Position error</td><td>FollowBoard positions within 25 m of the position seen on stream.</td><td><span class="mst mst-n">Not done</span></td></tr>
       <tr><td>Land-cover tracing</td><td>400 check points, 40 per class.</td><td><span class="mst mst-y">Done: 94.5%</span></td></tr>
-      <tr><td>Design model on new nights</td><td>Fit on 13–16 Dec, test on 17–20 and 23–24 Dec.</td><td><span class="mst mst-y">Done</span></td></tr>
+      <tr><td>Design model on new nights</td><td>Fit on 13–16 Dec, test on 17–20, 23–24 and 25–30 Dec.</td><td><span class="mst mst-y">Done</span></td></tr>
       <tr><td>Zone size</td><td>Design excess with 250 m, 500 m and 1 km zones and with planning blocks. The gang-base excess holds at 250 m, 500 m and in blocks, and fades at 1 km.</td><td><span class="mst mst-y">Done</span></td></tr>
+<tr><td>Tracking gaps</td><td>The main results rerun on player-nights with under 30% and under 20% of tracked time in gaps over 60 s (1,784 and 894 of 3,205). Contact above chance holds (1.40–3.16×), repeat meetings hold (4+ meetings: 50–100% next day, against 8–34%), the lottery jump holds but is smaller (0.13 → 0.49), and the busiest zone pairs stay the same (Spearman 0.95). The small same-group excess over the place-and-hour baseline disappears.</td><td><span class="mst mst-y">Done</span></td></tr>
       <tr><td>Meeting thresholds</td><td>5, 10 and 25 m; 1, 2 and 5 minutes.</td><td><span class="mst mst-n">Not done</span></td></tr>
       <tr><td>Grid size, HQs, visibility</td><td>50, 100 and 200 m grids; HQ cells removed; well-visible players only; top 10% of streamers removed.</td><td><span class="mst mst-n">Not done</span></td></tr>
       <tr><td>Many tests</td><td>False discovery rate control across hypotheses (<a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Benjamini &amp; Hochberg 1995</a> <span class="nr">(not read in full)</span>).</td><td><span class="mst mst-n">Not applied yet</span></td></tr>
@@ -726,11 +727,12 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
   <h3 id="m-limits">6. Limitations and threats to validity</h3>
   <ul>
     <li><strong>Only streamers are seen.</strong> Players who do not stream, and streamers while offline, are invisible. Meetings with them are missed, and groups with fewer streamers look less social and smaller.</li>
-    <li><strong>Visibility differs by role.</strong> Police and EMS are visible more of the time than crews. Brokerage rises with hours visible (ρ = 0.56), so some of it is exposure. Exposure is not yet adjusted for.</li>
+    <li><strong>Visibility differs by role.</strong> Police and EMS are visible more of the time than crews. Brokerage rises with hours visible (ρ = 0.53), so some of it is exposure. Exposure is not yet adjusted for.</li>
     <li><strong>Close is not the same as interacting.</strong> Until the video check is done, a meeting means being within 10 m for 2 minutes.</li>
     <li><strong>No pre-registered test set.</strong> The definitions came from the pilot and all nights were then used, so most results are exploratory. The design model is the exception, with fitting and testing on different nights.</li>
     <li><strong>Labels and lottery.</strong> Faction labels can lag the game, and the gang labels changed on 15 Dec. The lottery comparison has only two nights before it.</li>
     <li><strong>Thin and uneven nights.</strong> 16 Dec was shorter, and 21–22 Dec tracked few players.</li>
+<li><strong>Tracking gaps.</strong> FollowBoard logs a streamer about every 12 s, but at the median 28% of a player-night's tracked time sits in gaps over 60 s, and 47% of trips cross such a gap. Meetings in a gap are missed, and routes and road counts are lower bounds. The main results hold on the best-tracked player-nights (section 5).</li>
     <li><strong>Circularity.</strong> VCR-run buildings are defined from the same stops that make the trips. The designed-only model avoids this, but the VCR terms are descriptive.</li>
     <li><strong>Map tracing.</strong> Joined buildings are drawn as one block, there are no heights, and uses from building form (most buildings) are guesses.</li>
     <li><strong>Hype and heists.</strong> Hype marks chat activity, not what happened in the game, and busy places have more streamers and so more chances of a hype moment. Heist outcomes come from a fan record.</li>
@@ -823,8 +825,8 @@ const CREWC={'SHENRIR':'#ff4d5e','Capella':'#4da3ff','Foxy Tempest':'#ff9a3c','S
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const narrow=matchMedia('(max-width:760px)');
 let OD=null,flowsImg=null,D=null,A=null,trailsImg=null,userImg=null,heatA=null,heatB=null,R=null,pidx=null;
-const DAYS10=[0,1,2,3,4,5,6,7,8,9,10,11],THIN=[8,9];
-let st={mode:'replay',sel:null,cmp:null,picking:false,open:[],min:false,dday:null,days:[0,1,2,3,4,5,6,7,8,9,10,11],rday:2,q:'',trails:true,hot:false,ter:false,flow:false,heist:false,hype:false,top:0,hub:null};
+const DAYS10=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],THIN=[8,9];
+let st={mode:'replay',sel:null,cmp:null,picking:false,open:[],min:false,dday:null,days:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],rday:2,q:'',trails:true,hot:false,ter:false,flow:false,heist:false,hype:false,top:0,hub:null};
 let hist=[],hpos=-1;
 let play={on:false,f:0,speed:300,last:0};
 const cv=$('cv'),ctx=cv.getContext('2d');
@@ -878,7 +880,7 @@ const pIndex=id=>D.players.findIndex(p=>p.id===id);
 function toS(x,y,r){return [(x-view.cx)*view.s+r.width/2,(y-view.cy)*view.s+r.height/2];}
 function cellOutline(g,cells,size,col,fill){const set=new Set(cells.map(c=>c[0]+','+c[1]));g.fillStyle=fill;g.strokeStyle=col;for(const [cx,cy] of cells){const [x0,y1]=W2A(cx*size,cy*size),[x1,y0]=W2A((cx+1)*size,(cy+1)*size);g.fillRect(x0,y0,x1-x0,y1-y0);}g.beginPath();for(const [cx,cy] of cells){const [x0,y1]=W2A(cx*size,cy*size),[x1,y0]=W2A((cx+1)*size,(cy+1)*size);if(!set.has((cx-1)+','+cy)){g.moveTo(x0,y0);g.lineTo(x0,y1);}if(!set.has((cx+1)+','+cy)){g.moveTo(x1,y0);g.lineTo(x1,y1);}if(!set.has(cx+','+(cy+1))){g.moveTo(x0,y0);g.lineTo(x1,y0);}if(!set.has(cx+','+(cy-1))){g.moveTo(x0,y1);g.lineTo(x1,y1);}}g.stroke();}
 function largest(cells){const set=new Map(cells.map(c=>[c[0]+','+c[1],c]));const seen=new Set();let best=[];for(const c of cells){const k0=c[0]+','+c[1];if(seen.has(k0))continue;const comp=[],stack=[c];seen.add(k0);while(stack.length){const [x,y]=stack.pop();comp.push([x,y]);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+dx)+','+(y+dy);if(set.has(k)&&!seen.has(k)){seen.add(k);stack.push(set.get(k));}}}if(comp.length>best.length)best=comp;}return best;}
-function terDay(){const ks=Object.keys(A.terr.days);let d=st.mode==='replay'?st.rday:(st.days.length===1?st.days[0]:2);d=String(Math.min(11,Math.max(2,d)));return ks.includes(d)?d:'2';}
+function terDay(){const ks=Object.keys(A.terr.days);let d=st.mode==='replay'?st.rday:(st.days.length===1?st.days[0]:2);d=String(Math.min(17,Math.max(2,d)));return ks.includes(d)?d:'2';}
 let dots=[];
 function draw(g,opt={}){
   const r=opt.rect||cv.getBoundingClientRect();
@@ -964,7 +966,7 @@ function listOrder(){return [...$('list').querySelectorAll('button.p')].map(b=>b
 function stepPlayer(dlt){const L=listOrder();if(!L.length)return;const i=L.indexOf(st.sel);openPlayer(L[(i+dlt+L.length)%L.length]);$('list').querySelector(`[data-id="${CSS.escape(st.sel)}"]`)?.scrollIntoView({block:'nearest'});}
 
 function cbtn(txt,label,fn,dis){const b=document.createElement('button');b.className='cbtn';b.textContent=txt;b.setAttribute('aria-label',label);b.title=label;b.onclick=fn;if(dis)b.disabled=true;return b;}
-function chipsFor(p){const fd=DAYS10.filter(d=>p.fac[d]!==undefined);const same=new Set(fd.map(d=>p.fac[d])).size===1;return (same?fd.slice(0,1):fd).map(d=>same?`${p.fac[d]}, ${fd.length===12?'all 12 nights':fd.map(x=>D.days[x]).join(', ')}`:`${D.days[d]}: ${p.fac[d]}`);}
+function chipsFor(p){const fd=DAYS10.filter(d=>p.fac[d]!==undefined);const same=new Set(fd.map(d=>p.fac[d])).size===1;return (same?fd.slice(0,1):fd).map(d=>same?`${p.fac[d]}, ${fd.length===18?'all 18 nights':fd.map(x=>D.days[x]).join(', ')}`:`${D.days[d]}: ${p.fac[d]}`);}
 function cardTop(){
   const t=$('ctop');t.replaceChildren();
   const showTabs=st.mode!=='factions'&&st.open.length>0;
@@ -996,14 +998,14 @@ function card(){
   const p=st.sel&&P(st.sel);
   if(!p){el.innerHTML=st.mode==='replay'?'<h2>Replay</h2><p class="note">Press play to watch an evening. Tap a dot, or pick a name on the left, to open a player. Each player you open stays as a tab here.</p>':'<h2>Pick a player</h2><p class="note">Choose a name on the left, in the table below, or from a fact card. Each player you open stays as a tab, so you can switch between them. The card shows where they spent time, who they met, and a replay of their trips.</p>';return;}
   const hrs=st.days.reduce((s,d)=>s+(p.hours[d]||0),0);
-  el.innerHTML=`<h2></h2><div class="chips" id="fc"></div><div class="stats"><div><b class="num">${hrs.toFixed(1)}</b><span>hours visible${st.days.length<12&&st.mode==='players'?', '+st.days.map(d=>D.days[d]).join(', '):''}</span></div><div><b class="num">${p.km??'–'}</b><span>km travelled, 13–24 Dec</span></div><div><b class="num">${p.meetings}</b><span>meetings, 13–24 Dec</span></div><div><b class="num">${p.net.deg}</b><span>different people met</span></div><div><b class="num">${p.net.btw}</b><span>brokerage, %</span></div><div><b class="num">${p.net.cross==null?'–':Math.round(p.net.cross*100)+'%'}</b><span>meetings outside own faction</span></div></div><h3>Trips between 500 m zones</h3><div id="odrows"></div><h3><span>Evening timeline</span><span class="dpills" id="dpills"></span></h3><div class="diary" id="diary"><p class="note">Loading…</p></div><h3>Met most often</h3><div id="rows"></div>`;
+  el.innerHTML=`<h2></h2><div class="chips" id="fc"></div><div class="stats"><div><b class="num">${hrs.toFixed(1)}</b><span>hours visible${st.days.length<18&&st.mode==='players'?', '+st.days.map(d=>D.days[d]).join(', '):''}</span></div><div><b class="num">${p.km??'–'}</b><span>km travelled, 13–30 Dec</span></div><div><b class="num">${p.meetings}</b><span>meetings, 13–30 Dec</span></div><div><b class="num">${p.net.deg}</b><span>different people met</span></div><div><b class="num">${p.net.btw}</b><span>brokerage, %</span></div><div><b class="num">${p.net.cross==null?'–':Math.round(p.net.cross*100)+'%'}</b><span>meetings outside own faction</span></div></div><h3>Trips between 500 m zones</h3><div id="odrows"></div><h3><span>Evening timeline</span><span class="dpills" id="dpills"></span></h3><div class="diary" id="diary"><p class="note">Loading…</p></div><h3>Met most often</h3><div id="rows"></div>`;
   el.querySelector('h2').textContent=p.name;
   if(AV.has(p.id)){const h2=el.querySelector('h2'),wrap=document.createElement('div');wrap.className='cardhead';const im=new Image();im.className='cardav';im.alt='';im.style.borderColor=C(typeOf(p,st.days));im.onerror=()=>im.remove();im.src=AV.get(p.id);h2.replaceWith(wrap);wrap.append(im,h2);}
   for(const t of chipsFor(p)){const c=document.createElement('span');c.className='chip';c.textContent=t;el.querySelector('#fc').append(c);}
   const mx=p.partners[0]?.[1]||1;
   for(const [nm,n] of p.partners){const q=byName(nm);const d=document.createElement('div');d.className='row';d.innerHTML='<button class="nm"></button><div class="bar"><i></i></div><span class="num"></span><button class="vs" title="Compare on the map">vs</button>';const b=d.querySelector('.nm');b.textContent=nm;if(q){b.onclick=()=>openPlayer(q.id);d.querySelector('.vs').onclick=()=>{st.cmp=q.id;st.mode='players';if(!st.open.includes(q.id))st.open.push(q.id);sync();};d.querySelector('.vs').setAttribute('aria-label','Compare with '+nm);}else d.querySelector('.vs').remove();d.querySelector('i').style.width=(100*n/mx)+'%';d.querySelector('span').textContent=n;el.querySelector('#rows').append(d);}
   if(!p.partners.length)el.querySelector('#rows').innerHTML='<p class="note">No meetings recorded.</p>';
-  {const box=el.querySelector('#odrows');const pr=odPairs(p.id);const ps=OD?.pstat?.[p.id];if(!OD||!ps){box.innerHTML='<p class="note">No trips recorded.</p>';}else{const n=pr.total;box.innerHTML=`<p class="note">${n} trip${n===1?'':'s'}${st.days.length<12?' on the nights shown':''}, ${pr.intra} within one zone${ps[1]!=null?` · median ${ps[1]} km on the road (13–24 Dec)`:''}. Lines on the map show the trips between zones.</p>`;const mx=pr.list[0]?.[2]||1;for(const [a,b,c] of pr.list.slice(0,5)){const d=document.createElement('div');d.className='row';d.style.gridTemplateColumns='minmax(0,1fr) 70px auto';d.innerHTML='<span class="nm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><div class="bar"><i></i></div><span class="num"></span>';d.querySelector('.nm').textContent=`${OD.zones[a][2]||'zone '+a} ↔ ${OD.zones[b][2]||'zone '+b}`;d.querySelector('i').style.width=(100*c/mx)+'%';d.querySelector('.num').textContent=c;box.append(d);}}}
+  {const box=el.querySelector('#odrows');const pr=odPairs(p.id);const ps=OD?.pstat?.[p.id];if(!OD||!ps){box.innerHTML='<p class="note">No trips recorded.</p>';}else{const n=pr.total;box.innerHTML=`<p class="note">${n} trip${n===1?'':'s'}${st.days.length<18?' on the nights shown':''}, ${pr.intra} within one zone${ps[1]!=null?` · median ${ps[1]} km on the road (13–30 Dec)`:''}. Lines on the map show the trips between zones.</p>`;const mx=pr.list[0]?.[2]||1;for(const [a,b,c] of pr.list.slice(0,5)){const d=document.createElement('div');d.className='row';d.style.gridTemplateColumns='minmax(0,1fr) 70px auto';d.innerHTML='<span class="nm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><div class="bar"><i></i></div><span class="num"></span>';d.querySelector('.nm').textContent=`${OD.zones[a][2]||'zone '+a} ↔ ${OD.zones[b][2]||'zone '+b}`;d.querySelector('i').style.width=(100*c/mx)+'%';d.querySelector('.num').textContent=c;box.append(d);}}}
   if(st.mode==='players'){
     const cm=document.createElement('div');cm.className='cmp';const q=st.cmp&&P(st.cmp);
     if(q){const met=(p.partners.find(x=>x[0]===q.name)||[0,null])[1];const s=document.createElement('p');s.className='note';s.style.width='100%';s.textContent=`Compared with ${q.name} (blue). Space overlap (Bhattacharyya): ${cmpBC==null?'–':cmpBC.toFixed(2)} of 1${met!=null?`. Met ${met} times.`:'.'}`;cm.append(s);const x=document.createElement('button');x.textContent='Stop comparing';x.onclick=()=>{st.cmp=null;sync();};const sw=document.createElement('button');sw.textContent='Swap';sw.onclick=()=>{const a=st.sel;st.sel=st.cmp;st.cmp=a;sync();};cm.append(x,sw);}
@@ -1063,7 +1065,7 @@ function list(){
       const b=document.createElement('button');b.className='p'+(p.id===st.cmp?' cmp':'');b.dataset.id=p.id;b.setAttribute('role','listitem');b.setAttribute('aria-current',String(p.id===st.sel));
       b.innerHTML='<span class="b" aria-hidden="true"></span><span><span class="n"></span><span class="f"></span></span><span class="m num"></span>';
       const bd=b.querySelector('.b');badge(bd,p,C(t));
-      b.querySelector('.n').textContent=p.name;b.querySelector('.f').textContent=facOf(p,days);b.querySelector('.m').textContent=p.meetings;b.title=`${p.meetings} meetings over 12 nights`;
+      b.querySelector('.n').textContent=p.name;b.querySelector('.f').textContent=facOf(p,days);b.querySelector('.m').textContent=p.meetings;b.title=`${p.meetings} meetings over 18 nights`;
       b.onclick=()=>openPlayer(p.id);el.append(b);}
   }
   if(!rows.length)el.innerHTML='<p class="note">No player matches that name or faction on these days.</p>';
@@ -1073,7 +1075,7 @@ function sync(){
   for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',String(b.dataset.m===st.mode));
   $('replaywrap').hidden=st.mode!=='replay';$('hubnote').hidden=st.mode!=='factions';$('searchwrap').hidden=$('list').hidden=st.mode==='factions';$('dayswrap').hidden=st.mode==='factions';
   $('daylab').textContent=st.mode==='replay'?'Evening to replay':'Days shown';
-  $('days').innerHTML=(st.mode==='replay'?DAYS10:['all',...DAYS10]).map(v=>{const on=st.mode==='replay'?v===st.rday:(v==='all'?st.days.length===12:st.days.length===1&&st.days[0]===v);return `<button data-v="${v}" aria-pressed="${on}"${THIN.includes(v)?' title="Only a few streamers were tracked this night"':''}>${v==='all'?'All 12 nights':D.days[v]+(THIN.includes(v)?' (few)':'')}</button>`;}).join('');
+  $('days').innerHTML=(st.mode==='replay'?DAYS10:['all',...DAYS10]).map(v=>{const on=st.mode==='replay'?v===st.rday:(v==='all'?st.days.length===18:st.days.length===1&&st.days[0]===v);return `<button data-v="${v}" aria-pressed="${on}"${THIN.includes(v)?' title="Only a few streamers were tracked this night"':''}>${v==='all'?'All 18 nights':D.days[v]+(THIN.includes(v)?' (few)':'')}</button>`;}).join('');
   $('lyTrails').setAttribute('aria-pressed',String(st.trails));$('lyFlow').setAttribute('aria-pressed',String(st.flow));$('lyHeist').setAttribute('aria-pressed',String(st.heist));$('lyHype').setAttribute('aria-pressed',String(st.hype));$('lyHot').setAttribute('aria-pressed',String(st.hot));$('lyTer').setAttribute('aria-pressed',String(st.ter));
   if(st.mode!=='replay')setPlay(false);
   buildHeat();legend();if(st.mode!=='factions')list();card();req();requestAnimationFrame(spark);
@@ -1337,7 +1339,7 @@ function turfChart(w,alt){if(!EX||!D)return '';const T=EX.turf,N=T.nights,m={l:4
       s+=`<path d="${d}" fill="none" stroke="${CREWC[gn]}" stroke-width="2.5"/>`;vals.forEach((v,i)=>{if(v==null)return;s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="${CREWC[gn]}" stroke="${C('bg')}" stroke-width="1.5" data-tip="${esc(`<b>${esc(gn)}</b><br>${D.days[N[i]]}: ${pct?Math.round(v)+'%':v.toFixed(2)+' km²'}`)}"/>`;});
       const last=[...vals].reverse().find(v=>v!=null);ends.push([gn,Y(last)]);}
     ends.sort((a,b)=>a[1]-b[1]);for(let i=1;i<ends.length;i++)if(ends[i][1]-ends[i-1][1]<15)ends[i][1]=ends[i-1][1]+15;for(const [gn,y] of ends)s+=`<text x="${m.l+iw+10}" y="${y+4}" class="lab" style="fill:${CREWC[gn]}">${esc(gn)}</text>`;}
-  N.forEach((d,i)=>{s+=`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${D.days[d]}</text>`;});return s+'</svg>';}
+  N.forEach((d,i)=>{s+=`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${N.length>9?13+d:D.days[d]}</text>`;});return s+'</svg>';}
 function turfInit(){if(!EX?.turf||!$('turfCv'))return;$('turfN').max=EX.turf.nights.length-1;$('turfN').oninput=e=>{if(turfTimer)turfPlay();turfSet(+e.target.value,false);};$('turfPlay').onclick=turfPlay;
   pills('turfM',Object.entries(TURFM).map(([k,v])=>[k,v[0]]),turfMet,v=>{turfMet=v;$('turfChartCap').textContent=turfCapText();redraw('chTurf');});
   chart('chTurf',turfChart,'Gang turf by night, 15 to 20 December: core area, share near base, share kept from the night before, or land shared by two or more gangs.');$('turfChartCap').textContent=turfCapText();

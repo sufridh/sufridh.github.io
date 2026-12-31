@@ -49,7 +49,7 @@ data(d){d.days=d.days.map(t);d.note=t(d.note);for(const p of d.players)if(p.fac)
 analysis(a){for(const f of a.facts||[]){f.k=t(f.k);f.v=t(f.v);f.t=t(f.t);}if(a.matrix){a.matrix.facs=a.matrix.facs.map(t);for(const r of a.matrix.rows){r.a=t(r.a);r.b=t(r.b);}}a.ba=rekey(a.ba);a.baTests=rekey(a.baTests);return a;},
 od(o){if(o&&o.zones)for(const z of o.zones)z[2]=t(z[2]);return o;},
 layers(L){for(const k in L.coverNames)L.coverNames[k]=t(L.coverNames[k]);for(const k in L.top)L.top[k]=t(L.top[k]);L.vcrCol=rekey(L.vcrCol);
-for(const b of L.blocks){b[2]=t(b[2]);b[3]=t(b[3]);}for(const b of L.buildings)for(const i of [2,3,4,6,7,8])b[i]=t(b[i]);return L;}};})({"Police": "警察", "EMS": "EMS", "Mechanics": "メカニック", "Gang crews": "ギャングのクルー", "Businesses": "店舗", "Unlabelled": "ラベルなし", "Pause": "一時停止", "Loading the day…": "その日を読み込み中…", "all 12 nights": "12夜すべて", "Previous player viewed": "前に見たプレイヤー", "Next player viewed": "次に見たプレイヤー", "Expand card": "カードを広げる", "Minimise card": "カードを小さくする", "Close all players": "すべてのプレイヤーを閉じる", "Faction": "勢力", "Close faction": "勢力を閉じる", "Faction network": "勢力ネットワーク", "Hubs sit where each group stopped most. Line width is the number of meetings between members (30+ shown). Network: 15–24 Dec. After allowing for where and when meetings happened, 6 group pairs met more often than chance and 3 less often. Tap a hub.": "ハブは各グループが最も多く滞在した場所に置いている。線の太さはメンバー間の出会いの回数（30回以上を表示）。ネットワーク：12月15日〜24日。出会いの場所と時間を考慮すると、6つのグループの組は偶然より多く、3つは少なく会っていた。ハブをタップしてほしい。", "members": "メンバー", "meetings within, per 100 pairs": "内部の出会い（100組あたり）", "meetings with others": "外部との出会い", "Meets most with": "最もよく会う相手", "Members": "メンバー", "Press play to watch an evening. Tap a dot, or pick a name on the left, to open a player. Each player you open stays as a tab here.": "再生ボタンで1晩を見られる。点をタップするか左の名前を選ぶとプレイヤーが開く。開いたプレイヤーはここにタブとして残る。", "Pick a player": "プレイヤーを選ぶ", "Choose a name on the left, in the table below, or from a fact card. Each player you open stays as a tab, so you can switch between them. The card shows where they spent time, who they met, and a replay of their trips.": "左の名前、下の表、または事実カードから選んでほしい。開いたプレイヤーはタブとして残るので、切り替えられる。カードには、どこで時間を過ごしたか、誰と会ったか、そして移動のリプレイが表示される。", "km travelled, 13–24 Dec": "km移動（12月13日〜24日）", "meetings, 13–24 Dec": "件の出会い（12月13日〜24日）", "different people met": "人の異なる相手と会った", "brokerage, %": "仲介度（%）", "meetings outside own faction": "自分の勢力外との出会い", "Trips between 500 m zones": "500 mゾーン間の移動", "Evening timeline": "夜のタイムライン", "Loading…": "読み込み中…", "Met most often": "最もよく会った相手", "vs": "対", "Compare with": "比較する相手", "No meetings recorded.": "記録された出会いはない。", "No trips recorded.": "記録された移動はない。", "on the nights shown": "（表示した夜）", "Stop comparing": "比較をやめる", "Swap": "入れ替え", "Now pick a second player… (cancel)": "2人目のプレイヤーを選んでください…（キャンセル）", "Compare with…": "比較する…", "Replay this player's trips tonight": "このプレイヤーの今夜の移動をリプレイ", "FollowBoard page": "FollowBoardのページ", "Not on the map these days.": "この期間はマップにいない。", "click to watch": "クリックで再生", "Time spent": "過ごした時間", "Trips on each road, 10 to 1,900+": "各道路の移動回数（10〜1,900以上）", "This player's trips between zones": "このプレイヤーのゾーン間の移動", "Hotspot (Gi*)": "ホットスポット（Gi*）", "Driving": "車両", "On foot": "徒歩", "Stop, bigger = longer": "滞在地点（大きいほど長い）", "Heist target": "強盗の標的", "Hype moment": "ハイプの瞬間", "No player matches that name or faction on these days.": "この期間、その名前や勢力に一致するプレイヤーはいない。", "Evening to replay": "リプレイする夜", "Days shown": "表示する日", "All 12 nights": "12夜すべて", "Animated replay of player positions": "プレイヤーの位置のアニメーションリプレイ", "Heatmap of the selected player": "選んだプレイヤーのヒートマップ", "Faction network on the city map": "街のマップ上の勢力ネットワーク", "This image is not shaped like the 3145 × 4096 atlas, so it will not line up.": "この画像は3145 × 4096のアトラスと形が違うため、位置が合わない。", "Change map": "マップを変更", "Share of visited blocks, busiest first": "訪問されたブロックの割合（混む順）", "Share of meetings within one faction: observed (dot) against chance when shuffling time (open square) and when shuffling people within the same block and hour (bar).": "同じ勢力内の出会いの割合：観測値（点）と、時間を入れ替えた場合（白い四角）、同じブロック・時間帯の中で人を入れ替えた場合（バー）の偶然の値。", "Meetings within one faction": "同じ勢力内の出会い", "click to open": "クリックで開く", "Dec": "日", "$1 → $2 Dec": "12月$1日 → $2日", "Meetings with that person today": "今日その相手と会った回数", "Brokerage": "仲介度", "People met": "会った人数", "Outside share": "外部割合", "Km travelled": "移動km", "Meetings": "出会い", "No players.": "プレイヤーなし。", "Police, EMS, mechanics": "警察・EMS・メカニック", "Within-faction share": "勢力内の割合", "km² holding 95% of time": "時間の95%が収まるkm²", "Meetings per hour": "1時間あたりの出会い", "Gang members": "ギャングのメンバー", "Compare them on the map": "マップで2人を比較", "Open on the map": "マップで開く", "Watch it": "見る", "Biggest crowd": "最大の人だかり", "Player": "プレイヤー", "Main faction": "主な勢力", "Hours visible": "見えていた時間", "Km": "km", "Area, km²": "面積（km²）", "Brokerage, %": "仲介度（%）", "on foot": "徒歩", "by vehicle": "車両", "an unnamed spot": "名前のない場所", "Loading trips…": "移動を読み込み中…", "Trip replay": "移動のリプレイ", "From the start": "最初から", "Slow": "遅く", "Normal": "普通", "Fast": "速く", "Watch this trip in the replay": "この移動をリプレイで見る", "Pick a night to draw this player\\'s trips on the map, one after another. Pink is driving, yellow is on foot, circles are stops.": "夜を選ぶと、このプレイヤーの移動を1つずつマップに描く。ピンクは車両、黄色は徒歩、丸は滞在地点。", "No trips recorded for this player.": "このプレイヤーの移動の記録はない。", ", with a jump": "、跳躍あり", "No trips with a route on this night.": "この夜はルートのある移動がない。", "Play again": "もう一度再生", "Jewellery store": "宝石店", "Union Depository": "Union Depository", "succeeded": "成功", "failed": "失敗", "result not confirmed": "結果未確認", "no heists tonight": "今夜は強盗なし", "Gang": "ギャング", "Target": "標的", "Start, JST": "開始（JST）", "Crew": "クルー", "Result": "結果", "Watch": "見る", "Core area": "中核域", "Within 300 m of base": "拠点から300 m以内", "Kept from the night before": "前夜からの引き継ぎ", "Shared by 2+ gangs": "2つ以上のギャングで共有", "Gang turf by night, 15 to 20 December: core area, share near base, share kept from the night before, or land shared by two or more gangs.": "夜ごとのギャングの縄張り（12月15日〜20日）：中核域、拠点近くの割合、前夜からの引き継ぎの割合、または2つ以上のギャングが共有する土地。", "Each gang's core area per night: the smallest area that holds half of its members' time on the map.": "夜ごとの各ギャングの中核域：メンバーがマップ上で過ごした時間の半分が収まる最小の範囲。", "Share of each gang's core area within 300 m of its base.": "各ギャングの中核域のうち、拠点から300 m以内にある割合。", "How much of the night before's core area a gang used again: shared area divided by both nights' area combined.": "前夜の中核域をギャングがどれだけ再び使ったか：両夜に共通する範囲÷両夜の範囲の合計。", "Land inside two or more gangs' core areas on the same night. Labels: share of all core land.": "同じ夜に2つ以上のギャングの中核域に入る土地。ラベルは中核域全体に対する割合。", "Same-group meeting share per night against two chance baselines, or a group-pair matrix of observed over expected meetings.": "夜ごとの同グループの出会いの割合と2つの偶然の基準の比較、またはグループの組ごとの観測÷期待の出会いのマトリクス。", "Chance of meeting the next day rises from 6 to 13 percent for pairs that did not meet to 53 to 77 percent for pairs that met four or more times.": "翌日に会う確率は、会わなかった組の6〜13%から、4回以上会った組の53〜77%まで上がる。", "Top ten players for the chosen network measure.": "選んだネットワーク指標の上位10人。", "Everyone": "全員", "Before and after 15 December: gangs\\' within-gang share rose from 16 to 51 percent and their area fell from 0.86 to 0.67 square km.": "12月15日の前後：ギャング内の割合は16%から51%に上がり、範囲は0.86 km²から0.67 km²に縮んだ。", "The map data could not load. Reload the page to try again.": "マップのデータを読み込めなかった。ページを再読み込みしてもう一度試してほしい。", "Land cover traced from the map, with each building squared off. Hover for the class and area.": "マップからトレースした土地被覆。建物は直角に整えている。カーソルを合わせると分類と面積が分かる。", "Blocks enclosed by the road network, rail and the coast, coloured by the designed use with the most building floor area (LBCS).": "道路網、鉄道、海岸線に囲まれた街区を、建物の床面積が最も大きい設計上の用途（LBCS）で色分け。", "Each of the 1,717 buildings coloured by its LBCS land use. Hover for its use, source and confidence.": "1,717棟の建物をそれぞれLBCSの土地利用で色分け。カーソルを合わせると用途、情報源、確信度が分かる。", "Buildings that VCR players used, coloured by what they were in VCR. Grey buildings had no checked VCR use.": "VCRのプレイヤーが使った建物を、VCRでの用途で色分け。灰色の建物はVCRでの用途が確認されていない。", "Road segments coloured by VCR trips over 12 nights (13–24 Dec), on a log scale.": "12夜（12月13日〜24日）のVCRの移動回数で道路区間を色分け（対数目盛）。", "Map © Rockstar Games · traced from FollowBoard": "マップ © Rockstar Games · FollowBoardからトレース", "Area of this patch": "この区画の面積", "LBCS code": "LBCSコード", "Part": "区分", "Area": "面積", "Buildings": "建物", "Building cover": "建物被覆率", "In VCR": "VCRでの用途", "VCR group": "VCRのグループ", "Land use": "土地利用", "LBCS top": "LBCS大分類", "In-game name": "ゲーム内の名前", "Use source": "用途の情報源", "Confidence": "確信度", "Footprint": "建物の面積", "VCR stop hours": "VCRの滞在時間", "Building id": "建物ID", "near": "付近", "VCR trips, 12 nights": "VCRの移動回数（12夜）", "Per night": "1夜あたり", "Length": "長さ", "Segment id": "区間ID", "Click empty map to unpin": "マップの何もないところをクリックすると固定を解除", "Hover or tap a feature for its attributes.": "地物にカーソルを合わせるかタップすると属性が見られる。", "Street": "道路", "Freeway": "高速道路", "Track": "未舗装路", "Undeveloped": "未開発", "No checked VCR use": "VCRでの用途の確認なし", "No VCR trips": "VCRの移動なし", "Loading the land-use layers (about 0.5 MB)…": "土地利用レイヤーを読み込み中（約0.5 MB）…", "The layers could not be loaded (": "レイヤーを読み込めなかった（", "). Open this page from the website or a local server.": "）。ウェブサイトかローカルサーバーからこのページを開いてほしい。", "13 Dec": "12月13日", "14 Dec": "12月14日", "15 Dec": "12月15日", "16 Dec": "12月16日", "17 Dec": "12月17日", "18 Dec": "12月18日", "19 Dec": "12月19日", "20 Dec": "12月20日", "21 Dec": "12月21日", "22 Dec": "12月22日", "23 Dec": "12月23日", "24 Dec": "12月24日", "FollowBoard archive 13–24 Dec 2026. Meeting = within 10 m for 2+ min. Network: 15–24 Dec.": "FollowBoardアーカイブ（2026年12月13日〜24日）。出会い＝10 m以内に2分以上。ネットワーク：12月15日〜24日。", "Card shop": "カードショップ", "Pachinko parlour": "パチンコ店", "Real estate": "不動産", "Restaurants": "飲食店", "Supermarket": "スーパー", "Taxi": "タクシー", "Road warrior": "走り屋", "229 km": "229 km", "Civ:A covered 229 km in one evening (24 Dec), the most of anyone. The whole city logged 101,631 km over twelve nights.": "Civ:Aは1晩（12月24日）で229 km移動した。全員の中で最多である。街全体では12夜で101,631 kmが記録された。", "Top speed": "最高速度", "270 km/h": "270 km/h", "夢野あかり held about 270 km/h over 12 seconds at 01:55 on 18 Dec, the fastest clean reading in the archive.": "夢野あかりは12月18日01:55に約270 km/hを12秒間保った。アーカイブで最も速い、ノイズのない記録である。", "Longest conversation": "最長の会話", "129 min": "129分", "Rainbrain and 明雷 らいと stayed within 10 m of each other for 129 minutes from 21:37 on 18 Dec.": "Rainbrainと明雷 らいとは12月18日21:37から129分間、互いに10 m以内にいた。", "Inseparable": "いつも一緒", "日向まる and まるたけ spent 17.9 hours side by side across 9 nights, in 111 separate meetings: the strongest tie in the archive.": "日向まるとまるたけは9夜にわたり、111回の別々の出会いで計17.9時間並んで過ごした。アーカイブで最も強い結びつきである。", "55 players": "55人", "At 20:02 on 15 Dec, 55 players stood in one 100 m block, 310 m from the Yunohara Shogunate spot. 25 of them were gang members.": "12月15日20:02、55人のプレイヤーが1つの100 mブロックにいた。Yunohara Shogunateの地点から310 mの場所である。そのうち25人はギャングのメンバーだった。", "Social butterfly": "社交家", "236 meetings": "236件の出会い", "わきを had 236 meetings with 52 different people on 17 Dec, the busiest single evening.": "わきをは12月17日に52人の異なる相手と236件の出会いがあった。1晩で最も忙しい記録である。", "Rush hour of talk": "会話のラッシュアワー", "439 at once": "同時に439組", "At 20:59 on 18 Dec, 439 pairs were in meetings at the same moment, the chattiest minute of the twelve nights.": "12月18日20:59には439組が同時に出会っていた。12夜で最もにぎやかな1分である。", "Night owl": "夜ふかし", "叶 was among the last still on the map, at 03:00 JST at the end of the 13 Dec session.": "叶は12月13日のセッションの終わり、03:00 JSTにマップに残っていた最後の何人かの1人だった。", "Mechanic": "メカニック", "Pachislot parlour": "パチスロ店", "Supermarket (event)": "スーパー（イベント）", "Hospital (EMS)": "病院（EMS）", "Pacific Standard bank": "Pacific Standard銀行", "Del Perro pier": "Del Perroの桟橋", "Sandy Shores airfield": "Sandy Shores飛行場", "Building": "建物", "Paved lot / developed ground": "舗装された敷地／造成地", "Road (paved street)": "道路（舗装）", "Freeway / highway": "高速道路・幹線道路", "Unpaved track": "未舗装路", "Water": "水域", "Open grass / lowland vegetation": "草地・低地の植生", "Hill vegetation": "丘陵の植生", "Sand, beach or desert": "砂地・浜・砂漠", "Railway": "鉄道", "Residence or accommodation": "住宅・宿泊", "General sales or services": "一般の販売・サービス", "Manufacturing and wholesale": "製造・卸売", "Transportation, communication, utilities": "交通・通信・公益設備", "Arts, entertainment and recreation": "芸術・娯楽・レクリエーション", "Education, public admin, health and other institutions": "教育・行政・医療・その他の公共施設", "Construction-related": "建設関連", "Mining and extraction": "鉱業・採掘", "Agriculture, forestry, fishing (or undeveloped)": "農業・林業・漁業（または未開発）", "Event venue": "イベント会場", "Gang activity site": "ギャングの活動場所", "Gang base": "ギャングの拠点", "Mechanic centre": "メカニックの拠点", "Other shop": "その他の店", "Police incident scene": "警察の事件現場", "Police station": "警察署", "Restaurant or café": "レストラン・カフェ", "Undeveloped land (no buildings)": "未開発地（建物なし）", "whole": "全体", "Arts, entertainment, and recreation": "芸術・娯楽・レクリエーション", "Transportation, communication, information, and utilities": "交通・通信・情報・公益設備", "built part": "市街化部分", "unbuilt part": "未開発部分", "Education, public admin., health care, and other inst.": "教育・行政・医療・その他の公共施設", "Manufacturing and wholesale trade": "製造・卸売業", "Air transportation": "航空輸送", "named site": "名前のある施設", "medium": "中", "in-game service": "ゲーム内サービス", "high": "高", "Marine transportation (port)": "海上輸送（港）", "building form": "建物の形", "low": "低", "Car dealer": "自動車販売店", "Private household (housing)": "個人の住まい（住宅）", "Transportation services (parking)": "交通サービス（駐車場）", "Sporting goods (gun store)": "スポーツ用品（銃砲店）", "Automobile sales or service": "自動車の販売・整備", "SHENRIR activity site": "SHENRIRの活動場所", "Amusement, sports, or recreation": "娯楽・スポーツ・レクリエーション", "Maze Bank Arena (event)": "Maze Bank Arena（イベント）", "Supermarket event venue": "スーパーのイベント会場", "Gasoline service": "ガソリンスタンド", "Consumer goods, other": "消費財・その他", "Food services": "飲食サービス", "Clothing, jewelry, shoes": "衣料・宝飾・靴", "Snow Rabbit activity site": "Snow Rabbitの活動場所", "Capella activity site": "Capellaの活動場所", "Grocery, food, beverage": "食料品・食品・飲料", "Educational services": "教育サービス", "Convenience store": "コンビニエンスストア", "Restaurant (Restaurants group)": "レストラン（飲食店グループ）", "Personal services": "個人向けサービス", "Public safety": "公共安全", "Mission Row police station": "Mission Row警察署", "Sporting goods (dive shop)": "スポーツ用品（ダイビングショップ）", "Finance and insurance": "金融・保険", "Health and human services": "医療・福祉サービス", "EMS hospital": "EMSの病院", "Grocery, food, beverage (liquor store)": "食料品・食品・飲料（酒店）", "Public administration": "行政", "Sporting goods, toy and hobby": "スポーツ用品・玩具・趣味", "Paulownia Crane activity site": "Paulownia Craneの活動場所", "Associations / clubhouse (gang or crew base)": "団体・クラブハウス（ギャングやクルーの拠点）", "Snow Rabbit base": "Snow Rabbitの拠点", "Foxy Tempest base": "Foxy Tempestの拠点", "Paulownia Crane base": "Paulownia Craneの拠点", "General sales or services (type not known)": "一般の販売・サービス（種類不明）", "Vangelico jewellery (heist)": "Vangelico宝石店（強盗）", "Clothing, jewelry, luggage, shoes": "衣料・宝飾・かばん・靴", "Foxy Tempest activity site": "Foxy Tempestの活動場所", "SHENRIR base": "SHENRIRの拠点", "Pacific Standard bank (heist)": "Pacific Standard銀行（強盗）", "Capella base": "Capellaの拠点", "Other government functions (military)": "その他の政府機能（軍）", "Public safety (prison)": "公共安全（刑務所）", "Hardware, home centers": "金物・ホームセンター", "Marine transportation": "海上輸送", "Day": "日", "1. Get GTA V map": "1. GTA Vのマップを取得", "30 busiest zone pairs": "最も混む30のゾーンの組", "(few streamers)": "（ストリーマー少）", "(few)": "（少）", "(players with 30+ meetings)": "（出会い30回以上のプレイヤー）", "Only a few streamers were tracked this night": "この夜は追跡されたストリーマーが少ない"});</script><style>
+for(const b of L.blocks){b[2]=t(b[2]);b[3]=t(b[3]);}for(const b of L.buildings)for(const i of [2,3,4,6,7,8])b[i]=t(b[i]);return L;}};})({"Police": "警察", "EMS": "EMS", "Mechanics": "メカニック", "Gang crews": "ギャングのクルー", "Businesses": "店舗", "Unlabelled": "ラベルなし", "Pause": "一時停止", "Loading the day…": "その日を読み込み中…", "all 12 nights": "12夜すべて", "Previous player viewed": "前に見たプレイヤー", "Next player viewed": "次に見たプレイヤー", "Expand card": "カードを広げる", "Minimise card": "カードを小さくする", "Close all players": "すべてのプレイヤーを閉じる", "Faction": "勢力", "Close faction": "勢力を閉じる", "Faction network": "勢力ネットワーク", "Hubs sit where each group stopped most. Line width is the number of meetings between members (30+ shown). Network: 15–24 Dec. After allowing for where and when meetings happened, 6 group pairs met more often than chance and 3 less often. Tap a hub.": "ハブは各グループが最も多く滞在した場所に置いている。線の太さはメンバー間の出会いの回数（30回以上を表示）。ネットワーク：12月15日〜24日。出会いの場所と時間を考慮すると、6つのグループの組は偶然より多く、3つは少なく会っていた。ハブをタップしてほしい。", "members": "メンバー", "meetings within, per 100 pairs": "内部の出会い（100組あたり）", "meetings with others": "外部との出会い", "Meets most with": "最もよく会う相手", "Members": "メンバー", "Press play to watch an evening. Tap a dot, or pick a name on the left, to open a player. Each player you open stays as a tab here.": "再生ボタンで1晩を見られる。点をタップするか左の名前を選ぶとプレイヤーが開く。開いたプレイヤーはここにタブとして残る。", "Pick a player": "プレイヤーを選ぶ", "Choose a name on the left, in the table below, or from a fact card. Each player you open stays as a tab, so you can switch between them. The card shows where they spent time, who they met, and a replay of their trips.": "左の名前、下の表、または事実カードから選んでほしい。開いたプレイヤーはタブとして残るので、切り替えられる。カードには、どこで時間を過ごしたか、誰と会ったか、そして移動のリプレイが表示される。", "km travelled, 13–24 Dec": "km移動（12月13日〜24日）", "meetings, 13–24 Dec": "件の出会い（12月13日〜24日）", "different people met": "人の異なる相手と会った", "brokerage, %": "仲介度（%）", "meetings outside own faction": "自分の勢力外との出会い", "Trips between 500 m zones": "500 mゾーン間の移動", "Evening timeline": "夜のタイムライン", "Loading…": "読み込み中…", "Met most often": "最もよく会った相手", "vs": "対", "Compare with": "比較する相手", "No meetings recorded.": "記録された出会いはない。", "No trips recorded.": "記録された移動はない。", "on the nights shown": "（表示した夜）", "Stop comparing": "比較をやめる", "Swap": "入れ替え", "Now pick a second player… (cancel)": "2人目のプレイヤーを選んでください…（キャンセル）", "Compare with…": "比較する…", "Replay this player's trips tonight": "このプレイヤーの今夜の移動をリプレイ", "FollowBoard page": "FollowBoardのページ", "Not on the map these days.": "この期間はマップにいない。", "click to watch": "クリックで再生", "Time spent": "過ごした時間", "Trips on each road, 10 to 1,900+": "各道路の移動回数（10〜1,900以上）", "This player's trips between zones": "このプレイヤーのゾーン間の移動", "Hotspot (Gi*)": "ホットスポット（Gi*）", "Driving": "車両", "On foot": "徒歩", "Stop, bigger = longer": "滞在地点（大きいほど長い）", "Heist target": "強盗の標的", "Hype moment": "ハイプの瞬間", "No player matches that name or faction on these days.": "この期間、その名前や勢力に一致するプレイヤーはいない。", "Evening to replay": "リプレイする夜", "Days shown": "表示する日", "All 12 nights": "12夜すべて", "Animated replay of player positions": "プレイヤーの位置のアニメーションリプレイ", "Heatmap of the selected player": "選んだプレイヤーのヒートマップ", "Faction network on the city map": "街のマップ上の勢力ネットワーク", "This image is not shaped like the 3145 × 4096 atlas, so it will not line up.": "この画像は3145 × 4096のアトラスと形が違うため、位置が合わない。", "Change map": "マップを変更", "Share of visited blocks, busiest first": "訪問されたブロックの割合（混む順）", "Share of meetings within one faction: observed (dot) against chance when shuffling time (open square) and when shuffling people within the same block and hour (bar).": "同じ勢力内の出会いの割合：観測値（点）と、時間を入れ替えた場合（白い四角）、同じブロック・時間帯の中で人を入れ替えた場合（バー）の偶然の値。", "Meetings within one faction": "同じ勢力内の出会い", "click to open": "クリックで開く", "Dec": "日", "$1 → $2 Dec": "12月$1日 → $2日", "Meetings with that person today": "今日その相手と会った回数", "Brokerage": "仲介度", "People met": "会った人数", "Outside share": "外部割合", "Km travelled": "移動km", "Meetings": "出会い", "No players.": "プレイヤーなし。", "Police, EMS, mechanics": "警察・EMS・メカニック", "Within-faction share": "勢力内の割合", "km² holding 95% of time": "時間の95%が収まるkm²", "Meetings per hour": "1時間あたりの出会い", "Gang members": "ギャングのメンバー", "Compare them on the map": "マップで2人を比較", "Open on the map": "マップで開く", "Watch it": "見る", "Biggest crowd": "最大の人だかり", "Player": "プレイヤー", "Main faction": "主な勢力", "Hours visible": "見えていた時間", "Km": "km", "Area, km²": "面積（km²）", "Brokerage, %": "仲介度（%）", "on foot": "徒歩", "by vehicle": "車両", "an unnamed spot": "名前のない場所", "Loading trips…": "移動を読み込み中…", "Trip replay": "移動のリプレイ", "From the start": "最初から", "Slow": "遅く", "Normal": "普通", "Fast": "速く", "Watch this trip in the replay": "この移動をリプレイで見る", "Pick a night to draw this player\\'s trips on the map, one after another. Pink is driving, yellow is on foot, circles are stops.": "夜を選ぶと、このプレイヤーの移動を1つずつマップに描く。ピンクは車両、黄色は徒歩、丸は滞在地点。", "No trips recorded for this player.": "このプレイヤーの移動の記録はない。", ", with a jump": "、跳躍あり", "No trips with a route on this night.": "この夜はルートのある移動がない。", "Play again": "もう一度再生", "Jewellery store": "宝石店", "Union Depository": "Union Depository", "succeeded": "成功", "failed": "失敗", "result not confirmed": "結果未確認", "no heists tonight": "今夜は強盗なし", "Gang": "ギャング", "Target": "標的", "Start, JST": "開始（JST）", "Crew": "クルー", "Result": "結果", "Watch": "見る", "Core area": "中核域", "Within 300 m of base": "拠点から300 m以内", "Kept from the night before": "前夜からの引き継ぎ", "Shared by 2+ gangs": "2つ以上のギャングで共有", "Gang turf by night, 15 to 20 December: core area, share near base, share kept from the night before, or land shared by two or more gangs.": "夜ごとのギャングの縄張り（12月15日〜20日）：中核域、拠点近くの割合、前夜からの引き継ぎの割合、または2つ以上のギャングが共有する土地。", "Each gang's core area per night: the smallest area that holds half of its members' time on the map.": "夜ごとの各ギャングの中核域：メンバーがマップ上で過ごした時間の半分が収まる最小の範囲。", "Share of each gang's core area within 300 m of its base.": "各ギャングの中核域のうち、拠点から300 m以内にある割合。", "How much of the night before's core area a gang used again: shared area divided by both nights' area combined.": "前夜の中核域をギャングがどれだけ再び使ったか：両夜に共通する範囲÷両夜の範囲の合計。", "Land inside two or more gangs' core areas on the same night. Labels: share of all core land.": "同じ夜に2つ以上のギャングの中核域に入る土地。ラベルは中核域全体に対する割合。", "Same-group meeting share per night against two chance baselines, or a group-pair matrix of observed over expected meetings.": "夜ごとの同グループの出会いの割合と2つの偶然の基準の比較、またはグループの組ごとの観測÷期待の出会いのマトリクス。", "Chance of meeting the next day rises from 6 to 13 percent for pairs that did not meet to 53 to 77 percent for pairs that met four or more times.": "翌日に会う確率は、会わなかった組の6〜13%から、4回以上会った組の53〜77%まで上がる。", "Top ten players for the chosen network measure.": "選んだネットワーク指標の上位10人。", "Everyone": "全員", "Before and after 15 December: gangs\\' within-gang share rose from 16 to 51 percent and their area fell from 0.86 to 0.67 square km.": "12月15日の前後：ギャング内の割合は16%から51%に上がり、範囲は0.86 km²から0.67 km²に縮んだ。", "The map data could not load. Reload the page to try again.": "マップのデータを読み込めなかった。ページを再読み込みしてもう一度試してほしい。", "Land cover traced from the map, with each building squared off. Hover for the class and area.": "マップからトレースした土地被覆。建物は直角に整えている。カーソルを合わせると分類と面積が分かる。", "Blocks enclosed by the road network, rail and the coast, coloured by the designed use with the most building floor area (LBCS).": "道路網、鉄道、海岸線に囲まれた街区を、建物の床面積が最も大きい設計上の用途（LBCS）で色分け。", "Each of the 1,717 buildings coloured by its LBCS land use. Hover for its use, source and confidence.": "1,717棟の建物をそれぞれLBCSの土地利用で色分け。カーソルを合わせると用途、情報源、確信度が分かる。", "Buildings that VCR players used, coloured by what they were in VCR. Grey buildings had no checked VCR use.": "VCRのプレイヤーが使った建物を、VCRでの用途で色分け。灰色の建物はVCRでの用途が確認されていない。", "Road segments coloured by VCR trips over 12 nights (13–24 Dec), on a log scale.": "12夜（12月13日〜24日）のVCRの移動回数で道路区間を色分け（対数目盛）。", "Map © Rockstar Games · traced from FollowBoard": "マップ © Rockstar Games · FollowBoardからトレース", "Area of this patch": "この区画の面積", "LBCS code": "LBCSコード", "Part": "区分", "Area": "面積", "Buildings": "建物", "Building cover": "建物被覆率", "In VCR": "VCRでの用途", "VCR group": "VCRのグループ", "Land use": "土地利用", "LBCS top": "LBCS大分類", "In-game name": "ゲーム内の名前", "Use source": "用途の情報源", "Confidence": "確信度", "Footprint": "建物の面積", "VCR stop hours": "VCRの滞在時間", "Building id": "建物ID", "near": "付近", "VCR trips, 12 nights": "VCRの移動回数（12夜）", "Per night": "1夜あたり", "Length": "長さ", "Segment id": "区間ID", "Click empty map to unpin": "マップの何もないところをクリックすると固定を解除", "Hover or tap a feature for its attributes.": "地物にカーソルを合わせるかタップすると属性が見られる。", "Street": "道路", "Freeway": "高速道路", "Track": "未舗装路", "Undeveloped": "未開発", "No checked VCR use": "VCRでの用途の確認なし", "No VCR trips": "VCRの移動なし", "Loading the land-use layers (about 0.5 MB)…": "土地利用レイヤーを読み込み中（約0.5 MB）…", "The layers could not be loaded (": "レイヤーを読み込めなかった（", "). Open this page from the website or a local server.": "）。ウェブサイトかローカルサーバーからこのページを開いてほしい。", "13 Dec": "12月13日", "14 Dec": "12月14日", "15 Dec": "12月15日", "16 Dec": "12月16日", "17 Dec": "12月17日", "18 Dec": "12月18日", "19 Dec": "12月19日", "20 Dec": "12月20日", "21 Dec": "12月21日", "22 Dec": "12月22日", "23 Dec": "12月23日", "24 Dec": "12月24日", "FollowBoard archive 13–24 Dec 2026. Meeting = within 10 m for 2+ min. Network: 15–24 Dec.": "FollowBoardアーカイブ（2026年12月13日〜24日）。出会い＝10 m以内に2分以上。ネットワーク：12月15日〜24日。", "Card shop": "カードショップ", "Pachinko parlour": "パチンコ店", "Real estate": "不動産", "Restaurants": "飲食店", "Supermarket": "スーパー", "Taxi": "タクシー", "Road warrior": "走り屋", "229 km": "229 km", "Civ:A covered 229 km in one evening (24 Dec), the most of anyone. The whole city logged 101,631 km over twelve nights.": "Civ:Aは1晩（12月24日）で229 km移動した。全員の中で最多である。街全体では12夜で101,631 kmが記録された。", "Top speed": "最高速度", "270 km/h": "270 km/h", "夢野あかり held about 270 km/h over 12 seconds at 01:55 on 18 Dec, the fastest clean reading in the archive.": "夢野あかりは12月18日01:55に約270 km/hを12秒間保った。アーカイブで最も速い、ノイズのない記録である。", "Longest conversation": "最長の会話", "129 min": "129分", "Rainbrain and 明雷 らいと stayed within 10 m of each other for 129 minutes from 21:37 on 18 Dec.": "Rainbrainと明雷 らいとは12月18日21:37から129分間、互いに10 m以内にいた。", "Inseparable": "いつも一緒", "日向まる and まるたけ spent 17.9 hours side by side across 9 nights, in 111 separate meetings: the strongest tie in the archive.": "日向まるとまるたけは9夜にわたり、111回の別々の出会いで計17.9時間並んで過ごした。アーカイブで最も強い結びつきである。", "55 players": "55人", "At 20:02 on 15 Dec, 55 players stood in one 100 m block, 310 m from the Yunohara Shogunate spot. 25 of them were gang members.": "12月15日20:02、55人のプレイヤーが1つの100 mブロックにいた。Yunohara Shogunateの地点から310 mの場所である。そのうち25人はギャングのメンバーだった。", "Social butterfly": "社交家", "236 meetings": "236件の出会い", "わきを had 236 meetings with 52 different people on 17 Dec, the busiest single evening.": "わきをは12月17日に52人の異なる相手と236件の出会いがあった。1晩で最も忙しい記録である。", "Rush hour of talk": "会話のラッシュアワー", "439 at once": "同時に439組", "At 20:59 on 18 Dec, 439 pairs were in meetings at the same moment, the chattiest minute of the twelve nights.": "12月18日20:59には439組が同時に出会っていた。12夜で最もにぎやかな1分である。", "Night owl": "夜ふかし", "叶 was among the last still on the map, at 03:00 JST at the end of the 13 Dec session.": "叶は12月13日のセッションの終わり、03:00 JSTにマップに残っていた最後の何人かの1人だった。", "Mechanic": "メカニック", "Pachislot parlour": "パチスロ店", "Supermarket (event)": "スーパー（イベント）", "Hospital (EMS)": "病院（EMS）", "Pacific Standard bank": "Pacific Standard銀行", "Del Perro pier": "Del Perroの桟橋", "Sandy Shores airfield": "Sandy Shores飛行場", "Building": "建物", "Paved lot / developed ground": "舗装された敷地／造成地", "Road (paved street)": "道路（舗装）", "Freeway / highway": "高速道路・幹線道路", "Unpaved track": "未舗装路", "Water": "水域", "Open grass / lowland vegetation": "草地・低地の植生", "Hill vegetation": "丘陵の植生", "Sand, beach or desert": "砂地・浜・砂漠", "Railway": "鉄道", "Residence or accommodation": "住宅・宿泊", "General sales or services": "一般の販売・サービス", "Manufacturing and wholesale": "製造・卸売", "Transportation, communication, utilities": "交通・通信・公益設備", "Arts, entertainment and recreation": "芸術・娯楽・レクリエーション", "Education, public admin, health and other institutions": "教育・行政・医療・その他の公共施設", "Construction-related": "建設関連", "Mining and extraction": "鉱業・採掘", "Agriculture, forestry, fishing (or undeveloped)": "農業・林業・漁業（または未開発）", "Event venue": "イベント会場", "Gang activity site": "ギャングの活動場所", "Gang base": "ギャングの拠点", "Mechanic centre": "メカニックの拠点", "Other shop": "その他の店", "Police incident scene": "警察の事件現場", "Police station": "警察署", "Restaurant or café": "レストラン・カフェ", "Undeveloped land (no buildings)": "未開発地（建物なし）", "whole": "全体", "Arts, entertainment, and recreation": "芸術・娯楽・レクリエーション", "Transportation, communication, information, and utilities": "交通・通信・情報・公益設備", "built part": "市街化部分", "unbuilt part": "未開発部分", "Education, public admin., health care, and other inst.": "教育・行政・医療・その他の公共施設", "Manufacturing and wholesale trade": "製造・卸売業", "Air transportation": "航空輸送", "named site": "名前のある施設", "medium": "中", "in-game service": "ゲーム内サービス", "high": "高", "Marine transportation (port)": "海上輸送（港）", "building form": "建物の形", "low": "低", "Car dealer": "自動車販売店", "Private household (housing)": "個人の住まい（住宅）", "Transportation services (parking)": "交通サービス（駐車場）", "Sporting goods (gun store)": "スポーツ用品（銃砲店）", "Automobile sales or service": "自動車の販売・整備", "SHENRIR activity site": "SHENRIRの活動場所", "Amusement, sports, or recreation": "娯楽・スポーツ・レクリエーション", "Maze Bank Arena (event)": "Maze Bank Arena（イベント）", "Supermarket event venue": "スーパーのイベント会場", "Gasoline service": "ガソリンスタンド", "Consumer goods, other": "消費財・その他", "Food services": "飲食サービス", "Clothing, jewelry, shoes": "衣料・宝飾・靴", "Snow Rabbit activity site": "Snow Rabbitの活動場所", "Capella activity site": "Capellaの活動場所", "Grocery, food, beverage": "食料品・食品・飲料", "Educational services": "教育サービス", "Convenience store": "コンビニエンスストア", "Restaurant (Restaurants group)": "レストラン（飲食店グループ）", "Personal services": "個人向けサービス", "Public safety": "公共安全", "Mission Row police station": "Mission Row警察署", "Sporting goods (dive shop)": "スポーツ用品（ダイビングショップ）", "Finance and insurance": "金融・保険", "Health and human services": "医療・福祉サービス", "EMS hospital": "EMSの病院", "Grocery, food, beverage (liquor store)": "食料品・食品・飲料（酒店）", "Public administration": "行政", "Sporting goods, toy and hobby": "スポーツ用品・玩具・趣味", "Paulownia Crane activity site": "Paulownia Craneの活動場所", "Associations / clubhouse (gang or crew base)": "団体・クラブハウス（ギャングやクルーの拠点）", "Snow Rabbit base": "Snow Rabbitの拠点", "Foxy Tempest base": "Foxy Tempestの拠点", "Paulownia Crane base": "Paulownia Craneの拠点", "General sales or services (type not known)": "一般の販売・サービス（種類不明）", "Vangelico jewellery (heist)": "Vangelico宝石店（強盗）", "Clothing, jewelry, luggage, shoes": "衣料・宝飾・かばん・靴", "Foxy Tempest activity site": "Foxy Tempestの活動場所", "SHENRIR base": "SHENRIRの拠点", "Pacific Standard bank (heist)": "Pacific Standard銀行（強盗）", "Capella base": "Capellaの拠点", "Other government functions (military)": "その他の政府機能（軍）", "Public safety (prison)": "公共安全（刑務所）", "Hardware, home centers": "金物・ホームセンター", "Marine transportation": "海上輸送", "Day": "日", "1. Get GTA V map": "1. GTA Vのマップを取得", "30 busiest zone pairs": "最も混む30のゾーンの組", "(few streamers)": "（ストリーマー少）", "(few)": "（少）", "(players with 30+ meetings)": "（出会い30回以上のプレイヤー）", "Only a few streamers were tracked this night": "この夜は追跡されたストリーマーが少ない", "FollowBoard archive 13–30 Dec 2026. Meeting = within 10 m for 2+ min.": "FollowBoardアーカイブ（2026年12月13日〜30日）。出会い＝10 m以内に2分以上。"});</script><style>
 .langnav{display:flex;gap:4px;align-items:center;align-self:center}
 .langnav a{font-size:13px;font-weight:600;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;min-height:28px;display:inline-flex;align-items:center}
 .langnav a[aria-current="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
@@ -233,7 +233,7 @@ dialog button{background:var(--ink);color:var(--bg);border:0;border-radius:10px;
     <label for="mapfile" id="loadlbl" title="保存したアトラスを選ぶか、マップにドロップする">2. マップを読み込む<input id="mapfile" type="file" accept="image/*"></label>
     <button id="lyHot" aria-pressed="false" title="Getis–Ord Gi*のホットスポット（100 mセル）">ホットスポット</button>
     <button id="lyTer" aria-pressed="false" title="選んだ夜の各ギャングの中核域（12月15日〜24日）">ギャングの縄張り</button>
-    <button id="lyFlow" aria-pressed="false" title="各道路の移動回数と最も混むゾーンの組（12月13日〜24日）">道路の交通量</button>
+    <button id="lyFlow" aria-pressed="false" title="各道路の移動回数と最も混むゾーンの組（12月13日〜30日）">道路の交通量</button>
     <button id="lyHeist" aria-pressed="false" title="強盗の標的と、12月16日〜19日に見つかった強盗">強盗</button>
     <button id="lyHype" aria-pressed="false" title="複数のストリーマーのチャットが同時に盛り上がった瞬間（リプレイに表示）">ハイプ</button>
     <button id="lyTrails" aria-pressed="true">軌跡</button>
@@ -294,31 +294,31 @@ details ul{padding-left:18px;margin:8px 0}
 <main><section class="vhead" data-view="copresence"><h2>共在：誰が誰と会うか</h2><p>研究セクション1。プレイヤーがいつどこで一緒にいるか、偶然から予想されるより頻繁に会っているか、出会いが繰り返されるか（H1a〜H1d）、そして誰がグループ同士をつないでいるか。</p></section><section class="vhead" data-view="territory"><h2>縄張り：ギャングの縄張り</h2><p>研究セクション2。12月15日の抽選のあと5つのギャングがどう形づくられ、その中核域がどう縮み、重なり合ったか。</p></section><section class="vhead" data-view="power"><h2>権力：警察と対立</h2><p>研究セクション3。強盗、警察が集まった場所、そして視聴者が反応した瞬間。</p></section><section class="vhead" data-view="mobility"><h2>移動と流れ</h2><p>研究セクション4。役割ごとの行動範囲、移動の行き先、そしてどの道路が使われているか。</p></section><section class="vhead" data-view="space"><h2>設計された空間と生み出された空間</h2><p>研究セクション5。ゲームのマップをトレースした土地被覆・建物用途・ゾーニング街区と、VCRのプレイヤーが都市の設計からどれだけ外れているか。</p></section>
 <section class="intro" data-view="map">
   <div>
-    <h2>ロールプレイ都市の12夜を地図にする</h2>
+    <h2>ロールプレイ都市の18夜を地図にする</h2>
     <p>VCR STORYは、ストリーマーがロス・サントスでキャラクターを演じるGTA Vのロールプレイサーバーである。FollowBoardは配信中の各ストリーマーの位置を約12秒ごとに記録した。このページでは、都市研究者がGPSの軌跡を扱うようにその位置データを扱う。人がどこへ行き、誰と会い、グループが都市をどう使うかである。上のマップで任意の夜をリプレイし、任意のプレイヤーを開き、1人のプレイヤーの移動を見ることができる。下には短い事実、続いて分析結果がある。各結果には方法と限界を記した欄がある。</p>
   </div>
   <div class="kpis">
-    <div><b class="num">2,286,637</b><span>件の位置記録（12月13日〜24日）</span></div>
-    <div><b class="num">259</b><span>人の身元が分かるプレイヤー</span></div>
-    <div><b class="num">36,415</b><span>件の出会い：10 m以内に2分以上</span></div>
+    <div><b class="num">3,781,873</b><span>件の位置記録（12月13日〜30日）</span></div>
+    <div><b class="num">268</b><span>人の身元が分かるプレイヤー</span></div>
+    <div><b class="num">69,440</b><span>件の出会い：10 m以内に2分以上</span></div>
     <div><b class="num" id="kKm">–</b><span>km：運転・走行・飛行の合計</span></div>
   </div>
 </section>
 
 <section class="facts" id="facts" data-view="map">
   <h2>ご存じでしたか？</h2>
-  <p class="note">12夜の記録。各カードからその瞬間やプレイヤーをマップで開ける。</p>
+  <p class="note">18夜の記録。各カードからその瞬間やプレイヤーをマップで開ける。</p>
   <div class="fgrid" id="fgrid"></div>
 </section>
 
 <section class="finding" id="findings" data-view="copresence">
   <div>
     <h2>街が最もにぎわうのは午後8時ごろから、記録が止まる午前3時まで</h2>
-    <p class="lede">主な10夜では、マップ上のプレイヤー数は19:40〜21:40 JSTにピークの80%に達し、03:00までその水準近くにとどまる。ピークは深夜0時ごろである。</p>
-    <p class="say">ほとんどの夜、174〜185人が同時にマップ上にいた。グラフにカーソルを合わせると任意の時刻の値が読め、クリックするとその時刻をリプレイで開ける。</p>
+    <p class="lede">主な16夜では、マップ上のプレイヤー数は19:40〜21:40 JSTにピークの80%に達し、03:00（12月30日は02:00）までその水準近くにとどまる。ピークは深夜0時ごろである。</p>
+    <p class="say">ほとんどの夜、168〜206人が同時にマップ上にいた。グラフにカーソルを合わせると任意の時刻の値が読め、クリックするとその時刻をリプレイで開ける。</p>
     <details><summary>研究者向け</summary>
-      <ul><li>10分ごとの区間に位置記録があるプレイヤーの人数（日別）。ピーク：135（12月13日）、183（14日）、180（15日）、185（16日）、177（17日）、177（18日）、183（19日）、174（20日）、18（21日）、11（22日）、183（23日）、182（24日）。</li>
-      <li>FollowBoardのアーカイブは16:30（12月13日〜15日）または18:00（16日以降）から03:00 JSTまでなので、03:00以降の活動は観測されていない。</li><li>12月21日と22日はデータが薄い夜で、追跡されたストリーマーは23人と16人だけだったため、薄く表示している。23日と24日には通常の夜に戻った。</li>
+      <ul><li>10分ごとの区間に位置記録があるプレイヤーの人数（日別）。ピーク：135（12月13日）、183（14日）、180（15日）、185（16日）、177（17日）、177（18日）、183（19日）、174（20日）、18（21日）、11（22日）、183（23日）、182（24日）、180（25日）、183（26日）、174（27日）、168（28日）、180（29日）、206（30日）。</li>
+      <li>FollowBoardのアーカイブは16:30（12月13日〜15日）または18:00（16日以降）から03:00 JSTまでなので、03:00以降の活動は観測されていない。</li><li>12月21日と22日はデータが薄い夜で、追跡されたストリーマーは23人と16人だけだったため、薄く表示している。23日からはイベントの終わりまで通常の夜に戻った。</li>
       <li>見えるかどうかは、ストリーマーが配信中でアーカイブされていたかで決まる。これは配信のリズムであって、キャラクターのリズムではない。</li></ul>
     </details>
   </div>
@@ -330,14 +330,14 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" data-view="copresence">
   <div>
     <h2>全時間の半分は23ブロックで過ごされている</h2>
-    <p class="lede">プレイヤーは100 m四方のブロックを2,129か所訪れたが、そのうち23か所に、街で過ごされた全時間の半分が集まっている。</p>
-    <div class="big3"><div><b class="num acc">145</b><span>のホットスポット・ブロックに全時間の75.2%</span></div><div><b class="num">35%</b><span>の時間が最も混む10ブロックに</span></div><div><b class="num">0.92</b><span>ブロック間の時間のジニ係数</span></div></div>
+    <p class="lede">プレイヤーは100 m四方のブロックを2,547か所訪れたが、そのうち23か所に、街で過ごされた全時間の半分が集まっている。</p>
+    <div class="big3"><div><b class="num acc">157</b><span>のホットスポット・ブロックに全時間の75.8%</span></div><div><b class="num">34%</b><span>の時間が最も混む10ブロックに</span></div><div><b class="num">0.92</b><span>ブロック間の時間のジニ係数</span></div></div>
     <p class="say">それらは警察署、病院、メカニックの店、そしていくつかの店舗である。マップの残りの大部分は、その間を結ぶ道路だ。スライダーを動かすと、時間の割合がどれだけ早く積み上がるかが分かる。</p>
-    <button class="go" data-go="hot">145のホットスポットをマップに表示</button>
+    <button class="go" data-go="hot">157のホットスポットをマップに表示</button>
     <details><summary>研究者向け</summary>
-      <ul><li>100 mセルごとのプレイヤー時間（12夜すべて、15秒ごとのスナップショットから）。30秒より古い位置記録は「見えない」として数える。</li>
+      <ul><li>100 mセルごとのプレイヤー時間（18夜すべて、15秒ごとのスナップショットから）。30秒より古い位置記録は「見えない」として数える。</li>
       <li>ホットスポット：グリッド75 × 100全体に対するGetis–Ord Gi*（セル自身を含む3×3近傍）、片側検定、Benjamini–Hochberg法で5%。</li>
-      <li>訪問されたセルでのジニ係数は0.917。254セルに時間の90%が集まる。</li></ul>
+      <li>訪問されたセルでのジニ係数は0.924。283セルに時間の90%が集まる。</li></ul>
     </details>
   </div>
   <div>
@@ -349,13 +349,13 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" data-view="copresence">
   <div>
     <h2>誰が誰と会うかは、主にどこで時間を過ごすかで決まる</h2>
-    <p class="lede">プレイヤーは偶然から予想されるより約2倍多く会っており、出会いの約3分の1は同じグループのメンバー同士だった。その同グループの割合の大部分は、同じ場所で働いていることから生じている。場所と時間帯を考慮すると、その差は最大でも3ポイントにとどまり、主な10夜のうち5夜では消える。</p>
-    <p class="say">これを確かめるため、同じ時間帯に同じ100 mブロックにいた人々を1,000回入れ替えたが、同グループの割合はほとんど変わらなかった。グループの組み合わせで見ると、ほとんどの組は場所と時間帯から予想される程度に会っている。最もはっきりした例外はCapellaとSHENRIRで、予想より40%少なかった（63件）。</p>
+    <p class="lede">プレイヤーは偶然から予想されるより2〜3倍多く会っており、その接触の3分の1から半分は同じグループのメンバー同士だった。その同グループの割合の大部分は、同じ場所で働いていることから生じている。場所と時間帯を考慮すると、その差は最大でも3ポイントにとどまり、主な16夜のうち7夜では消える。</p>
+    <p class="say">これを確かめるため、同じ時間帯に同じ100 mブロックにいた人々を1,000回入れ替えたが、同グループの割合はほとんど変わらなかった。グループの組み合わせで見ると、ほとんどの組は場所と時間帯から予想される程度に会っている。予想に比べて最も会わなかったのはCapellaとSHENRIR、CapellaとSupermarketの組で、いずれも予想より14%少なかった。</p>
     <button class="go" data-go="fac">勢力ネットワークを開く</button>
     <details><summary>研究者向け</summary>
-      <ul><li>接触：10 m以内のペア分数と、循環的な時間シフトの帰無モデル（ずらし幅30分以上、1,000回）との比較。主な10夜で偶然の1.57〜2.37倍、どの夜もp ≤ 0.001。</li>
-      <li>同勢力割合と2つの帰無モデル（各1,000回）：時間シフト、および100 mセル×時間帯の中でラベルを入れ替えたもの。セル×時間帯の帰無モデルを上回った（p ≤ 0.01）のは12月13日、14日、15日、16日、19日。17日、18日、20日、23日、24日は上回らず。上回った日の超過分は0.013〜0.031。</li>
-      <li>グループの組（12月15日〜24日）：セル×時間帯の帰無モデルでの観測値÷期待値。異なるグループの組136、比は0.24〜1.78。Benjamini–Hochberg法の後、偶然を上回る組が6つ（Card shop–Supermarket 1.23、EMS–Mechanics 1.18、Restaurants–Supermarket 1.16、Mechanics–Paulownia Crane 1.16、Mechanics–Snow Rabbit 1.16、Capella–Mechanics 1.15）、下回る組が4つ（Capella–ふわ★りぃむ 0.24、Capella–SHENRIR 0.60、Capella–Police 0.83、Police–Snow Rabbit 0.84）。</li>
+      <ul><li>接触：10 m以内のペア分数と、循環的な時間シフトの帰無モデル（ずらし幅30分以上、1,000回）との比較。主な16夜で偶然の1.57〜3.12倍、どの夜もp ≤ 0.001。</li>
+      <li>同勢力割合と2つの帰無モデル（各1,000回）：時間シフト、および100 mセル×時間帯の中でラベルを入れ替えたもの。セル×時間帯の帰無モデルを上回った（p ≤ 0.01）のは12月13日、14日、15日、16日、19日、25日、26日、28日、30日。17日、18日、20日、23日、24日、27日、29日は上回らず。上回った日の超過分は0.011〜0.031。</li>
+      <li>グループの組、12月15日〜30日：セル×時間帯の帰無モデルでの観測÷期待、グループ間の組136、比0.33〜1.89。Benjamini–Hochberg補正後、偶然より多いのが12組（Supermarket–ふわ★りぃむ 1.29、Card shop–Restaurants 1.19、Cafe de Cass–Mechanics 1.17、Mechanics–Snow Rabbit 1.16、Supermarket–熱血てふてカフェ 1.16、Restaurants–Supermarket 1.16、EMS–Mechanics 1.14、Card shop–Mechanics 1.12、Mechanics–Paulownia Crane 1.11、Capella–Mechanics 1.10、Mechanics–Supermarket 1.10、Mechanics–Police 1.08）、少ないのが6組（Capella–SHENRIR 0.86、Capella–Supermarket 0.86、Paulownia Crane–Police 0.88、Capella–Police 0.89、Foxy Tempest–Police 0.90、Police–Snow Rabbit 0.91）。</li>
       <li>ラベルはFollowBoardの日ごとの所属で、ゲーム内の変化より遅れることがある。</li></ul>
     </details>
   </div>
@@ -370,8 +370,8 @@ details ul{padding-left:18px;margin:8px 0}
     <p class="lede">クルーのメンバーの1日は、典型的には半径約1 kmに広がる。メカニックはガレージから約500 m以内にとどまる。</p>
     <p class="say">回転半径は、1日のうちに人の位置が平均地点からどれだけ広がるかを測る。警察も広い範囲を動き、店のスタッフは店の近くにとどまる。点1つが1人のプレイヤーの1日である。カーソルを合わせると名前が表示され、クリックするとそのプレイヤーが開く。</p>
     <details><summary>研究者向け</summary>
-      <ul><li>プレイヤー日ごとの回転半径（15秒ごとのスナップショットから、見える時間が1時間以上のプレイヤー日、n = 1925）。</li>
-      <li>中央値：クルー1,025 m、ラベルなし873 m、警察853 m、店舗701 m、EMS 648 m、メカニック472 m。Kruskal–Wallis H = 441、p &lt; 0.001。同じプレイヤーのプレイヤー日は独立ではないので、p値は記述的なものとして扱うこと。</li>
+      <ul><li>プレイヤー日ごとの回転半径（15秒ごとのスナップショットから、見える時間が1時間以上のプレイヤー日、n = 3089）。</li>
+      <li>中央値：クルー1,115 m、警察906 m、ラベルなし861 m、店舗751 m、EMS 702 m、メカニック534 m。Kruskal–Wallis H = 606、p &lt; 0.001。同じプレイヤーのプレイヤー日は独立ではないので、p値は記述的なものとして扱うこと。</li>
       <li>短いセッションでは半径が小さくなる。12月16日は開始が遅く、21日〜22日はプレイヤーが少ない。</li></ul>
     </details>
   </div>
@@ -383,10 +383,10 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" data-view="copresence">
   <div>
     <h2>今日会った相手には明日も会う</h2>
-    <p class="lede">1日に4回以上会った組が翌日も会う確率は53〜77%。一度も会わなかった組では6〜13%。</p>
+    <p class="lede">1日に4回以上会った組が翌日も会う確率は53〜83%。一度も会わなかった組では6〜15%。</p>
     <p class="say">同じ組が毎晩会い続ける。クルーも同僚も友人も、ほかの情報なしに位置データだけから浮かび上がる。</p>
     <details><summary>研究者向け</summary>
-      <ul><li>両日にいたすべての組。d日の出会いの回数ごとに、d+1日に会った割合を示す。11の日の移り変わりを別々に表示している。上の範囲は連続する主な夜どうしの8つを使った。12月21日〜22日は組が少ないためである。</li>
+      <ul><li>両日にいたすべての組。d日の出会いの回数ごとに、d+1日に会った割合を示す。17の日の移り変わりを別々に表示している。上の範囲は連続する主な夜どうしの14を使った。12月21日〜22日は組が少ないためである。</li>
       <li>記述のみ。2人がただオンラインの時間が長いことは、まだ統制していない。予定：曝露のオフセットを入れた関係イベントモデルまたはSAOM。</li></ul>
     </details>
   </div>
@@ -395,13 +395,13 @@ details ul{padding-left:18px;margin:8px 0}
 
 <section class="finding" data-view="copresence">
   <div>
-    <h2>離れたグループをつなぐプレイヤーの多くは店のスタッフ</h2>
-    <p class="lede">ふだんほとんど会わないグループの間に最もよく位置する10人のうち、5人は店やパチスロ店で働き、4人は警察、1人はEMSである。</p>
-    <p class="say">店舗のプレイヤーは出会いの75%を自分のグループ外の人と過ごしている。警察は40%だ。客があらゆるところから来るためである。指標や役割を切り替えると、ほかのプレイヤーが見られる。</p>
+    <h2>離れたグループをつなぐプレイヤーの多くは店のスタッフと警察</h2>
+    <p class="lede">ふだんほとんど会わないグループの間に最もよく位置する10人のうち、4人は店やパチスロ店で働き、3人は警察で、ギャングのメンバー、EMS、メカニックが1人ずつである。</p>
+    <p class="say">店舗のプレイヤーは出会いの72%を自分のグループ外の人と過ごしている。警察は32%だ。客があらゆるところから来るためである。指標や役割を切り替えると、ほかのプレイヤーが見られる。</p>
     <details><summary>研究者向け</summary>
-      <ul><li>12月13日〜24日の出会いネットワーク：ノード259、組11,723、密度0.35。媒介中心性は距離＝1／出会い数で計算し、正規化して%で表示。</li>
-      <li>媒介中心性は見える時間とともに上がる（Spearman ρ = 0.56）ので、仲介の一部は曝露によるものである。活動範囲の広さとは関係がない（ρ = 0.05）。</li>
-      <li>自分のグループ外との出会いの割合の中央値：店舗0.75、EMS 0.74、メカニック0.65、クルー0.56、警察0.40。</li></ul>
+      <ul><li>12月13日〜30日の出会いネットワーク：ノード268、組16,354、密度0.46。媒介中心性は距離＝1／出会い数で計算し、正規化して%で表示。</li>
+      <li>媒介中心性は見える時間とともに上がる（Spearman ρ = 0.53）ので、仲介の一部は曝露によるものである。活動範囲の広さとは関係がない（ρ = 0.05）。</li>
+      <li>自分のグループ外との出会いの割合の中央値：EMS 0.74、店舗0.72、メカニック0.65、クルー0.52、警察0.32。</li></ul>
     </details>
   </div>
   <div>
@@ -413,16 +413,16 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" id="trips" data-view="mobility">
   <div>
     <h2>移動の多くは短く、いくつかのにぎやかな場所の間で行われる</h2>
-    <p class="lede">プレイヤーは12夜で滞在地点間の移動を36,665回行った。典型的な移動は道路上で0.89 km、34%は500 mのゾーンから出ない。</p>
-    <div class="big3"><div><b class="num acc">0.89 km</b><span>道路上の移動距離の中央値</span></div><div><b class="num">34%</b><span>の移動が1つのゾーン内で完結</span></div><div><b class="num">47%</b><span>のゾーン間移動が最も混む30のゾーンの組で行われる</span></div></div>
-    <p class="say">最も混む6つのゾーンの組のうち5つで、メカニックの店が一方の端になっている。メカニックの移動は最も短く（中央値0.61 km）、54%が自分のゾーン内で完結する。ラベルのある役割の中で最も遠くまで移動するのはEMSである（中央値1.11 km）。1人のプレイヤーのルートを見るには、プレイヤー表示でその人を開き、「移動のリプレイ」で夜を選ぶ。</p>
+    <p class="lede">プレイヤーは18夜で滞在地点間の移動を58,770回行った。典型的な移動は道路上で0.84 km、36%は500 mのゾーンから出ない。</p>
+    <div class="big3"><div><b class="num acc">0.84 km</b><span>道路上の移動距離の中央値</span></div><div><b class="num">36%</b><span>の移動が1つのゾーン内で完結</span></div><div><b class="num">48%</b><span>のゾーン間移動が最も混む30のゾーンの組で行われる</span></div></div>
+    <p class="say">最も混むゾーンの組は警察署とそのすぐ南のゾーンで、大半は拠点の周りを動く警察である。最も混む6つの組のうち4つで、メカニックの店が一方の端になっている。メカニックの移動は最も短く（中央値0.56 km）、56%が自分のゾーン内で完結する。ラベルのある役割の中で最も遠くまで移動するのはEMSである（中央値1.12 km）。1人のプレイヤーのルートを見るには、プレイヤー表示でその人を開き、「移動のリプレイ」で夜を選ぶ。</p>
     <button class="go" data-go="flow">道路の交通量をマップに表示</button>
     <details><summary>研究者向け</summary>
-      <ul><li>移動：連続する2つの滞在地点（40 m以内に2分以上）の間の100 m以上の動き。計38,279回。80 m/sより速い跳躍を含む1,614回はここでは数えていない。</li>
-      <li>ルート：位置の各ステップをFollowBoard独自のルールで道路マスクにスナップした。スナップしたルートは直線のステップより21%長く、その多くは角を曲がる箇所である。迂回率（道路距離÷2地点間の直線距離）の中央値は1.63。</li>
-      <li>移動の48%は記録に60秒を超える途切れを含む。端点は数えるが、ルートの一部が欠けている。ここでの移動距離は途切れのない移動（18,229回）だけを使った。</li>
-      <li>ゾーン：500 mのグリッドで、使われたゾーンは106、ゾーンの組は1,643。警察署の上をグリッド線が通っているため、「Card shop · Legion Square」と「Police · Restaurants」の間の警察の移動の多くは、署のまわりの短い動きである。</li>
-      <li>プレイヤー夜ごとの、見える時間1時間あたりの移動回数の中央値は3.9。移動の表とODマトリクス（プレイヤー・夜別、役割別、ギャング別）は、このページと同じ場所のodフォルダにある。</li></ul>
+      <ul><li>移動：連続する2つの滞在地点（40 m以内に2分以上）の間の100 m以上の動き。計62,428回。80 m/sより速い跳躍を含む3,658回はここでは数えていない。</li>
+      <li>ルート：位置の各ステップをFollowBoard独自のルールで道路マスクにスナップした。スナップしたルートは直線のステップより21%長く、その多くは角を曲がる箇所である。迂回率（道路距離÷2地点間の直線距離）の中央値は1.64。</li>
+      <li>移動の47%は記録に60秒を超える途切れを含む。端点は数えるが、ルートの一部が欠けている。ここでの移動距離は途切れのない移動（31,070回）だけを使った。</li>
+      <li>ゾーン：500 mグリッドで、使われたゾーンは125、ゾーンの組は2,160。グリッド線が警察署を横切るため、「Police · Card shop」と「ビジラン亭」の間の警察の移動（その組の移動の76%）の多くは、警察署の周りの短い動きである。</li>
+      <li>プレイヤー夜ごとの、見える時間1時間あたりの移動回数の中央値は役割によって3.4〜4.1。移動の表とODマトリクス（プレイヤー・夜別、役割別、ギャング別）は、このページと同じ場所のodフォルダにある。</li></ul>
     </details>
   </div>
   <div>
@@ -435,9 +435,9 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" id="roads" data-view="mobility">
   <div>
     <h2>少数の幹線道路が交通の大半を担う</h2>
-    <p class="lede">マップからトレースした道路網には、3,208の交差点の間に4,558の道路区間がある。38,088回の移動を照合すると、幹線道路の区間は12夜で中央値271回使われた。高速道路は36回、生活道路は37回である。</p>
-    <div class="big3"><div><b class="num acc">271</b><span>回：幹線道路区間の中央値</span></div><div><b class="num">36</b><span>回：高速道路区間の中央値</span></div><div><b class="num">0.26</b><span>利用度とネットワーク上の位置の順位相関</span></div></div>
-    <p class="say">最も混む道路は警察署やPillbox病院の前を通る。ストリーマーがどこを走るかは、道路網の形に部分的にしか従わない。好位置にある道路の多くはほとんど使われず、拠点や店がある脇道がにぎわうこともある。</p>
+    <p class="lede">マップからトレースした道路網には、3,208の交差点の間に4,558の道路区間がある。62,077回の移動を照合すると、幹線道路の区間は18夜で中央値444回使われた。高速道路は87回、生活道路は85回である。</p>
+    <div class="big3"><div><b class="num acc">444</b><span>回：幹線道路区間の中央値</span></div><div><b class="num">87</b><span>回：高速道路区間の中央値</span></div><div><b class="num">0.27</b><span>利用度とネットワーク上の位置の順位相関</span></div></div>
+    <p class="say">最も混む道路は警察署やメカニックの店の前を通る。ストリーマーがどこを走るかは、道路網の形に部分的にしか従わない。好位置にある道路の多くはほとんど使われず、拠点や店がある脇道がにぎわうこともある。</p>
     <details><summary>研究者向け</summary>
       <ul><li>道路網：FollowBoardの表示用マップから道路の種別ごとに中心線をトレースし、上に道路が描かれている箇所でも高速道路をつなげた。高速道路と他の道路の交差は別の高さとして扱い（49か所、交差点なし）、一般道どうしの交差16か所を交差点にした。</li>
       <li>利用度：各移動の経路を10 mごとに点を補い、20 m以内の最も近い区間に照合した。1回の移動は区間ごとに1回だけ数える。ネットワーク上の位置：主要道路網での長さで重みづけした媒介中心性（起点1,500をサンプリング）。</li>
@@ -446,38 +446,38 @@ details ul{padding-left:18px;margin:8px 0}
     </details>
   </div>
   <div>
-    <figure class="lufig"><a href="landuse/road_vcr_use_map.webp" target="_blank" rel="noopener"><img src="landuse/road_vcr_use_map.webp" alt="VCRの移動回数で区間ごとに色分けしたロス・サントス南部の道路地図" loading="lazy"></a><figcaption class="cap">道路区間ごとのVCRの移動回数（12月13日〜24日、対数目盛）。クリックすると原寸で開く。</figcaption></figure>
+    <figure class="lufig"><a href="landuse/road_vcr_use_map.webp" target="_blank" rel="noopener"><img src="landuse/road_vcr_use_map.webp" alt="VCRの移動回数で区間ごとに色分けしたロス・サントス南部の道路地図" loading="lazy"></a><figcaption class="cap">道路区間ごとのVCRの移動回数（12月13日〜30日、対数目盛）。追跡の途切れで一部のルートが見えないため、この回数は下限値である。クリックすると原寸で開く。</figcaption></figure>
     <figure class="lufig"><a href="landuse/road_network_map.webp" target="_blank" rel="noopener"><img src="landuse/road_network_map.webp" alt="道路の種別で色分けした道路網全体の地図" loading="lazy"></a><figcaption class="cap">トレースした道路網（種別ごと）：高速道路、幹線道路、生活道路、未舗装路、鉄道。クリックすると原寸で開く。</figcaption></figure>
   </div>
 </section>
 <section class="finding" id="lottery" data-view="territory">
   <div>
     <h2>12月15日の抽選のあと、ギャングのメンバーはより固まるようになった</h2>
-    <p class="lede">12月15日にギャングのボスが抽選で決まりクルーが再編されると、ギャングのメンバーの出会いのうち自分のギャングとの割合は16%から53%に上がり、使う範囲は約5分の1縮んだ。</p>
-    <div class="big3"><div><b class="num acc">16% → 53%</b><span>ギャングの出会いのうち自分のギャングとの割合</span></div><div><b class="num">0.86 → 0.69</b><span>km²：ギャングのメンバーの時間の95%が収まる面積</span></div></div>
-    <p class="say">その後の夜も、典型的なギャングの中核域は縮み続け、12月15日の0.62 km²から18日の0.28 km²になった。次のセクションで夜ごとに示す。ギャングの活動が活発になると、警察、EMS、メカニックも1時間あたりに会う人数が減った。</p>
+    <p class="lede">12月15日にギャングのボスが抽選で決まりクルーが再編されると、ギャングのメンバーの出会いのうち自分のギャングとの割合は16%から55%に上がり、使う範囲は約5分の1縮んだ。</p>
+    <div class="big3"><div><b class="num acc">16% → 55%</b><span>ギャングの出会いのうち自分のギャングとの割合</span></div><div><b class="num">0.86 → 0.70</b><span>km²：ギャングのメンバーの時間の95%が収まる面積</span></div></div>
+    <p class="say">その後の夜も、典型的なギャングの中核域は縮み続け、12月15日の0.62 km²から18日の0.28 km²になり、その後は0.25〜0.43 km²にとどまった。次のセクションで夜ごとに示す。ギャングの活動が活発になると、警察、EMS、メカニックも使う範囲が狭くなったが、1時間あたりの出会いははっきりとは変わらなかった。</p>
     <button class="go" data-go="ter">ギャングの縄張りをマップに表示</button><button class="go" data-go="lottery">抽選の夜の人だかりを見る</button>
     <details><summary>研究者向け</summary>
-      <ul><li>見える時間が1時間以上のプレイヤー日。12月13日〜14日（前）と15日〜24日（後）をMann–WhitneyのU検定で比較。ギャング：同グループ割合0.16 → 0.53（p &lt; 0.001）、95%範囲0.86 → 0.69 km²（p &lt; 0.001）、1時間あたりの出会い7.9 → 5.7（p &lt; 0.001）。警察・EMS・メカニック：1時間あたりの出会い9.6 → 6.9（p &lt; 0.001）、95%範囲0.77 → 0.57 km²（p &lt; 0.001）。</li>
-      <li>大きな注意点：ギャングのラベルは12月15日に作り直されたため、同グループ割合の跳ね上がりの一部は定義によるものである。抽選前は2夜しかなく、16日は短く、21日〜22日はプレイヤーが少ない。記述であって、RQ3の検定ではない。</li>
-      <li>ギャングの中核域（カーネル50%等値線、50 mグリッド、カーネル100 m）のギャング間中央値：12月15日0.62 km²、16日0.43 km²、17日0.33 km²、18日0.28 km²、19日0.28 km²、20日0.35 km²、23日0.35 km²、24日0.41 km²。</li></ul>
+      <ul><li>見える時間が1時間以上のプレイヤー日。12月13日〜14日（前）と15日〜30日（後）をMann–WhitneyのU検定で比較。ギャング：同グループ割合0.16 → 0.55（p &lt; 0.001）、95%範囲0.86 → 0.70 km²（p &lt; 0.001）、1時間あたりの出会い7.9 → 6.0（p &lt; 0.001）。警察・EMS・メカニック：1時間あたりの出会い9.6 → 8.5（p = 0.24）、95%範囲0.77 → 0.54 km²（p &lt; 0.001）。</li>
+      <li>大きな注意点：ギャングのラベルは12月15日に作り直されたため、同グループ割合の跳ね上がりの一部は定義によるものである。抽選前は2夜しかなく、16日は短く、21日〜22日はプレイヤーが少ない。最もよく追跡されたプレイヤー・夜（途切れが時間の20%未満）では、ギャング内の割合は0.13から0.49になり、跳ね上がりは少し小さくなるが残る。記述であって、RQ3の検定ではない。</li>
+      <li>ギャングの中核域（カーネル50%等値線、50 mグリッド、カーネル100 m）のギャング間中央値：12月15日0.62 km²、16日0.43 km²、17日0.32 km²、18日0.28 km²、19日0.28 km²、20日0.36 km²、23日0.35 km²、24日0.41 km²、25日0.32 km²、26日0.38 km²、27日0.25 km²、28日0.30 km²、29日0.41 km²、30日0.27 km²。</li></ul>
     </details>
   </div>
-  <div><div class="chart" id="chBA"></div><p class="cap">プレイヤー日ごとの中央値。前（12月13日〜14日、白抜き）と後（15日〜24日、塗りつぶし）。同勢力割合は平均値。カーソルを合わせるとnとpが分かる。</p></div>
+  <div><div class="chart" id="chBA"></div><p class="cap">プレイヤー日ごとの中央値。前（12月13日〜14日、白抜き）と後（15日〜30日、塗りつぶし）。同勢力割合は平均値。カーソルを合わせるとnとpが分かる。</p></div>
 </section>
 <section class="finding" id="turf" data-view="territory">
   <div>
-    <h2>ギャングの縄張りは1週間で縮み、その約3分の1は共有されたままだった</h2>
-    <p class="lede">5つのギャングの中核域の合計は、12月15日に1.97 km²、18日に1.00 km²、20日に1.27 km²、そして23日と24日に1.27 km²と1.37 km²だった。毎晩、その土地の23〜34%が2つ以上のギャングの中核域に入っていた。</p>
-    <div class="big3"><div><b class="num acc">1.97 → 1.00</b><span>km²：ギャングの中核域（12月15日〜18日）</span></div><div><b class="num">23–34%</b><span>の中核域を毎晩2つ以上のギャングが共有</span></div><div><b class="num">66–89%</b><span>：Snow Rabbitが前夜から引き継いだ範囲（12月18日〜20日）</span></div></div>
-    <p class="say">Snow Rabbitが最も落ち着いており、拠点の近くにとどまった。Paulownia Craneは最もよく動き回り、中核域のうち拠点から300 m以内にあったのは0〜27%だけだった。SHENRIRの中核域はほぼ毎晩縮み、12月15日の0.52 km²から20日の0.23 km²になり、23日〜24日は約0.33 km²だった。再生ボタンで夜を順に進めるか、スライダーを動かしてほしい。</p>
+    <h2>ギャングの縄張りは1週間で縮み、最大で3分の1が共有されたままだった</h2>
+    <p class="lede">5つのギャングの中核域の合計は、12月15日に1.97 km²、18日に1.00 km²で、23日〜30日は1晩あたり1.22〜1.63 km²だった。毎晩、その土地の14〜34%が2つ以上のギャングの中核域に入っていた。</p>
+    <div class="big3"><div><b class="num acc">1.97 → 1.00</b><span>km²：ギャングの中核域（12月15日〜18日）</span></div><div><b class="num">14–34%</b><span>の中核域を毎晩2つ以上のギャングが共有</span></div><div><b class="num">66–89%</b><span>：Snow Rabbitが前夜から引き継いだ範囲（12月18日〜20日）</span></div></div>
+    <p class="say">最初の週はSnow Rabbitが最も落ち着いており、拠点の近くにとどまったが、12月24日〜30日には前夜から引き継いだ範囲は26〜43%だけだった。Paulownia Craneは最もよく動き回り、中核域のうち拠点から300 m以内にあったのは0〜27%だけだった。SHENRIRの中核域はほぼ毎晩縮み、15日の0.52 km²から20日の0.23 km²になり、23日〜30日は0.19〜0.46 km²だった。再生ボタンで夜を順に進めるか、スライダーを動かしてほしい。</p>
     <div class="slider"><button class="go" id="turfPlay" style="margin:0">夜を順に再生</button><input id="turfN" type="range" min="0" max="5" value="0" aria-label="夜"><output id="turfOut" class="num"></output></div>
     <button class="go" id="turfShow">この夜をメインマップに表示</button>
     <details><summary>研究者向け</summary>
       <ul><li>中核域：ギャングと夜ごとに、15秒ごとのスナップショットのメンバー位置を50 mグリッドで数え、ガウスカーネル（シグマ100 m）で平滑化した。中核域は、合計の50%を含む最も密度の高いセルの集合である。マップ上にメンバーが3人以上いた夜だけを数える。</li>
       <li>拠点：ギャングのメンバーが最も多くいた100 mセル。12月15日〜20日の夜ごとの値のうち最も多いものを使い、毎晩同じ場所に描いている。</li>
       <li>前夜からの引き継ぎ：両方の夜で中核域だったセル数を、どちらかの夜で中核域だったセル数で割ったもの。共有地：同じ夜に2つ以上のギャングの中核域に入るセル。その夜に同じ土地を使ったという意味で、同時に使ったとは限らない。</li>
-      <li>12月15日はギャングの最初の夜で、テストの日であり抽選の夜でもあったため、その後の減少の一部は初期の探索によるかもしれない。21日〜22日はマップ上に十分なメンバーがいたギャングが1つだけだったので除いた。そのため23日には「前夜からの引き継ぎ」の値がない。5つのギャング、8夜は小さな標本なので、これらは記述であって検定ではない。</li></ul>
+      <li>12月15日はギャングの最初の夜で、テストの日であり抽選の夜でもあったため、その後の減少の一部は初期の探索によるかもしれない。21日〜22日はマップ上に十分なメンバーがいたギャングが1つだけだったので除いた。そのため23日には「前夜からの引き継ぎ」の値がない。5つのギャング、14夜は小さな標本なので、これらは記述であって検定ではない。</li></ul>
     </details>
   </div>
   <div>
@@ -492,12 +492,12 @@ details ul{padding-left:18px;margin:8px 0}
   <div>
     <h2>強盗は成功より失敗が多く、ハイプの瞬間は警察のいる場所で起きた</h2>
     <p class="lede">位置データからは、12月16日〜19日に宝石店とUnion Depositoryで16件の強盗が見つかった。成功6件、失敗8件、結果未確認2件である。</p>
-    <div class="big3"><div><b class="num acc">16</b><span>件の強盗を位置データから検出（12月16日〜19日）</span></div><div><b class="num">6 / 8</b><span>成功／失敗（2件は未確認）</span></div><div><b class="num">21.3%</b><span>：150 m以内に警察が4人以上いるときのハイプの確率（いないときは10.7%）</span></div></div>
+    <div class="big3"><div><b class="num acc">16</b><span>件の強盗を位置データから検出（12月16日〜19日）</span></div><div><b class="num">6 / 8</b><span>成功／失敗（2件は未確認）</span></div><div><b class="num">21.3%</b><span>：150 m以内に警察が4人以上いるときのハイプの確率（いないときは10.6%）</span></div></div>
     <p class="say">標的にいるクルーは通常6〜13人で、最も混んだ時点では近くに警察が6〜15人いた。複数のストリーマーのチャットが同時に盛り上がるハイプの瞬間は、警察が4人以上近くにいるとき約2倍起こりやすく、確率はMission Row警察署のまわりで最も高かった。「見る」でリプレイの強盗を見るか、マップの「強盗」と「ハイプ」ボタンをオンにしてほしい。</p>
     <button class="go" data-go="heist">強盗をマップに表示</button><button class="go" data-go="hype">ハイプの瞬間をリプレイに表示</button>
     <details><summary>研究者向け</summary>
       <ul><li>強盗：警察が集まる中でギャングのメンバーが標的に集まった場面を、@Sanzou3506による12月16日〜19日の非公式な強盗記録と照合した。クルーは標的にいたギャングのメンバー数、警察は標的近くに同時にいた警察の最大数。時刻はJST。</li>
-      <li>ハイプ：12月16日〜20日と23日〜24日のFollowBoardのハイプ482件を、その分の15秒グリッドで全員の位置と照合した。ギャングのメンバーがハイプの瞬間に含まれる確率を、150 m以内の警察の人数別に見ると、0人10.7%、1〜3人14.5%、4人以上21.3%（同じ瞬間内のオッズ比は4人以上で2.27、95%区間1.85〜2.78）。23日〜24日だけではオッズ比1.87（1.32〜2.56）、16日〜20日では2.47。近くに仲間のギャングが3人以上いるとオッズは低かった（0.83、0.69〜0.98）が、23日〜24日だけでははっきりしない（0.92）。</li>
+      <li>ハイプ：12月16日〜20日と23日〜30日のFollowBoardのハイプ895件を、その分の15秒グリッドで全員の位置と照合した。ギャングのメンバーがハイプに含まれる確率を150 m以内の警察の人数別に見ると、0人10.6%、1〜3人14.8%、4人以上21.3%（4人以上の同じ瞬間でのオッズ比2.17、95%区間1.85〜2.53）。オッズ比は16日〜20日で2.46、23日〜24日で1.87（1.32〜2.56）、25日〜30日で2.09（1.70〜2.58）。近くに仲間のギャングが3人以上いるとオッズはやや低かった（0.87、0.77〜0.97）が、23日〜24日や25日〜30日だけでははっきりしない（0.92と0.91）。</li>
       <li>ハイプが示すのはチャットの活動であって、ゲーム内で起きたことではない。にぎやかな場所ほどストリーマーが多く、ハイプに含まれる機会も多い。</li></ul>
     </details>
   </div>
@@ -549,16 +549,16 @@ details ul{padding-left:18px;margin:8px 0}
 <section class="finding" id="design" data-view="space">
   <div>
     <h2>プレイヤーはおおむね都市の設計どおりに動くが、ギャングの拠点のまわりは例外</h2>
-    <p class="lede">距離とゲームが設計した土地利用だけを知るモデルは、見ていない夜の移動の行き先の73%を予測した。距離だけでは50%である。モデルを作った後に加えた12月23日〜24日の2夜では66%対46%だった。設計の予測よりはるかに多くの移動を集める場所は、主にギャングの拠点である。</p>
-    <div class="big3"><div><b class="num acc">73%</b><span>：新しい夜の移動の行き先を設計から予測</span></div><div><b class="num">12</b><span>のゾーンが設計よりはるかに多くの移動を集める</span></div><div><b class="num">38%</b><span>の到着がそれらのゾーンへ（期待値は17%）</span></div></div>
-    <p class="say">5つのギャングの拠点はすべて設計を上回るゾーンにある：Paulownia Craneは設計の予測の9.8倍、Foxy Tempest 7.7倍、SHENRIR 4.1倍、Capella 1.8倍、Snow Rabbit 1.4倍。カードショップのような店は、設計上すでに人が集まる場所にある。</p>
+    <p class="lede">距離とゲームが設計した土地利用だけを知るモデルは、見ていない夜の移動の行き先の75%を予測した。距離だけでは51%である。12月23日〜24日では68%対47%、モデルを作った後に記録された25日〜30日では72%対49%だった。設計の予測よりはるかに多くの移動を集める場所は、主にギャングの拠点である。</p>
+    <div class="big3"><div><b class="num acc">75%</b><span>：新しい夜の移動の行き先を設計から予測</span></div><div><b class="num">15</b><span>のゾーンが設計よりはるかに多くの移動を集める</span></div><div><b class="num">38%</b><span>の到着がそれらのゾーンへ（期待値は17%）</span></div></div>
+    <p class="say">5つのギャングの拠点はすべて設計を上回るゾーンにある：Paulownia Craneは設計の予測の10.0倍、Foxy Tempest 7.1倍、SHENRIR 4.5倍、Capella 1.6倍、Snow Rabbit 1.5倍。カードショップのような店は、設計上すでに人が集まる場所にある。</p>
     <details><summary>研究者向け</summary>
-      <ul><li>500 mの106ゾーン間の移動24,186回に対する、起点効果と距離の対数を入れたポアソン重力モデル（12月13日〜24日、テレポートとデータの薄い21日〜22日は除く）。13日〜16日で推定し、17日〜20日と23日〜24日で検証した。説明率＝1 − 逸脱度÷起点のみのモデルの逸脱度。VCRが運営する建物を加えると75%（23日〜24日は67%）に上がる。</li>
+      <ul><li>500 mの125ゾーン間の移動37,398回に対する、起点効果と距離の対数を入れたポアソン重力モデル（12月13日〜30日、テレポートとデータの薄い21日〜22日は除く）。13日〜16日で推定し、17日〜20日、23日〜24日、25日〜30日で検証した。説明率＝1 − 逸脱度÷起点のみのモデルの逸脱度。VCRが運営する建物を加えると77%（23日〜24日は69%、25日〜30日は73%）に上がる。</li>
       <li>超過：各ゾーンの到着数を設計から予測した到着数で割ったもの。95%区間はプレイヤー夜の200回の再標本化から。「はるかに多い」は下限が1.25を超えることを意味する。</li>
       <li>VCRが運営する建物は、まだ12月13日〜20日の滞在から定義している。土地利用の係数はゾーンの区切り方で変わる。ゾーンの区切りの検証（13日〜20日）では、拠点の超過は250 m、500 m、街区では保たれたが、1 kmでは弱まった。</li></ul>
     </details>
   </div>
-  <div><figure class="lufig"><a href="landuse/designed_vs_produced.webp" target="_blank" rel="noopener"><img src="landuse/designed_vs_produced.webp" alt="移動回数÷設計からの予測移動回数で色分けした500 mゾーンの地図と、モデルの当てはまりの棒グラフ" loading="lazy"></a><figcaption class="cap">到着数÷設計された土地利用から予測した到着数（12月13日〜24日）。枠で囲んだゾーンは設計を有意に上回る。クリックすると原寸で開く。</figcaption></figure></div>
+  <div><figure class="lufig"><a href="landuse/designed_vs_produced.webp" target="_blank" rel="noopener"><img src="landuse/designed_vs_produced.webp" alt="移動回数÷設計からの予測移動回数で色分けした500 mゾーンの地図と、モデルの当てはまりの棒グラフ" loading="lazy"></a><figcaption class="cap">到着数÷設計された土地利用から予測した到着数（12月13日〜30日）。枠で囲んだゾーンは設計を有意に上回る。クリックすると原寸で開く。</figcaption></figure></div>
 </section>
 </main>
 
@@ -579,7 +579,7 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 </style>
 <section class="tblwrap" id="table" data-view="players">
   <h2>全プレイヤー（並べ替え可）</h2>
-  <p class="note">時間、km、出会いは12月13日〜24日の値。仲介度は、出会いネットワークでプレイヤーが他の2人の間の最短経路上にどれだけ位置するかを%で示したもの。外部割合は、出会いのうち他のグループの人との割合。名前をクリックするとそのプレイヤーが開く。</p>
+  <p class="note">時間、km、出会いは12月13日〜30日の値。仲介度は、出会いネットワークでプレイヤーが他の2人の間の最短経路上にどれだけ位置するかを%で示したもの。外部割合は、出会いのうち他のグループの人との割合。名前をクリックするとそのプレイヤーが開く。</p>
   <div class="tbar"><input id="tq" type="search" placeholder="名前または勢力で絞り込む" aria-label="プレイヤーを絞り込む"></div>
   <div class="scroll"><table id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
   <button class="more" id="tmore">すべて表示</button>
@@ -620,7 +620,7 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
   <nav class="mtoc" aria-label="このページの内容">
     <a href="#m-questions">1. 研究課題と仮説</a> <a href="#m-lit">2. 文献レビュー</a> <a href="#m-data">3. データ</a> <a href="#m-methods">4. 方法</a> <a href="#m-valid">5. 検証と頑健性</a> <a href="#m-limits">6. 限界</a> <a href="#m-ethics">7. 倫理とデータ利用</a> <a href="#m-refs">8. 参考文献</a>
   </nav>
-  <div class="box"><p><strong>位置づけ。</strong> これは個人による探索的な研究で、査読を受けていない。定義は12月13日〜16日の予備調査で決め、以下の結果はFollowBoardのアーカイブにある12夜すべて（12月13日〜24日）を使っている。いくつかの夜で推定したモデルを後の夜で検証する場合（4.7節）を除き、検証用の夜をあらかじめ取り分けてはいない。結果は確定した知見ではなく、さらに検証すべきパターンとして読んでほしい。</p></div>
+  <div class="box"><p><strong>位置づけ。</strong> これは個人による探索的な研究で、査読を受けていない。定義は12月13日〜16日の予備調査で決め、以下の結果はFollowBoardのアーカイブにある18夜すべて（12月13日〜30日、イベント全体）を使っている。いくつかの夜で推定したモデルを後の夜で検証する場合（4.7節）を除き、検証用の夜をあらかじめ取り分けてはいない。結果は確定した知見ではなく、さらに検証すべきパターンとして読んでほしい。</p></div>
 
   <h3 id="m-questions">1. 研究課題と仮説</h3>
   <p>この研究は、都市研究者が都市の住民のGPSの軌跡を扱うように、VCR STORYのストリーマーを扱う。問いは3つである。</p>
@@ -633,12 +633,12 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
   <div class="mscroll"><table class="mtab">
     <thead><tr><th>仮説</th><th>予測すること</th><th>状況</th><th>これまでの結果</th></tr></thead>
     <tbody>
-      <tr><td>H1a</td><td>勢力内の結びつきは、メンバーがいつどこへ行くかだけから生じるより強い。</td><td><span class="mst mst-p">一部検定済み</span></td><td>どの夜も、プレイヤーは時間シフトの基準より1.57〜2.37倍多く近くにいた。同勢力割合が場所と時間帯の基準を上回ったのは最大3ポイントで、主な10夜のうち5夜では上回らなかった。つまり、同勢力の接触の多くは職場や拠点を共有していることから生じている。</td></tr>
-      <tr><td>H1b</td><td>双方がいる場合、勢力間の出会いは勢力の中核域より係争地域で多い。</td><td><span class="mst mst-n">未検定</span></td><td>縄張りの地図と共有された中核域はある（4.8節）が、セル×時間帯ごとの出会いのモデルはまだ推定していない。関連するパターンとして、CapellaとSHENRIRは場所と時間帯から予想されるより40%少なく会っている。</td></tr>
+      <tr><td>H1a</td><td>勢力内の結びつきは、メンバーがいつどこへ行くかだけから生じるより強い。</td><td><span class="mst mst-p">一部検定済み</span></td><td>プレイヤーが近くにいた量は、どの夜も時間シフトの基準の1.57〜3.12倍だった。同じ勢力の割合が場所・時間帯の基準を上回ったのは最大3ポイントで、主な16夜のうち7夜では上回らなかった。最もよく追跡されたプレイヤー・夜では、どの夜も上回らなかった。つまり、同じ勢力どうしの接触の大部分は、職場や拠点を共有していることから生じている。</td></tr>
+      <tr><td>H1b</td><td>双方がいる場合、勢力間の出会いは勢力の中核域より係争地域で多い。</td><td><span class="mst mst-n">未検定</span></td><td>縄張りの地図と共有された中核域はある（4.8節）が、セル×時間帯ごとの出会いのモデルはまだ推定していない。関連するパターンとして、CapellaとSHENRIRは場所と時間帯から予想されるより14%少なく会っている。</td></tr>
       <tr><td>H1c</td><td>ある日の2人の活動空間の重なりは、勢力や以前の結びつきを超えて、翌日の新しい結びつきを予測する。</td><td><span class="mst mst-n">未検定</span></td><td>活動空間は計算済みだが、ダイアド単位のモデルはまだ推定していない。</td></tr>
-      <tr><td>H1d</td><td>以前に結びつきのある組はより早く、より頻繁に会う。知らない者同士では、会うたびに再び会う確率が上がる。</td><td><span class="mst mst-p">一部検定済み</span></td><td>12夜を通じて、4回以上会った組が翌日も会った割合は53〜77%で、会わなかった組では6〜13%だった。勢力と職場はまだ統制しておらず、関係イベントモデルもまだ推定していない。</td></tr>
-      <tr><td>H2</td><td>ある日の媒介中心性と場の提供割合は、役割・視聴者数・可視性を考慮しても、翌日の成果に基づく権力の大きさと関連する。</td><td><span class="mst mst-n">未検定</span></td><td>媒介中心性は259人全員について計算済みだが、見える時間とともに上がる（ρ = 0.56）。成果に基づく権力はまだコード化していない。</td></tr>
-      <tr><td>H3</td><td>保留：イベント中にはっきりした権力の移動が起きた場合にだけ定義する。</td><td><span class="mst mst-n">保留</span></td><td>12月15日の抽選は記述しただけで、検定はしていない。ギャングのメンバーの同グループの出会いの割合は0.16から0.53に上がった。その夜にギャングのラベルが作り直されたので、跳ね上がりの一部は新しい定義によるものである。</td></tr>
+      <tr><td>H1d</td><td>以前に結びつきのある組はより早く、より頻繁に会う。知らない者同士では、会うたびに再び会う確率が上がる。</td><td><span class="mst mst-p">一部検定済み</span></td><td>18夜を通じて、4回以上会った組が翌日も会った割合は53〜83%で、会わなかった組では6〜15%だった。勢力と職場はまだ統制しておらず、関係イベントモデルもまだ推定していない。</td></tr>
+      <tr><td>H2</td><td>ある日の媒介中心性と場の提供割合は、役割・視聴者数・可視性を考慮しても、翌日の成果に基づく権力の大きさと関連する。</td><td><span class="mst mst-n">未検定</span></td><td>媒介中心性は268人全員について計算済みだが、見える時間とともに上がる（ρ = 0.53）。成果に基づく権力はまだコード化していない。</td></tr>
+      <tr><td>H3</td><td>保留：イベント中にはっきりした権力の移動が起きた場合にだけ定義する。</td><td><span class="mst mst-n">保留</span></td><td>12月15日の抽選は記述しただけで、検定はしていない。ギャングのメンバーの同グループの出会いの割合は0.16から0.55に上がった（最もよく追跡されたプレイヤー・夜では0.13から0.49）。その夜にギャングのラベルが作り直されたので、跳ね上がりの一部は新しい定義によるものである。</td></tr>
     </tbody>
   </table></div>
   <p>このサイトの分析には、当初の枠組みを超えるものもある。移動と道路の分析、トレースした土地利用図、移動が都市の設計にどれだけ従うかのモデル、夜ごとのギャングの縄張り、そして警察の存在とハイプの関係である。これらは作業の途中で加えたもので、探索的なものとして記述している。</p>
@@ -671,10 +671,10 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 
   <h3 id="m-data">3. データ</h3>
   <ul>
-    <li><strong>位置。</strong> FollowBoardのVCR STORY 2026の公開アーカイブは、配信中の各ストリーマーのゲーム内の位置を、16:30または18:00から03:00 JSTまで約12秒ごとに記録している。12月13日〜24日で、259人分の2,286,637件の位置になる。21日〜22日はFollowBoardが追跡したストリーマーが少なかったため、データが薄く、移動のモデルからは除いた。</li>
+    <li><strong>位置。</strong> FollowBoardのVCR STORY 2026の公開アーカイブは、配信中の各ストリーマーのゲーム内の位置を、16:30または18:00から03:00 JSTまで約12秒ごとに記録している。イベント全体の12月13日〜30日で、268人分の3,781,873件の位置になる。21日〜22日はFollowBoardが追跡したストリーマーが少なかったため、データが薄く、移動のモデルからは除いた。</li>
     <li><strong>誰が見えるか。</strong> 位置が記録されるのは、ストリーマーが配信中でアーカイブされていた間だけである。予備調査では、にぎわう時間帯のうち見えていた割合の中央値は、警察68〜74%、EMS 65〜83%、クルー44〜61%だった。</li>
     <li><strong>グループ。</strong> 勢力はFollowBoardの日ごとのラベルで、その日のアーカイブが作られた時点で記録されるため、ゲーム内の変化より遅れることがある。ギャングのラベルは12月15日に作り直された。</li>
-    <li><strong>ハイプの瞬間。</strong> FollowBoardは、複数のストリーマーのチャットが同時に盛り上がった時刻を記録している：12月16日〜20日と23日〜24日で482件。</li>
+    <li><strong>ハイプの瞬間。</strong> FollowBoardは、複数のストリーマーのチャットが同時に盛り上がった時刻を記録している：12月16日〜20日と23日〜30日で、位置と照合できたのは895件。</li>
     <li><strong>強盗。</strong> 12月16日〜19日の16件の強盗の結果は、@Sanzou3506による非公式なファンの記録による。</li>
     <li><strong>マップ。</strong> FollowBoardの表示用マップ（3,145 × 4,096 px、1ピクセル約3 m）を許可を得て使用した。マップ画像 © Rockstar Games。建物とサービスの位置は公開されたFiveMの設定ファイルによる。Rockstarのゲームファイルは抽出していない。</li>
   </ul>
@@ -683,7 +683,7 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
   <h4>4.1 位置・距離・速度</h4>
   <p>出会いと縄張りの分析では、位置を15秒のグリッドにそろえる。距離は、間隔が60秒以内の連続する位置の間で合計する。75 m/sより速い跳躍はテレポートやリスポーンとみなして除く。速度は8〜20秒の平均である。</p>
   <h4>4.2 出会い</h4>
-  <p>出会いとは、2人のプレイヤーが互いに10 m以内に2分以上いることで、60秒までの途切れはつなげる。12夜で36,415件の出会いがある。近くにいることは2人が話したことの証明にはならない。動画による確認を準備している（5節）。</p>
+  <p>出会いとは、2人のプレイヤーが互いに10 m以内に2分以上いることで、60秒までの途切れはつなげる。18夜で69,440件の出会いがある。近くにいることは2人が話したことの証明にはならない。動画による確認を準備している（5節）。</p>
   <h4>4.3 偶然の基準</h4>
   <p>「偶然より多い」という結果はすべて、データを入れ替えた1,000通りと比較している。</p>
   <ul>
@@ -692,20 +692,20 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
   </ul>
   <p>1,000回では、とりうる最小のp値は0.001である。</p>
   <h4>4.4 出会いネットワークと仲介</h4>
-  <p>プレイヤーをノード、出会いを紐帯とし、出会いの回数で重みづけする。媒介中心性は距離＝1／出会い数で計算し、正規化して%で示す（<a href="https://doi.org/10.1080/0022250x.2001.9990249">Brandes 2001</a> <span class="nr">（全文未読）</span>）。12月13日〜24日のネットワークはノード259、組11,723、密度0.35である。外部割合は、プレイヤーの出会いのうち他のグループの人との割合。繰り返しの出会いは、前日に何回会ったかごとの、翌日に会う確率として数える。</p>
+  <p>プレイヤーをノード、出会いを紐帯とし、出会いの回数で重みづけする。媒介中心性は距離＝1／出会い数で計算し、正規化して%で示す（<a href="https://doi.org/10.1080/0022250x.2001.9990249">Brandes 2001</a> <span class="nr">（全文未読）</span>）。12月13日〜30日のネットワークはノード268、組16,354、密度0.46である。外部割合は、プレイヤーの出会いのうち他のグループの人との割合。繰り返しの出会いは、前日に何回会ったかごとの、翌日に会う確率として数える。</p>
   <h4>4.5 活動空間と行動範囲</h4>
-  <p>回転半径は、1日のうちのプレイヤーの位置の、平均位置のまわりでの広がりである。中央値：クルー1,025 m、警察853 m、店舗701 m、EMS 648 m、メカニック472 m。カーネル活動空間（95%範囲と50%中核域）は50 mグリッドで計算する。ホットスポットは100 mセルのGi*統計量で見つける（<a href="https://doi.org/10.1111/j.1538-4632.1992.tb00261.x">Getis &amp; Ord 1992</a> <span class="nr">（全文未読）</span>）。</p>
+  <p>回転半径は、1日のうちのプレイヤーの位置の、平均位置のまわりでの広がりである。中央値：クルー1,115 m、警察906 m、店舗751 m、EMS 702 m、メカニック534 m。カーネル活動空間（95%範囲と50%中核域）は50 mグリッドで計算する。ホットスポットは100 mセルのGi*統計量で見つける（<a href="https://doi.org/10.1111/j.1538-4632.1992.tb00261.x">Getis &amp; Ord 1992</a> <span class="nr">（全文未読）</span>）。</p>
   <h4>4.6 移動と道路</h4>
-  <p>滞在地点は40 m以内に2分以上とどまることで、移動は2つの滞在地点の間の100 m以上の動きである。枠組みでは<a href="https://doi.org/10.1145/1463434.1463477">Li et al. 2008</a> <span class="nr">（全文未読）</span>にならって50 mと5分を予定していたが、ロールプレイの場面には短いものが多いため、より短い滞在を使った。移動は38,279回で、そのうちテレポートを含む1,614回は数えていない。移動距離の中央値は0.89 kmで、34%は同じ500 mゾーンで始まり終わる。移動の端点は500 mゾーンで数える。各移動はマップからトレースした道路網（3,208の交差点の間の4,558区間）に照合し、38,088回が照合できた。道路の利用度は、順位相関で各区間のネットワーク上の位置と比べる。配信の途切れをまたぐ移動は始点と終点を保つが、ルートの一部が欠ける。</p>
+  <p>滞在地点は40 m以内に2分以上とどまることで、移動は2つの滞在地点の間の100 m以上の動きである。枠組みでは<a href="https://doi.org/10.1145/1463434.1463477">Li et al. 2008</a> <span class="nr">（全文未読）</span>にならって50 mと5分を予定していたが、ロールプレイの場面には短いものが多いため、より短い滞在を使った。移動は62,428回で、そのうちテレポートを含む3,658回は数えていない。移動距離の中央値は0.84 kmで、36%は同じ500 mゾーンで始まり終わる。移動の端点は500 mゾーンで数える。各移動はマップからトレースした道路網（3,208の交差点の間の4,558区間）に照合し、62,077回が照合できた。道路の利用度は、順位相関で各区間のネットワーク上の位置と比べる。配信の途切れをまたぐ移動は始点と終点を保つが、ルートの一部が欠ける。</p>
   <h4>4.7 土地利用と設計モデル</h4>
   <p>土地被覆はマップの凡例の色から分類し、形状にトレースした。400点（各分類40点）の検証で一致率は94.5%だった。1,717棟の建物それぞれに、最初に当てはまる情報源からLBCSの用途を与えた：それを運営するVCRのグループ（グループが滞在した場所から64棟）、近くのゲーム内サービス、名前のある施設、または建物の形。計画街区は道路、鉄道、水域に囲まれた範囲である。</p>
-  <p>設計モデルは、プレイヤーの行き先のどれだけが設計どおりの都市に従うかを問う。これは500 mの106ゾーン間の移動24,186回に対するポアソン重力モデルで、起点ごとの効果、距離の対数、そして設計された土地利用だけからの行き先の引力（ゲーム内サービス、名前のある施設、建物の形。VCRでの用途は含めない）を入れている。12月13日〜16日で推定し、17日〜20日と23日〜24日で検証した。説明率は1 − 逸脱度÷起点のみのモデルの逸脱度。新しい夜では設計された土地利用が73%と66%を説明し、距離だけでは50%と46%だった。VCRが運営する建物を加えると75%と67%に上がる。各ゾーンの到着数を設計から予測した到着数で割ったものが超過で、95%区間はプレイヤー夜の200回の再標本化から求める。下限が1.25を超えるゾーンを設計超過とした。設計超過のゾーンは12あり、期待値17%に対して到着の38%を集める。5つのギャングの拠点はすべてその中にある。</p>
+  <p>設計モデルは、プレイヤーの行き先のどれだけが設計どおりの都市に従うかを問う。これは500 mの125ゾーン間の移動37,398回に対するポアソン重力モデルで、起点ごとの効果、距離の対数、そして設計された土地利用だけからの行き先の引力（ゲーム内サービス、名前のある施設、建物の形。VCRでの用途は含めない）を入れている。12月13日〜16日で推定し、17日〜20日、23日〜24日、25日〜30日で検証した。説明率は1 − 逸脱度÷起点のみのモデルの逸脱度。新しい夜では設計された土地利用が75%、68%、72%を説明し、距離だけでは51%、47%、49%だった。VCRが運営する建物を加えると77%、69%、73%に上がる。各ゾーンの到着数を設計から予測した到着数で割ったものが超過で、95%区間はプレイヤー夜の200回の再標本化から求める。下限が1.25を超えるゾーンを設計超過とした。設計超過のゾーンは15あり、期待値17%に対して到着の38%を集める。5つのギャングの拠点はすべてその中にある。</p>
   <h4>4.8 ギャングの縄張り</h4>
-  <p>ギャングと夜ごとに、15秒ごとのスナップショットのメンバー位置を50 mグリッドで数え、ガウスカーネル（シグマ100 m）で平滑化する。中核域は合計の50%を含む最も密度の高いセルの集合である。マップ上にメンバーが3人以上いた夜だけを数える。拠点は、12月15日〜20日にメンバーが最も多くいた100 mセルである。ギャングの中核域は15日の1.97 km²から18日の1.00 km²に減り、23日と24日は1.27 km²と1.37 km²だった。毎晩、その23〜34%が2つ以上のギャングの中核域に入っていた。</p>
+  <p>ギャングと夜ごとに、15秒ごとのスナップショットのメンバー位置を50 mグリッドで数え、ガウスカーネル（シグマ100 m）で平滑化する。中核域は合計の50%を含む最も密度の高いセルの集合である。マップ上にメンバーが3人以上いた夜だけを数える。拠点は、12月15日〜20日にメンバーが最も多くいた100 mセルである。ギャングの中核域は15日の1.97 km²から18日の1.00 km²に減り、23日〜30日は1晩あたり1.22〜1.63 km²だった。毎晩、その14〜34%が2つ以上のギャングの中核域に入っていた。</p>
   <h4>4.9 抽選の夜</h4>
-  <p>12月13日〜14日に見える時間が1時間以上あったプレイヤー日を、15日〜24日とMann–WhitneyのU検定で比較する。これは記述的なものである。抽選前は2夜しかなく、その夜にギャングのラベルが変わったからだ。</p>
+  <p>12月13日〜14日に見える時間が1時間以上あったプレイヤー日を、15日〜30日とMann–WhitneyのU検定で比較する。これは記述的なものである。抽選前は2夜しかなく、その夜にギャングのラベルが変わったからだ。</p>
   <h4>4.10 強盗とハイプ</h4>
-  <p>強盗は位置から見つけた：12月16日〜19日に、警察が集まる中でギャングのメンバーが宝石店かUnion Depositoryに集まった場面である。各ハイプは、その分の15秒グリッドで全員の位置と照合する。ギャングのメンバーについて、ハイプに含まれる確率を150 m以内の警察の人数別に比べ、同じ瞬間のメンバーどうしのオッズ比を使う。近くに警察が4人以上いるとオッズ比は2.27（95%区間1.85〜2.78）、23日〜24日だけでは1.87（1.32〜2.56）。近くに仲間のギャングが3人以上いると0.83（0.69〜0.98）である。</p>
+  <p>強盗は位置から見つけた：12月16日〜19日に、警察が集まる中でギャングのメンバーが宝石店かUnion Depositoryに集まった場面である。各ハイプは、その分の15秒グリッドで全員の位置と照合する。ギャングのメンバーについて、ハイプに含まれる確率を150 m以内の警察の人数別に比べ、同じ瞬間のメンバーどうしのオッズ比を使う。近くに警察が4人以上いるとオッズ比は2.17（95%区間1.85〜2.53）、23日〜24日では1.87（1.32〜2.56）、25日〜30日では2.09（1.70〜2.58）。近くに仲間のギャングが3人以上いると0.87（0.77〜0.97）である。</p>
 
   <h3 id="m-valid">5. 検証と頑健性</h3>
   <div class="mscroll"><table class="mtab">
@@ -714,8 +714,9 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
       <tr><td>出会いと動画の照合</td><td>150本のクリップを盲検でコード化：出会い100本、ニアミス50本。目標：出会いの70%以上でやりとりが見られ、ニアミスでは30%未満、コーダー間の一致はκ ≥ 0.70（<a href="https://doi.org/10.1177/001316446002000104">Cohen 1960</a> <span class="nr">（全文未読）</span>）。</td><td><span class="mst mst-p">準備済み、未コード化</span></td></tr>
       <tr><td>位置の誤差</td><td>FollowBoardの位置が配信で見える位置から25 m以内にあること。</td><td><span class="mst mst-n">未実施</span></td></tr>
       <tr><td>土地被覆のトレース</td><td>検証点400、各分類40。</td><td><span class="mst mst-y">完了：94.5%</span></td></tr>
-      <tr><td>新しい夜での設計モデル</td><td>12月13日〜16日で推定し、17日〜20日と23日〜24日で検証。</td><td><span class="mst mst-y">完了</span></td></tr>
+      <tr><td>新しい夜での設計モデル</td><td>12月13日〜16日で推定し、17日〜20日、23日〜24日、25日〜30日で検証。</td><td><span class="mst mst-y">完了</span></td></tr>
       <tr><td>ゾーンの大きさ</td><td>250 m、500 m、1 kmのゾーンと計画街区での設計超過。ギャングの拠点の超過は250 m、500 m、街区では保たれ、1 kmでは弱まる。</td><td><span class="mst mst-y">完了</span></td></tr>
+<tr><td>追跡の途切れ</td><td>60秒を超える途切れが追跡時間の30%未満と20%未満のプレイヤー・夜（3,205のうち1,784と894）だけで主な結果を計算し直した。偶然を上回る接触は残り（1.40〜3.16倍）、繰り返しの出会いも残り（4回以上会った組の翌日の出会い50〜100%、対して8〜34%）、抽選後の跳ね上がりは小さくなるが残り（0.13 → 0.49）、最も混むゾーンの組も変わらない（Spearman 0.95）。場所・時間帯の基準を上回る小さな同グループの超過は消える。</td><td><span class="mst mst-y">完了</span></td></tr>
       <tr><td>出会いのしきい値</td><td>5、10、25 m。1、2、5分。</td><td><span class="mst mst-n">未実施</span></td></tr>
       <tr><td>グリッドの大きさ・本部・可視性</td><td>50、100、200 mのグリッド。本部のセルを除く。よく見えるプレイヤーだけ。上位10%のストリーマーを除く。</td><td><span class="mst mst-n">未実施</span></td></tr>
       <tr><td>多重検定</td><td>仮説全体での偽発見率（FDR）の制御（<a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Benjamini &amp; Hochberg 1995</a> <span class="nr">（全文未読）</span>）。</td><td><span class="mst mst-n">未適用</span></td></tr>
@@ -726,11 +727,12 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
   <h3 id="m-limits">6. 限界と妥当性への脅威</h3>
   <ul>
     <li><strong>見えるのはストリーマーだけ。</strong> 配信しないプレイヤーや、オフライン中のストリーマーは見えない。その人たちとの出会いは記録されず、ストリーマーの少ないグループは社交的でなく、小さく見える。</li>
-    <li><strong>可視性は役割で異なる。</strong> 警察とEMSはクルーより長い時間見えている。仲介度は見える時間とともに上がる（ρ = 0.56）ので、その一部は曝露によるものである。曝露はまだ調整していない。</li>
+    <li><strong>可視性は役割で異なる。</strong> 警察とEMSはクルーより長い時間見えている。仲介度は見える時間とともに上がる（ρ = 0.53）ので、その一部は曝露によるものである。曝露はまだ調整していない。</li>
     <li><strong>近くにいることはやりとりと同じではない。</strong> 動画による確認が終わるまで、出会いとは10 m以内に2分いることを意味する。</li>
     <li><strong>事前登録した検証データはない。</strong> 定義は予備調査から決め、その後すべての夜を使ったため、ほとんどの結果は探索的である。例外は設計モデルで、推定と検証を別の夜で行った。</li>
     <li><strong>ラベルと抽選。</strong> 勢力のラベルはゲームより遅れることがあり、ギャングのラベルは12月15日に変わった。抽選の比較では、その前の夜が2夜しかない。</li>
     <li><strong>データの薄い夜、ばらつく夜。</strong> 12月16日は短く、21日〜22日は追跡されたプレイヤーが少ない。</li>
+<li><strong>追跡の途切れ。</strong> FollowBoardはストリーマーをおよそ12秒ごとに記録するが、プレイヤー・夜ごとの追跡時間の28%（中央値）は60秒を超える途切れの中にあり、移動の47%がそうした途切れをまたぐ。途切れの中の出会いは見落とされ、ルートと道路の利用回数は下限値である。主な結果は、最もよく追跡されたプレイヤー・夜でも変わらない（5節）。</li>
     <li><strong>循環性。</strong> VCRが運営する建物は、移動をつくるのと同じ滞在から定義している。設計のみのモデルはこれを避けているが、VCRの項は記述的なものである。</li>
     <li><strong>マップのトレース。</strong> つながった建物は1つのかたまりとして描かれ、高さの情報はなく、建物の形からの用途（大半の建物）は推測である。</li>
     <li><strong>ハイプと強盗。</strong> ハイプが示すのはチャットの活動であってゲーム内で起きたことではなく、にぎやかな場所ほどストリーマーが多く、ハイプの機会も多い。強盗の結果はファンの記録による。</li>
@@ -823,8 +825,8 @@ const CREWC={'SHENRIR':'#ff4d5e','Capella':'#4da3ff','Foxy Tempest':'#ff9a3c','S
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const narrow=matchMedia('(max-width:760px)');
 let OD=null,flowsImg=null,D=null,A=null,trailsImg=null,userImg=null,heatA=null,heatB=null,R=null,pidx=null;
-const DAYS10=[0,1,2,3,4,5,6,7,8,9,10,11],THIN=[8,9];
-let st={mode:'replay',sel:null,cmp:null,picking:false,open:[],min:false,dday:null,days:[0,1,2,3,4,5,6,7,8,9,10,11],rday:2,q:'',trails:true,hot:false,ter:false,flow:false,heist:false,hype:false,top:0,hub:null};
+const DAYS10=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],THIN=[8,9];
+let st={mode:'replay',sel:null,cmp:null,picking:false,open:[],min:false,dday:null,days:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],rday:2,q:'',trails:true,hot:false,ter:false,flow:false,heist:false,hype:false,top:0,hub:null};
 let hist=[],hpos=-1;
 let play={on:false,f:0,speed:300,last:0};
 const cv=$('cv'),ctx=cv.getContext('2d');
@@ -878,7 +880,7 @@ const pIndex=id=>D.players.findIndex(p=>p.id===id);
 function toS(x,y,r){return [(x-view.cx)*view.s+r.width/2,(y-view.cy)*view.s+r.height/2];}
 function cellOutline(g,cells,size,col,fill){const set=new Set(cells.map(c=>c[0]+','+c[1]));g.fillStyle=fill;g.strokeStyle=col;for(const [cx,cy] of cells){const [x0,y1]=W2A(cx*size,cy*size),[x1,y0]=W2A((cx+1)*size,(cy+1)*size);g.fillRect(x0,y0,x1-x0,y1-y0);}g.beginPath();for(const [cx,cy] of cells){const [x0,y1]=W2A(cx*size,cy*size),[x1,y0]=W2A((cx+1)*size,(cy+1)*size);if(!set.has((cx-1)+','+cy)){g.moveTo(x0,y0);g.lineTo(x0,y1);}if(!set.has((cx+1)+','+cy)){g.moveTo(x1,y0);g.lineTo(x1,y1);}if(!set.has(cx+','+(cy+1))){g.moveTo(x0,y0);g.lineTo(x1,y0);}if(!set.has(cx+','+(cy-1))){g.moveTo(x0,y1);g.lineTo(x1,y1);}}g.stroke();}
 function largest(cells){const set=new Map(cells.map(c=>[c[0]+','+c[1],c]));const seen=new Set();let best=[];for(const c of cells){const k0=c[0]+','+c[1];if(seen.has(k0))continue;const comp=[],stack=[c];seen.add(k0);while(stack.length){const [x,y]=stack.pop();comp.push([x,y]);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+dx)+','+(y+dy);if(set.has(k)&&!seen.has(k)){seen.add(k);stack.push(set.get(k));}}}if(comp.length>best.length)best=comp;}return best;}
-function terDay(){const ks=Object.keys(A.terr.days);let d=st.mode==='replay'?st.rday:(st.days.length===1?st.days[0]:2);d=String(Math.min(11,Math.max(2,d)));return ks.includes(d)?d:'2';}
+function terDay(){const ks=Object.keys(A.terr.days);let d=st.mode==='replay'?st.rday:(st.days.length===1?st.days[0]:2);d=String(Math.min(17,Math.max(2,d)));return ks.includes(d)?d:'2';}
 let dots=[];
 function draw(g,opt={}){
   const r=opt.rect||cv.getBoundingClientRect();
@@ -964,7 +966,7 @@ function listOrder(){return [...$('list').querySelectorAll('button.p')].map(b=>b
 function stepPlayer(dlt){const L=listOrder();if(!L.length)return;const i=L.indexOf(st.sel);openPlayer(L[(i+dlt+L.length)%L.length]);$('list').querySelector(`[data-id="${CSS.escape(st.sel)}"]`)?.scrollIntoView({block:'nearest'});}
 
 function cbtn(txt,label,fn,dis){const b=document.createElement('button');b.className='cbtn';b.textContent=txt;b.setAttribute('aria-label',label);b.title=label;b.onclick=fn;if(dis)b.disabled=true;return b;}
-function chipsFor(p){const fd=DAYS10.filter(d=>p.fac[d]!==undefined);const same=new Set(fd.map(d=>p.fac[d])).size===1;return (same?fd.slice(0,1):fd).map(d=>same?`${p.fac[d]}, ${fd.length===12?'12夜すべて':fd.map(x=>D.days[x]).join(', ')}`:`${D.days[d]}: ${p.fac[d]}`);}
+function chipsFor(p){const fd=DAYS10.filter(d=>p.fac[d]!==undefined);const same=new Set(fd.map(d=>p.fac[d])).size===1;return (same?fd.slice(0,1):fd).map(d=>same?`${p.fac[d]}, ${fd.length===18?'18夜すべて':fd.map(x=>D.days[x]).join(', ')}`:`${D.days[d]}: ${p.fac[d]}`);}
 function cardTop(){
   const t=$('ctop');t.replaceChildren();
   const showTabs=st.mode!=='factions'&&st.open.length>0;
@@ -996,14 +998,14 @@ function card(){
   const p=st.sel&&P(st.sel);
   if(!p){el.innerHTML=st.mode==='replay'?'<h2>リプレイ</h2><p class="note">再生ボタンで1晩を見られる。点をタップするか左の名前を選ぶとプレイヤーが開く。開いたプレイヤーはここにタブとして残る。</p>':'<h2>プレイヤーを選ぶ</h2><p class="note">左の名前、下の表、または事実カードから選んでほしい。開いたプレイヤーはタブとして残るので、切り替えられる。カードには、どこで時間を過ごしたか、誰と会ったか、そして移動のリプレイが表示される。</p>';return;}
   const hrs=st.days.reduce((s,d)=>s+(p.hours[d]||0),0);
-  el.innerHTML=`<h2></h2><div class="chips" id="fc"></div><div class="stats"><div><b class="num">${hrs.toFixed(1)}</b><span>時間見えていた${st.days.length<12&&st.mode==='players'?', '+st.days.map(d=>D.days[d]).join(', '):''}</span></div><div><b class="num">${p.km??'–'}</b><span>km移動（12月13日〜24日）</span></div><div><b class="num">${p.meetings}</b><span>件の出会い（12月13日〜24日）</span></div><div><b class="num">${p.net.deg}</b><span>人の異なる相手と会った</span></div><div><b class="num">${p.net.btw}</b><span>仲介度（%）</span></div><div><b class="num">${p.net.cross==null?'–':Math.round(p.net.cross*100)+'%'}</b><span>自分の勢力外との出会い</span></div></div><h3>500 mゾーン間の移動</h3><div id="odrows"></div><h3><span>夜のタイムライン</span><span class="dpills" id="dpills"></span></h3><div class="diary" id="diary"><p class="note">読み込み中…</p></div><h3>最もよく会った相手</h3><div id="rows"></div>`;
+  el.innerHTML=`<h2></h2><div class="chips" id="fc"></div><div class="stats"><div><b class="num">${hrs.toFixed(1)}</b><span>時間見えていた${st.days.length<18&&st.mode==='players'?', '+st.days.map(d=>D.days[d]).join(', '):''}</span></div><div><b class="num">${p.km??'–'}</b><span>km移動（12月13日〜30日）</span></div><div><b class="num">${p.meetings}</b><span>件の出会い（12月13日〜30日）</span></div><div><b class="num">${p.net.deg}</b><span>人の異なる相手と会った</span></div><div><b class="num">${p.net.btw}</b><span>仲介度（%）</span></div><div><b class="num">${p.net.cross==null?'–':Math.round(p.net.cross*100)+'%'}</b><span>自分の勢力外との出会い</span></div></div><h3>500 mゾーン間の移動</h3><div id="odrows"></div><h3><span>夜のタイムライン</span><span class="dpills" id="dpills"></span></h3><div class="diary" id="diary"><p class="note">読み込み中…</p></div><h3>最もよく会った相手</h3><div id="rows"></div>`;
   el.querySelector('h2').textContent=p.name;
   if(AV.has(p.id)){const h2=el.querySelector('h2'),wrap=document.createElement('div');wrap.className='cardhead';const im=new Image();im.className='cardav';im.alt='';im.style.borderColor=C(typeOf(p,st.days));im.onerror=()=>im.remove();im.src=AV.get(p.id);h2.replaceWith(wrap);wrap.append(im,h2);}
   for(const t of chipsFor(p)){const c=document.createElement('span');c.className='chip';c.textContent=t;el.querySelector('#fc').append(c);}
   const mx=p.partners[0]?.[1]||1;
   for(const [nm,n] of p.partners){const q=byName(nm);const d=document.createElement('div');d.className='row';d.innerHTML='<button class="nm"></button><div class="bar"><i></i></div><span class="num"></span><button class="vs" title="Compare on the map">対</button>';const b=d.querySelector('.nm');b.textContent=nm;if(q){b.onclick=()=>openPlayer(q.id);d.querySelector('.vs').onclick=()=>{st.cmp=q.id;st.mode='players';if(!st.open.includes(q.id))st.open.push(q.id);sync();};d.querySelector('.vs').setAttribute('aria-label','比較する相手 '+nm);}else d.querySelector('.vs').remove();d.querySelector('i').style.width=(100*n/mx)+'%';d.querySelector('span').textContent=n;el.querySelector('#rows').append(d);}
   if(!p.partners.length)el.querySelector('#rows').innerHTML='<p class="note">記録された出会いはない。</p>';
-  {const box=el.querySelector('#odrows');const pr=odPairs(p.id);const ps=OD?.pstat?.[p.id];if(!OD||!ps){box.innerHTML='<p class="note">記録された移動はない。</p>';}else{const n=pr.total;box.innerHTML=`<p class="note">${n}回の移動${st.days.length<12?' （表示した夜）':''}、うち${pr.intra}回は1つのゾーン内${ps[1]!=null?` · 道路上の中央値${ps[1]} km（12月13日〜24日）`:''}。マップの線はゾーン間の移動を示す。</p>`;const mx=pr.list[0]?.[2]||1;for(const [a,b,c] of pr.list.slice(0,5)){const d=document.createElement('div');d.className='row';d.style.gridTemplateColumns='minmax(0,1fr) 70px auto';d.innerHTML='<span class="nm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><div class="bar"><i></i></div><span class="num"></span>';d.querySelector('.nm').textContent=`${OD.zones[a][2]||'zone '+a} ↔ ${OD.zones[b][2]||'zone '+b}`;d.querySelector('i').style.width=(100*c/mx)+'%';d.querySelector('.num').textContent=c;box.append(d);}}}
+  {const box=el.querySelector('#odrows');const pr=odPairs(p.id);const ps=OD?.pstat?.[p.id];if(!OD||!ps){box.innerHTML='<p class="note">記録された移動はない。</p>';}else{const n=pr.total;box.innerHTML=`<p class="note">${n}回の移動${st.days.length<18?' （表示した夜）':''}、うち${pr.intra}回は1つのゾーン内${ps[1]!=null?` · 道路上の中央値${ps[1]} km（12月13日〜30日）`:''}。マップの線はゾーン間の移動を示す。</p>`;const mx=pr.list[0]?.[2]||1;for(const [a,b,c] of pr.list.slice(0,5)){const d=document.createElement('div');d.className='row';d.style.gridTemplateColumns='minmax(0,1fr) 70px auto';d.innerHTML='<span class="nm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><div class="bar"><i></i></div><span class="num"></span>';d.querySelector('.nm').textContent=`${OD.zones[a][2]||'zone '+a} ↔ ${OD.zones[b][2]||'zone '+b}`;d.querySelector('i').style.width=(100*c/mx)+'%';d.querySelector('.num').textContent=c;box.append(d);}}}
   if(st.mode==='players'){
     const cm=document.createElement('div');cm.className='cmp';const q=st.cmp&&P(st.cmp);
     if(q){const met=(p.partners.find(x=>x[0]===q.name)||[0,null])[1];const s=document.createElement('p');s.className='note';s.style.width='100%';s.textContent=`${q.name}（青）と比較。空間の重なり（Bhattacharyya）：1のうち${cmpBC==null?'–':cmpBC.toFixed(2)}${met!=null?`. Met ${met} times.`:'.'}`;cm.append(s);const x=document.createElement('button');x.textContent='比較をやめる';x.onclick=()=>{st.cmp=null;sync();};const sw=document.createElement('button');sw.textContent='入れ替え';sw.onclick=()=>{const a=st.sel;st.sel=st.cmp;st.cmp=a;sync();};cm.append(x,sw);}
@@ -1063,7 +1065,7 @@ function list(){
       const b=document.createElement('button');b.className='p'+(p.id===st.cmp?' cmp':'');b.dataset.id=p.id;b.setAttribute('role','listitem');b.setAttribute('aria-current',String(p.id===st.sel));
       b.innerHTML='<span class="b" aria-hidden="true"></span><span><span class="n"></span><span class="f"></span></span><span class="m num"></span>';
       const bd=b.querySelector('.b');badge(bd,p,C(t));
-      b.querySelector('.n').textContent=p.name;b.querySelector('.f').textContent=facOf(p,days);b.querySelector('.m').textContent=p.meetings;b.title=`12夜で${p.meetings}件の出会い`;
+      b.querySelector('.n').textContent=p.name;b.querySelector('.f').textContent=facOf(p,days);b.querySelector('.m').textContent=p.meetings;b.title=`18夜で${p.meetings}件の出会い`;
       b.onclick=()=>openPlayer(p.id);el.append(b);}
   }
   if(!rows.length)el.innerHTML='<p class="note">この期間、その名前や勢力に一致するプレイヤーはいない。</p>';
@@ -1073,7 +1075,7 @@ function sync(){
   for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',String(b.dataset.m===st.mode));
   $('replaywrap').hidden=st.mode!=='replay';$('hubnote').hidden=st.mode!=='factions';$('searchwrap').hidden=$('list').hidden=st.mode==='factions';$('dayswrap').hidden=st.mode==='factions';
   $('daylab').textContent=st.mode==='replay'?'リプレイする夜':'表示する日';
-  $('days').innerHTML=(st.mode==='replay'?DAYS10:['all',...DAYS10]).map(v=>{const on=st.mode==='replay'?v===st.rday:(v==='all'?st.days.length===12:st.days.length===1&&st.days[0]===v);return `<button data-v="${v}" aria-pressed="${on}"${THIN.includes(v)?' title="この夜は追跡されたストリーマーが少ない"':''}>${v==='all'?'12夜すべて':D.days[v]+(THIN.includes(v)?' （少）':'')}</button>`;}).join('');
+  $('days').innerHTML=(st.mode==='replay'?DAYS10:['all',...DAYS10]).map(v=>{const on=st.mode==='replay'?v===st.rday:(v==='all'?st.days.length===18:st.days.length===1&&st.days[0]===v);return `<button data-v="${v}" aria-pressed="${on}"${THIN.includes(v)?' title="この夜は追跡されたストリーマーが少ない"':''}>${v==='all'?'18夜すべて':D.days[v]+(THIN.includes(v)?' （少）':'')}</button>`;}).join('');
   $('lyTrails').setAttribute('aria-pressed',String(st.trails));$('lyFlow').setAttribute('aria-pressed',String(st.flow));$('lyHeist').setAttribute('aria-pressed',String(st.heist));$('lyHype').setAttribute('aria-pressed',String(st.hype));$('lyHot').setAttribute('aria-pressed',String(st.hot));$('lyTer').setAttribute('aria-pressed',String(st.ter));
   if(st.mode!=='replay')setPlay(false);
   buildHeat();legend();if(st.mode!=='factions')list();card();req();requestAnimationFrame(spark);
@@ -1337,7 +1339,7 @@ function turfChart(w,alt){if(!EX||!D)return '';const T=EX.turf,N=T.nights,m={l:4
       s+=`<path d="${d}" fill="none" stroke="${CREWC[gn]}" stroke-width="2.5"/>`;vals.forEach((v,i)=>{if(v==null)return;s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="${CREWC[gn]}" stroke="${C('bg')}" stroke-width="1.5" data-tip="${esc(`<b>${esc(gn)}</b><br>${D.days[N[i]]}: ${pct?Math.round(v)+'%':v.toFixed(2)+' km²'}`)}"/>`;});
       const last=[...vals].reverse().find(v=>v!=null);ends.push([gn,Y(last)]);}
     ends.sort((a,b)=>a[1]-b[1]);for(let i=1;i<ends.length;i++)if(ends[i][1]-ends[i-1][1]<15)ends[i][1]=ends[i-1][1]+15;for(const [gn,y] of ends)s+=`<text x="${m.l+iw+10}" y="${y+4}" class="lab" style="fill:${CREWC[gn]}">${esc(gn)}</text>`;}
-  N.forEach((d,i)=>{s+=`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${D.days[d]}</text>`;});return s+'</svg>';}
+  N.forEach((d,i)=>{s+=`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${N.length>9?13+d:D.days[d]}</text>`;});return s+'</svg>';}
 function turfInit(){if(!EX?.turf||!$('turfCv'))return;$('turfN').max=EX.turf.nights.length-1;$('turfN').oninput=e=>{if(turfTimer)turfPlay();turfSet(+e.target.value,false);};$('turfPlay').onclick=turfPlay;
   pills('turfM',Object.entries(TURFM).map(([k,v])=>[k,v[0]]),turfMet,v=>{turfMet=v;$('turfChartCap').textContent=turfCapText();redraw('chTurf');});
   chart('chTurf',turfChart,'夜ごとのギャングの縄張り（12月15日〜20日）：中核域、拠点近くの割合、前夜からの引き継ぎの割合、または2つ以上のギャングが共有する土地。');$('turfChartCap').textContent=turfCapText();
